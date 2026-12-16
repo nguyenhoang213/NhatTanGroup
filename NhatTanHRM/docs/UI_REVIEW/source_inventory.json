@@ -1,0 +1,15 @@
+{
+  "counts": {
+    "Controllers": 78,
+    "Models": 96,
+    "Services": 200,
+    "Data": 22,
+    "Views": 260,
+    "wwwroot/js": 70,
+    "wwwroot/css": 29
+  },
+  "controllerClasses": 48,
+  "actions": 443,
+  "razorViews": 260,
+  "note": "Business UI source scanned. Vendor SDK, bin/obj, uploads and secrets are not packaged."
+}

@@ -1,0 +1,372 @@
+[
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/account-email.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/administrative-address.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/ajax-lists.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/approval-inbox.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/attendance-closing.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/attendance-device-status.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/attendance-explanation-review.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/attendance-mappings.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/authorization-v2-admin.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/biometric-bulk.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/biometric-import.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/branch-list.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/branch-workflow.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/calendar-display.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/candidate-education.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/candidate-list.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/contract-type.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/dashboard.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/date-range.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/employee-bank-account.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/employee-biometrics.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/employee-cards.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/employee-contract-form.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/employee-contract.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/employee-document-delete.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/employee-document.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/employee-education.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/employee-emergency-contact.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/employee-list.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/executive-dashboard.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/header-notifications.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/lookup-select.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/mobile-lists.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/module-workspace.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/news.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/overtime-breaks.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/overtime-preview.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/payroll-batch.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/payroll-settlement.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/payroll-setup.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/permission-matrix.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/permission-preview.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/personal-attendance.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/record-modal.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/role-clone.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/salary-inline.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/schedule-reviews.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/server-list.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/sidebar.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/site.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/ui-lifecycle.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/work-analytics.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/work-charts.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/work-collaboration.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/work-composer.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/work-create.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/work-employee-search.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/work-library.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/work-management.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/work-recurring.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/work-report-numbers.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/work-reports.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/work-request.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/work-schedule-pattern.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/work-schedule.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/work-shift.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/work-task-editing.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/work-task-form.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/work-task-metadata.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/work-task-repeating.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/work-task-reports.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/work-tools.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/workspace-customization.js",
+    "exit": 0,
+    "error": ""
+  },
+  {
+    "file": "src/NhatTanHRM.Web/wwwroot/js/workspaces.js",
+    "exit": 0,
+    "error": ""
+  }
+]

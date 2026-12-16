@@ -1,0 +1,17 @@
+﻿<!doctype html><html lang="vi"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>@ViewData["Title"] | Nhật Tân CMS</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" /><link rel="stylesheet" href="~/lib/bootstrap/bootstrap.min.css" /><link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" /></head>
+<body><a class="skip-link" href="#admin-main">Đến nội dung chính</a><aside class="admin-sidebar"><a class="admin-brand" href="/admin"><img class="admin-brand-logo" src="~/images/nhat-tan-logo.png" asp-append-version="true" width="44" height="44" alt="" /><span>NHẬT TÂN <small>WEBSITE STUDIO</small></span></a><nav aria-label="Quản trị"><a href="/admin">◈ Tổng quan</a>
+@foreach(var module in Catalog.Modules)
+{
+    if((await Authorization.AuthorizeAsync(User,module.Key+".view")).Succeeded){if(module.Key=="menus"){<a href="/admin/site-design/shared/header">Menu / Header</a><a href="/admin/site-design/shared/footer">Footer</a><a href="/admin/content?module=menus">Các liên kết điều hướng</a>}else if(module.Key=="layouts"){<a href="/admin/site-design">Thiết kế các trang</a>}else{<a href="/admin/content?module=@module.Key">@module.Value</a>}}
+}
+@foreach(var item in new[]{("media","Thư viện hình ảnh","/admin/media"),("applications","Hồ sơ ứng viên","/admin/inbox?kind=application"),("contacts","Liên hệ","/admin/inbox?kind=contact"),("languages","Ngôn ngữ & bản dịch","/admin/languages"),("redirects","SEO · Redirect 301","/admin/seo"),("users","Tài khoản và phân quyền","/admin/users"),("audit","Nhật ký hoạt động","/admin/audit")})
+{
+    if((await Authorization.AuthorizeAsync(User,item.Item1+".view")).Succeeded){<a href="@item.Item3">@item.Item2</a>}
+}
+</nav><a class="visit-site" href="/vi" target="_blank" rel="noopener">Xem website ↗</a></aside>
+<div class="admin-shell"><header class="admin-topbar"><button data-admin-menu aria-label="Mở menu quản trị" aria-expanded="false">☰</button><span>Không gian quản trị</span><div><span>@User.Identity?.Name</span><form action="/admin/account/logout" method="post">@Html.AntiForgeryToken()<button>Đăng xuất</button></form></div></header>
+<main id="admin-main"><div class="page-top"><span class="eyebrow">NHẬT TÂN GROUP / CMS</span><h1>@ViewData["Title"]</h1></div>
+@if(TempData["Success"]!=null){<div class="alert alert-success" role="status">@TempData["Success"]</div>}@if(TempData["Error"]!=null){<div class="alert alert-danger" role="alert">@TempData["Error"]</div>}
+@RenderBody()</main></div><script src="~/js/admin.js" asp-append-version="true" defer></script>@await RenderSectionAsync("Scripts",required:false)</body></html>
+

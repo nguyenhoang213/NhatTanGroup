@@ -1,0 +1,27 @@
+[Unit]
+Description=Nhat Tan Group Website
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=nhattanwebsite
+Group=nhattanwebsite
+WorkingDirectory=/srv/nhattanwebsite/current
+ExecStart=/usr/bin/dotnet /srv/nhattanwebsite/current/NhatTanWebsite.dll
+Environment=ASPNETCORE_ENVIRONMENT=Production
+Environment=ASPNETCORE_URLS=http://127.0.0.1:5088
+Environment=Website__DataRoot=/var/lib/nhattanwebsite
+EnvironmentFile=/etc/nhattanwebsite.env
+Restart=on-failure
+RestartSec=5
+SyslogIdentifier=nhattanwebsite
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/nhattanwebsite
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

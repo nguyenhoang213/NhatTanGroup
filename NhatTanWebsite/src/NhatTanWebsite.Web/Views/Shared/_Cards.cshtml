@@ -1,0 +1,16 @@
+@model (List<PublicContent> Items, PublicPageModel Page)
+<div class="content-grid hp-card-grid">
+@foreach(var item in Model.Items)
+{
+    var d=item.Document;
+    var local=HospitalityImages.For(item.Item.Module,d.Title,item.Item.Slug);
+    <article class="content-card hp-card hp-card-@item.Item.Module @(d.Featured?"featured":"")">
+        <a class="card-image" href="/@Model.Page.Language/@item.Item.Module/@item.Item.Slug" aria-label="@d.Title">
+            @if(d.ImageId!=null){<img src="/media/@d.ImageId" srcset="/media/@d.ImageId/thumb 600w, /media/@d.ImageId 2200w" sizes="(max-width:768px) 100vw, 33vw" alt="@(Model.Page.Media.GetValueOrDefault(d.ImageId.Value)?.Alt??d.Title)" loading="lazy" width="800" height="600" />}
+            else if(local!=null){<img src="@local" alt="@d.Title" loading="lazy" width="800" height="600" />}
+            else{<span class="image-placeholder hp-card-monogram" aria-hidden="true">@(item.Item.Module=="news"?"Journal.":item.Item.Slug=="cafe"?"Café.":item.Item.Slug=="nha-hang"?"Dine.":"NT")</span>}
+        </a>
+        <div class="card-copy"><div class="hp-card-meta"><span class="eyebrow">@(d.Location.Length>0?d.Location:d.Category)</span>@if(item.Item.Module=="news"){<time datetime="@item.Item.UpdatedAt.ToString("O")">@item.Item.UpdatedAt.ToString("dd.MM.yyyy")</time>}</div><h3><a href="/@Model.Page.Language/@item.Item.Module/@item.Item.Slug">@d.Title</a></h3><p>@d.Summary</p><a class="text-link" href="/@Model.Page.Language/@item.Item.Module/@item.Item.Slug">@(Model.Page.Language=="vi"?(item.Item.Module=="news"?"Đọc câu chuyện":"Khám phá"):(item.Item.Module=="news"?"Read the story":"Discover")) <span aria-hidden="true">↗</span></a></div>
+    </article>
+}
+</div>

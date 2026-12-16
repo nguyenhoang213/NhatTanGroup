@@ -1,0 +1,17 @@
+@model (PublicPageModel Page, bool Header)
+@if(Model.Header)
+{
+    <div data-studio-site-layout>
+    @if(Model.Page.HeaderContent?.Document.VisualPage!=null){<partial name="_VisualPage" model="@((Model.Page.HeaderContent,Model.Page))" />}
+    else{<partial name="_LegacyHeader" model="Model.Page" />}
+    </div>
+    if(Model.Page.Module is "pages" or "sectors" or "brands" or "news" && Model.Page.Content!=null){<partial name="_DetailHeading" model="Model.Page" />}
+}
+else
+{
+    if(Model.Page.Module is "pages" or "sectors" or "brands" or "news" && Model.Page.Content!=null){<partial name="_DetailAfterContent" model="Model.Page" />}
+    <div data-studio-site-layout>
+    @if(Model.Page.FooterContent?.Document.VisualPage!=null){<partial name="_VisualPage" model="@((Model.Page.FooterContent,Model.Page))" />}
+    else{<partial name="_LegacyFooter" model="Model.Page" />}
+    </div>
+}

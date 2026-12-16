@@ -1,0 +1,781 @@
+
+@model NhatTanHRM.Models.ViewModels.EmployeeEditViewModel
+
+@{
+    ViewData["Title"] = "Thêm nhân viên";
+}
+
+<div class="container-fluid">
+
+    <div class="mb-4">
+        <h3 class="fw-bold mb-1">Thêm nhân viên</h3>
+        <p class="text-muted mb-0">Nhập thông tin nhân viên mới</p>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+
+            <form asp-action="Create" method="post" enctype="multipart/form-data">
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="All"
+                     class="text-danger mb-3"></div>
+
+                <!-- CÁC TAB -->
+                <ul class="nav nav-tabs mb-4" id="employeeTabs">
+
+                    <li class="nav-item">
+                        <button class="nav-link active"
+                                id="work-tab"
+                                data-bs-toggle="tab"
+                                data-bs-target="#work"
+                                type="button">
+                            <i class="bi bi-briefcase"></i>
+                            Thông tin công việc
+                        </button>
+                    </li>
+
+                    <li class="nav-item">
+                        <button class="nav-link"
+                                id="documents-tab"
+                                data-bs-toggle="tab"
+                                data-bs-target="#documents"
+                                type="button">
+                            <i class="bi bi-card-text"></i>
+                            Giấy tờ và địa chỉ
+                        </button>
+                    </li>
+
+                    <li class="nav-item">
+                        <button class="nav-link"
+                                id="social-insurance-tab"
+                                data-bs-toggle="tab"
+                                data-bs-target="#socialInsurance"
+                                type="button">
+                            <i class="bi bi-shield-check"></i>
+                            Bảo hiểm xã hội
+                        </button>
+                    </li>
+
+                    <li class="nav-item">
+                        <button class="nav-link"
+                                id="education-tab"
+                                data-bs-toggle="tab"
+                                data-bs-target="#education"
+                                type="button">
+                            <i class="bi bi-mortarboard"></i>
+                            Học vấn
+                        </button>
+                    </li>
+
+                    <li class="nav-item">
+                        <button class="nav-link"
+                                id="emergency-tab"
+                                data-bs-toggle="tab"
+                                data-bs-target="#emergency"
+                                type="button">
+                            <i class="bi bi-telephone"></i>
+                            Người thân
+                        </button>
+                    </li>
+
+                    <li class="nav-item">
+                        <button class="nav-link"
+                                id="bank-tab"
+                                data-bs-toggle="tab"
+                                data-bs-target="#bank"
+                                type="button">
+                            <i class="bi bi-bank"></i>
+                            Tài khoản ngân hàng
+                        </button>
+                    </li>
+
+                    <li class="nav-item">
+                        <button class="nav-link"
+                                id="employee-files-tab"
+                                data-bs-toggle="tab"
+                                data-bs-target="#employee-files"
+                                type="button">
+                            <i class="bi bi-folder2-open"></i>
+                            Hồ sơ / tài liệu
+                        </button>
+                    </li>
+
+                </ul>
+
+                <div class="tab-content">
+
+                    <!-- TAB 1: CÔNG VIỆC -->
+                    <div class="tab-pane fade show active" id="work">
+
+                        <h5 class="fw-bold mb-3">Thông tin cơ bản</h5>
+
+                        <div class="row">
+
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="Employee.EmployeeCode"
+                                       class="form-label fw-semibold">
+                                    Mã nhân viên *
+                                </label>
+                               <input asp-for="Employee.EmployeeCode"
+                                       class="form-control"
+                                       readonly />
+
+                                <span asp-validation-for="Employee.EmployeeCode"
+                                      class="text-danger"></span>
+                                <span asp-validation-for="Employee.EmployeeCode"
+                                      class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="Employee.LastName"
+                                       class="form-label fw-semibold">
+                                    Họ và tên đệm *
+                                </label>
+                                <input asp-for="Employee.LastName"
+                                       class="form-control"
+                                       placeholder="Nhập họ và tên đệm" />
+                                <span asp-validation-for="Employee.LastName"
+                                      class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="Employee.FirstName"
+                                       class="form-label fw-semibold">
+                                    Tên *
+                                </label>
+                                <input asp-for="Employee.FirstName"
+                                       class="form-control"
+                                       placeholder="Nhập tên" />
+                                <span asp-validation-for="Employee.FirstName"
+                                      class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="Employee.Gender"
+                                       class="form-label fw-semibold">
+                                    Giới tính
+                                </label>
+                                <select asp-for="Employee.Gender"
+                                        class="form-select">
+                                    <option value="true">Nam</option>
+                                    <option value="false">Nữ</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="Employee.DateOfBirth"
+                                       class="form-label fw-semibold">
+                                    Ngày sinh
+                                </label>
+                                <input asp-for="Employee.DateOfBirth"
+                                       type="date"
+                                       class="form-control" />
+                                <span asp-validation-for="Employee.DateOfBirth"
+                                      class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="Employee.StartDate"
+                                       class="form-label fw-semibold">
+                                    Ngày vào làm
+                                </label>
+                                <input asp-for="Employee.StartDate"
+                                       type="date"
+                                       class="form-control" />
+                                <span asp-validation-for="Employee.StartDate"
+                                      class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Employee.Email"
+                                       class="form-label fw-semibold">
+                                    Email
+                                </label>
+                                <input asp-for="Employee.Email"
+                                       type="email"
+                                       class="form-control"
+                                       placeholder="example@email.com" />
+                                <span asp-validation-for="Employee.Email"
+                                      class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Employee.PhoneNumber"
+                                       class="form-label fw-semibold">
+                                    Số điện thoại
+                                </label>
+                                <input asp-for="Employee.PhoneNumber"
+                                       class="form-control"
+                                       placeholder="Nhập số điện thoại" />
+                                <span asp-validation-for="Employee.PhoneNumber"
+                                      class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-12 mb-3">
+                                <label class="form-label fw-semibold">
+                                    Ảnh đại diện
+                                </label>
+                                <input type="file"
+                                       name="Avatar"
+                                       class="form-control"
+                                       accept=".jpg,.jpeg,.png,.webp" />
+                                <span asp-validation-for="Avatar"
+                                      class="text-danger"></span>
+                                <small class="text-muted">
+                                    Chấp nhận JPG, JPEG, PNG, WEBP. Tối đa 5MB.
+                                </small>
+                            </div>
+
+                        </div>
+
+                        <hr />
+
+                        <h5 class="fw-bold mb-3">Thông tin công tác</h5>
+
+                        <div class="row">
+
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="Employee.BranchID"
+                                       class="form-label fw-semibold">
+                                    Chi nhánh
+                                </label>
+                                <select asp-for="Employee.BranchID"
+                                        asp-items="Model.Branches"
+                                        class="form-select">
+                                    <option value="">-- Không chọn chi nhánh --</option>
+                                </select>
+                                <span asp-validation-for="Employee.BranchID"
+                                      class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="Employee.DepartmentID"
+                                       class="form-label fw-semibold">
+                                    Phòng ban
+                                </label>
+                                <select asp-for="Employee.DepartmentID"
+                                        asp-items="Model.Departments"
+                                        class="form-select">
+                                    <option value="">-- Không chọn phòng ban --</option>
+                                </select>
+                                <span asp-validation-for="Employee.DepartmentID"
+                                      class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="Employee.PositionID"
+                                       class="form-label fw-semibold">
+                                    Chức vụ
+                                </label>
+                                <select asp-for="Employee.PositionID"
+                                        asp-items="Model.Positions"
+                                        class="form-select">
+                                    <option value="">-- Không chọn chức vụ --</option>
+                                </select>
+                                <span asp-validation-for="Employee.PositionID"
+                                      class="text-danger"></span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- THÔNG TIN CÁ NHÂN GỘP TRONG GIẤY TỜ VÀ ĐỊA CHỈ -->
+                    <div class="tab-pane fade" id="documents">
+
+                        <h5 class="fw-bold mb-3">Thông tin cá nhân</h5>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Profile.Nationality"
+                                       class="form-label fw-semibold">
+                                    Quốc tịch
+                                </label>
+                                <input asp-for="Profile.Nationality"
+                                       class="form-control"
+                                       placeholder="Ví dụ: Việt Nam" />
+                                <span asp-validation-for="Profile.Nationality"
+                                      class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Profile.Ethnicity"
+                                       class="form-label fw-semibold">
+                                    Dân tộc
+                                </label>
+                                <input asp-for="Profile.Ethnicity"
+                                       class="form-control"
+                                       placeholder="Ví dụ: Kinh" />
+                                <span asp-validation-for="Profile.Ethnicity"
+                                      class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Profile.Religion"
+                                       class="form-label fw-semibold">
+                                    Tôn giáo
+                                </label>
+                                <input asp-for="Profile.Religion"
+                                       class="form-control" />
+                                <span asp-validation-for="Profile.Religion"
+                                      class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Profile.MaritalStatus"
+                                       class="form-label fw-semibold">
+                                    Tình trạng hôn nhân
+                                </label>
+                                <select asp-for="Profile.MaritalStatus"
+                                        class="form-select">
+                                    <option value="">-- Chọn tình trạng --</option>
+                                    <option value="Độc thân">Độc thân</option>
+                                    <option value="Đã kết hôn">Đã kết hôn</option>
+                                    <option value="Ly hôn">Ly hôn</option>
+                                    <option value="Khác">Khác</option>
+                                </select>
+                                <span asp-validation-for="Profile.MaritalStatus"
+                                      class="text-danger"></span>
+                            </div>
+
+                        </div>
+
+                    <!-- PHẦN GIẤY TỜ VÀ ĐỊA CHỈ TIẾP TỤC TRONG CÙNG TAB -->
+
+                        <h5 class="fw-bold mb-3">
+                            Thông tin căn cước công dân
+                        </h5>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Profile.IdentityNumber"
+                                       class="form-label fw-semibold">
+                                    Số CCCD
+                                </label>
+                                <input asp-for="Profile.IdentityNumber"
+                                       class="form-control"
+                                       maxlength="12"
+                                       placeholder="Nhập số CCCD" />
+                                <span asp-validation-for="Profile.IdentityNumber"
+                                      class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Profile.IdentityIssueDate"
+                                       class="form-label fw-semibold">
+                                    Ngày cấp
+                                </label>
+                                <input asp-for="Profile.IdentityIssueDate"
+                                       type="date"
+                                       class="form-control" />
+                                <span asp-validation-for="Profile.IdentityIssueDate"
+                                      class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Profile.IdentityIssuePlace"
+                                       class="form-label fw-semibold">
+                                    Nơi cấp
+                                </label>
+                                <input asp-for="Profile.IdentityIssuePlace"
+                                       class="form-control"
+                                       placeholder="Nhập nơi cấp" />
+                                <span asp-validation-for="Profile.IdentityIssuePlace"
+                                      class="text-danger"></span>
+                            </div>
+
+                        </div>
+
+                        <hr />
+
+                        <h5 class="fw-bold mb-3">Địa chỉ thường trú</h5>
+
+                        <partial name="_AdministrativeAddress" model='new NhatTanHRM.Models.ViewModels.AddressEditorModel("Profile.PermanentProvinceCode", "Profile.PermanentWardCode", "Profile.PermanentAddressDetail", "Profile.PermanentAddressInput", Model.Profile.PermanentProvinceCode, Model.Profile.PermanentWardCode, Model.Profile.PermanentAddressDetail, Model.Profile.PermanentAddressSnapshot, Input: Model.Profile.PermanentAddressInput)' />
+
+                        <hr />
+
+                        <h5 class="fw-bold mb-3">Địa chỉ tạm trú</h5>
+
+                        <partial name="_AdministrativeAddress" model='new NhatTanHRM.Models.ViewModels.AddressEditorModel("Profile.TemporaryProvinceCode", "Profile.TemporaryWardCode", "Profile.TemporaryAddressDetail", "Profile.TemporaryAddressInput", Model.Profile.TemporaryProvinceCode, Model.Profile.TemporaryWardCode, Model.Profile.TemporaryAddressDetail, Model.Profile.TemporaryAddressSnapshot, Input: Model.Profile.TemporaryAddressInput)' />
+
+                    </div>
+
+                    <!-- TAB: BẢO HIỂM XÃ HỘI -->
+                    <div class="tab-pane fade" id="socialInsurance">
+                        <h5 class="fw-bold mb-3">Thông tin bảo hiểm xã hội</h5>
+                        <div class="row">
+                            <div class="col-md-6 mb-3"><label asp-for="SocialInsurance.SocialInsuranceNumber" class="form-label">Số sổ BHXH</label><input asp-for="SocialInsurance.SocialInsuranceNumber" class="form-control" /><span asp-validation-for="SocialInsurance.SocialInsuranceNumber" class="text-danger"></span></div>
+                            <div class="col-md-6 mb-3"><label asp-for="SocialInsurance.HealthInsuranceNumber" class="form-label">Số thẻ BHYT</label><input asp-for="SocialInsurance.HealthInsuranceNumber" class="form-control" /><span asp-validation-for="SocialInsurance.HealthInsuranceNumber" class="text-danger"></span></div>
+                            <div class="col-md-6 mb-3"><label asp-for="SocialInsurance.ParticipationDate" class="form-label">Ngày tham gia</label><input asp-for="SocialInsurance.ParticipationDate" type="date" class="form-control" /></div>
+                            <div class="col-md-6 mb-3"><label asp-for="SocialInsurance.InsuranceSalary" class="form-label">Mức lương đóng bảo hiểm</label><input asp-for="SocialInsurance.InsuranceSalary" type="number" step="0.01" min="0" class="form-control" /></div>
+                            <div class="col-md-6 mb-3"><label asp-for="SocialInsurance.HospitalCode" class="form-label">Mã cơ sở khám chữa bệnh</label><input asp-for="SocialInsurance.HospitalCode" class="form-control" /></div>
+                            <div class="col-12 mb-3"><label asp-for="SocialInsurance.Note" class="form-label">Ghi chú</label><textarea asp-for="SocialInsurance.Note" class="form-control" rows="3"></textarea></div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 4: HỌC VẤN -->
+                    <div class="tab-pane fade" id="education">
+
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div>
+                                <h5 class="fw-bold mb-1">Thông tin học vấn</h5>
+                                <p class="text-muted mb-0">
+                                    Có thể thêm nhiều quá trình học tập.
+                                </p>
+                            </div>
+
+                            <button type="button"
+                                    class="btn btn-outline-primary"
+                                    id="addEducation">
+                                <i class="bi bi-plus-lg"></i>
+                                Thêm học vấn
+                            </button>
+                        </div>
+
+                        <div id="educationContainer"></div>
+
+                        <template id="educationTemplate">
+                            <div class="card border mb-3 education-item" data-date-range>
+
+                                <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                                    <strong class="education-title">Học vấn</strong>
+
+                                    <button type="button"
+                                            class="btn btn-sm btn-outline-danger remove-education">
+                                        <i class="bi bi-trash"></i>
+                                        Xóa
+                                    </button>
+                                </div>
+
+                                <div class="card-body">
+                                    <div class="row">
+
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label fw-semibold">
+                                                Trường học *
+                                            </label>
+                                            <input type="text"
+                                                   class="form-control"
+                                                   data-name="SchoolName"
+                                                   maxlength="100"
+                                                   required
+                                                   placeholder="Nhập tên trường học" />
+                                        </div>
+
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label fw-semibold">
+                                                Chuyên ngành
+                                            </label>
+                                            <input type="text"
+                                                   class="form-control"
+                                                   data-name="Major"
+                                                   maxlength="100"
+                                                   placeholder="Nhập chuyên ngành" />
+                                        </div>
+
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label fw-semibold">
+                                                Trình độ học vấn
+                                            </label>
+                                            <select class="form-select"
+                                                    data-name="EducationLevel">
+                                                <option value="">-- Chọn trình độ --</option>
+                                                <option value="Trung học cơ sở">Trung học cơ sở</option>
+                                                <option value="Trung học phổ thông">Trung học phổ thông</option>
+                                                <option value="Trung cấp">Trung cấp</option>
+                                                <option value="Cao đẳng">Cao đẳng</option>
+                                                <option value="Đại học">Đại học</option>
+                                                <option value="Thạc sĩ">Thạc sĩ</option>
+                                                <option value="Tiến sĩ">Tiến sĩ</option>
+                                                <option value="Khác">Khác</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label fw-semibold">
+                                                Bằng cấp
+                                            </label>
+                                            <input type="text"
+                                                   class="form-control"
+                                                   data-name="Degree"
+                                                   maxlength="100"
+                                                   placeholder="Ví dụ: Cử nhân" />
+                                        </div>
+
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label fw-semibold">
+                                                Ngày bắt đầu
+                                            </label>
+                                            <input type="date"
+                                                   class="form-control"
+                                                   data-name="StartDate" data-date-start />
+                                        </div>
+
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label fw-semibold">
+                                                Ngày kết thúc
+                                            </label>
+                                            <input type="date"
+                                                   class="form-control"
+                                                   data-name="EndDate" data-date-end />
+                                        </div>
+
+                                        <div class="col-12 mb-3">
+                                            <label class="form-label fw-semibold">
+                                                Mô tả
+                                            </label>
+                                            <textarea class="form-control"
+                                                      data-name="Description"
+                                                      maxlength="255"
+                                                      rows="2"
+                                                      placeholder="Thông tin bổ sung..."></textarea>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+
+                    </div>
+
+
+                    <!-- TAB 5: NGƯỜI THÂN -->
+                    <div class="tab-pane fade" id="emergency">
+                        <partial name="_EmployeeRelativesForm" model="Model.EmergencyContacts" />
+                    </div>
+
+                    <!-- TAB 6: TÀI KHOẢN NGÂN HÀNG -->
+                    <div class="tab-pane fade" id="bank">
+
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div>
+                                <h5 class="fw-bold mb-1">Tài khoản ngân hàng</h5>
+                                <p class="text-muted mb-0">
+                                    Có thể khai báo nhiều tài khoản ngân hàng.
+                                </p>
+                            </div>
+
+                            <button type="button"
+                                    class="btn btn-outline-primary"
+                                    id="addBankAccount">
+                                <i class="bi bi-plus-lg"></i>
+                                Thêm tài khoản
+                            </button>
+                        </div>
+
+                        <div id="bankAccountContainer"></div>
+
+                        <template id="bankAccountTemplate">
+                            <div class="card border mb-3 bank-account-item">
+                                <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                                    <strong class="bank-account-title">Tài khoản ngân hàng</strong>
+                                    <button type="button"
+                                            class="btn btn-sm btn-outline-danger remove-bank-account">
+                                        <i class="bi bi-trash"></i>
+                                        Xóa
+                                    </button>
+                                </div>
+
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label fw-semibold">Ngân hàng *</label>
+                                            <input type="text"
+                                                   class="form-control"
+                                                   data-name="BankName"
+                                                   maxlength="100"
+                                                   required
+                                                   placeholder="Ví dụ: Vietcombank" />
+                                        </div>
+
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label fw-semibold">Số tài khoản *</label>
+                                            <input type="text"
+                                                   class="form-control"
+                                                   data-name="AccountNumber"
+                                                   maxlength="50"
+                                                   required
+                                                   placeholder="Nhập số tài khoản" />
+                                        </div>
+
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label fw-semibold">Chủ tài khoản *</label>
+                                            <input type="text"
+                                                   class="form-control"
+                                                   data-name="AccountHolder"
+                                                   maxlength="100"
+                                                   required
+                                                   placeholder="Tên chủ tài khoản" />
+                                        </div>
+
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label fw-semibold">Chi nhánh ngân hàng</label>
+                                            <input type="text"
+                                                   class="form-control"
+                                                   data-name="BranchName"
+                                                   maxlength="100"
+                                                   placeholder="Tên chi nhánh" />
+                                        </div>
+
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label fw-semibold">Ghi chú</label>
+                                            <input type="text"
+                                                   class="form-control"
+                                                   data-name="Note"
+                                                   maxlength="255"
+                                                   placeholder="Thông tin bổ sung" />
+                                        </div>
+
+                                        <div class="col-md-3 mb-3 d-flex align-items-end">
+                                            <div class="form-check mb-2">
+                                                <input type="checkbox"
+                                                       class="form-check-input"
+                                                       data-name="IsPrimary"
+                                                       value="true" />
+                                                <label class="form-check-label">Tài khoản chính</label>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-3 mb-3 d-flex align-items-end">
+                                            <div class="form-check mb-2">
+                                                <input type="checkbox"
+                                                       class="form-check-input"
+                                                       data-name="IsActive"
+                                                       value="true"
+                                                       checked />
+                                                <label class="form-check-label">Đang sử dụng</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+
+                    <!-- TAB 7: HỒ SƠ / TÀI LIỆU -->
+                    <div class="tab-pane fade" id="employee-files">
+
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div>
+                                <h5 class="fw-bold mb-1">Hồ sơ và tài liệu nhân viên</h5>
+                                <p class="text-muted mb-0">
+                                    Chọn tài liệu cần lưu vào hồ sơ nhân viên.
+                                </p>
+                            </div>
+
+                            <button type="button"
+                                    class="btn btn-outline-primary"
+                                    id="addDocument">
+                                <i class="bi bi-plus-lg"></i>
+                                Thêm tài liệu
+                            </button>
+                        </div>
+
+                        <div id="documentContainer"></div>
+
+                        <template id="documentTemplate">
+                            <div class="card border mb-3 document-item">
+                                <div class="card-header bg-light d-flex justify-content-between align-items-center">
+                                    <strong class="document-title">Tài liệu</strong>
+                                    <button type="button"
+                                            class="btn btn-sm btn-outline-danger remove-document">
+                                        <i class="bi bi-trash"></i>
+                                        Xóa
+                                    </button>
+                                </div>
+
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label fw-semibold">Tên tài liệu *</label>
+                                            <input type="text"
+                                                   class="form-control"
+                                                   data-name="DocumentName"
+                                                   maxlength="100"
+                                                   required
+                                                   placeholder="Ví dụ: Hợp đồng lao động" />
+                                        </div>
+
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label fw-semibold">Loại tài liệu *</label>
+                                            <select class="form-select"
+                                                    data-name="DocumentType"
+                                                    required>
+                                                <option value="">-- Chọn loại tài liệu --</option>
+                                                <option value="CCCD">CCCD</option>
+                                                <option value="HopDong">Hợp đồng lao động</option>
+                                                <option value="BangCap">Bằng cấp / chứng chỉ</option>
+                                                <option value="SoYeuLyLich">Sơ yếu lý lịch</option>
+                                                <option value="BaoHiem">Hồ sơ bảo hiểm</option>
+                                                <option value="Khac">Khác</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="col-md-12 mb-3">
+                                            <label class="form-label fw-semibold">Tệp đính kèm *</label>
+                                            <input type="file"
+                                                   class="form-control"
+                                                   data-name="File"
+                                                   required
+                                                   accept=".pdf,.jpg,.jpeg,.png,.doc,.docx,.xls,.xlsx" />
+                                            <small class="text-muted">
+                                                Có thể chọn PDF, ảnh, Word hoặc Excel.
+                                            </small>
+                                        </div>
+
+                                        <div class="col-12 mb-3">
+                                            <label class="form-label fw-semibold">Mô tả</label>
+                                            <textarea class="form-control"
+                                                      data-name="Description"
+                                                      maxlength="255"
+                                                      rows="2"
+                                                      placeholder="Thông tin bổ sung..."></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+
+                </div>
+
+                <hr />
+
+                <div class="d-flex justify-content-end gap-2">
+                    <a asp-action="Index"
+                       class="btn btn-light border">
+                        Hủy
+                    </a>
+
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-save me-1"></i>
+                        Lưu nhân viên
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_AdministrativeAddressScripts" />
+
+    <script src="~/js/employee-education.js"
+            asp-append-version="true"></script>
+
+    <script src="~/js/employee-emergency-contact.js"
+            asp-append-version="true"></script>
+
+    <script src="~/js/employee-bank-account.js"
+            asp-append-version="true"></script>
+
+    <script src="~/js/employee-document.js"
+            asp-append-version="true"></script>
+
+
+}

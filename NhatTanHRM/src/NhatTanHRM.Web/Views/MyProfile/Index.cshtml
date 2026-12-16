@@ -1,0 +1,68 @@
+@model NhatTanHRM.Models.Employee
+
+@{
+    ViewData["Title"] = "Hồ sơ của tôi";
+    ViewData["OwnAvatarEditor"] = true;
+}
+
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="fw-bold mb-1">Hồ sơ của tôi</h3>
+            <p class="text-muted mb-0">
+                Xem thông tin cá nhân và thông tin công tác
+            </p>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2">
+            <a asp-controller="Account" asp-action="ChangePassword" class="btn btn-outline-danger">
+                <i class="bi bi-key me-1" aria-hidden="true"></i>Đổi mật khẩu của mình
+            </a>
+            <a asp-action="RequestChange" class="btn btn-primary">
+                <i class="bi bi-pencil-square me-1"></i>Gửi yêu cầu chỉnh sửa
+            </a>
+        </div>
+    </div>
+
+    <partial name="_EmployeeRecord" model="Model" />
+
+    <div class="text-end mb-4">
+        <a asp-action="MyRequests" class="btn btn-outline-primary">
+            <i class="bi bi-clock-history me-1"></i>
+            Theo dõi yêu cầu chỉnh sửa
+        </a>
+    </div>
+
+</div>
+
+<div class="modal fade" id="myProfileAvatarModal" tabindex="-1" aria-labelledby="myProfileAvatarTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="myProfileAvatarTitle" class="modal-title h5">@(string.IsNullOrWhiteSpace(Model.Profile?.AvatarPath) ? "Thêm ảnh đại diện" : "Ảnh đại diện")</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+            </div>
+            <div class="modal-body">
+                <form asp-action="UpdateAvatar" method="post" enctype="multipart/form-data" data-avatar-upload>
+                    <label for="myProfileAvatar" class="form-label">Chọn ảnh</label>
+                    <input id="myProfileAvatar" name="avatar" type="file" accept="image/*" required class="form-control" />
+                    <div class="form-text">JPG, JPEG, PNG hoặc WEBP, tối đa 5 MB.</div>
+                    <button type="submit" class="btn btn-danger w-100 mt-3">@(string.IsNullOrWhiteSpace(Model.Profile?.AvatarPath) ? "Thêm ảnh" : "Thay ảnh")</button>
+                    <p class="small mt-2 mb-0" data-avatar-status role="status" aria-live="polite"></p>
+                </form>
+                @if (!string.IsNullOrWhiteSpace(Model.Profile?.AvatarPath))
+                {
+                    <form asp-action="RemoveAvatar" method="post" class="mt-2" onsubmit="return confirm('Xóa ảnh đại diện hiện tại khỏi hồ sơ?');">
+                        <button type="submit" class="btn btn-outline-danger w-100"><i class="bi bi-trash me-1" aria-hidden="true"></i>Xóa ảnh</button>
+                    </form>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/my-profile-avatar.js" asp-append-version="true"></script>
+}
+

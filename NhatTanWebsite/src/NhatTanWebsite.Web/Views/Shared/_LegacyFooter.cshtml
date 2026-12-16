@@ -1,0 +1,11 @@
+﻿@model PublicPageModel
+<footer class="site-footer">
+    <div class="footer-grid container-wide">
+        <div><a class="wordmark light" href="/@Model.Language">@if(Model.Settings.ImageId!=null){<img class="brand-logo" src="/media/@Model.Settings.ImageId" alt="Nhật Tân Group" />}else{<img class="brand-logo brand-logo-icon" src="~/images/nhat-tan-logo.png" asp-append-version="true" width="54" height="54" alt="" /><span>NHẬT TÂN<small>G R O U P</small></span>}</a><p>@Model.Settings.Summary</p><div class="social-links"><partial name="_Navigation" model="Model.SocialLinks" /></div></div>
+        <div><h2>@(Model.Language=="vi"?"Kết nối với chúng tôi":"Connect with us")</h2><div data-nt-source="contact-details"><partial name="_ContactDetails" model="Model" /></div><a href="/@Model.Language/contact">@(Model.Language=="vi"?"Bắt đầu một cuộc trò chuyện ↗":"Start a conversation ↗")</a></div>
+        <div><h2>@(Model.Language=="vi"?"Khám phá":"Discover")</h2>@if(Model.Footer.Links.Count>0){<partial name="_Navigation" model="Model.Footer.Links" />}else{<a href="/@Model.Language/sectors">@(Model.Language=="vi"?"Lĩnh vực hoạt động":"Our expertise")</a><a href="/@Model.Language/news">@(Model.Language=="vi"?"Tin tức & câu chuyện":"News & stories")</a><a href="/@Model.Language/jobs">@(Model.Language=="vi"?"Cơ hội nghề nghiệp":"Careers")</a>}</div>
+        <div><h2>@(Model.Language=="vi"?"Hệ thống thương hiệu":"Our brands")</h2><div data-nt-widget="brand-links"><partial name="_FooterBrandLinks" model="Model" /></div><a href="/@Model.Language/brands">@(Model.Language=="vi"?"Khám phá hệ sinh thái ↗":"Discover our ecosystem ↗")</a></div>
+    </div>
+    <div class="footer-bottom container-wide"><span>© @DateTime.UtcNow.Year Nhật Tân Group.</span><a href="/@Model.Language/pages/chinh-sach-bao-mat">@(Model.Language=="vi"?"Chính sách bảo mật":"Privacy policy")</a></div>
+</footer>
+

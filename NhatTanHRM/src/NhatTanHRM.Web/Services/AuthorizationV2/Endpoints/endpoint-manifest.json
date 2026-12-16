@@ -1,0 +1,2719 @@
+[
+{
+    "Controller": "SystemWork",
+    "Action": "SaveTabs",
+    "Verb": "POST",
+    "Source": "SystemWorkController.cs",
+    "Design": "Verified singleton SuperAdmin; current account project tab preferences only; CSRF and preference RowVersion"
+},
+{
+    "Controller": "SystemWork",
+    "Action": "Export",
+    "Verb": "GET",
+    "Source": "SystemWorkController.cs",
+    "Design": "Verified singleton SuperAdmin and Export permission; same authorized filtered list before paging; 10000 row limit; export audit"
+},
+{
+    "Controller": "MyWork",
+    "Action": "SetDeadline",
+    "Verb": "POST",
+    "Source": "MyWorkController.Editing.cs",
+    "Design": "Creator only; scoped Edit and source ACL; CSRF; RowVersion; deadline workflow validation and history"
+},
+
+{
+    "Controller": "SystemWork",
+    "Action": "Index",
+    "Verb": "GET",
+    "Source": "SystemWorkController.cs",
+    "Design": "Verified singleton SuperAdmin; shared workspace assignments; real account audit; CSRF and workspace concurrency for writes"
+},
+{
+    "Controller": "SystemWork",
+    "Action": "Create",
+    "Verb": "GET",
+    "Source": "SystemWorkController.cs",
+    "Design": "Verified singleton SuperAdmin; shared workspace assignments; real account audit; CSRF and workspace concurrency for writes"
+},
+{
+    "Controller": "SystemWork",
+    "Action": "Create",
+    "Verb": "POST",
+    "Source": "SystemWorkController.cs",
+    "Design": "Verified singleton SuperAdmin; shared workspace assignments; real account audit; CSRF and workspace concurrency for writes"
+},
+{
+    "Controller": "SystemWork",
+    "Action": "SearchEmployees",
+    "Verb": "GET",
+    "Source": "SystemWorkController.cs",
+    "Design": "Verified singleton SuperAdmin; shared workspace assignments; real account audit; CSRF and workspace concurrency for writes"
+},
+{
+    "Controller": "SystemWork",
+    "Action": "Details",
+    "Verb": "GET",
+    "Source": "SystemWorkController.cs",
+    "Design": "Verified singleton SuperAdmin; shared workspace assignments; real account audit; CSRF and workspace concurrency for writes"
+},
+
+    {
+        "Controller": "ManagedAttendance",
+        "Action": "EditPunch",
+        "Verb": "GET",
+        "Source": "ManagedAttendanceController.cs",
+        "Design": "Verified singleton administrator; existing received punch of selected employee"
+    },
+    {
+        "Controller": "ManagedAttendance",
+        "Action": "EditPunch",
+        "Verb": "POST",
+        "Source": "ManagedAttendanceController.cs",
+        "Design": "Verified singleton administrator; CSRF; serializable timestamp update; original-time concurrency; open attendance periods only"
+    },
+    {
+        "Controller": "EmployeeBiometrics",
+        "Action": "InspectReplacement",
+        "Verb": "POST",
+        "Source": "EmployeeBiometricsController.cs",
+        "Design": "Biometrics.Delete plus Sync/Register; employee/device scope; CSRF; read-only native owner inspection"
+    },
+    {
+        "Controller": "EmployeeBiometrics",
+        "Action": "ReplacementPreview",
+        "Verb": "GET",
+        "Source": "EmployeeBiometricsController.cs",
+        "Design": "Biometrics.Delete plus Sync/Register; actor-owned five-minute preview; metadata only"
+    },
+    {
+        "Controller": "EmployeeBiometrics",
+        "Action": "ReplaceDeviceUser",
+        "Verb": "POST",
+        "Source": "EmployeeBiometricsController.cs",
+        "Design": "Biometrics.Delete plus Sync/Register; CSRF; explicit whole-profile replacement; exact device/code/old owner/new owner/revisions; durable audit"
+    },
+    {
+        "Controller": "EmployeeBiometrics",
+        "Action": "ConfirmBulkOverwrite",
+        "Verb": "POST",
+        "Source": "EmployeeBiometricsController.cs",
+        "Design": "Company-wide Sync; actor/device/employee ownership; CSRF; explicit per-operation server-template replacement consent; fixed revision; durable audited existing Worker command"
+    },
+    {
+        "Controller": "EmployeeBiometrics",
+        "Action": "BulkSync",
+        "Verb": "GET",
+        "Source": "EmployeeBiometricsController.cs",
+        "Design": "Company-wide Sync; persisted metadata-only batch; existing audited Worker commands; device and employee scope; CSRF on mutations; no overwrite consent"
+    },
+    {
+        "Controller": "EmployeeBiometrics",
+        "Action": "StartBulkSync",
+        "Verb": "POST",
+        "Source": "EmployeeBiometricsController.cs",
+        "Design": "Company-wide Sync; persisted metadata-only batch; existing audited Worker commands; device and employee scope; CSRF on mutations; no overwrite consent"
+    },
+    {
+        "Controller": "EmployeeBiometrics",
+        "Action": "BulkSyncStatus",
+        "Verb": "GET",
+        "Source": "EmployeeBiometricsController.cs",
+        "Design": "Company-wide Sync; persisted metadata-only batch; existing audited Worker commands; device and employee scope; CSRF on mutations; no overwrite consent"
+    },
+    {
+        "Controller": "EmployeeBiometrics",
+        "Action": "RetryBulkSync",
+        "Verb": "POST",
+        "Source": "EmployeeBiometricsController.cs",
+        "Design": "Company-wide Sync; persisted metadata-only batch; existing audited Worker commands; device and employee scope; CSRF on mutations; no overwrite consent"
+    },
+
+    {
+        "Controller": "EmployeeBiometrics",
+        "Action": "Cards",
+        "Verb": "GET",
+        "Source": "EmployeeBiometricsController.cs",
+        "Design": "Existing biometric permission and employee/device scope; CSRF on writes; unique card ownership; verified native readback"
+    },
+    {
+        "Controller": "EmployeeBiometrics",
+        "Action": "SaveCard",
+        "Verb": "POST",
+        "Source": "EmployeeBiometricsController.cs",
+        "Design": "Existing biometric permission and employee/device scope; CSRF on writes; unique card ownership; verified native readback"
+    },
+    {
+        "Controller": "EmployeeBiometrics",
+        "Action": "ReadCards",
+        "Verb": "POST",
+        "Source": "EmployeeBiometricsController.cs",
+        "Design": "Existing biometric permission and employee/device scope; CSRF on writes; unique card ownership; verified native readback"
+    },
+    {
+        "Controller": "EmployeeBiometrics",
+        "Action": "SyncCard",
+        "Verb": "POST",
+        "Source": "EmployeeBiometricsController.cs",
+        "Design": "Existing biometric permission and employee/device scope; CSRF on writes; unique card ownership; verified native readback"
+    },
+    {
+        "Controller": "EmployeeBiometrics",
+        "Action": "DeleteCard",
+        "Verb": "POST",
+        "Source": "EmployeeBiometricsController.cs",
+        "Design": "Existing biometric permission and employee/device scope; CSRF on writes; unique card ownership; verified native readback"
+    },
+    {
+        "Controller": "EmployeeBiometrics",
+        "Action": "RetryDeleteCard",
+        "Verb": "POST",
+        "Source": "EmployeeBiometricsController.cs",
+        "Design": "Existing biometric permission and employee/device scope; CSRF on writes; unique card ownership; verified native readback"
+    },
+
+
+    {
+        "Controller":  "EmployeeBiometrics",
+        "Action":  "PullResults",
+        "Verb":  "GET",
+        "Source":  "EmployeeBiometricsController.cs",
+        "Design":  "Existing Register/Sync permissions; server ownership/scope; bulk requires company-wide rights; CSRF; encrypted import, metadata-only results"
+    },
+    {
+        "Controller":  "EmployeeBiometrics",
+        "Action":  "Pull",
+        "Verb":  "POST",
+        "Source":  "EmployeeBiometricsController.cs",
+        "Design":  "Existing Register/Sync permissions; server ownership/scope; bulk requires company-wide rights; CSRF; encrypted import, metadata-only results"
+    },
+    {
+        "Controller":  "EmployeeBiometrics",
+        "Action":  "ImportUsers",
+        "Verb":  "POST",
+        "Source":  "EmployeeBiometricsController.cs",
+        "Design":  "Existing Register/Sync permissions; server ownership/scope; bulk requires company-wide rights; CSRF; encrypted import, metadata-only results"
+    },
+    {
+        "Controller":  "EmployeeBiometrics",
+        "Action":  "InventoryPreview",
+        "Verb":  "GET",
+        "Source":  "EmployeeBiometricsController.cs",
+        "Design":  "Existing Register/Sync permissions; server ownership/scope; bulk requires company-wide rights; CSRF; encrypted import, metadata-only results"
+    },
+    {
+        "Controller":  "EmployeeBiometrics",
+        "Action":  "ReadUsers",
+        "Verb":  "POST",
+        "Source":  "EmployeeBiometricsController.cs",
+        "Design":  "Existing Register/Sync permissions; server ownership/scope; bulk requires company-wide rights; CSRF; encrypted import, metadata-only results"
+    },
+    {
+        "Controller":  "EmployeeBiometrics",
+        "Action":  "Import",
+        "Verb":  "GET",
+        "Source":  "EmployeeBiometricsController.cs",
+        "Design":  "Existing Register/Sync permissions; server ownership/scope; bulk requires company-wide rights; CSRF; encrypted import, metadata-only results"
+    },
+    {
+        "Controller":  "EmployeeBiometrics",
+        "Action":  "UploadFace",
+        "Verb":  "POST",
+        "Source":  "EmployeeBiometricsController.cs",
+        "Design":  "Biometrics.Register and Sync; employee/device scope, CSRF, bounded JPEG/PNG decode, encrypted central revision and durable destination jobs"
+    },
+    {
+        "Controller":  "EmployeeBiometrics",
+        "Action":  "SyncUser",
+        "Verb":  "POST",
+        "Source":  "EmployeeBiometricsController.cs",
+        "Design":  "Biometrics.Sync; employee/device scope, CSRF, device-specific durable ID, verified ownership and offline retry"
+    },
+    {
+        "Controller":  "EmployeeBiometrics",
+        "Action":  "Profile",
+        "Verb":  "GET",
+        "Source":  "EmployeeBiometricsController.cs",
+        "Design":  "Biometrics permission; server employee/device scope, operation ownership and CSRF; metadata only"
+    },
+    {
+        "Controller":  "EmployeeBiometrics",
+        "Action":  "Devices",
+        "Verb":  "GET",
+        "Source":  "EmployeeBiometricsController.cs",
+        "Design":  "Biometrics permission; server employee/device scope, operation ownership and CSRF; metadata only"
+    },
+    {
+        "Controller":  "EmployeeBiometrics",
+        "Action":  "Status",
+        "Verb":  "GET",
+        "Source":  "EmployeeBiometricsController.cs",
+        "Design":  "Biometrics permission; server employee/device scope, operation ownership and CSRF; metadata only"
+    },
+    {
+        "Controller":  "EmployeeBiometrics",
+        "Action":  "History",
+        "Verb":  "GET",
+        "Source":  "EmployeeBiometricsController.cs",
+        "Design":  "Biometrics permission; server employee/device scope, operation ownership and CSRF; metadata only"
+    },
+    {
+        "Controller":  "EmployeeBiometrics",
+        "Action":  "Probe",
+        "Verb":  "POST",
+        "Source":  "EmployeeBiometricsController.cs",
+        "Design":  "Biometrics permission; server employee/device scope, operation ownership and CSRF; metadata only"
+    },
+    {
+        "Controller":  "EmployeeBiometrics",
+        "Action":  "Capture",
+        "Verb":  "POST",
+        "Source":  "EmployeeBiometricsController.cs",
+        "Design":  "Biometrics permission; server employee/device scope, operation ownership and CSRF; metadata only"
+    },
+    {
+        "Controller":  "EmployeeBiometrics",
+        "Action":  "Save",
+        "Verb":  "POST",
+        "Source":  "EmployeeBiometricsController.cs",
+        "Design":  "Biometrics permission; server employee/device scope, operation ownership and CSRF; metadata only"
+    },
+    {
+        "Controller":  "EmployeeBiometrics",
+        "Action":  "Sync",
+        "Verb":  "POST",
+        "Source":  "EmployeeBiometricsController.cs",
+        "Design":  "Biometrics permission; server employee/device scope, operation ownership and CSRF; metadata only"
+    },
+    {
+        "Controller":  "EmployeeBiometrics",
+        "Action":  "Delete",
+        "Verb":  "POST",
+        "Source":  "EmployeeBiometricsController.cs",
+        "Design":  "Biometrics permission; server employee/device scope, operation ownership and CSRF; metadata only"
+    },
+    {
+        "Controller":  "EmployeeBiometrics",
+        "Action":  "Cancel",
+        "Verb":  "POST",
+        "Source":  "EmployeeBiometricsController.cs",
+        "Design":  "Biometrics permission; server employee/device scope, operation ownership and CSRF; metadata only"
+    },
+    {
+        "Controller":  "EmployeeBiometrics",
+        "Action":  "Discard",
+        "Verb":  "POST",
+        "Source":  "EmployeeBiometricsController.cs",
+        "Design":  "Biometrics permission; server employee/device scope, operation ownership and CSRF; metadata only"
+    },
+    {
+        "Controller":  "EmployeeBiometrics",
+        "Action":  "ConfirmStopped",
+        "Verb":  "POST",
+        "Source":  "EmployeeBiometricsController.cs",
+        "Design":  "Biometrics permission; server employee/device scope, operation ownership and CSRF; metadata only"
+    }
+,
+
+  { "Controller": "ExecutiveDashboard", "Action": "Index", "Verb": "GET", "Source": "ExecutiveDashboardController.cs", "Design": "ExecutiveDashboard.View; scoped options and own layout" },
+  { "Controller": "ExecutiveDashboard", "Action": "Block", "Verb": "GET", "Source": "ExecutiveDashboardController.cs", "Design": "ExecutiveDashboard.View + group; intersect source rights, scope and workspace privacy" },
+  { "Controller": "ExecutiveDashboard", "Action": "Details", "Verb": "GET", "Source": "ExecutiveDashboardController.cs", "Design": "Metric group + source authorization, paging and scope" },
+  { "Controller": "ExecutiveDashboard", "Action": "Report", "Verb": "GET", "Source": "ExecutiveDashboardController.cs", "Design": "ExecutiveDashboard.Reports + reportable work source and current schema" },
+  { "Controller": "ExecutiveDashboard", "Action": "SavePreference", "Verb": "POST", "Source": "ExecutiveDashboardController.cs", "Design": "ExecutiveDashboard.View; own preferences, RowVersion and CSRF" },
+  { "Controller": "Account", "Action": "ForgotPassword", "Verb": "GET", "Source": "AccountController.Recovery.cs", "Design": "Public email OTP recovery entry" },
+  { "Controller": "Account", "Action": "ForgotPassword", "Verb": "POST", "Source": "AccountController.Recovery.cs", "Design": "CSRF, account email only, opaque challenge and send limits" },
+  { "Controller": "Account", "Action": "VerifyPasswordOtp", "Verb": "GET", "Source": "AccountController.Recovery.cs", "Design": "Public OTP input; no account data" },
+  { "Controller": "Account", "Action": "VerifyPasswordOtp", "Verb": "POST", "Source": "AccountController.Recovery.cs", "Design": "CSRF, encrypted challenge, bounded attempts and expiry" },
+  { "Controller": "Account", "Action": "RecoverPassword", "Verb": "GET", "Source": "AccountController.Recovery.cs", "Design": "OTP verification required before password entry" },
+  { "Controller": "Account", "Action": "RecoverPassword", "Verb": "POST", "Source": "AccountController.Recovery.cs", "Design": "CSRF, verified one-use grant, Identity reset and audit transaction" },
+  { "Controller": "CandidateApplicants", "Action": "Apply", "Verb": "GET", "Source": "CandidateApplicantsController.Public.cs", "Design": "Public recruitment form; no private candidate reads" },
+  { "Controller": "CandidateApplicants", "Action": "Apply", "Verb": "POST", "Source": "CandidateApplicantsController.Public.cs", "Design": "Public submission; CSRF, explicit fields, uploads and rate limit" },
+  { "Controller": "CandidateApplicants", "Action": "ApplicationSubmitted", "Verb": "GET", "Source": "CandidateApplicantsController.Public.cs", "Design": "Public confirmation without candidate identifiers or personal data" },
+  { "Controller": "CandidateApplicants", "Action": "ApplicationUnits", "Verb": "GET", "Source": "CandidateApplicantsController.Public.cs", "Design": "Public geographic catalog only" },
+  { "Controller": "CandidateApplicants", "Action": "ApplicationConvert", "Verb": "GET", "Source": "CandidateApplicantsController.Public.cs", "Design": "Public geographic conversion only" },
+  {
+    "Controller": "MyProfile",
+    "Action": "RemoveAvatar",
+    "Verb": "POST",
+    "Source": "MyProfileController.Files.cs",
+    "Design": "PersonalProfile.RequestChange + current employee only + POST CSRF; preserve historical files"
+  },
+  {
+    "Controller": "MyProfile",
+    "Action": "UpdateAvatar",
+    "Verb": "POST",
+    "Source": "MyProfileController.Files.cs",
+    "Design": "PersonalProfile.RequestChange + current employee only + POST CSRF"
+  },
+  {
+    "Controller": "MyProfile",
+    "Action": "RequestFile",
+    "Verb": "GET",
+    "Source": "MyProfileController.Files.cs",
+    "Design": "PersonalProfileChanges.View + request owner + detail membership"
+  },
+  {
+    "Controller": "EmployeeChangeRequests",
+    "Action": "RequestFile",
+    "Verb": "GET",
+    "Source": "EmployeeChangeRequestsController.Files.cs",
+    "Design": "Existing ProfileReview Details scope/workflow + detail membership"
+  },
+  {
+    "Controller": "PayrollComponents",
+    "Action": "Edit",
+    "Verb": "GET",
+    "Source": "PayrollComponentsController.cs",
+    "Design": "Existing payroll component View/Manage permissions; company scope and concurrency"
+  },
+  {
+    "Controller": "PayrollComponents",
+    "Action": "Edit",
+    "Verb": "POST",
+    "Source": "PayrollComponentsController.cs",
+    "Design": "Existing payroll component View/Manage permissions; company scope and concurrency"
+  },
+  {
+    "Controller": "PayrollComponents",
+    "Action": "Details",
+    "Verb": "GET",
+    "Source": "PayrollComponentsController.cs",
+    "Design": "Existing payroll component View/Manage permissions; company scope and concurrency"
+  },
+  {
+    "Controller": "Attendance",
+    "Action": "DeviceDetails",
+    "Verb": "GET",
+    "Source": "AdditionalRecordDetailsControllers.cs",
+    "Design": "Existing View permission and persisted resource scope; no secret fields"
+  },
+  {
+    "Controller": "Attendance",
+    "Action": "MappingDetails",
+    "Verb": "GET",
+    "Source": "AdditionalRecordDetailsControllers.cs",
+    "Design": "Existing View permission and persisted resource scope; no secret fields"
+  },
+  {
+    "Controller": "LeaveManagement",
+    "Action": "TypeDetails",
+    "Verb": "GET",
+    "Source": "AdditionalRecordDetailsControllers.cs",
+    "Design": "Existing View permission and persisted resource scope; no secret fields"
+  },
+  {
+    "Controller": "PayrollTemplates",
+    "Action": "Details",
+    "Verb": "GET",
+    "Source": "PayrollTemplatesController.cs",
+    "Design": "PayrollTemplates.View; company scope; read-only template version"
+  },
+  {
+    "Controller": "CompanyHolidays",
+    "Action": "Details",
+    "Verb": "GET",
+    "Source": "ScheduleRecordDetailsControllers.cs",
+    "Design": "Existing catalog View permission and scope; read-only configuration"
+  },
+  {
+    "Controller": "WorkShift",
+    "Action": "Details",
+    "Verb": "GET",
+    "Source": "ScheduleRecordDetailsControllers.cs",
+    "Design": "Existing catalog View permission and scope; read-only configuration"
+  },
+  {
+    "Controller": "WorkSchedulePattern",
+    "Action": "Details",
+    "Verb": "GET",
+    "Source": "ScheduleRecordDetailsControllers.cs",
+    "Design": "Existing catalog View permission and scope; read-only configuration"
+  },
+  {
+    "Controller": "Employee",
+    "Action": "Details",
+    "Verb": "GET",
+    "Source": "RecordDetailsControllers.cs",
+    "Design": "Existing View permission; persisted record scope; read-only fields"
+  },
+  {
+    "Controller": "Branch",
+    "Action": "Details",
+    "Verb": "GET",
+    "Source": "RecordDetailsControllers.cs",
+    "Design": "Existing View permission; persisted record scope; read-only fields"
+  },
+  {
+    "Controller": "Department",
+    "Action": "Details",
+    "Verb": "GET",
+    "Source": "RecordDetailsControllers.cs",
+    "Design": "Existing View permission; persisted record scope; read-only fields"
+  },
+  {
+    "Controller": "Position",
+    "Action": "Details",
+    "Verb": "GET",
+    "Source": "RecordDetailsControllers.cs",
+    "Design": "Existing View permission; persisted record scope; read-only fields"
+  },
+  {
+    "Controller": "ContractType",
+    "Action": "Details",
+    "Verb": "GET",
+    "Source": "RecordDetailsControllers.cs",
+    "Design": "Existing View permission; persisted record scope; read-only fields"
+  },
+  {
+    "Controller": "AccountManagement",
+    "Action": "Details",
+    "Verb": "GET",
+    "Source": "RecordDetailsControllers.cs",
+    "Design": "Existing View permission; persisted record scope; read-only fields"
+  },
+  {
+    "Controller": "AccountManagement",
+    "Action": "ResetPassword",
+    "Verb": "GET",
+    "Source": "AccountManagementController.Password.cs",
+    "Design": "Accounts.ResetPassword; target account scope and protected account checks"
+  },
+  {
+    "Controller": "AccountManagement",
+    "Action": "ResetPassword",
+    "Verb": "POST",
+    "Source": "AccountManagementController.Password.cs",
+    "Design": "Accounts.ResetPassword; CSRF, concurrency, target scope, Identity and audit"
+  },
+  {
+    "Controller": "Account",
+    "Action": "Login",
+    "Verb": "GET",
+    "Source": "AccountController.cs:24",
+    "Design": "CÃ´ng khai cÃ³ chá»§ Ä‘Ã­ch"
+  },
+  {
+    "Controller": "Account",
+    "Action": "Login",
+    "Verb": "POST",
+    "Source": "AccountController.cs:31",
+    "Design": "CÃ´ng khai cÃ³ chá»§ Ä‘Ã­ch"
+  },
+  {
+    "Controller": "Account",
+    "Action": "AccessDenied",
+    "Verb": "GET",
+    "Source": "AccountController.cs:83",
+    "Design": "CÃ´ng khai cÃ³ chá»§ Ä‘Ã­ch"
+  },
+  {
+    "Controller": "Account",
+    "Action": "Logout",
+    "Verb": "POST",
+    "Source": "AccountController.cs:90",
+    "Design": "ActiveAccount; tÃ i khoáº£n hiá»‡n táº¡i"
+  },
+  {
+    "Controller": "Account",
+    "Action": "ChangePassword",
+    "Verb": "GET",
+    "Source": "AccountController.cs:99",
+    "Design": "Accounts.ChangeOwnPassword; authenticated current account"
+  },
+  {
+    "Controller": "Account",
+    "Action": "ChangePassword",
+    "Verb": "POST",
+    "Source": "AccountController.cs:108",
+    "Design": "Accounts.ChangeOwnPassword; authenticated current account"
+  },
+  {
+    "Controller": "AccountManagement",
+    "Action": "Index",
+    "Verb": "*",
+    "Source": "AccountManagementController.cs:32",
+    "Design": "Accounts.View + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "AccountManagement",
+    "Action": "Create",
+    "Verb": "GET",
+    "Source": "AccountManagementController.cs:67",
+    "Design": "Accounts.Create + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "AccountManagement",
+    "Action": "Create",
+    "Verb": "POST",
+    "Source": "AccountManagementController.cs:77",
+    "Design": "Accounts.Create + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "AccountManagement",
+    "Action": "Edit",
+    "Verb": "GET",
+    "Source": "AccountManagementController.cs:217",
+    "Design": "Accounts.Edit + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "AccountManagement",
+    "Action": "Edit",
+    "Verb": "POST",
+    "Source": "AccountManagementController.cs:264",
+    "Design": "Accounts.Edit + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "AccountManagement",
+    "Action": "Delete",
+    "Verb": "POST",
+    "Source": "AccountManagementController.cs:505",
+    "Design": "Accounts.Delete + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "Admin",
+    "Action": "Index",
+    "Verb": "*",
+    "Source": "AdminController.cs:10",
+    "Design": "SuperAdmin duy nháº¥t"
+  },
+  {
+    "Controller": "ApprovalInbox",
+    "Action": "SearchReplacement",
+    "Verb": "GET",
+    "Source": "ApprovalInboxController.cs:16",
+    "Design": "ApprovalWorkflows.Edit + scope instance/trạng thái (gate thực tế; Reassign chưa thay gate)"
+  },
+  {
+    "Controller": "ApprovalInbox",
+    "Action": "Reassign",
+    "Verb": "POST",
+    "Source": "ApprovalInboxController.cs:45",
+    "Design": "ApprovalWorkflows.Edit + scope instance/trạng thái (gate thực tế; Reassign chưa thay gate)"
+  },
+  {
+    "Controller": "ApprovalInbox",
+    "Action": "Index",
+    "Verb": "GET",
+    "Source": "ApprovalInboxController.cs:112",
+    "Design": "View loáº¡i Ä‘Æ¡n AND (Approve OR Reject) + assigned/processed; má»¥c 6/7"
+  },
+  {
+    "Controller": "Attendance",
+    "Action": "Index",
+    "Verb": "*",
+    "Source": "AttendanceController.cs:40",
+    "Design": "AttendanceDevices.View + scope"
+  },
+  {
+    "Controller": "Attendance",
+    "Action": "DeviceStatuses",
+    "Verb": "GET",
+    "Source": "AttendanceController.cs:62",
+    "Design": "SuperAdmin compatibility boundary: old AttendanceDevices.Manage is unseeded"
+  },
+  {
+    "Controller": "Attendance",
+    "Action": "Device",
+    "Verb": "*",
+    "Source": "AttendanceController.cs:85",
+    "Design": "View for GET/wildcard; persisted device branch; unregistered requires All"
+  },
+  {
+    "Controller": "Attendance",
+    "Action": "Device",
+    "Verb": "POST",
+    "Source": "AttendanceController.cs:111",
+    "Design": "AttendanceDevices.Create náº¿u id=0/trá»‘ng; Edit náº¿u id>0; scope cÅ©/má»›i; pending All"
+  },
+  {
+    "Controller": "Attendance",
+    "Action": "SetDeviceActive",
+    "Verb": "POST",
+    "Source": "AttendanceController.DeviceActivity.cs",
+    "Design": "AttendanceDevices.Edit + existing branch scope/version; POST CSRF"
+  },
+  {
+    "Controller": "Attendance",
+    "Action": "DeleteDevice",
+    "Verb": "POST",
+    "Source": "AttendanceController.cs:189",
+    "Design": "AttendanceDevices.Delete + scope/version; pending All"
+  },
+  {
+    "Controller": "Attendance",
+    "Action": "Mappings",
+    "Verb": "*",
+    "Source": "AttendanceController.cs:228",
+    "Design": "AttendanceMappings.View + scope"
+  },
+  {
+    "Controller": "Attendance",
+    "Action": "Mapping",
+    "Verb": "*",
+    "Source": "AttendanceController.cs:269",
+    "Design": "AttendanceMappings.Create náº¿u má»›i; Edit náº¿u id cÃ³; All theo controller hiá»‡n cÃ³"
+  },
+  {
+    "Controller": "Attendance",
+    "Action": "Mapping",
+    "Verb": "POST",
+    "Source": "AttendanceController.cs:288",
+    "Design": "AttendanceMappings.Create náº¿u má»›i; Edit náº¿u id cÃ³; All theo controller hiá»‡n cÃ³"
+  },
+  {
+    "Controller": "Attendance",
+    "Action": "Events",
+    "Verb": "*",
+    "Source": "AttendanceController.cs:341",
+    "Design": "AttendanceEvents.View + scope"
+  },
+  {
+    "Controller": "Attendance",
+    "Action": "EventDetails",
+    "Verb": "GET",
+    "Source": "AdditionalRecordDetailsControllers.cs",
+    "Design": "AttendanceEvents.View + scope"
+  },
+  {
+    "Controller": "Attendance",
+    "Action": "Export",
+    "Verb": "*",
+    "Source": "AttendanceController.cs:355",
+    "Design": "AttendanceEvents.View AND Export + scope"
+  },
+  {
+    "Controller": "Attendance",
+    "Action": "Resolve",
+    "Verb": "*",
+    "Source": "AttendanceController.cs:386",
+    "Design": "AttendanceEvents.Resolve + scope event/nhÃ¢n viÃªn"
+  },
+  {
+    "Controller": "Attendance",
+    "Action": "Resolve",
+    "Verb": "POST",
+    "Source": "AttendanceController.cs:395",
+    "Design": "AttendanceEvents.Resolve + scope event/nhÃ¢n viÃªn"
+  },
+  {
+    "Controller": "Attendance",
+    "Action": "Reprocess",
+    "Verb": "POST",
+    "Source": "AttendanceController.cs:417",
+    "Design": "AttendanceEvents.Reprocess + scope"
+  },
+  {
+    "Controller": "AttendanceExplanation",
+    "Action": "Index",
+    "Verb": "GET",
+    "Source": "AttendanceExplanationController.cs:179",
+    "Design": "PersonalAttendanceExplanation.View + owner"
+  },
+  {
+    "Controller": "AttendanceExplanation",
+    "Action": "Create",
+    "Verb": "GET",
+    "Source": "AttendanceExplanationController.cs:209",
+    "Design": "PersonalAttendanceExplanation.Create + owner/validation"
+  },
+  {
+    "Controller": "AttendanceExplanation",
+    "Action": "Create",
+    "Verb": "POST",
+    "Source": "AttendanceExplanationController.cs:317",
+    "Design": "PersonalAttendanceExplanation.Create + owner/validation"
+  },
+  {
+    "Controller": "AttendanceExplanation",
+    "Action": "Review",
+    "Verb": "GET",
+    "Source": "AttendanceExplanationController.cs:720",
+    "Design": "AttendanceExplanation.View + scope hoáº·c assigned cÃ³ dependency má»¥c 6/7"
+  },
+  {
+    "Controller": "AttendanceExplanation",
+    "Action": "Export",
+    "Verb": "GET",
+    "Source": "AttendanceExplanationController.cs:820",
+    "Design": "AttendanceExplanation.View AND Export + scope"
+  },
+  {
+    "Controller": "AttendanceExplanation",
+    "Action": "Details",
+    "Verb": "GET",
+    "Source": "AttendanceExplanationController.cs:868",
+    "Design": "PersonalAttendanceExplanation.View + owner hoáº·c View quáº£n lÃ½ + scope/assigned theo mode"
+  },
+  {
+    "Controller": "AttendanceExplanation",
+    "Action": "Decide",
+    "Verb": "POST",
+    "Source": "AttendanceExplanationController.cs:931",
+    "Design": "Approve/Reject quáº£n lÃ½ + Ä‘Ãºng bÆ°á»›c; cancel PersonalAttendanceExplanation.Cancel + owner"
+  },
+  {
+    "Controller": "AttendanceExplanation",
+    "Action": "Evidence",
+    "Verb": "GET",
+    "Source": "AttendanceExplanationController.cs:1200",
+    "Design": "PersonalAttendanceExplanation.View AND Download + owner hoáº·c View AND Download quáº£n lÃ½ + scope/assigned"
+  },
+  {
+    "Controller": "AttendanceExplanation",
+    "Action": "Attachment",
+    "Verb": "GET",
+    "Source": "AttendanceExplanationController.cs:1244",
+    "Design": "PersonalAttendanceExplanation.View AND Download + owner hoáº·c View AND Download quáº£n lÃ½ + scope/assigned"
+  },
+  {
+    "Controller": "Branch",
+    "Action": "Index",
+    "Verb": "*",
+    "Source": "BranchController.cs:31",
+    "Design": "Branches.View + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "Branch",
+    "Action": "Create",
+    "Verb": "GET",
+    "Source": "BranchController.cs:42",
+    "Design": "Branches.Create + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "Branch",
+    "Action": "Create",
+    "Verb": "POST",
+    "Source": "BranchController.cs:54",
+    "Design": "Branches.Create + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "Branch",
+    "Action": "Edit",
+    "Verb": "GET",
+    "Source": "BranchController.cs:81",
+    "Design": "Branches.Edit + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "Branch",
+    "Action": "WorkflowPanel",
+    "Verb": "GET",
+    "Source": "BranchController.cs:103",
+    "Design": "ApprovalWorkflows.View + scope chi nhÃ¡nh"
+  },
+  {
+    "Controller": "Branch",
+    "Action": "Workflows",
+    "Verb": "GET",
+    "Source": "BranchController.cs:119",
+    "Design": "ApprovalWorkflows.View with branch scope; standalone workflow page"
+  },
+  {
+    "Controller": "Branch",
+    "Action": "EmployeesPanel",
+    "Verb": "GET",
+    "Source": "BranchController.cs:162",
+    "Design": "Branches.View + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "Branch",
+    "Action": "SearchWorkflowApprovers",
+    "Verb": "GET",
+    "Source": "BranchController.cs:178",
+    "Design": "ApprovalWorkflows.View + scope chi nhÃ¡nh"
+  },
+  {
+    "Controller": "Branch",
+    "Action": "SaveWorkflow",
+    "Verb": "POST",
+    "Source": "BranchController.cs:213",
+    "Design": "ApprovalWorkflows.Edit + scope má»i Ä‘Ã­ch"
+  },
+  {
+    "Controller": "Branch",
+    "Action": "SaveWorkflowBulk",
+    "Verb": "POST",
+    "Source": "BranchController.cs:238",
+    "Design": "ApprovalWorkflows.Edit + scope má»i Ä‘Ã­ch"
+  },
+  {
+    "Controller": "Branch",
+    "Action": "Edit",
+    "Verb": "POST",
+    "Source": "BranchController.cs:270",
+    "Design": "Branches.Edit + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "Branch",
+    "Action": "Delete",
+    "Verb": "GET",
+    "Source": "BranchController.cs:312",
+    "Design": "Branches.Delete + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "Branch",
+    "Action": "Delete",
+    "Verb": "POST",
+    "Source": "BranchController.cs:332",
+    "Design": "Branches.Delete + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "CandidateApplicants",
+    "Action": "Index",
+    "Verb": "GET",
+    "Source": "CandidateApplicantsController.cs:16",
+    "Design": "Candidates.View + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "CandidateApplicants",
+    "Action": "Details",
+    "Verb": "GET",
+    "Source": "CandidateApplicantsController.cs:52",
+    "Design": "Candidates.View + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "CandidateApplicants",
+    "Action": "GetWards",
+    "Verb": "GET",
+    "Source": "CandidateApplicantsController.cs:64",
+    "Design": "Lookup theo quyá»n form: Employees/Candidates.Create/Edit hoáº·c PersonalProfile.RequestChange"
+  },
+  {
+    "Controller": "CandidateApplicants",
+    "Action": "ExportToExcel",
+    "Verb": "GET",
+    "Source": "CandidateApplicantsController.cs:67",
+    "Design": "Candidates.View AND Export + query scope danh sÃ¡ch; má»¥c 7"
+  },
+  {
+    "Controller": "CandidateApplicants",
+    "Action": "Create",
+    "Verb": "GET",
+    "Source": "CandidateApplicantsController.cs:97",
+    "Design": "Candidates.Create + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "CandidateApplicants",
+    "Action": "Create",
+    "Verb": "POST",
+    "Source": "CandidateApplicantsController.cs:107",
+    "Design": "Candidates.Create + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "CandidateApplicants",
+    "Action": "Edit",
+    "Verb": "GET",
+    "Source": "CandidateApplicantsController.cs:174",
+    "Design": "Candidates.Edit + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "CandidateApplicants",
+    "Action": "Edit",
+    "Verb": "POST",
+    "Source": "CandidateApplicantsController.cs:190",
+    "Design": "Candidates.Edit + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "CandidateApplicants",
+    "Action": "Delete",
+    "Verb": "GET",
+    "Source": "CandidateApplicantsController.cs:278",
+    "Design": "Candidates.Delete + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "CandidateApplicants",
+    "Action": "Delete",
+    "Verb": "POST",
+    "Source": "CandidateApplicantsController.cs:286",
+    "Design": "Candidates.Delete + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "CandidateApplicants",
+    "Action": "Resume",
+    "Verb": "GET",
+    "Source": "CandidateApplicantsController.cs:309",
+    "Design": "Candidates.View AND Download + scope/file cha; má»¥c 7"
+  },
+  {
+    "Controller": "CandidateApplicants",
+    "Action": "Avatar",
+    "Verb": "GET",
+    "Source": "CandidateApplicantsController.cs:327",
+    "Design": "Candidates.View AND Download + scope/file cha; má»¥c 7"
+  },
+  {
+    "Controller": "CompanyHolidays",
+    "Action": "Index",
+    "Verb": "GET",
+    "Source": "CompanyHolidaysController.cs:14",
+    "Design": "Holidays.View"
+  },
+  {
+    "Controller": "CompanyHolidays",
+    "Action": "Edit",
+    "Verb": "GET",
+    "Source": "CompanyHolidaysController.cs:26",
+    "Design": "Holidays.Create náº¿u má»›i; Edit náº¿u id cÃ³; danh má»¥c chung"
+  },
+  {
+    "Controller": "CompanyHolidays",
+    "Action": "Edit",
+    "Verb": "POST",
+    "Source": "CompanyHolidaysController.cs:35",
+    "Design": "Holidays.Create náº¿u má»›i; Edit náº¿u id cÃ³; danh má»¥c chung"
+  },
+  {
+    "Controller": "ContractType",
+    "Action": "Index",
+    "Verb": "*",
+    "Source": "ContractTypeController.cs:22",
+    "Design": "ContractTypes.View + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "ContractType",
+    "Action": "Create",
+    "Verb": "GET",
+    "Source": "ContractTypeController.cs:33",
+    "Design": "ContractTypes.Create + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "ContractType",
+    "Action": "Create",
+    "Verb": "POST",
+    "Source": "ContractTypeController.cs:45",
+    "Design": "ContractTypes.Create + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "ContractType",
+    "Action": "Edit",
+    "Verb": "GET",
+    "Source": "ContractTypeController.cs:82",
+    "Design": "ContractTypes.Edit + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "ContractType",
+    "Action": "Edit",
+    "Verb": "POST",
+    "Source": "ContractTypeController.cs:98",
+    "Design": "ContractTypes.Edit + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "ContractType",
+    "Action": "Delete",
+    "Verb": "GET",
+    "Source": "ContractTypeController.cs:141",
+    "Design": "ContractTypes.Delete + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "ContractType",
+    "Action": "Delete",
+    "Verb": "POST",
+    "Source": "ContractTypeController.cs:157",
+    "Design": "ContractTypes.Delete + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "Department",
+    "Action": "Index",
+    "Verb": "*",
+    "Source": "DepartmentController.cs:23",
+    "Design": "Departments.View + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "Department",
+    "Action": "Create",
+    "Verb": "GET",
+    "Source": "DepartmentController.cs:35",
+    "Design": "Departments.Create + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "Department",
+    "Action": "Create",
+    "Verb": "POST",
+    "Source": "DepartmentController.cs:47",
+    "Design": "Departments.Create + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "Department",
+    "Action": "Edit",
+    "Verb": "GET",
+    "Source": "DepartmentController.cs:77",
+    "Design": "Departments.Edit + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "Department",
+    "Action": "Edit",
+    "Verb": "POST",
+    "Source": "DepartmentController.cs:93",
+    "Design": "Departments.Edit + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "Department",
+    "Action": "Delete",
+    "Verb": "GET",
+    "Source": "DepartmentController.cs:144",
+    "Design": "Departments.Delete + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "Department",
+    "Action": "Delete",
+    "Verb": "POST",
+    "Source": "DepartmentController.cs:160",
+    "Design": "Departments.Delete + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "EmployeeChangeRequests",
+    "Action": "Index",
+    "Verb": "GET",
+    "Source": "EmployeeChangeRequestsController.cs:40",
+    "Design": "ProfileChanges.View + scope hoáº·c assigned"
+  },
+  {
+    "Controller": "EmployeeChangeRequests",
+    "Action": "Details",
+    "Verb": "GET",
+    "Source": "EmployeeChangeRequestsController.cs:69",
+    "Design": "ProfileChanges.View + scope hoáº·c assigned"
+  },
+  {
+    "Controller": "EmployeeChangeRequests",
+    "Action": "Reject",
+    "Verb": "POST",
+    "Source": "EmployeeChangeRequestsController.cs:100",
+    "Design": "ProfileChanges.Reject + scope hoáº·c assigned; má»¥c 6"
+  },
+  {
+    "Controller": "EmployeeChangeRequests",
+    "Action": "Approve",
+    "Verb": "POST",
+    "Source": "EmployeeChangeRequestsController.cs:141",
+    "Design": "ProfileChanges.Approve + scope hoáº·c assigned; má»¥c 6"
+  },
+  {
+    "Controller": "EmployeeContract",
+    "Action": "Index",
+    "Verb": "*",
+    "Source": "EmployeeContractController.cs:28",
+    "Design": "Contracts.View + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "EmployeeContract",
+    "Action": "Details",
+    "Verb": "GET",
+    "Source": "EmployeeContractController.cs:45",
+    "Design": "Contracts.View + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "EmployeeContract",
+    "Action": "Download",
+    "Verb": "GET",
+    "Source": "EmployeeContractController.cs:67",
+    "Design": "Contracts.View AND Download + scope/file cha; má»¥c 7"
+  },
+  {
+    "Controller": "EmployeeContract",
+    "Action": "Create",
+    "Verb": "GET",
+    "Source": "EmployeeContractController.cs:174",
+    "Design": "Contracts.Create + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "EmployeeContract",
+    "Action": "Create",
+    "Verb": "POST",
+    "Source": "EmployeeContractController.cs:197",
+    "Design": "Contracts.Create + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "EmployeeContract",
+    "Action": "Edit",
+    "Verb": "GET",
+    "Source": "EmployeeContractController.cs:457",
+    "Design": "Contracts.Edit + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "EmployeeContract",
+    "Action": "Edit",
+    "Verb": "POST",
+    "Source": "EmployeeContractController.cs:494",
+    "Design": "Contracts.Edit + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "EmployeeContract",
+    "Action": "Delete",
+    "Verb": "GET",
+    "Source": "EmployeeContractController.cs:701",
+    "Design": "Contracts.Delete + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "EmployeeContract",
+    "Action": "Delete",
+    "Verb": "POST",
+    "Source": "EmployeeContractController.cs:728",
+    "Design": "Contracts.Delete + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "EmployeeContract",
+    "Action": "Cancel",
+    "Verb": "GET",
+    "Source": "EmployeeContractController.cs:775",
+    "Design": "Contracts.Cancel + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "EmployeeContract",
+    "Action": "Cancel",
+    "Verb": "POST",
+    "Source": "EmployeeContractController.cs:803",
+    "Design": "Contracts.Cancel + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "EmployeeContract",
+    "Action": "Renew",
+    "Verb": "GET",
+    "Source": "EmployeeContractController.cs:848",
+    "Design": "Contracts.Renew + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "EmployeeContract",
+    "Action": "Renew",
+    "Verb": "POST",
+    "Source": "EmployeeContractController.cs:854",
+    "Design": "Contracts.Renew + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "EmployeeContract",
+    "Action": "Terminate",
+    "Verb": "GET",
+    "Source": "EmployeeContractController.cs:933",
+    "Design": "Contracts.Terminate + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "EmployeeContract",
+    "Action": "Terminate",
+    "Verb": "POST",
+    "Source": "EmployeeContractController.cs:942",
+    "Design": "Contracts.Terminate + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "EmployeeContract",
+    "Action": "ExportToExcel",
+    "Verb": "GET",
+    "Source": "EmployeeContractController.Read.cs:40",
+    "Design": "Contracts.View AND Export + query scope danh sÃ¡ch; má»¥c 7"
+  },
+  {
+    "Controller": "EmployeeContract",
+    "Action": "Mine",
+    "Verb": "GET",
+    "Source": "EmployeeContractController.Read.cs:93",
+    "Design": "PersonalContracts.View + owner"
+  },
+  {
+    "Controller": "EmployeeContract",
+    "Action": "MineDetails",
+    "Verb": "GET",
+    "Source": "EmployeeContractController.Read.cs:104",
+    "Design": "PersonalContracts.View + owner"
+  },
+  {
+    "Controller": "EmployeeContract",
+    "Action": "MineDownload",
+    "Verb": "GET",
+    "Source": "EmployeeContractController.Read.cs:115",
+    "Design": "PersonalContracts.View AND Download + owner/file cha"
+  },
+  {
+    "Controller": "Employee",
+    "Action": "Index",
+    "Verb": "*",
+    "Source": "EmployeeController.cs:26",
+    "Design": "Employees.View + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "Employee",
+    "Action": "Create",
+    "Verb": "GET",
+    "Source": "EmployeeController.cs:52",
+    "Design": "Employees.Create + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "Employee",
+    "Action": "Create",
+    "Verb": "POST",
+    "Source": "EmployeeController.cs:67",
+    "Design": "Employees.Create + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "Employee",
+    "Action": "Edit",
+    "Verb": "GET",
+    "Source": "EmployeeController.cs:223",
+    "Design": "Employees.Edit + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "Employee",
+    "Action": "Edit",
+    "Verb": "POST",
+    "Source": "EmployeeController.cs:273",
+    "Design": "Employees.Edit + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "Employee",
+    "Action": "Delete",
+    "Verb": "GET",
+    "Source": "EmployeeController.cs:592",
+    "Design": "Employees.Delete + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "Employee",
+    "Action": "Delete",
+    "Verb": "POST",
+    "Source": "EmployeeController.cs:614",
+    "Design": "Employees.Delete + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "Employee",
+    "Action": "GetWards",
+    "Verb": "GET",
+    "Source": "EmployeeController.cs:737",
+    "Design": "Lookup theo quyá»n form: Employees/Candidates.Create/Edit hoáº·c PersonalProfile.RequestChange"
+  },
+  {
+    "Controller": "Employee",
+    "Action": "DeleteDocument",
+    "Verb": "POST",
+    "Source": "EmployeeController.cs:747",
+    "Design": "Employees.DeleteDocument + scope cha + documentId thuá»™c employeeId"
+  },
+  {
+    "Controller": "Employee",
+    "Action": "ExportToExcel",
+    "Verb": "GET",
+    "Source": "EmployeeController.cs:807",
+    "Design": "Employees.View AND Export + query scope danh sÃ¡ch; má»¥c 7"
+  },
+  {
+    "Controller": "EmployeeEducation",
+    "Action": "Index",
+    "Verb": "*",
+    "Source": "EmployeeEducationController.cs:22",
+    "Design": "Employees.View + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "EmployeeEducation",
+    "Action": "Create",
+    "Verb": "GET",
+    "Source": "EmployeeEducationController.cs:41",
+    "Design": "Employees.Create + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "EmployeeEducation",
+    "Action": "Create",
+    "Verb": "POST",
+    "Source": "EmployeeEducationController.cs:59",
+    "Design": "Employees.Create + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "EmployeeEducation",
+    "Action": "Edit",
+    "Verb": "GET",
+    "Source": "EmployeeEducationController.cs:100",
+    "Design": "Employees.Edit + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "EmployeeEducation",
+    "Action": "Edit",
+    "Verb": "POST",
+    "Source": "EmployeeEducationController.cs:116",
+    "Design": "Employees.Edit + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "EmployeeEducation",
+    "Action": "Delete",
+    "Verb": "POST",
+    "Source": "EmployeeEducationController.cs:168",
+    "Design": "Employees.Delete + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "HeaderNotifications",
+    "Action": "PublicKey",
+    "Verb": "GET",
+    "Source": "HeaderNotificationsController.cs:15",
+    "Design": "PersonalNotifications.Subscribe + UserId; POST anti-forgery"
+  },
+  {
+    "Controller": "HeaderNotifications",
+    "Action": "Subscription",
+    "Verb": "POST",
+    "Source": "HeaderNotificationsController.cs:18",
+    "Design": "PersonalNotifications.Subscribe + UserId; POST anti-forgery"
+  },
+  {
+    "Controller": "Home",
+    "Action": "Index",
+    "Verb": "GET",
+    "Source": "HomeController.cs:13",
+    "Design": "PersonalDashboard.View; tháº» quáº£n lÃ½ kiá»ƒm quyá»n riÃªng"
+  },
+  {
+    "Controller": "Home",
+    "Action": "Management",
+    "Verb": "GET",
+    "Source": "HomeController.cs:24",
+    "Design": "Dashboard.Manage + scope; dá»¯ liá»‡u tá»«ng module kiá»ƒm riÃªng"
+  },
+  {
+    "Controller": "Home",
+    "Action": "Privacy",
+    "Verb": "*",
+    "Source": "HomeController.cs:34",
+    "Design": "Háº¡ táº§ng tÃ i khoáº£n; ActiveAccount, khÃ´ng dá»¯ liá»‡u nghiá»‡p vá»¥"
+  },
+  {
+    "Controller": "Home",
+    "Action": "Error",
+    "Verb": "*",
+    "Source": "HomeController.cs:39",
+    "Design": "Háº¡ táº§ng tÃ i khoáº£n; ActiveAccount, khÃ´ng dá»¯ liá»‡u nghiá»‡p vá»¥"
+  },
+  {
+    "Controller": "LeaveManagement",
+    "Action": "Index",
+    "Verb": "GET",
+    "Source": "LeaveManagementController.cs:24",
+    "Design": "LeaveTypes.View; danh má»¥c chung"
+  },
+  {
+    "Controller": "LeaveManagement",
+    "Action": "OvertimeTypes",
+    "Verb": "GET",
+    "Source": "LeaveManagementController.cs:33",
+    "Design": "OvertimeTypes.View"
+  },
+  {
+    "Controller": "LeaveManagement",
+    "Action": "OvertimeTypes",
+    "Verb": "POST",
+    "Source": "LeaveManagementController.cs:37",
+    "Design": "OvertimeTypes.Edit; danh má»¥c chung"
+  },
+  {
+    "Controller": "LeaveManagement",
+    "Action": "Type",
+    "Verb": "GET",
+    "Source": "LeaveManagementController.cs:63",
+    "Design": "LeaveTypes.Create náº¿u má»›i; Edit náº¿u id cÃ³; danh má»¥c chung"
+  },
+  {
+    "Controller": "LeaveManagement",
+    "Action": "Type",
+    "Verb": "POST",
+    "Source": "LeaveManagementController.cs:74",
+    "Design": "LeaveTypes.Create náº¿u má»›i; Edit náº¿u id cÃ³; danh má»¥c chung"
+  },
+  {
+    "Controller": "LeaveManagement",
+    "Action": "DeleteType",
+    "Verb": "GET",
+    "Source": "LeaveManagementController.cs:133",
+    "Design": "LeaveTypes.Delete; kiá»ƒm tra Ä‘ang sá»­ dá»¥ng"
+  },
+  {
+    "Controller": "LeaveManagement",
+    "Action": "DeleteType",
+    "Verb": "POST",
+    "Source": "LeaveManagementController.cs:142",
+    "Design": "LeaveTypes.Delete; kiá»ƒm tra Ä‘ang sá»­ dá»¥ng"
+  },
+  {
+    "Controller": "LeaveManagement",
+    "Action": "Balances",
+    "Verb": "GET",
+    "Source": "LeaveManagementController.cs:180",
+    "Design": "LeaveBalances.View + scope nhÃ¢n viÃªn"
+  },
+  {
+    "Controller": "LeaveManagement",
+    "Action": "SetBalance",
+    "Verb": "POST",
+    "Source": "LeaveManagementController.cs:208",
+    "Design": "LeaveBalances.Edit + scope nhÃ¢n viÃªn"
+  },
+  {
+    "Controller": "ManagedAttendance",
+    "Action": "Index",
+    "Verb": "GET",
+    "Source": "ManagedAttendanceController.cs:19",
+    "Design": "ManagedAttendance.View + scope Company/Branch hiá»‡n cÃ³"
+  },
+  {
+    "Controller": "ManagedAttendance",
+    "Action": "Details",
+    "Verb": "GET",
+    "Source": "ManagedAttendanceController.cs:95",
+    "Design": "ManagedAttendance.View + scope Company/Branch hiá»‡n cÃ³"
+  },
+  {
+    "Controller": "MyProfile",
+    "Action": "Index",
+    "Verb": "*",
+    "Source": "MyProfileController.cs:48",
+    "Design": "PersonalProfile.View + owner"
+  },
+  {
+    "Controller": "MyProfile",
+    "Action": "RequestChange",
+    "Verb": "GET",
+    "Source": "MyProfileController.cs:85",
+    "Design": "PersonalProfile.RequestChange + owner/FieldKey/validation"
+  },
+  {
+    "Controller": "MyProfile",
+    "Action": "RequestChange",
+    "Verb": "POST",
+    "Source": "MyProfileController.cs:179",
+    "Design": "PersonalProfile.RequestChange + owner/FieldKey/validation"
+  },
+  {
+    "Controller": "MyProfile",
+    "Action": "MyRequests",
+    "Verb": "GET",
+    "Source": "MyProfileController.cs:621",
+    "Design": "PersonalProfileChanges.View + owner"
+  },
+  {
+    "Controller": "MyProfile",
+    "Action": "RequestDetails",
+    "Verb": "GET",
+    "Source": "MyProfileController.cs:637",
+    "Design": "PersonalProfileChanges.View + owner"
+  },
+  {
+    "Controller": "MySchedule",
+    "Action": "Index",
+    "Verb": "GET",
+    "Source": "MyScheduleController.cs:13",
+    "Design": "PersonalSchedule.View + owner"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "Index",
+    "Verb": "GET",
+    "Source": "MyWorkController.cs:18",
+    "Design": "PersonalWorkTasks.View; shared thÃªm SharedView + workspace; nhÃ³m riÃªng query riÃªng náº¿u PersonalWorkGroups.View"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "Create",
+    "Verb": "GET",
+    "Source": "MyWorkController.cs:163",
+    "Design": "PersonalWorkTasks.Create; shared thÃªm SharedCreate; giao khÃ¡c mÃ¬nh thÃªm WorkTasks.Assign + scope"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "Create",
+    "Verb": "POST",
+    "Source": "MyWorkController.cs:179",
+    "Design": "PersonalWorkTasks.Create; shared thÃªm SharedCreate; giao khÃ¡c mÃ¬nh thÃªm WorkTasks.Assign + scope"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "SearchEmployees",
+    "Verb": "GET",
+    "Source": "MyWorkController.cs:252",
+    "Design": "PersonalWorkTasks.Create; ngÆ°á»i khÃ¡c cáº§n WorkTasks.Assign + scope lookup"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "Details",
+    "Verb": "GET",
+    "Source": "MyWorkController.cs:260",
+    "Design": "PersonalWorkTasks.View + CanAccessTask; shared thÃªm SharedView náº¿u dÃ¹ng Ä‘Æ°á»ng workspace"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "UploadAttachment",
+    "Verb": "POST",
+    "Source": "MyWorkController.cs:300",
+    "Design": "PersonalWorkTasks.Attach + CanWorkOnTask + validation file"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "DownloadAttachment",
+    "Verb": "GET",
+    "Source": "MyWorkController.cs:326",
+    "Design": "PersonalWorkTasks.View AND Download + CanAccessTask/file cha"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "DeleteTask",
+    "Verb": "POST",
+    "Source": "MyWorkController.cs:339",
+    "Design": "PersonalWorkTasks.Delete + creator + Ä‘iá»u kiá»‡n children/tráº¡ng thÃ¡i"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "ChangeStatus",
+    "Verb": "POST",
+    "Source": "MyWorkController.cs:361",
+    "Design": "PersonalWorkTasks.Progress hoáº·c Review theo status; Ä‘Ãºng assignee/reviewer"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "UpdateProgress",
+    "Verb": "POST",
+    "Source": "MyWorkController.cs:409",
+    "Design": "PersonalWorkTasks.Progress + Ä‘Ãºng assignee/tráº¡ng thÃ¡i"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "ToggleChecklist",
+    "Verb": "POST",
+    "Source": "MyWorkController.cs:426",
+    "Design": "PersonalWorkTasks.Checklist + CanWorkOnTask"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "SubmitResult",
+    "Verb": "POST",
+    "Source": "MyWorkController.cs:441",
+    "Design": "PersonalWorkTasks.SubmitResult + assignee/CanAccessTask/tráº¡ng thÃ¡i"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "AddChecklist",
+    "Verb": "POST",
+    "Source": "MyWorkController.cs:455",
+    "Design": "PersonalWorkTasks.Checklist + CanWorkOnTask"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "AddComment",
+    "Verb": "POST",
+    "Source": "MyWorkController.cs:466",
+    "Design": "PersonalWorkTasks.Comment + CanWorkOnTask"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "CreateSharedGroup",
+    "Verb": "POST",
+    "Source": "MyWorkController.cs:478",
+    "Design": "PersonalWorkTasks.SharedCreate + workspace/owner há»£p lá»‡"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "CreateGroup",
+    "Verb": "POST",
+    "Source": "MyWorkController.cs:493",
+    "Design": "PersonalWorkGroups.Create + owner nhÃ³m/task; tráº¡ng thÃ¡i theo controller"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "UpdateGroup",
+    "Verb": "POST",
+    "Source": "MyWorkController.cs:504",
+    "Design": "PersonalWorkGroups.Edit + owner nhÃ³m/task; tráº¡ng thÃ¡i theo controller"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "MoveToGroup",
+    "Verb": "POST",
+    "Source": "MyWorkController.cs:518",
+    "Design": "PersonalWorkGroups.Edit + owner nhÃ³m/task; tráº¡ng thÃ¡i theo controller"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "DeleteGroup",
+    "Verb": "POST",
+    "Source": "MyWorkController.cs:532",
+    "Design": "PersonalWorkGroups.Delete + owner nhÃ³m/task; tráº¡ng thÃ¡i theo controller"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "SavePreference",
+    "Verb": "POST",
+    "Source": "MyWorkController.cs:545",
+    "Design": "PersonalWorkTasks.SavePreference + preference cá»§a mÃ¬nh"
+  },
+  {
+    "Controller": "Notifications",
+    "Action": "Index",
+    "Verb": "GET",
+    "Source": "NotificationsController.cs:14",
+    "Design": "PersonalNotifications.View + UserId"
+  },
+  {
+    "Controller": "Notifications",
+    "Action": "Header",
+    "Verb": "GET",
+    "Source": "NotificationsController.cs:52",
+    "Design": "PersonalNotifications.View + UserId"
+  },
+  {
+    "Controller": "Notifications",
+    "Action": "UnreadCount",
+    "Verb": "GET",
+    "Source": "NotificationsController.cs:59",
+    "Design": "PersonalNotifications.View + UserId"
+  },
+  {
+    "Controller": "Notifications",
+    "Action": "ReadAll",
+    "Verb": "POST",
+    "Source": "NotificationsController.cs:66",
+    "Design": "PersonalNotifications.View AND Edit + UserId; Open kiá»ƒm quyá»n Ä‘Ã­ch"
+  },
+  {
+    "Controller": "Notifications",
+    "Action": "Update",
+    "Verb": "POST",
+    "Source": "NotificationsController.cs:74",
+    "Design": "PersonalNotifications.View AND Edit + UserId; Open kiá»ƒm quyá»n Ä‘Ã­ch"
+  },
+  {
+    "Controller": "Notifications",
+    "Action": "Open",
+    "Verb": "POST",
+    "Source": "NotificationsController.cs:106",
+    "Design": "PersonalNotifications.View AND Edit + UserId; Open kiá»ƒm quyá»n Ä‘Ã­ch"
+  },
+  {
+    "Controller": "OvertimeSettings",
+    "Action": "Index",
+    "Verb": "GET",
+    "Source": "OvertimeSettingsController.cs:14",
+    "Design": "OvertimeRates.View"
+  },
+  {
+    "Controller": "OvertimeSettings",
+    "Action": "Save",
+    "Verb": "POST",
+    "Source": "OvertimeSettingsController.cs:35",
+    "Design": "OvertimeRates.Create; thÃªm phiÃªn báº£n há»‡ sá»‘ má»›i, scope All"
+  },
+  {
+    "Controller": "PersonalAttendance",
+    "Action": "Index",
+    "Verb": "GET",
+    "Source": "PersonalAttendanceController.cs:14",
+    "Design": "PersonalAttendance.View + owner"
+  },
+  {
+    "Controller": "Position",
+    "Action": "Index",
+    "Verb": "*",
+    "Source": "PositionController.cs:22",
+    "Design": "Positions.View + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "Position",
+    "Action": "Create",
+    "Verb": "GET",
+    "Source": "PositionController.cs:33",
+    "Design": "Positions.Create + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "Position",
+    "Action": "Create",
+    "Verb": "POST",
+    "Source": "PositionController.cs:45",
+    "Design": "Positions.Create + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "Position",
+    "Action": "Edit",
+    "Verb": "GET",
+    "Source": "PositionController.cs:70",
+    "Design": "Positions.Edit + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "Position",
+    "Action": "Edit",
+    "Verb": "POST",
+    "Source": "PositionController.cs:84",
+    "Design": "Positions.Edit + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "Position",
+    "Action": "Delete",
+    "Verb": "GET",
+    "Source": "PositionController.cs:130",
+    "Design": "Positions.Delete + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "Position",
+    "Action": "Delete",
+    "Verb": "POST",
+    "Source": "PositionController.cs:145",
+    "Design": "Positions.Delete + scope/quan há»‡ Ä‘Ã­ch; má»¥c 3/7"
+  },
+  {
+    "Controller": "WorkManagement",
+    "Action": "Details",
+    "Verb": "GET",
+    "Source": "WorkManagementController.cs:15",
+    "Design": "WorkManagement.View + scope WorkTaskAccess"
+  },
+  {
+    "Controller": "WorkManagement",
+    "Action": "DeleteTask",
+    "Verb": "POST",
+    "Source": "WorkManagementController.cs:31",
+    "Design": "WorkManagement.Delete + scope WorkTaskAccess + tráº¡ng thÃ¡i"
+  },
+  {
+    "Controller": "WorkManagement",
+    "Action": "Index",
+    "Verb": "GET",
+    "Source": "WorkManagementController.cs:55",
+    "Design": "WorkManagement.View + scope WorkTaskAccess"
+  },
+  {
+    "Controller": "WorkManagement",
+    "Action": "SaveDashboard",
+    "Verb": "POST",
+    "Source": "WorkManagementController.cs",
+    "Design": "WorkManagement.View; own account preference, CSRF and RowVersion"
+  },
+  {
+    "Controller": "WorkManagement",
+    "Action": "Export",
+    "Verb": "GET",
+    "Source": "WorkManagementController.cs",
+    "Design": "WorkManagement.View and WorkReports.Export; intersect resource scope, source ACL and workspace export capability"
+  },
+  {
+    "Controller": "WorkReports",
+    "Action": "Index",
+    "Verb": "GET",
+    "Source": "WorkReportsController.cs:14",
+    "Design": "WorkReports.View + scope trÆ°á»›c tá»•ng há»£p"
+  },
+  {
+    "Controller": "WorkRequests",
+    "Action": "Index",
+    "Verb": "GET",
+    "Source": "WorkRequestsController.cs:34",
+    "Design": "!review: PersonalLeave/PersonalOvertime.View + owner; review: View quáº£n lÃ½ hoáº·c assigned (má»¥c 6/7)"
+  },
+  {
+    "Controller": "WorkRequests",
+    "Action": "Create",
+    "Verb": "GET",
+    "Source": "WorkRequestsController.cs:142",
+    "Design": "PersonalLeave/PersonalOvertime.Create theo Kind + owner/validation"
+  },
+  {
+    "Controller": "WorkRequests",
+    "Action": "Create",
+    "Verb": "POST",
+    "Source": "WorkRequestsController.cs:153",
+    "Design": "PersonalLeave/PersonalOvertime.Create theo Kind + owner/validation"
+  },
+  {
+    "Controller": "WorkRequests",
+    "Action": "OvertimePreview",
+    "Verb": "GET",
+    "Source": "WorkRequestsController.cs:258",
+    "Design": "PersonalOvertime.Create + dá»¯ liá»‡u lá»‹ch cá»§a mÃ¬nh"
+  },
+  {
+    "Controller": "WorkRequests",
+    "Action": "Details",
+    "Verb": "GET",
+    "Source": "WorkRequestsController.cs:293",
+    "Design": "Personal*.View + owner; hoáº·c View quáº£n lÃ½ + scope/assigned theo mode"
+  },
+  {
+    "Controller": "WorkRequests",
+    "Action": "Evidence",
+    "Verb": "GET",
+    "Source": "WorkRequestsController.cs:343",
+    "Design": "Personal*.View AND Download + owner; hoáº·c View AND Download quáº£n lÃ½ + scope/assigned"
+  },
+  {
+    "Controller": "WorkRequests",
+    "Action": "Decide",
+    "Verb": "POST",
+    "Source": "WorkRequestsController.cs:357",
+    "Design": "Kind tá»« DB: Approve/Reject quáº£n lÃ½; adjust Overtime.Approve; cancel Personal*.Cancel hoáº·c legacy quáº£n lÃ½ Cancel; má»¥c 6"
+  },
+  {
+    "Controller": "WorkRequests",
+    "Action": "ConfirmOvertime",
+    "Verb": "POST",
+    "Source": "WorkRequestsController.cs:459",
+    "Design": "Overtime.Confirm + scope + quy táº¯c xÃ¡c nháº­n"
+  },
+  {
+    "Controller": "WorkRequests",
+    "Action": "OvertimeReport",
+    "Verb": "GET",
+    "Source": "WorkRequestsController.OvertimeReport.cs:41",
+    "Design": "Overtime.View AND Report + scope"
+  },
+  {
+    "Controller": "WorkRequests",
+    "Action": "ExportOvertime",
+    "Verb": "GET",
+    "Source": "WorkRequestsController.OvertimeReport.cs:63",
+    "Design": "Overtime.View AND Report AND Export + scope"
+  },
+  {
+    "Controller": "WorkSchedule",
+    "Action": "Index",
+    "Verb": "*",
+    "Source": "WorkScheduleController.cs:18",
+    "Design": "Schedules.View + scope"
+  },
+  {
+    "Controller": "WorkSchedule",
+    "Action": "Grid",
+    "Verb": "GET",
+    "Source": "WorkScheduleController.cs:26",
+    "Design": "Schedules.View + scope"
+  },
+  {
+    "Controller": "WorkSchedule",
+    "Action": "ExportExcel",
+    "Verb": "POST",
+    "Source": "WorkScheduleController.Excel.cs",
+    "Design": "Schedules.View + scope; export client-visible table only"
+  },
+  {
+    "Controller": "WorkSchedule",
+    "Action": "CopyPeople",
+    "Verb": "GET",
+    "Source": "WorkScheduleController.cs:91",
+    "Design": "Schedules.Plan + scope lookup"
+  },
+  {
+    "Controller": "WorkSchedule",
+    "Action": "Plan",
+    "Verb": "POST",
+    "Source": "WorkScheduleController.cs:102",
+    "Design": "Schedules.Plan + scope má»i Ä‘Ã­ch"
+  },
+  {
+    "Controller": "WorkSchedule",
+    "Action": "SaveBatch",
+    "Verb": "POST",
+    "Source": "WorkScheduleController.cs:154",
+    "Design": "Schedules.Save + scope má»i Ä‘Ã­ch"
+  },
+  {
+    "Controller": "WorkSchedule",
+    "Action": "History",
+    "Verb": "GET",
+    "Source": "WorkScheduleController.cs:252",
+    "Design": "Schedules.View AND History + scope"
+  },
+  {
+    "Controller": "WorkSchedulePattern",
+    "Action": "Index",
+    "Verb": "*",
+    "Source": "WorkSchedulePatternController.cs:14",
+    "Design": "SchedulePatterns.View"
+  },
+  {
+    "Controller": "WorkSchedulePattern",
+    "Action": "Edit",
+    "Verb": "GET",
+    "Source": "WorkSchedulePatternController.cs:17",
+    "Design": "SchedulePatterns.Create náº¿u má»›i; Edit náº¿u id cÃ³; danh má»¥c chung"
+  },
+  {
+    "Controller": "WorkSchedulePattern",
+    "Action": "Edit",
+    "Verb": "POST",
+    "Source": "WorkSchedulePatternController.cs:26",
+    "Design": "SchedulePatterns.Create náº¿u má»›i; Edit náº¿u id cÃ³; danh má»¥c chung"
+  },
+  {
+    "Controller": "WorkSchedulePattern",
+    "Action": "Delete",
+    "Verb": "POST",
+    "Source": "WorkSchedulePatternController.cs:80",
+    "Design": "SchedulePatterns.Delete; danh má»¥c chung"
+  },
+  {
+    "Controller": "WorkShift",
+    "Action": "Index",
+    "Verb": "*",
+    "Source": "WorkShiftController.cs:14",
+    "Design": "Shifts.View + scope"
+  },
+  {
+    "Controller": "WorkShift",
+    "Action": "Edit",
+    "Verb": "GET",
+    "Source": "WorkShiftController.cs:31",
+    "Design": "Shifts.Create náº¿u má»›i/copy; Edit náº¿u sá»­a; scope nguá»“n/Ä‘Ã­ch"
+  },
+  {
+    "Controller": "WorkShift",
+    "Action": "Edit",
+    "Verb": "POST",
+    "Source": "WorkShiftController.cs:53",
+    "Design": "Shifts.Create náº¿u má»›i/copy; Edit náº¿u sá»­a; scope nguá»“n/Ä‘Ã­ch"
+  },
+  {
+    "Controller": "WorkShift",
+    "Action": "SaveFromSchedule",
+    "Verb": "POST",
+    "Source": "WorkShiftController.cs:125",
+    "Design": "Shifts.Create + scope ca/branch Ä‘Ã­ch"
+  },
+  {
+    "Controller": "WorkShift",
+    "Action": "ChangeStatus",
+    "Verb": "POST",
+    "Source": "WorkShiftController.cs:151",
+    "Design": "Shifts.Status + scope"
+  },
+  {
+    "Controller": "WorkShift",
+    "Action": "Delete",
+    "Verb": "POST",
+    "Source": "WorkShiftController.cs:165",
+    "Design": "Shifts.Delete + scope"
+  },
+  {
+    "Controller": "Workspaces",
+    "Action": "Create",
+    "Verb": "GET",
+    "Source": "Controllers/WorkspacesController.cs",
+    "Design": "Explicit workspace permission AND active member/role; no automatic grants; target employee scope validated server-side."
+  },
+  {
+    "Controller": "Workspaces",
+    "Action": "Create",
+    "Verb": "POST",
+    "Source": "Controllers/WorkspacesController.cs",
+    "Design": "Explicit workspace permission AND active member/role; no automatic grants; target employee scope validated server-side."
+  },
+  {
+    "Controller": "Workspaces",
+    "Action": "Settings",
+    "Verb": "GET",
+    "Source": "Controllers/WorkspacesController.cs",
+    "Design": "Explicit workspace permission AND active member/role; no automatic grants; target employee scope validated server-side."
+  },
+  {
+    "Controller": "Workspaces",
+    "Action": "Edit",
+    "Verb": "POST",
+    "Source": "Controllers/WorkspacesController.cs",
+    "Design": "Explicit workspace permission AND active member/role; no automatic grants; target employee scope validated server-side."
+  },
+  {
+    "Controller": "Workspaces",
+    "Action": "SearchEmployees",
+    "Verb": "GET",
+    "Source": "Controllers/WorkspacesController.cs",
+    "Design": "Explicit workspace permission AND active member/role; no automatic grants; target employee scope validated server-side."
+  },
+  {
+    "Controller": "Workspaces",
+    "Action": "AddMembers",
+    "Verb": "POST",
+    "Source": "Controllers/WorkspacesController.cs",
+    "Design": "Explicit workspace permission AND active member/role; no automatic grants; target employee scope validated server-side."
+  },
+  {
+    "Controller": "Workspaces",
+    "Action": "RemoveMember",
+    "Verb": "POST",
+    "Source": "Controllers/WorkspacesController.cs",
+    "Design": "Explicit workspace permission AND active member/role; no automatic grants; target employee scope validated server-side."
+  },
+  {
+    "Controller": "Workspaces",
+    "Action": "ChangeRole",
+    "Verb": "POST",
+    "Source": "Controllers/WorkspacesController.cs",
+    "Design": "Explicit workspace permission AND active member/role; no automatic grants; target employee scope validated server-side."
+  },
+  {
+    "Controller": "Workspaces",
+    "Action": "TransferOwnership",
+    "Verb": "POST",
+    "Source": "Controllers/WorkspacesController.cs",
+    "Design": "Explicit workspace permission AND active member/role; no automatic grants; target employee scope validated server-side."
+  },
+  {
+    "Controller": "Workspaces",
+    "Action": "Archive",
+    "Verb": "POST",
+    "Source": "Controllers/WorkspacesController.cs",
+    "Design": "Explicit workspace permission AND active member/role; no automatic grants; target employee scope validated server-side."
+  },
+  {
+    "Controller": "Workspaces",
+    "Action": "Restore",
+    "Verb": "POST",
+    "Source": "Controllers/WorkspacesController.cs",
+    "Design": "Explicit workspace permission AND active member/role; no automatic grants; target employee scope validated server-side."
+  },
+  {
+    "Controller": "Workspaces",
+    "Action": "SaveTabs",
+    "Verb": "POST",
+    "Source": "Controllers/WorkspacesController.cs",
+    "Design": "Explicit workspace permission AND active member/role; no automatic grants; target employee scope validated server-side."
+  },
+  {
+    "Controller": "Workspaces",
+    "Action": "SaveGroup",
+    "Verb": "POST",
+    "Source": "Controllers/WorkspacesController.cs",
+    "Design": "Explicit workspace permission AND active member/role; no automatic grants; target employee scope validated server-side."
+  },
+  {
+    "Controller": "Workspaces",
+    "Action": "Configure",
+    "Verb": "POST",
+    "Source": "WorkspacesController.Customization.cs",
+    "Design": "Quyền hệ thống AND không gian AND tài nguyên"
+  },
+  {
+    "Controller": "Workspaces",
+    "Action": "MoveTask",
+    "Verb": "POST",
+    "Source": "WorkspacesController.Customization.cs",
+    "Design": "Quyền hệ thống AND không gian AND tài nguyên"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "RestoreGroup",
+    "Verb": "POST",
+    "Source": "MyWorkController.Customization.cs",
+    "Design": "Quyền hệ thống AND không gian AND tài nguyên"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "Edit",
+    "Verb": "GET",
+    "Source": "MyWorkController.Editing.cs",
+    "Design": "V2 AND membership/privacy AND task/field guard; POST version/CSRF"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "Edit",
+    "Verb": "POST",
+    "Source": "MyWorkController.Editing.cs",
+    "Design": "V2 AND membership/privacy AND task/field guard; POST version/CSRF"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "MoveSpace",
+    "Verb": "POST",
+    "Source": "MyWorkController.Editing.cs",
+    "Design": "V2 AND membership/privacy AND task/field guard; POST version/CSRF"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "Bulk",
+    "Verb": "POST",
+    "Source": "MyWorkController.Editing.cs",
+    "Design": "V2 AND membership/privacy AND task/field guard; POST version/CSRF"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "EditChecklist",
+    "Verb": "POST",
+    "Source": "MyWorkController.Editing.cs",
+    "Design": "V2 AND membership/privacy AND task/field guard; POST version/CSRF"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "ArchiveChecklist",
+    "Verb": "POST",
+    "Source": "MyWorkController.Editing.cs",
+    "Design": "V2 AND membership/privacy AND task/field guard; POST version/CSRF"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "EditComment",
+    "Verb": "POST",
+    "Source": "MyWorkController.Editing.cs",
+    "Design": "V2 AND membership/privacy AND task/field guard; POST version/CSRF"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "HideComment",
+    "Verb": "POST",
+    "Source": "MyWorkController.Editing.cs",
+    "Design": "V2 AND membership/privacy AND task/field guard; POST version/CSRF"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "ArchiveAttachment",
+    "Verb": "POST",
+    "Source": "MyWorkController.Editing.cs",
+    "Design": "V2 AND membership/privacy AND task/field guard; POST version/CSRF"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "MentionPeople",
+    "Verb": "GET",
+    "Source": "MyWorkController.Editing.cs",
+    "Design": "V2 AND membership/privacy AND task/field guard; POST version/CSRF"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "AcceptTask",
+    "Verb": "POST",
+    "Source": "MyWorkController.Workflow.cs",
+    "Design": "V2 AND current task/source AND workflow policy; lock/version/CSRF for writes"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "ResendAcceptance",
+    "Verb": "POST",
+    "Source": "MyWorkController.Workflow.cs",
+    "Design": "V2 AND current task/source AND workflow policy; lock/version/CSRF for writes"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "RequestOperation",
+    "Verb": "POST",
+    "Source": "MyWorkController.Workflow.cs",
+    "Design": "V2 AND current task/source AND workflow policy; lock/version/CSRF for writes"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "DecideOperation",
+    "Verb": "POST",
+    "Source": "MyWorkController.Workflow.cs",
+    "Design": "V2 AND current task/source AND workflow policy; lock/version/CSRF for writes"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "WithdrawOperation",
+    "Verb": "POST",
+    "Source": "MyWorkController.Workflow.cs",
+    "Design": "V2 AND current task/source AND workflow policy; lock/version/CSRF for writes"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "WorkflowPeople",
+    "Verb": "GET",
+    "Source": "MyWorkController.Workflow.cs",
+    "Design": "V2 AND current task/source AND workflow policy; lock/version/CSRF for writes"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "ReassignReviewer",
+    "Verb": "POST",
+    "Source": "MyWorkController.Workflow.cs",
+    "Design": "Edit AND Review AND organizer/source/task ACL/Assign target; keep pending review history"
+  },
+  {
+    "Controller": "Workspaces",
+    "Action": "Metadata",
+    "Verb": "GET",
+    "Source": "WorkspacesController.Metadata.cs",
+    "Design": "Workspace metadata: existing Configure/Edit + source ACL"
+  },
+  {
+    "Controller": "Workspaces",
+    "Action": "SaveMetadata",
+    "Verb": "POST",
+    "Source": "WorkspacesController.Metadata.cs",
+    "Design": "Workspace metadata: existing Configure/Edit + source ACL"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "SaveTaskMetadata",
+    "Verb": "POST",
+    "Source": "MyWorkController.Metadata.cs",
+    "Design": "Workspace metadata: existing Configure/Edit + source ACL"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "DependencyTasks",
+    "Verb": "GET",
+    "Source": "MyWorkController.Metadata.cs",
+    "Design": "Workspace metadata: existing Configure/Edit + source ACL"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "SaveDependency",
+    "Verb": "POST",
+    "Source": "MyWorkController.Metadata.cs",
+    "Design": "Workspace metadata: existing Configure/Edit + source ACL"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "Repeating",
+    "Verb": "GET",
+    "Source": "MyWorkController.Repeating.cs",
+    "Design": "Blueprint version/source ACL + existing Create/Assign, owner schedule guards"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "CopyTask",
+    "Verb": "GET",
+    "Source": "MyWorkController.Repeating.cs",
+    "Design": "Blueprint version/source ACL + existing Create/Assign, owner schedule guards"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "CopyTask",
+    "Verb": "POST",
+    "Source": "MyWorkController.Repeating.cs",
+    "Design": "Blueprint version/source ACL + existing Create/Assign, owner schedule guards"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "SaveTemplate",
+    "Verb": "POST",
+    "Source": "MyWorkController.Repeating.cs",
+    "Design": "Blueprint version/source ACL + existing Create/Assign, owner schedule guards"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "TemplateVersion",
+    "Verb": "GET",
+    "Source": "MyWorkController.Repeating.cs",
+    "Design": "Blueprint version/source ACL + existing Create/Assign, owner schedule guards"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "ArchiveTemplate",
+    "Verb": "POST",
+    "Source": "MyWorkController.Repeating.cs",
+    "Design": "Blueprint version/source ACL + existing Create/Assign, owner schedule guards"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "Schedule",
+    "Verb": "GET",
+    "Source": "MyWorkController.Repeating.cs",
+    "Design": "Blueprint version/source ACL + existing Create/Assign, owner schedule guards"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "Schedule",
+    "Verb": "POST",
+    "Source": "MyWorkController.Repeating.cs",
+    "Design": "Blueprint version/source ACL + existing Create/Assign, owner schedule guards"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "PreviewSchedule",
+    "Verb": "POST",
+    "Source": "MyWorkController.Repeating.cs",
+    "Design": "Blueprint version/source ACL + existing Create/Assign, owner schedule guards"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "ChangeSchedule",
+    "Verb": "POST",
+    "Source": "MyWorkController.Repeating.cs",
+    "Design": "Blueprint version/source ACL + existing Create/Assign, owner schedule guards"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "Collaboration",
+    "Verb": "GET",
+    "Source": "MyWorkController.Collaboration.cs",
+    "Design": "Current source ACL, explicit restore/document permissions, self notification preferences"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "SaveWorkPreferences",
+    "Verb": "POST",
+    "Source": "MyWorkController.Collaboration.cs",
+    "Design": "Current source ACL, explicit restore/document permissions, self notification preferences"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "RestoreTask",
+    "Verb": "POST",
+    "Source": "MyWorkController.Collaboration.cs",
+    "Design": "Current source ACL, explicit restore/document permissions, self notification preferences"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "RestoreTaskDetail",
+    "Verb": "POST",
+    "Source": "MyWorkController.Collaboration.cs",
+    "Design": "Current source ACL, explicit restore/document permissions, self notification preferences"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "UploadWorkspaceDocument",
+    "Verb": "POST",
+    "Source": "MyWorkController.Collaboration.cs",
+    "Design": "Current source ACL, explicit restore/document permissions, self notification preferences"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "DownloadWorkspaceDocument",
+    "Verb": "GET",
+    "Source": "MyWorkController.Collaboration.cs",
+    "Design": "Current source ACL, explicit restore/document permissions, self notification preferences"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "SetWorkspaceDocumentState",
+    "Verb": "POST",
+    "Source": "MyWorkController.Collaboration.cs",
+    "Design": "Current source ACL, explicit restore/document permissions, self notification preferences"
+  },
+  {
+    "Controller": "WorkReports",
+    "Action": "Export",
+    "Verb": "GET",
+    "Source": "WorkReportsController.cs",
+    "Design": "Explicit export plus view scope, source capability, ACL; no partial/truncated export"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "SaveReportForm",
+    "Verb": "POST",
+    "Source": "MyWorkController.Reports.cs",
+    "Design": "Existing task permission + source privacy + relationship + RowVersion; report-form management explicitly granted"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "SubmitStructuredReport",
+    "Verb": "POST",
+    "Source": "MyWorkController.Reports.cs",
+    "Design": "Existing task permission + source privacy + relationship + RowVersion; report-form management explicitly granted"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "ExportChildReport",
+    "Verb": "GET",
+    "Source": "MyWorkController.Reports.cs",
+    "Design": "Existing task permission + source privacy + relationship + RowVersion; report-form management explicitly granted"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "SaveRecurring",
+    "Verb": "POST",
+    "Source": "MyWorkController.RecurringManager.cs",
+    "Design": "Explicit Create and workspace grants; owner, RowVersion, audience and assignment revalidated inside transaction"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "PreviewRecurring",
+    "Verb": "POST",
+    "Source": "MyWorkController.RecurringManager.cs",
+    "Design": "Explicit Create and workspace grants; owner, RowVersion, audience and assignment revalidated inside transaction"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "Library",
+    "Verb": "GET",
+    "Source": "MyWorkController.Library.cs",
+    "Design": "Library permission and scope revalidated by service inside existing mutation transaction"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "SaveLibrary",
+    "Verb": "POST",
+    "Source": "MyWorkController.Library.cs",
+    "Design": "Library permission and scope revalidated by service inside existing mutation transaction"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "PreviewLibrary",
+    "Verb": "POST",
+    "Source": "MyWorkController.Library.cs",
+    "Design": "Library permission and scope revalidated by service inside existing mutation transaction"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "UseLibrary",
+    "Verb": "POST",
+    "Source": "MyWorkController.Library.cs",
+    "Design": "Library permission and scope revalidated by service inside existing mutation transaction"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "LibraryState",
+    "Verb": "POST",
+    "Source": "MyWorkController.Library.cs",
+    "Design": "Library permission and scope revalidated by service inside existing mutation transaction"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "DownloadLibraryDocument",
+    "Verb": "GET",
+    "Source": "MyWorkController.Library.cs",
+    "Design": "Library permission and scope revalidated by service inside existing mutation transaction"
+  },
+  {
+    "Controller": "MyWork",
+    "Action": "ShareLibrary",
+    "Verb": "POST",
+    "Source": "MyWorkController.Library.cs",
+    "Design": "Owner, separate sharing permission, company publish scope and historical audience boundaries enforced inside transaction"
+  },
+  {
+    "Controller": "AttendanceClosing",
+    "Action": "Index",
+    "Verb": "GET",
+    "Source": "Controllers/AttendanceClosingController.cs",
+    "Design": "Scoped monthly closing; service validates branch, actor, state and version."
+  },
+  {
+    "Controller": "AttendanceClosing",
+    "Action": "Branch",
+    "Verb": "GET",
+    "Source": "Controllers/AttendanceClosingController.cs",
+    "Design": "Scoped monthly closing; service validates branch, actor, state and version."
+  },
+  {
+    "Controller": "AttendanceClosing",
+    "Action": "Day",
+    "Verb": "GET",
+    "Source": "Controllers/AttendanceClosingController.cs",
+    "Design": "Scoped monthly closing; service validates branch, actor, state and version."
+  },
+  {
+    "Controller": "AttendanceClosing",
+    "Action": "History",
+    "Verb": "GET",
+    "Source": "Controllers/AttendanceClosingController.cs",
+    "Design": "Scoped monthly closing; service validates branch, actor, state and version."
+  },
+  {
+    "Controller": "AttendanceClosing",
+    "Action": "Version",
+    "Verb": "GET",
+    "Source": "Controllers/AttendanceClosingController.cs",
+    "Design": "Scoped monthly closing; service validates branch, actor, state and version."
+  },
+  {
+    "Controller": "AttendanceClosing",
+    "Action": "Export",
+    "Verb": "GET",
+    "Source": "Controllers/AttendanceClosingController.cs",
+    "Design": "Scoped monthly closing; service validates branch, actor, state and version."
+  },
+  {
+    "Controller": "AttendanceClosing",
+    "Action": "Refresh",
+    "Verb": "POST",
+    "Source": "Controllers/AttendanceClosingController.cs",
+    "Design": "Scoped monthly closing; service validates branch, actor, state and version."
+  },
+  {
+    "Controller": "AttendanceClosing",
+    "Action": "Submit",
+    "Verb": "POST",
+    "Source": "Controllers/AttendanceClosingController.cs",
+    "Design": "Scoped monthly closing; service validates branch, actor, state and version."
+  },
+  {
+    "Controller": "AttendanceClosing",
+    "Action": "Decide",
+    "Verb": "POST",
+    "Source": "Controllers/AttendanceClosingController.cs",
+    "Design": "Scoped monthly closing; service validates branch, actor, state and version."
+  },
+  {
+    "Controller": "AttendanceClosing",
+    "Action": "Withdraw",
+    "Verb": "POST",
+    "Source": "Controllers/AttendanceClosingController.cs",
+    "Design": "Scoped monthly closing; service validates branch, actor, state and version."
+  },
+  {
+    "Controller": "AttendanceClosing",
+    "Action": "Reopen",
+    "Verb": "POST",
+    "Source": "Controllers/AttendanceClosingController.cs",
+    "Design": "Scoped monthly closing; service validates branch, actor, state and version."
+  },
+  {
+    "Controller": "AttendanceClosing",
+    "Action": "Confirm",
+    "Verb": "POST",
+    "Source": "Controllers/AttendanceClosingController.cs",
+    "Design": "Scoped monthly closing; service validates branch, actor, state and version."
+  },
+  {
+    "Controller": "AttendanceClosing",
+    "Action": "Changes",
+    "Verb": "GET",
+    "Source": "Controllers/AttendanceClosingController.cs",
+    "Design": "Read stored source comparison within branch scope."
+  },
+  {
+    "Controller": "AdministrativeAddress",
+    "Action": "Units",
+    "Verb": "GET",
+    "Source": "AdministrativeAddressController.cs",
+    "Design": "AuthenticatedAccount; public catalogs only, no employee data"
+  },
+  {
+    "Controller": "AdministrativeAddress",
+    "Action": "Convert",
+    "Verb": "GET",
+    "Source": "AdministrativeAddressController.cs",
+    "Design": "AuthenticatedAccount; public catalogs only, no employee data"
+  },
+  {
+    "Controller": "EmployeeAddress",
+    "Action": "Index",
+    "Verb": "GET",
+    "Source": "EmployeeAddressController.cs",
+    "Design": "Employees.Edit; intersect View and Edit scope per employee, CSRF, concurrency, audit"
+  },
+  {
+    "Controller": "EmployeeAddress",
+    "Action": "Confirm",
+    "Verb": "POST",
+    "Source": "EmployeeAddressController.cs",
+    "Design": "Employees.Edit; intersect View and Edit scope per employee, CSRF, concurrency, audit"
+  }
+  ,{"Controller":"PayrollComponents","Action":"Index","Verb":"GET","Source":"PayrollComponentsController.cs","Design":"PayrollComponents.View; company catalog"}
+  ,{"Controller":"PayrollComponents","Action":"Save","Verb":"POST","Source":"PayrollComponentsController.cs","Design":"PayrollComponents.Manage; company, CSRF, concurrency"}
+  ,{"Controller":"PayrollTemplates","Action":"Index","Verb":"GET","Source":"PayrollTemplatesController.cs","Design":"PayrollTemplates.View; company catalog"}
+  ,{"Controller":"PayrollTemplates","Action":"Edit","Verb":"GET","Source":"PayrollTemplatesController.cs","Design":"PayrollTemplates.Manage; company catalog"}
+  ,{"Controller":"PayrollTemplates","Action":"Save","Verb":"POST","Source":"PayrollTemplatesController.cs","Design":"PayrollTemplates.Manage and Formula; immutable version, CSRF"}
+  ,{"Controller":"PayrollTemplates","Action":"Preview","Verb":"POST","Source":"PayrollTemplatesController.cs","Design":"PayrollTemplates.Formula; safe decimal engine, CSRF"}
+  ,{"Controller":"SalarySettings","Action":"Index","Verb":"GET","Source":"SalarySettingsController.cs","Design":"SalarySettings.View; query scoped by employee"}
+  ,{"Controller":"SalarySettings","Action":"Detail","Verb":"GET","Source":"SalarySettingsController.cs","Design":"SalarySettings.View; persisted employee scope"}
+  ,{"Controller":"SalarySettings","Action":"Save","Verb":"POST","Source":"SalarySettingsController.cs","Design":"SalarySettings.Edit and View; employee scope, CSRF, version, audit"}
+  ,{"Controller":"SalarySettings","Action":"Bulk","Verb":"POST","Source":"SalarySettingsController.cs","Design":"SalarySettings.Bulk and View; all employees checked, transaction, CSRF, audit"}
+  ,{"Controller":"SalarySettings","Action":"Export","Verb":"GET","Source":"SalarySettingsController.cs","Design":"SalarySettings.Export and View; same filters, intersect employee scope, no-store, audit"}
+  ,{"Controller":"SalarySettings","Action":"ImportPreview","Verb":"POST","Source":"SalarySettingsController.cs","Design":"SalarySettings.Import and View; CSRF, file validation, preview only"}
+  ,{"Controller":"SalarySettings","Action":"ImportConfirm","Verb":"POST","Source":"SalarySettingsController.cs","Design":"SalarySettings.Import and View; expiring user-bound protected preview, revalidate all rows, CSRF, transaction, audit"}
+  ,{"Controller":"Payroll","Action":"Index","Verb":"GET","Source":"PayrollController.cs","Design":"Payroll.View; branch scope only; private totals"}
+  ,{"Controller":"Payroll","Action":"Detail","Verb":"GET","Source":"PayrollController.cs","Design":"Payroll.View; persisted branch resource"}
+  ,{"Controller":"Payroll","Action":"Initialize","Verb":"POST","Source":"PayrollController.cs","Design":"Payroll.Create; CSRF, unique branch/month, transaction"}
+  ,{"Controller":"Payroll","Action":"Calculate","Verb":"POST","Source":"PayrollController.cs","Design":"Payroll.Calculate; official closing snapshot, immutable source evidence, CSRF"}
+  ,{"Controller":"Payroll","Action":"Manual","Verb":"POST","Source":"PayrollController.cs","Design":"Payroll.ManualIncome or ManualDeduction verified by persisted component; CSRF, decimal, concurrency"}
+  ,{"Controller":"Payroll","Action":"Submit","Verb":"POST","Source":"PayrollController.cs","Design":"Payroll.Submit; validate official source/configuration, mandatory two levels"}
+  ,{"Controller":"Payroll","Action":"Approve","Verb":"POST","Source":"PayrollController.cs","Design":"Payroll.Approve; exact workflow assignment, source revalidation, CSRF"}
+  ,{"Controller":"Payroll","Action":"Return","Verb":"POST","Source":"PayrollController.cs","Design":"Payroll.Approve; exact assignment, reason, preserve submitted snapshot"}
+  ,{"Controller":"Payroll","Action":"Withdraw","Verb":"POST","Source":"PayrollController.cs","Design":"Payroll.Withdraw; sender before level 1 or level-1 actor before level 2, reason, version clone"}
+  ,{"Controller":"Payroll","Action":"Reopen","Verb":"POST","Source":"PayrollController.cs","Design":"Payroll.Reopen; reason, preserve closed version, new draft"}
+  ,{"Controller":"Payroll","Action":"Release","Verb":"POST","Source":"PayrollController.cs","Design":"Payroll.Release; explicit publication of closed official version, CSRF"}
+  ,{"Controller":"MyPayslips","Action":"Index","Verb":"GET","Source":"MyPayslipsController.cs","Design":"PersonalPayroll.View; released own payslips only"}
+  ,{"Controller":"MyPayslips","Action":"Detail","Verb":"GET","Source":"MyPayslipsController.cs","Design":"PersonalPayroll.View; exact persisted owner"}
+  ,{"Controller":"MyPayslips","Action":"Pdf","Verb":"GET","Source":"MyPayslipsController.cs","Design":"PersonalPayroll.Download; exact owner, private PDF"}
+  ,{"Controller":"MyPayslips","Action":"Acknowledge","Verb":"POST","Source":"MyPayslipsController.cs","Design":"PersonalPayroll.Acknowledge; exact owner, CSRF"}
+  ,{"Controller":"MyPayslips","Action":"Inquiry","Verb":"POST","Source":"MyPayslipsController.cs","Design":"PersonalPayroll.Inquiry; exact owner, CSRF, idempotent question"}
+  ,{"Controller":"PayrollPayments","Action":"Index","Verb":"GET","Source":"PayrollPaymentsController.cs","Design":"Payroll.Payments and View; official branch-scoped ledger"}
+  ,{"Controller":"PayrollPayments","Action":"Record","Verb":"POST","Source":"PayrollPaymentsController.cs","Design":"Payroll.Payments; actual payment record, idempotency, no bank API"}
+  ,{"Controller":"PayrollPayments","Action":"Attach","Verb":"POST","Source":"PayrollPaymentsController.cs","Design":"Payroll.Payments; private validated receipt, CSRF"}
+  ,{"Controller":"PayrollPayments","Action":"Receipt","Verb":"GET","Source":"PayrollPaymentsController.cs","Design":"Payroll.Payments; persisted payment scope, safe private file path"}
+  ,{"Controller":"Payroll","Action":"Inquiries","Verb":"GET","Source":"PayrollController.cs","Design":"Payroll.Inquiries and View; scope-filtered salary inquiries"}
+  ,{"Controller":"Payroll","Action":"Respond","Verb":"POST","Source":"PayrollController.cs","Design":"Payroll.Inquiries; exact inquiry branch, CSRF, concurrency, append response"}
+  ,{"Controller":"PayrollPayments","Action":"Export","Verb":"GET","Source":"PayrollPaymentsController.cs","Design":"Payroll.Payments and Export; same branch scope, no payment side effects, audit"}
+  ,{"Controller":"PayrollOverview","Action":"Index","Verb":"GET","Source":"PayrollOverviewController.cs","Design":"Payroll.Overview; scoped aggregates only"}
+  ,{"Controller":"PayrollReports","Action":"Index","Verb":"GET","Source":"PayrollReportsController.cs","Design":"Payroll.Report; official versions, scoped snapshot employees, no duplicate versions"}
+  ,{"Controller":"PayrollReports","Action":"Export","Verb":"GET","Source":"PayrollReportsController.cs","Design":"Payroll.Report and Export; exact filters and scope, audit, private Excel"}
+  ,{"Controller":"Payroll","Action":"Export","Verb":"GET","Source":"PayrollController.cs","Design":"Payroll.Export and View; branch-scoped current version, manual template and read-only totals"}
+  ,{"Controller":"Payroll","Action":"ImportPreview","Verb":"POST","Source":"PayrollController.cs","Design":"Payroll.Import and per-component manual permission; file validation, source version and row preview"}
+  ,{"Controller":"Payroll","Action":"ImportConfirm","Verb":"POST","Source":"PayrollController.cs","Design":"Payroll.Import and per-component manual permission; expiring user-bound token, CSRF, all-or-nothing"}
+  ,{"Controller":"WorkReports","Action":"Details","Verb":"GET","Source":"WorkReportsController.Analytics.cs","Design":"Existing report source scope and shared task detail panel"}
+  ,{"Controller":"WorkReports","Action":"SaveDashboard","Verb":"POST","Source":"WorkReportsController.Analytics.cs","Design":"Report view scope, own independent preference, CSRF and existing RowVersion"}
+  ,{"Controller":"MyWork","Action":"Export","Verb":"GET","Source":"MyWorkController.Export.cs","Design":"PersonalWorkTasks.Export; exact list filter pipeline before paging, per-source report/export capability, private Excel and audit; no auto-start"},
+    {
+        "Controller": "WorkSchedule",
+        "Action": "Reviews",
+        "Verb": "GET",
+        "Source": "WorkScheduleController.Reviews.cs",
+        "Design": "Branch-scoped review history and proposal comparison"
+    },
+    {
+        "Controller": "WorkSchedule",
+        "Action": "ReviewAction",
+        "Verb": "POST",
+        "Source": "WorkScheduleController.Reviews.cs",
+        "Design": "Branch permissions, assigned approval steps, CSRF, RowVersion; separate confirmation and atomic publication with notices"
+    },
+    {
+        "Controller": "AttendanceClosing",
+        "Action": "LockEditing",
+        "Verb": "POST",
+        "Source": "AttendanceClosingController.cs",
+        "Design": "Assigned level 2 only; branch scope, CSRF, RowVersion and audit"
+    },
+    {
+        "Controller": "AttendanceClosing",
+        "Action": "UnlockEditing",
+        "Verb": "POST",
+        "Source": "AttendanceClosingController.cs",
+        "Design": "Assigned level 2 only; branch scope, CSRF, RowVersion and audit"
+    },
+    {
+        "Controller": "News",
+        "Action": "Index",
+        "Verb": "GET",
+        "Source": "NewsController.cs",
+        "Design": "Personal notification view plus exact article recipient checks; company editor/publisher; private attachments, CSRF and RowVersion on mutations"
+    },
+    {
+        "Controller": "News",
+        "Action": "Details",
+        "Verb": "GET",
+        "Source": "NewsController.cs",
+        "Design": "Personal notification view plus exact article recipient checks; company editor/publisher; private attachments, CSRF and RowVersion on mutations"
+    },
+    {
+        "Controller": "News",
+        "Action": "Edit",
+        "Verb": "GET",
+        "Source": "NewsController.cs",
+        "Design": "Personal notification view plus exact article recipient checks; company editor/publisher; private attachments, CSRF and RowVersion on mutations"
+    },
+    {
+        "Controller": "News",
+        "Action": "Edit",
+        "Verb": "POST",
+        "Source": "NewsController.cs",
+        "Design": "Personal notification view plus exact article recipient checks; company editor/publisher; private attachments, CSRF and RowVersion on mutations"
+    },
+    {
+        "Controller": "News",
+        "Action": "Publish",
+        "Verb": "POST",
+        "Source": "NewsController.cs",
+        "Design": "Personal notification view plus exact article recipient checks; company editor/publisher; private attachments, CSRF and RowVersion on mutations"
+    },
+    {
+        "Controller": "News",
+        "Action": "Attachment",
+        "Verb": "GET",
+        "Source": "NewsController.cs",
+        "Design": "Personal notification view plus exact article recipient checks; company editor/publisher; private attachments, CSRF and RowVersion on mutations"
+    },
+{
+    "Controller": "WorkSchedule",
+    "Action": "ReviewChanges",
+    "Verb": "GET",
+    "Source": "WorkScheduleController.Reviews.cs",
+    "Design": "Branch-scoped bounded proposal comparison, exact review version"
+}
+, { "Controller": "CandidateApplicants", "Action": "ConvertToProbation", "Verb": "GET", "Source": "CandidateApplicantsController.Probation.cs", "Design": "Candidate view/edit and employee create scope; private conversion preview" }
+, { "Controller": "CandidateApplicants", "Action": "ConvertToProbation", "Verb": "POST", "Source": "CandidateApplicantsController.Probation.cs", "Design": "Candidate and target employee scope, CSRF, RowVersion, transactional idempotent conversion" }
+, { "Controller": "Employee", "Action": "Probation", "Verb": "GET", "Source": "EmployeeController.Probation.cs", "Design": "Existing employee view scope, probation roster only" }
+, { "Controller": "Employee", "Action": "ConfirmOfficial", "Verb": "GET", "Source": "EmployeeController.Probation.cs", "Design": "Existing employee view/edit scope" }
+, { "Controller": "Employee", "Action": "ConfirmOfficial", "Verb": "POST", "Source": "EmployeeController.Probation.cs", "Design": "Existing employee scope, CSRF, RowVersion and audited stage transition" }
+, { "Controller": "Employee", "Action": "RecruitmentFile", "Verb": "GET", "Source": "EmployeeController.Probation.cs", "Design": "Private recruitment file, employee view or exact personal profile owner" }
+, { "Controller": "Employee", "Action": "ReturnToWork", "Verb": "GET", "Source": "EmployeeController.Resignation.cs", "Design": "Employee view/edit scope and protected position boundary; read-only confirmation" }
+, { "Controller": "Employee", "Action": "ReturnToWork", "Verb": "POST", "Source": "EmployeeController.Resignation.cs", "Design": "CSRF, employee scope, RowVersion and transactional return-to-work audit; linked account remains unchanged" }
+, { "Controller": "Employee", "Action": "Resign", "Verb": "GET", "Source": "EmployeeController.Resignation.cs", "Design": "Employee view/edit and linked account edit scope; self and fixed SuperAdmin protection" }
+, { "Controller": "Employee", "Action": "Resign", "Verb": "POST", "Source": "EmployeeController.Resignation.cs", "Design": "CSRF, employee/account scope, RowVersion and transactional employee/account deactivation" }
+, { "Controller": "Documents", "Action": "Index", "Verb": "GET", "Source": "DocumentsController.cs", "Design": "Document View permission and server-side folder data scope" }
+, { "Controller": "Documents", "Action": "Details", "Verb": "GET", "Source": "DocumentsController.cs", "Design": "Document metadata and versions restricted by exact folder scope" }
+, { "Controller": "Documents", "Action": "Create", "Verb": "GET", "Source": "DocumentsController.cs", "Design": "Document Create and View; scoped active folder choices" }
+, { "Controller": "Documents", "Action": "Create", "Verb": "POST", "Source": "DocumentsController.cs", "Design": "Scoped upload, bounded private storage, CSRF and audit" }
+, { "Controller": "Documents", "Action": "Edit", "Verb": "GET", "Source": "DocumentsController.cs", "Design": "Document Edit and View in exact folder scope" }
+, { "Controller": "Documents", "Action": "Edit", "Verb": "POST", "Source": "DocumentsController.cs", "Design": "Source and target scope, RowVersion, CSRF, immutable prior versions and audit" }
+, { "Controller": "Documents", "Action": "Archive", "Verb": "POST", "Source": "DocumentsController.cs", "Design": "Scoped reversible archive/restore with RowVersion, CSRF and audit" }
+, { "Controller": "Documents", "Action": "Download", "Verb": "GET", "Source": "DocumentsController.cs", "Design": "Private file, exact document/version scope and Download permission" }
+, { "Controller": "Documents", "Action": "Folders", "Verb": "GET", "Source": "DocumentsController.cs", "Design": "Scoped folder metadata" }
+, { "Controller": "Documents", "Action": "Folder", "Verb": "GET", "Source": "DocumentsController.cs", "Design": "Folder management permission and existing/target data scope" }
+, { "Controller": "Documents", "Action": "Folder", "Verb": "POST", "Source": "DocumentsController.cs", "Design": "Folder scope, CSRF, RowVersion and audit" }
+, { "Controller": "Documents", "Action": "ArchiveFolder", "Verb": "POST", "Source": "DocumentsController.cs", "Design": "Scoped reversible folder archive; active documents must be archived first" }
+, { "Controller": "News", "Action": "Delete", "Verb": "POST", "Source": "NewsController.cs", "Design": "Verified singleton SuperAdmin only; CSRF, RowVersion and audited archive retaining files/history" }
+, { "Controller": "WorkReports", "Action": "Subject", "Verb": "GET", "Source": "WorkReportsController.Subject.cs", "Design": "Report permission and source scope; employee/workspace observation without task mutation capabilities" }
+]

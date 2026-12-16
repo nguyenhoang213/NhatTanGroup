@@ -1,0 +1,111 @@
+﻿@model NhatTanHRM.Models.ViewModels.NotificationCenter
+@using NhatTanHRM.Models
+@using NhatTanHRM.Models.ViewModels
+<div data-ajax-region="Notifications-Index">
+@{
+    ViewData["Title"] = "Trung tâm thông báo";
+    var filter = Model.Filter;
+    var returnUrl = Context.Request.PathBase + Context.Request.Path + Context.Request.QueryString;
+    ViewData["NotificationReturnUrl"] = returnUrl;
+    string? from = filter.From?.ToString("yyyy-MM-dd");
+    string? to = filter.To?.ToString("yyyy-MM-dd");
+    var unreadCount = Model.UnreadByCategory.Values.Sum();
+}
+
+<div class="notification-center d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+    <h1 class="h4 fw-bold mb-0">@ViewData["Title"]</h1>
+    <form asp-action="ReadAll" method="post" data-ajax-post>
+        <input type="hidden" name="returnUrl" value="@returnUrl" />
+        <button class="btn btn-outline-danger" type="submit" disabled="@(unreadCount == 0)">
+            <i class="bi bi-check2-all" aria-hidden="true"></i> Đánh dấu tất cả đã đọc
+        </button>
+    </form>
+</div>
+
+<details class="notification-center card border-0 shadow-sm mb-3" data-ajax-detail-key="notification-filters" open="@(!ViewData.ModelState.IsValid)">
+    <summary class="px-3 py-2 small fw-semibold">@(filter.Category.HasValue || filter.Unread.HasValue || !string.IsNullOrWhiteSpace(filter.Keyword) || filter.From.HasValue || filter.To.HasValue ? "Tìm và lọc · Đang áp dụng bộ lọc" : "Tìm và lọc thông báo")</summary>
+    <div class="row g-3 px-3 pb-3">
+        <div class="col-lg-9">
+        <form asp-action="Index" method="get" data-ajax-auto class="mb-0" data-date-range>
+            <input type="hidden" name="category" value="@filter.Category" />
+            <div class="row g-2 align-items-end">
+                <div class="col-md-5">
+                    <label class="form-label" for="notificationKeyword">Tìm thông báo</label>
+                    <input class="form-control" type="search" id="notificationKeyword" name="keyword"
+                           value="@filter.Keyword" placeholder="Tiêu đề hoặc nội dung" />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label" for="notificationReadState">Trạng thái</label>
+                    <select class="form-select" name="unread" id="notificationReadState">
+                        <option value="">Tất cả</option>
+                        <option value="true" selected="@(filter.Unread == true)">Chưa đọc</option>
+                        <option value="false" selected="@(filter.Unread == false)">Đã đọc</option>
+                    </select>
+                </div>
+                <div class="col-sm-6 col-md-3">
+                    <label class="form-label" for="notificationFrom">Từ ngày</label>
+                    <input class="form-control" type="date" id="notificationFrom" data-date-start name="from" value="@from" />
+                </div>
+                <div class="col-sm-6 col-md-3">
+                    <label class="form-label" for="notificationTo">Đến ngày</label>
+                    <input class="form-control" type="date" id="notificationTo" data-date-end name="to" value="@to" />
+                </div>
+                <div class="col-auto">
+                    <button type="submit" class="btn btn-danger">Lọc</button>
+                    <a asp-action="Index" asp-route-category="@filter.Category" class="btn btn-outline-secondary">Xóa bộ lọc</a>
+                </div>
+            </div>
+            <div asp-validation-summary="All" class="text-danger small mt-2"></div>
+        </form>
+
+        </div>
+    <nav class="col-lg-3" aria-label="Nhóm thông báo">
+        <div class="list-group shadow-sm">
+            @foreach (var category in Enum.GetValues<NotificationCategory>().Select(value => (NotificationCategory?)value).Prepend(null))
+            {
+                var count = category is { } kind ? Model.UnreadByCategory.GetValueOrDefault(kind) : unreadCount;
+                <a asp-action="Index" asp-route-category="@category" asp-route-keyword="@filter.Keyword"
+                   asp-route-unread="@filter.Unread" asp-route-from="@from" asp-route-to="@to"
+                   aria-current="@(filter.Category == category ? "page" : null)"
+                   class="list-group-item list-group-item-action d-flex justify-content-between align-items-center gap-2 @(filter.Category == category ? "notification-category-active" : "")">
+                    <span>@(category?.Label() ?? "Tất cả thông báo")</span>
+                    <span class="badge rounded-pill @(count > 0 ? "bg-danger" : "bg-secondary")"
+                          aria-label="@count chưa đọc">@count</span>
+                </a>
+            }
+        </div>
+    </nav>
+    </div>
+</details>
+
+<div class="notification-center">
+        <div class="list-group shadow-sm">
+            @foreach (var notification in Model.Items)
+            {
+                <partial name="_NotificationItem" model="notification" />
+            }
+            @if (Model.Items.Count == 0)
+            {
+                <p class="list-group-item text-center text-muted p-4 mb-0">Không tìm thấy thông báo phù hợp.</p>
+            }
+        </div>
+        @if (Model.NumberOfPages > 1)
+        {
+            <nav class="d-flex align-items-center gap-3 mt-3" aria-label="Phân trang thông báo">
+                @if (filter.PageNumber > 1)
+                {
+                    <a class="btn btn-outline-secondary btn-sm" asp-action="Index" asp-route-pageNumber="@(filter.PageNumber - 1)"
+                       asp-route-category="@filter.Category" asp-route-keyword="@filter.Keyword" asp-route-unread="@filter.Unread"
+                       asp-route-from="@from" asp-route-to="@to">Trang trước</a>
+                }
+                <span class="small text-muted">Trang @filter.PageNumber / @Model.NumberOfPages · @Model.Total thông báo</span>
+                @if (filter.PageNumber < Model.NumberOfPages)
+                {
+                    <a class="btn btn-outline-secondary btn-sm" asp-action="Index" asp-route-pageNumber="@(filter.PageNumber + 1)"
+                       asp-route-category="@filter.Category" asp-route-keyword="@filter.Keyword" asp-route-unread="@filter.Unread"
+                       asp-route-from="@from" asp-route-to="@to">Trang sau</a>
+                }
+            </nav>
+        }
+</div>
+</div>

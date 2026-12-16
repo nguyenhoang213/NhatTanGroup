@@ -1,0 +1,7 @@
+@model NhatTanHRM.Models.ViewModels.MyWorkViewModel
+@if(Model.ViewMode=="calendar"){
+    <label>Ngày trên lịch<select name="calendarBasis" class="form-select">@foreach(var item in new[]{("due","Hạn hoàn thành"),("start","Ngày bắt đầu"),("span","Khoảng thực hiện")}){<option value="@item.Item1" selected="@(Model.CalendarBasis==item.Item1)">@item.Item2</option>}</select></label>
+}else if(Model.ViewMode=="kanban"){
+    <label>Nhóm Kanban<select name="kanbanGroup" class="form-select">@foreach(var item in new[]{("status","Trạng thái"),("assignee","Người phụ trách"),("group","Nhóm công việc")}){<option value="@item.Item1" selected="@(Model.KanbanGroup==item.Item1)">@item.Item2</option>}</select></label>
+}
+<label class="d-flex align-items-center gap-2"><input name="noDeadline" value="true" type="checkbox" checked="@(ViewBag.NoDeadline is true)"/> Chỉ việc không có hạn</label>

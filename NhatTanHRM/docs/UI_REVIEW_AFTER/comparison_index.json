@@ -1,0 +1,200 @@
+[
+  {
+    "module": "Nhân viên",
+    "viewport": "mobile",
+    "before": "before/mobile/actor-01-employee-index-default-default.png",
+    "after": "mobile/actor-01-employee-index-default-default.png"
+  },
+  {
+    "module": "Nhân viên",
+    "viewport": "laptop",
+    "before": "before/laptop/actor-01-employee-index-default-default.png",
+    "after": "laptop/actor-01-employee-index-default-default.png"
+  },
+  {
+    "module": "Nhân viên",
+    "viewport": "desktop",
+    "before": "before/desktop/actor-01-employee-index-default-default.png",
+    "after": "desktop/actor-01-employee-index-default-default.png"
+  },
+  {
+    "module": "Tài khoản",
+    "viewport": "mobile",
+    "before": "before/mobile/actor-01-accountmanagement-index-default-default.png",
+    "after": "mobile/actor-01-accountmanagement-index-default-default.png"
+  },
+  {
+    "module": "Tài khoản",
+    "viewport": "laptop",
+    "before": "before/laptop/actor-01-accountmanagement-index-default-default.png",
+    "after": "laptop/actor-01-accountmanagement-index-default-default.png"
+  },
+  {
+    "module": "Tài khoản",
+    "viewport": "desktop",
+    "before": "before/desktop/actor-01-accountmanagement-index-default-default.png",
+    "after": "desktop/actor-01-accountmanagement-index-default-default.png"
+  },
+  {
+    "module": "Thiết lập lương",
+    "viewport": "mobile",
+    "before": "before/mobile/actor-01-salarysettings-index-default-default.png",
+    "after": "mobile/actor-01-salarysettings-index-default-default.png"
+  },
+  {
+    "module": "Thiết lập lương",
+    "viewport": "laptop",
+    "before": "before/laptop/actor-01-salarysettings-index-default-default.png",
+    "after": "laptop/actor-01-salarysettings-index-default-default.png"
+  },
+  {
+    "module": "Thiết lập lương",
+    "viewport": "desktop",
+    "before": "before/desktop/actor-01-salarysettings-index-default-default.png",
+    "after": "desktop/actor-01-salarysettings-index-default-default.png"
+  },
+  {
+    "module": "Dashboard",
+    "viewport": "mobile",
+    "before": "before/mobile/actor-01-home-index-default-default.png",
+    "after": "mobile/actor-01-home-index-default-default.png"
+  },
+  {
+    "module": "Dashboard",
+    "viewport": "laptop",
+    "before": "before/laptop/actor-01-home-index-default-default.png",
+    "after": "laptop/actor-01-home-index-default-default.png"
+  },
+  {
+    "module": "Dashboard",
+    "viewport": "desktop",
+    "before": "before/desktop/actor-01-home-index-default-default.png",
+    "after": "desktop/actor-01-home-index-default-default.png"
+  },
+  {
+    "module": "Dashboard điều hành",
+    "viewport": "mobile",
+    "before": "before/mobile/actor-01-executivedashboard-index-default-default.png",
+    "after": "mobile/actor-01-executivedashboard-index-default-default.png"
+  },
+  {
+    "module": "Dashboard điều hành",
+    "viewport": "laptop",
+    "before": "before/laptop/actor-01-executivedashboard-index-default-default.png",
+    "after": "laptop/actor-01-executivedashboard-index-default-default.png"
+  },
+  {
+    "module": "Dashboard điều hành",
+    "viewport": "desktop",
+    "before": "before/desktop/actor-01-executivedashboard-index-default-default.png",
+    "after": "desktop/actor-01-executivedashboard-index-default-default.png"
+  },
+  {
+    "module": "Công việc",
+    "viewport": "mobile",
+    "before": "before/mobile/actor-02-mywork-index-default-default.png",
+    "after": "mobile/actor-02-mywork-index-default-default.png"
+  },
+  {
+    "module": "Công việc",
+    "viewport": "laptop",
+    "before": "before/laptop/actor-02-mywork-index-default-default.png",
+    "after": "laptop/actor-02-mywork-index-default-default.png"
+  },
+  {
+    "module": "Công việc",
+    "viewport": "desktop",
+    "before": "before/desktop/actor-02-mywork-index-default-default.png",
+    "after": "desktop/actor-02-mywork-index-default-default.png"
+  },
+  {
+    "module": "Kanban",
+    "viewport": "mobile",
+    "before": "before/mobile/actor-02-mywork-index-kanban-default.png",
+    "after": "mobile/actor-02-mywork-index-kanban-default.png"
+  },
+  {
+    "module": "Kanban",
+    "viewport": "laptop",
+    "before": "before/laptop/actor-02-mywork-index-kanban-default.png",
+    "after": "laptop/actor-02-mywork-index-kanban-default.png"
+  },
+  {
+    "module": "Kanban",
+    "viewport": "desktop",
+    "before": "before/desktop/actor-02-mywork-index-kanban-default.png",
+    "after": "desktop/actor-02-mywork-index-kanban-default.png"
+  },
+  {
+    "module": "Chấm công cá nhân",
+    "viewport": "mobile",
+    "before": "before/mobile/actor-02-personalattendance-index-default-default.png",
+    "after": "mobile/actor-02-personalattendance-index-default-default.png"
+  },
+  {
+    "module": "Chấm công cá nhân",
+    "viewport": "laptop",
+    "before": "before/laptop/actor-02-personalattendance-index-default-default.png",
+    "after": "laptop/actor-02-personalattendance-index-default-default.png"
+  },
+  {
+    "module": "Chấm công cá nhân",
+    "viewport": "desktop",
+    "before": "before/desktop/actor-02-personalattendance-index-default-default.png",
+    "after": "desktop/actor-02-personalattendance-index-default-default.png"
+  },
+  {
+    "module": "Lịch cá nhân",
+    "viewport": "mobile",
+    "before": "before/mobile/actor-02-myschedule-index-default-default.png",
+    "after": "mobile/actor-02-myschedule-index-default-default.png"
+  },
+  {
+    "module": "Lịch cá nhân",
+    "viewport": "laptop",
+    "before": "before/laptop/actor-02-myschedule-index-default-default.png",
+    "after": "laptop/actor-02-myschedule-index-default-default.png"
+  },
+  {
+    "module": "Lịch cá nhân",
+    "viewport": "desktop",
+    "before": "before/desktop/actor-02-myschedule-index-default-default.png",
+    "after": "desktop/actor-02-myschedule-index-default-default.png"
+  },
+  {
+    "module": "Chốt công",
+    "viewport": "mobile",
+    "before": "before/mobile/actor-01-attendanceclosing-index-default-default.png",
+    "after": "mobile/actor-01-attendanceclosing-index-default-default.png"
+  },
+  {
+    "module": "Chốt công",
+    "viewport": "laptop",
+    "before": "before/laptop/actor-01-attendanceclosing-index-default-default.png",
+    "after": "laptop/actor-01-attendanceclosing-index-default-default.png"
+  },
+  {
+    "module": "Chốt công",
+    "viewport": "desktop",
+    "before": "before/desktop/actor-01-attendanceclosing-index-default-default.png",
+    "after": "desktop/actor-01-attendanceclosing-index-default-default.png"
+  },
+  {
+    "module": "Chi tiết công việc: lỗi 500 → render thành công",
+    "viewport": "mobile",
+    "before": "before/mobile/actor-02-workmanagement-details-render-failure-actual-error-panel.png",
+    "after": "mobile/actor-02-workmanagement-details-actual-success-panel-default.png"
+  },
+  {
+    "module": "Chi tiết công việc: lỗi 500 → render thành công",
+    "viewport": "laptop",
+    "before": "before/laptop/actor-02-workmanagement-details-render-failure-actual-error-panel.png",
+    "after": "laptop/actor-02-workmanagement-details-actual-success-panel-default.png"
+  },
+  {
+    "module": "Chi tiết công việc: lỗi 500 → render thành công",
+    "viewport": "desktop",
+    "before": "before/desktop/actor-02-workmanagement-details-render-failure-actual-error-panel.png",
+    "after": "desktop/actor-02-workmanagement-details-actual-success-panel-default.png"
+  }
+]

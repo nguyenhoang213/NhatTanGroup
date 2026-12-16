@@ -1,0 +1,26 @@
+@model bool
+@using Microsoft.EntityFrameworkCore
+@inject NhatTanHRM.Data.ApplicationDbContext AccountDb
+@{
+    var accountId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+    var accountAvatar = accountId is null ? null : await AccountDb.Users.AsNoTracking()
+        .Where(u => u.Id == accountId).Select(u => u.Employee == null || u.Employee.Profile == null ? null : u.Employee.Profile.AvatarPath)
+        .SingleOrDefaultAsync(Context.RequestAborted);
+}
+<div class="dropdown account-menu">
+    <button type="button" class="btn btn-light border topbar-icon" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Menu tài khoản">
+        <img data-account-avatar src="@accountAvatar" hidden="@(string.IsNullOrWhiteSpace(accountAvatar))" width="32" height="32" class="rounded-circle" style="object-fit:cover;flex-shrink:0" alt="Ảnh đại diện của tôi" />
+        <i data-account-avatar-fallback class="bi bi-person-circle" hidden="@(!string.IsNullOrWhiteSpace(accountAvatar))" aria-hidden="true"></i>
+    </button>
+    <ul class="dropdown-menu dropdown-menu-end">
+        <li class="account-identity"><strong>@(User.Identity?.Name ?? "Người dùng")</strong></li>
+        <li><hr class="dropdown-divider" /></li>
+        @if (Model)
+        {
+            <li><a class="dropdown-item" asp-controller="MyProfile" asp-action="Index"><i class="bi bi-person-vcard" aria-hidden="true"></i> Hồ sơ của tôi</a></li>
+        }
+        <li><a class="dropdown-item" asp-controller="Account" asp-action="ChangePassword"><i class="bi bi-key" aria-hidden="true"></i> Đổi mật khẩu</a></li>
+        <li><hr class="dropdown-divider" /></li>
+        <li><form asp-controller="Account" asp-action="Logout" method="post" data-browser-push-logout><button type="submit" class="dropdown-item text-danger"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Đăng xuất</button></form></li>
+    </ul>
+</div>

@@ -1,0 +1,13 @@
+# Bảng thông báo mobile — 14/12/2026
+
+**Đã triển khai VPS ngày 14/12/2026, lúc kiểm cuối 04:09 UTC:** Web Release từ staging `/opt/nhattangroup/staging/web-update-6zWEAR`, Web active PID 40928. Không có migration mới; Worker giữ PID 1275, SQL giữ thời điểm khởi động `2026-12-13T09:37:31.410777441Z`. Đã kiểm đăng nhập và vị trí bảng thật trên https://nhattangroup.com ở 320/390px, phóng to 150%, nút đóng và giao diện desktop; không có lỗi JavaScript, journal mức err không có bản ghi. Không đổi cấu hình Cloudflare/Nginx, không tạo dữ liệu thử Production. Log: `artifacts/vps-deployment/latest-ui-smoke-checks.txt`.
+
+Tái hiện bảng chuông 320×568 tràn xuống sau thanh điều hướng dưới: menu cao 488px, từ y=58 đến y=546 trong khi thanh điều hướng bắt đầu khoảng y=504. Toàn bộ menu cùng cuộn nên phần đầu và liên kết Xem tất cả có thể mất khỏi màn hình; không có nút đóng trực tiếp.
+
+Ở mobile, bảng dùng vị trí fixed và đo khoảng trống từ nút chuông đến thanh điều hướng thực tế. Cập nhật khi viewport/visualViewport đổi kích thước. Chỉ danh sách thông báo cuộn, phần đầu, bộ lọc, trạng thái lỗi và liên kết cuối giữ trong khung; thêm nút Đóng thông báo 44px. Khóa cuộn nền khi mở; đóng trả focus về chuông và trả lại khả năng cuộn. Desktop giữ dropdown và hành vi Escape hiện có. Không đổi endpoint, quyền, CSRF, đánh dấu đã đọc hoặc đăng ký push.
+
+Build Release đạt 0 lỗi/0 cảnh báo. `tools/work-ui/browser_notification_mobile.py` đạt 43 kiểm tra trên 320×568, 390×844, 390×450 và desktop 1366×900, kèm thay đổi chiều cao viewport. Dùng Razor/component thật, Identity/EF InMemory và phản hồi thông báo mô phỏng; không kết nối HRM_DB, không gọi gửi push hoặc thao tác thông báo Production. Kiểm khung không che bởi điều hướng, cuộn riêng, nút đóng/focus, lọc chưa đọc, trạng thái rỗng/lỗi, thay đổi viewport, desktop Escape và lỗi JavaScript.
+
+Ảnh trước/sau trong `artifacts/notification-mobile`. Bản sửa này và tìm người sao chép lịch/nhãn duyệt đã được triển khai cùng đợt ghi ở đầu tài liệu.
+
+Người dùng xác nhận lỗi cần sửa là vị trí xuất hiện lệch/tràn trái/phải. Đã đổi phép căn ngang từ documentElement.clientWidth sang visualViewport.width + offsetLeft, giữ khoảng cách mép hai bên và cập nhật khi vùng nhìn thay đổi. Mobile dùng left/width theo vùng thực sự nhìn thấy; desktop/điện thoại ngang tính độ lệch so với dropdown cha rồi kẹp cả hai mép. Không khóa khả năng phóng to của trình duyệt. Bộ kiểm tra mở rộng đạt 58 kiểm tra, gồm viewport bị thu hẹp khi phóng to 150% và thao tác kéo ngang viewport, portrait 320/390px, điện thoại ngang 844×390, desktop 1366×900; Release build tiếp tục 0 lỗi/0 cảnh báo. Log tại `artifacts/notification-mobile-position-checks.txt`.

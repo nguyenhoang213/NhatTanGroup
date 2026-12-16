@@ -1,0 +1,11 @@
+﻿@model NhatTanHRM.Models.ViewModels.DashboardViewModel
+@{
+    var today = Model.Personal!.Week.First(day => day.Date == Model.Today);
+}
+<section class="dashboard-panel dashboard-today">
+    <div class="dashboard-panel-heading">
+        <h2>Ca hôm nay</h2>
+        <a asp-controller="MySchedule" asp-action="Index">Xem lịch</a>
+    </div>
+    <partial name="_DashboardShifts" model="today.Shifts" />
+</section>

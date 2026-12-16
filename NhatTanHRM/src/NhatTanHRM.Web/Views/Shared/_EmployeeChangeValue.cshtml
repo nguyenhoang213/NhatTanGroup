@@ -1,0 +1,38 @@
+@model NhatTanHRM.Models.ViewModels.EmployeeChangeValue
+@inject NhatTanHRM.Services.AdministrativeAddressService AddressCatalog
+@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment Hosting
+@{
+    var display = new NhatTanHRM.Services.EmployeeChangeDisplay(AddressCatalog);
+    var file = new NhatTanHRM.Services.EmployeeChangeFiles(Hosting).Describe(Model.Request, Model.Detail, !Model.Proposed);
+    var value = Model.Proposed ? Model.Detail.NewValue : Model.Detail.OldValue;
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var download = Url.Action("RequestFile", controller, new { id = Model.Request.RequestID, detailId = Model.Detail.DetailID, previous = !Model.Proposed });
+    var preview = Url.Action("RequestFile", controller, new { id = Model.Request.RequestID, detailId = Model.Detail.DetailID, previous = !Model.Proposed, preview = true });
+}
+@if (file is not null)
+{
+    <div class="d-flex flex-column align-items-start gap-2">
+        @if (file.Image && file.Exists)
+        {
+            <a href="@preview" target="_blank" rel="noopener" aria-label="Mở ảnh @(Model.Proposed ? "đề xuất" : "hiện tại")">
+                <img src="@preview" alt="Ảnh @(Model.Proposed ? "đề xuất" : "hiện tại")" loading="lazy" class="rounded border" style="width:120px;height:120px;object-fit:contain;background:#f8fafc" />
+            </a>
+        }
+        @if (!NhatTanHRM.Services.EmployeeChangeFiles.IsAvatar(Model.Detail.FieldKey))
+        {
+            <pre class="mb-0" style="white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:inherit">@display.Format(Model.Detail.FieldKey, value, Model.Request.Details, Model.Proposed)</pre>
+        }
+        @if (file.Exists)
+        {
+            <a href="@download" class="btn btn-sm btn-outline-secondary"><i class="bi bi-download me-1" aria-hidden="true"></i>Tải @file.Name</a>
+        }
+        else
+        {
+            <span class="text-danger small">Không tìm thấy tệp đã đính kèm. Vui lòng kiểm tra lại.</span>
+        }
+    </div>
+}
+else
+{
+    <pre class="mb-0 @(Model.Proposed ? "text-primary" : "text-muted")" style="white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:inherit">@display.Format(Model.Detail.FieldKey, value, Model.Request.Details, Model.Proposed)</pre>
+}

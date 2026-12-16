@@ -1,0 +1,14 @@
+body { margin: 0; font: 14px/1.5 Arial, sans-serif; color: #243047; background: #f5f7fb; }
+.recruitment-brand { background: #fff; border-bottom: 1px solid #e2e8f0; padding: 18px 0; }
+.recruitment-brand strong { color: #b91c1c; font-size: 18px; }
+.recruitment-content { max-width: 1050px; padding-top: 32px; }
+.recruitment-content .form-control, .recruitment-content .form-select, .recruitment-content .btn { font-size: inherit; }
+.recruitment-content .nav-tabs { gap: 4px; }
+.recruitment-content .nav-link { color: #b91c1c; }
+.recruitment-content .btn-danger { background: #dc2626; border-color: #dc2626; }
+.recruitment-content .tab-pane { padding-top: 8px; }
+@media (max-width: 575.98px) {
+    .recruitment-content { padding-top: 20px; }
+    .recruitment-content .card-body.p-4 { padding: 16px !important; }
+    .recruitment-content .nav-link { padding: 8px 10px; }
+}

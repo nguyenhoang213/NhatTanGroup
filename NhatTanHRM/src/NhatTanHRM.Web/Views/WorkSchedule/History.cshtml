@@ -1,0 +1,73 @@
+@model List<AuditLog>
+@using System.Text.Json
+@using NhatTanHRM.Services
+@{
+    ViewData["Title"] = "Lịch sử điều chỉnh";
+    int page = ViewBag.Page;
+    Dictionary<int,string> names = ViewBag.EmployeeNames;
+    var actions = new Dictionary<string, string>
+    {
+        ["assign"] = "Phân ca", ["edit"] = "Chỉnh sửa lịch", ["delete"] = "Xóa lịch",
+        ["off"] = "Đánh dấu ngày nghỉ", ["copy"] = "Sao chép lịch", ["pattern"] = "Áp dụng mẫu lịch",
+        ["publish"] = "Sắp xếp lịch", ["lock"] = "Khóa lịch"
+    };
+    string Status(WorkScheduleStatus status) => status switch
+    {
+        WorkScheduleStatus.Published => "Đã sắp xếp",
+        WorkScheduleStatus.Locked => "Đã khóa",
+        _ => "Chưa sắp xếp"
+    };
+}
+<link rel="stylesheet" href="~/css/work-schedule.css" asp-append-version="true" />
+<div class="schedule-page">
+<h1 class="h3 mb-3">@ViewData["Title"]</h1>
+<div class="card shadow-sm"><div class="table-responsive" tabindex="0" role="region" aria-label="Danh sách điều chỉnh lịch">
+    <table data-mobile-compare class="table schedule-data-table table-hover align-top mb-0">
+        <thead><tr><th>Thời điểm</th><th>Người thực hiện</th><th>Nhân viên</th><th>Thay đổi</th><th>Ghi chú</th></tr></thead>
+        <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@DateTime.SpecifyKind(item.CreatedAt, DateTimeKind.Utc).ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+                <td>@(item.UserName ?? item.UserID)</td>
+                <td>@(item.EmployeeID is int id ? names.GetValueOrDefault(id, $"#{id}") : "")</td>
+                <td>
+                    <details>
+                        <summary>@actions.GetValueOrDefault(item.Action, item.Action) · #@item.EntityID</summary>
+                        @if (item.OldValues is not null)
+                        {
+                            var previous = JsonSerializer.Deserialize<WorkSchedule>(item.OldValues, ShiftRules.Json)!;
+                            <strong>Trước thay đổi</strong>
+                            <div class="small text-muted">@previous.WorkDate.ToString("dd/MM/yyyy") · @Status(previous.Status)</div>
+                            <partial name="_WorkScheduleItem" model="previous" />
+                        }
+                        @if (item.NewValues is not null)
+                        {
+                            var current = JsonSerializer.Deserialize<WorkSchedule>(item.NewValues, ShiftRules.Json)!;
+                            <strong>Sau thay đổi</strong>
+                            <div class="small text-muted">@current.WorkDate.ToString("dd/MM/yyyy") · @Status(current.Status)</div>
+                            <partial name="_WorkScheduleItem" model="current" />
+                        }
+                    </details>
+                </td>
+                <td>@item.Description</td>
+            </tr>
+        }
+        @if (Model.Count == 0)
+        {
+            <tr><td colspan="5" class="text-center text-muted">Chưa có điều chỉnh.</td></tr>
+        }
+        </tbody>
+    </table>
+</div></div>
+<div class="d-flex flex-wrap gap-2 mt-3">
+    @if (page > 1)
+    {
+        <a asp-route-page="@(page - 1)" class="btn btn-outline-secondary">Trang trước</a>
+    }
+    @if (ViewBag.HasNext)
+    {
+        <a asp-route-page="@(page + 1)" class="btn btn-outline-secondary">Trang sau</a>
+    }
+</div>
+</div>

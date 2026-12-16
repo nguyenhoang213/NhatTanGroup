@@ -1,0 +1,9 @@
+@model NhatTanHRM.Models.ViewModels.MyWorkViewModel
+    @if(Model.WorkspaceId.HasValue ? ViewBag.CanCreateShared is true : ViewBag.CanCreate is true){<button type="button" class="btn btn-danger btn-sm wm-create-open" data-create-url="@Url.Action("Create","MyWork",new{space=Model.Space,workspaceId=Model.WorkspaceId})"><i aria-hidden="true" class="bi bi-plus-lg"></i> Tạo công việc</button>}
+<div class="dropdown"><button type="button" class="btn btn-outline-secondary btn-sm" data-bs-toggle="dropdown" aria-label="Ch&#7913;c n&#259;ng kh&#225;c" aria-expanded="false"><i aria-hidden="true" class="bi bi-three-dots"></i></button><ul class="dropdown-menu dropdown-menu-end wm-tools-menu">
+@if(ViewBag.CanReport is true){<li><a asp-controller="WorkReports" asp-action="Index" asp-route-panel="overview" asp-route-mode="@(Model.WorkspaceId.HasValue?"workspace":"personal")" asp-route-workspaceId="@Model.WorkspaceId" class="dropdown-item"><i class="bi bi-pie-chart" aria-hidden="true"></i> B&#225;o c&#225;o c&#244;ng vi&#7879;c</a></li><li><hr class="dropdown-divider"/></li>}
+<li><h6 class="dropdown-header">C&#244;ng c&#7909;</h6></li>
+<li><a asp-controller="MyWork" asp-action="Library" asp-route-workspaceId="@Model.WorkspaceId" class="dropdown-item wm-tools-open" data-tools-mode="templates" data-tools-title="Qu&#7843;n l&#253; m&#7851;u"><i class="bi bi-files" aria-hidden="true"></i> M&#7851;u c&#244;ng vi&#7879;c</a></li>
+<li><a asp-controller="MyWork" asp-action="Repeating" asp-route-section="schedules" asp-route-workspaceId="@Model.WorkspaceId" class="dropdown-item wm-tools-open" data-tools-mode="recurring"><i class="bi bi-arrow-repeat" aria-hidden="true"></i> C&#244;ng vi&#7879;c &#273;&#7883;nh k&#7923;</a></li>
+<li><a asp-controller="MyWork" asp-action="Collaboration" asp-route-section="trash" asp-route-workspaceId="@Model.WorkspaceId" class="dropdown-item"><i class="bi bi-trash" aria-hidden="true"></i> Th&#249;ng r&#225;c</a></li>
+</ul></div>

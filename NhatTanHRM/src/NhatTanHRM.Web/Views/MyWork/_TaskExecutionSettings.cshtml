@@ -1,0 +1,12 @@
+@model NhatTanHRM.Models.ViewModels.WorkTaskCreateModel
+@using NhatTanHRM.Models.ViewModels
+@{var people=((ViewBag.Employees as IEnumerable<WorkEmployeeLookup>)??[]).Concat((ViewBag.SelectedTaskPeople as IEnumerable<WorkEmployeeLookup>)??[]).DistinctBy(p=>p.Id).ToArray();}
+<div class="row g-3 mt-1">
+    @if(ViewBag.CopyTaskEditor is not true && Model is not WorkTaskEditModel && Model.Space=="personal"){
+        <div class="col-md-6"><label asp-for="InitialGroupName" class="form-label">Tạo nhóm cá nhân mới</label><input asp-for="InitialGroupName" class="form-control" maxlength="120" placeholder="Tên nhóm của riêng bạn"/></div>
+    }
+    <div class="col-md-6"><label class="form-check"><input asp-for="RequiresReview" class="form-check-input"/> Cần nghiệm thu</label></div>
+    <div class="col-md-6"><label asp-for="ReviewerEmployeeId" class="form-label">Người nghiệm thu</label><select asp-for="ReviewerEmployeeId" class="form-select" data-work-person><option value="">@(ViewBag.SystemWorkPage is true ? "Chọn người nghiệm thu" : "Người giao")</option>@foreach(var person in people){<option value="@person.Id">@person.Name (@person.Code)</option>}</select></div>
+    <div class="col-md-6"><label asp-for="ProgressMethod" class="form-label">Cách tính tiến độ</label><select asp-for="ProgressMethod" class="form-select"><option value="Manual">Thủ công</option><option value="Checklist">Theo checklist</option><option value="ChildrenAverage">Trung bình công việc con</option><option value="WeightedChildren">Theo trọng số công việc con</option></select></div>
+    <div class="col-md-6"><label asp-for="Weight" class="form-label">Trọng số trong công việc cha</label><input asp-for="Weight" type="number" min="0.01" max="100000" step="0.01" class="form-control"/></div>
+</div>

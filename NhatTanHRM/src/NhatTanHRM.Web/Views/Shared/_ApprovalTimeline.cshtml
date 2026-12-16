@@ -1,0 +1,67 @@
+@model NhatTanHRM.Models.ApprovalInstance
+@using NhatTanHRM.Models
+@{
+    string Status(ApprovalStepStatus status) => status switch
+    {
+        ApprovalStepStatus.Waiting => "Chưa đến lượt", ApprovalStepStatus.Pending => "Chờ duyệt",
+        ApprovalStepStatus.Approved => "Đã duyệt", ApprovalStepStatus.Rejected => "Đã từ chối", _ => "Bỏ qua"
+    };
+    string ApproverName(ApprovalInstanceApprover person) => person.Employee is null
+        ? $"Nhân viên #{person.EmployeeId}" : (person.Employee.LastName + " " + person.Employee.FirstName).Trim();
+    var current = Model.Steps.FirstOrDefault(step => step.StepOrder == Model.CurrentStep && step.Status == ApprovalStepStatus.Pending);
+    var currentPeople = current?.Approvers.Select(ApproverName).Distinct().ToArray() ?? [];
+    var currentNames = string.Join(", ", currentPeople.Take(2)) + (currentPeople.Length > 2 ? $" (+{currentPeople.Length - 2} người)" : "");
+    var summary = Model.Status switch
+    {
+        ApprovalInstanceStatus.Pending => string.IsNullOrWhiteSpace(currentNames) ? "Chờ duyệt · Chưa có người duyệt" : "Chờ duyệt · " + currentNames,
+        ApprovalInstanceStatus.Approved => "Đã duyệt", ApprovalInstanceStatus.Rejected => "Đã từ chối", _ => "Đã hủy"
+    };
+}
+<details class="card mb-3" aria-label="Tiến độ duyệt" data-ajax-detail-key="approval-timeline-@Model.Id">
+    <summary class="px-3 py-2 small" style="cursor:pointer;overflow-wrap:anywhere">
+        <span class="fw-semibold">Tiến độ duyệt</span><span class="text-muted"> · @summary</span>
+    </summary>
+    <div class="px-3 pb-3">
+    <ol class="list-group list-group-numbered">
+        @foreach (var step in Model.Steps.OrderBy(row => row.StepOrder))
+        {
+            var approvers = string.Join(", ", step.Approvers.Select(row =>
+                row.Employee is null ? $"#{row.EmployeeId}" : row.Employee.LastName + " " + row.Employee.FirstName));
+            var processed = step.Approvers.FirstOrDefault(row => row.UserId == step.ProcessedByUserId);
+            <li class="list-group-item">
+                <div class="fw-semibold">Cấp @step.StepOrder: @Status(step.Status)</div>
+                <div>Người được phân công: @(string.IsNullOrEmpty(approvers) ? "Không cấu hình" : approvers)</div>
+                @if (processed is not null)
+                {
+                    <div>Người đã xử lý: @(processed.Employee is null ? $"#{processed.EmployeeId}" : processed.Employee.LastName + " " + processed.Employee.FirstName)</div>
+                }
+                @if (step.CompletedAt.HasValue)
+                {
+                    <div>Thời gian: @step.CompletedAt.Value.ToOffset(TimeSpan.FromHours(7)).ToString("dd/MM/yyyy HH:mm")</div>
+                }
+                @if (!string.IsNullOrWhiteSpace(step.ReviewNote))
+                {
+                    <div>Ghi chú: @step.ReviewNote</div>
+                }
+            </li>
+        }
+    </ol>
+    @if (Model.ActionLogs.Any(row => row.Action == "Reassign"))
+    {
+        <h3 class="h6 mt-3">Lịch sử chuyển người duyệt</h3>
+        <ul class="mb-0">
+        @foreach (var action in Model.ActionLogs.Where(row => row.Action == "Reassign").OrderBy(row => row.CreatedAt))
+        {
+            var note = action.Note;
+            try
+            {
+                using var json = System.Text.Json.JsonDocument.Parse(note ?? "{}");
+                if (json.RootElement.TryGetProperty("Reason", out var reason)) note = reason.GetString();
+            }
+            catch (System.Text.Json.JsonException) { }
+            <li>Cấp @action.StepOrder · @action.CreatedAt.ToOffset(TimeSpan.FromHours(7)).ToString("dd/MM/yyyy HH:mm") · @note</li>
+        }
+        </ul>
+    }
+    </div>
+</details>

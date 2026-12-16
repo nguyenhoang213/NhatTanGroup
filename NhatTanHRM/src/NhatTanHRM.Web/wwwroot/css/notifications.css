@@ -1,0 +1,140 @@
+.topbar-notification-button {
+    width: 40px;
+    height: 40px;
+    z-index: 1;
+}
+
+#notificationUnreadBadge {
+    z-index: 2;
+    pointer-events: none;
+}
+
+.topbar-notification-menu {
+    --bs-dropdown-zindex: 1030;
+    --bs-dropdown-font-size: 0.875rem;
+    --notification-menu-width: min(28rem, var(--notification-viewport-width, calc(100vw - 16px)));
+    width: var(--notification-menu-width);
+    min-width: 0;
+    max-height: min(42rem, calc(100dvh - 5rem));
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+}
+
+.topbar-notification-menu h2,
+.notification-list-item,
+.notification-list-item .btn-link {
+    font-size: 0.875rem;
+}
+
+.topbar-notification-menu .btn-sm {
+    --bs-btn-font-size: 0.8125rem;
+}
+
+.topbar-notification-menu[data-bs-popper] {
+    top: 100%;
+    left: var(--notification-horizontal-offset, min(0px, calc(var(--notification-space-right, 100vw) - var(--notification-menu-width))));
+    right: auto;
+    margin-top: 6px;
+}
+
+.notification-unread {
+    background-color: #fff1f2;
+}
+
+.notification-unread:hover,
+.notification-unread:focus {
+    background-color: #ffe4e6;
+}
+
+.notification-dot {
+    display: inline-block;
+    flex: 0 0 0.5rem;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-top: 0.45rem;
+    border-radius: 50%;
+    background: #dc2626;
+}
+
+.notification-category-active {
+    color: #b91c1c;
+    background: #fff1f2;
+    font-weight: 600;
+}
+
+.notification-center,
+.notification-center .form-control,
+.notification-center .form-select {
+    font-size: .875rem;
+}
+
+.notification-center .notification-list-item {
+    font-size: .8125rem;
+}
+
+.notification-center .btn {
+    --bs-btn-font-size: .8125rem;
+}
+
+.notification-group > summary {
+    cursor: pointer;
+    list-style: none;
+}
+
+.notification-group > summary::-webkit-details-marker {
+    display: none;
+}
+
+.notification-group > summary::after {
+    content: "▾";
+    color: #991b1b;
+    align-self: center;
+}
+
+.notification-group[open] > summary::after {
+    transform: rotate(180deg);
+}
+
+.notification-group > summary:focus-visible {
+    outline: 2px solid #dc2626;
+    outline-offset: -2px;
+}
+
+.notification-group-items,
+.notification-group > .list-group {
+    border-top: 1px solid #e5e7eb;
+}
+
+.notification-header-group .notification-group-items > form {
+    padding-left: 1rem;
+}
+
+@media (max-width: 767.98px) {
+    body.notification-menu-open { overflow: hidden; }
+
+    .topbar-notification-menu[data-bs-popper] {
+        position: fixed;
+        top: var(--notification-mobile-top, 66px);
+        right: auto;
+        left: calc(var(--notification-mobile-left, 0px) + max(8px, env(safe-area-inset-left, 0px)));
+        width: calc(var(--notification-mobile-width, 100vw) - max(8px, env(safe-area-inset-left, 0px)) - max(8px, env(safe-area-inset-right, 0px)));
+        box-sizing: border-box;
+        transform: none;
+        max-height: var(--notification-mobile-height, calc(100dvh - 150px));
+        margin-top: 0;
+        overflow: hidden;
+    }
+
+    .topbar-notification-menu.show { display: flex; flex-direction: column; }
+    .topbar-notification-menu > * { flex-shrink: 0; }
+    .topbar-notification-menu > .notification-header-list {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .notification-header-close { width: 44px; height: 44px; flex: 0 0 44px; padding: 0; }
+    .topbar-notification-menu > a.dropdown-item { min-height: 44px; display: grid; place-items: center; }
+}

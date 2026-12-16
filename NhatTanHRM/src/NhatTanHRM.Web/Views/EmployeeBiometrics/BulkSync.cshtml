@@ -1,0 +1,23 @@
+@model NhatTanHRM.Services.Biometrics.BiometricBulkPage
+@{ ViewData["Title"]="Đồng bộ nhân viên xuống máy chấm công"; }
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4"><div><h1 class="h3 mb-1">Đồng bộ nhân viên xuống máy</h1><p class="text-muted mb-0">Đẩy hồ sơ và dữ liệu đã lưu trên hệ thống tới máy chấm công.</p></div><a asp-controller="Attendance" asp-action="Index" class="btn btn-outline-secondary">Máy chấm công</a></div>
+<section data-biometric-bulk data-base="@Url.Content("~/EmployeeBiometrics")" data-active="@string.Join(',',Model.ActiveBatches)" data-employees="@Model.EmployeeCount">
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-3"><div class="card h-100"><div class="card-body"><div class="text-muted small">Nhân viên đang hoạt động</div><strong class="fs-4">@Model.EmployeeCount</strong></div></div></div>
+        <div class="col-6 col-lg-3"><div class="card h-100"><div class="card-body"><div class="text-muted small">Mẫu vân tay</div><strong class="fs-4">@Model.FingerprintCount</strong></div></div></div>
+        <div class="col-6 col-lg-3"><div class="card h-100"><div class="card-body"><div class="text-muted small">Khuôn mặt</div><strong class="fs-4">@Model.FaceCount</strong></div></div></div>
+        <div class="col-6 col-lg-3"><div class="card h-100"><div class="card-body"><div class="text-muted small">Thẻ chấm công</div><strong class="fs-4">@Model.CardCount</strong></div></div></div>
+    </div>
+    <form data-bulk-form class="card mb-4"><div class="card-body p-4">
+        @Html.AntiForgeryToken()
+        <label for="bulk-device" class="form-label fw-semibold">Máy nhận dữ liệu</label>
+        <select id="bulk-device" data-bulk-device class="form-select mb-3"><option value="0" selected="@(Model.DeviceId==0)">Tất cả máy đang hoạt động (@Model.Devices.Length máy)</option>@foreach(var device in Model.Devices.Where(x=>x.CanSync)){<option value="@device.Id" selected="@(device.Id==Model.DeviceId)">@device.Name · @(device.Online?"Đang kết nối":"Chờ kết nối")</option>}</select>
+        <fieldset><legend class="fs-6 fw-semibold">Dữ liệu đồng bộ</legend><p class="small text-muted mb-2">Luôn gửi ID và họ tên của toàn bộ nhân viên đang hoạt động.</p><div class="d-flex flex-wrap gap-4 mb-3"><label class="form-check"><input type="checkbox" checked data-bulk-finger class="form-check-input" /><span class="form-check-label">Vân tay</span></label><label class="form-check"><input type="checkbox" checked data-bulk-face class="form-check-input" /><span class="form-check-label">Khuôn mặt</span></label><label class="form-check"><input type="checkbox" checked data-bulk-card class="form-check-input" /><span class="form-check-label">Thẻ</span></label></div></fieldset>
+        <p class="small text-muted">ID đã có được giữ nguyên. Máy offline sẽ chờ kết nối lại. Mẫu khác trên máy hoặc không tương thích sẽ được báo riêng để đối chiếu.</p>
+        <div class="d-flex flex-wrap align-items-center gap-3"><button type="submit" data-bulk-start class="btn btn-danger"><i class="bi bi-cloud-upload me-1" aria-hidden="true"></i>Bắt đầu đồng bộ</button><span data-bulk-selection class="small text-muted"></span></div>
+    </div></form>
+    <p data-bulk-error class="text-danger" role="status" aria-live="polite" hidden></p>
+    <div data-bulk-progress aria-live="polite"></div>
+    <p class="small text-muted mt-3">Đợt đồng bộ vẫn tiếp tục khi bạn đóng trang. Mở lại trang này để xem tiến độ.</p>
+</section>
+@section Scripts {<script src="~/js/biometric-bulk.js" asp-append-version="true"></script>}

@@ -1,0 +1,14 @@
+@model ReportFilter
+@inject AccessService Access
+@inject NhatTanAccounting.Data.AccountingDbContext Db
+@using Microsoft.EntityFrameworkCore
+<form method="get" class="filter-bar">
+<input type="hidden" asp-for="CompanyId"/><input type="hidden" asp-for="BranchId"/>
+<label>Báo cáo<select asp-for="Kind">@foreach(var k in ReportsController.Kinds){<option value="@k.Key">@k.Value</option>}</select></label>
+<label>Từ ngày<input asp-for="From" type="date"/></label><label>Đến ngày<input asp-for="To" type="date"/></label>
+@if(Model.Kind=="Cash"||Model.Kind=="Bank"){
+<label>Quỹ / ngân hàng<select asp-for="FinancialAccountId"><option value="">Tất cả</option>@foreach(var c in await Db.Catalog.AsNoTracking().Where(x=>x.CompanyId==Model.CompanyId&&x.Kind==(Model.Kind=="Cash"?"CashFund":"Bank")&&(x.BranchId==null||!Model.BranchId.HasValue||x.BranchId==Model.BranchId)).OrderBy(x=>x.Code).ToListAsync()){<option value="@c.Id">@c.Code · @c.Name</option>}</select></label>}
+@if(Model.Kind=="Ledger"){
+<label>Tài khoản<select asp-for="AccountId"><option value="">Tất cả</option>@foreach(var a in await Db.Accounts.AsNoTracking().Where(x=>x.CompanyId==Model.CompanyId).OrderBy(x=>x.Code).ToListAsync()){<option value="@a.Id">@a.Code · @a.Name</option>}</select></label>}
+<label class="check"><input asp-for="Group"/> Tổng hợp các công ty được cấp quyền</label><label class="check"><input asp-for="EliminateInternal"/> Loại trừ cặp nội bộ khớp</label><button class="btn primary">Xem báo cáo</button>
+</form>

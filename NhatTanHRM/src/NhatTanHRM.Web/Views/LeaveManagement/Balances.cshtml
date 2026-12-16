@@ -1,0 +1,68 @@
+@model IReadOnlyList<LeaveBalance>
+@using NhatTanHRM.Controllers
+@{
+    ViewData["Title"] = "Số dư phép";
+    var employee = ViewBag.Employee as LeaveManagementController.BalanceEmployee;
+    var matches = (IReadOnlyList<LeaveManagementController.BalanceEmployee>)ViewBag.Employees;
+    int page = ViewBag.Page;
+}
+<div data-ajax-region="LeaveManagement-Balances">
+<h1 class="h3 mb-3">@ViewData["Title"]</h1>
+
+
+<form asp-action="Balances" method="get" data-ajax-auto class="card card-body mb-3">
+    <label for="keyword" class="form-label">Tìm theo tên hoặc mã nhân viên</label>
+    <div class="input-group"><input id="keyword" name="keyword" value="@ViewBag.Keyword" maxlength="100" class="form-control" required /><button class="btn btn-primary">Tìm</button></div>
+</form>
+@if (employee is not null)
+{
+    <div class="row g-3">
+        <div class="col-lg-6"><section class="card card-body">
+            <h2 class="h5">@employee.Code · @employee.Name</h2>
+            @if (Model.Count == 0) { <p class="mb-0 text-body-secondary">Chưa có số dư phép.</p> }
+            @foreach (var row in Model)
+            {
+                <div class="border-top py-2"><strong>@row.Year · @LeaveManagementController.UnitName(row.Unit)</strong>
+                    <div>Đã cấp @row.Granted.ToString("0.####") · Đã dùng @row.Used.ToString("0.####") · Còn @((row.Granted - row.Used).ToString("0.####"))</div></div>
+            }
+        </section></div>
+        <div class="col-lg-6"><form asp-action="SetBalance" asp-route-employeeId="@employee.Id" method="post" class="card card-body">
+            <h2 class="h5">Cấp hoặc điều chỉnh số dư</h2>
+            <label for="year" class="form-label">Năm</label><input id="year" name="year" type="number" min="1900" max="9998" class="form-control mb-2" required />
+            <label for="unit" class="form-label">Đơn vị</label>
+            <select id="unit" name="unit" class="form-select mb-2" required>
+                @foreach (var unit in Enum.GetValues<RequestUnit>()) { <option value="@unit">@LeaveManagementController.UnitName(unit)</option> }
+            </select>
+            <label for="granted" class="form-label">Tổng được cấp theo năm và đơn vị</label><input id="granted" name="granted" type="number" min="0" step="0.0001" class="form-control mb-2" required />
+            <label for="reason" class="form-label">Lý do</label><textarea id="reason" name="reason" maxlength="500" class="form-control mb-2" required></textarea>
+            <div><button class="btn btn-primary">Lưu số dư</button></div>
+        </form></div>
+    </div>
+    <section class="card card-body mt-3">
+        <h2 class="h5">Biến động số dư gần đây</h2>
+        @foreach (var entry in (IReadOnlyList<WorkRequestHistory>)ViewBag.History)
+        {
+            <div class="border-top py-2">
+                <strong>@entry.Action</strong> · @AttendanceController.LocalTime(entry.At)
+                @if (entry.WorkRequestId is int id) { <a asp-controller="WorkRequests" asp-action="Details" asp-route-id="@id">Đơn #@id</a> }
+                <div class="small text-break">@entry.Note</div>
+            </div>
+        }
+    </section>
+}
+else
+{
+    <div class="list-group mb-3">
+        @foreach (var match in matches.Take(30))
+        { <a asp-action="Balances" asp-route-employeeId="@match.Id" class="list-group-item list-group-item-action">@match.Code · @match.Name</a> }
+    </div>
+    @if (!string.IsNullOrWhiteSpace(ViewBag.Keyword as string) && matches.Count == 0)
+    { <p class="text-body-secondary">Không tìm thấy nhân viên phù hợp.</p> }
+    <div class="d-flex gap-2">
+        @if (page > 1) { <a asp-route-keyword="@ViewBag.Keyword" asp-route-page="@(page - 1)" class="btn btn-outline-secondary">Trang trước</a> }
+        @if (matches.Count > 30 && page < 100000) { <a asp-route-keyword="@ViewBag.Keyword" asp-route-page="@(page + 1)" class="btn btn-outline-secondary">Trang sau</a> }
+    </div>
+}
+<a asp-action="Index" class="btn btn-outline-secondary mt-3">Danh mục loại nghỉ</a>
+
+</div>

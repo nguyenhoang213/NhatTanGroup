@@ -1,0 +1,55 @@
+@using NhatTanHRM.Models.AuthorizationV2
+@model AuthorizationEditorV2
+@{
+    var account = Model.Mode == "Account";
+    var columns = new[] { PermissionActionV2.View, PermissionActionV2.Create, PermissionActionV2.Update, PermissionActionV2.Delete, PermissionActionV2.Custom };
+    var labels = new[] { "Xem", "Thêm", "Sửa", "Xóa", "Khác" };
+}
+@foreach(var group in Model.Permissions.GroupBy(p => p.Group))
+{
+    <details open class="authv2-permission-group mb-4" aria-label="@group.Key">
+        <summary class="authv2-group-heading d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+            <h3 class="h6 authv2-group-title mb-0">@group.Key</h3>
+            @if(Model.CanWrite){<div class="d-flex flex-wrap align-items-center gap-2">
+                <span class="small text-muted" data-authv2-group-count aria-live="polite"></span>
+                <button type="button" class="btn btn-outline-danger btn-sm" data-authv2-group-select="all" aria-label="@(account?"Cấp riêng toàn bộ quyền trong nhóm ":"Chọn toàn bộ quyền trong nhóm ")@group.Key">@(account?"Cấp riêng toàn nhóm":"Chọn toàn nhóm")</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm" data-authv2-group-select="none" aria-label="@(account?"Kế thừa toàn bộ quyền trong nhóm ":"Bỏ chọn toàn bộ quyền trong nhóm ")@group.Key">@(account?"Kế thừa toàn nhóm":"Bỏ chọn nhóm")</button>
+            </div>}
+        </summary>
+        <div class="table-responsive"><table class="table table-bordered authv2-matrix align-top"><caption class="visually-hidden">Ma trận quyền @group.Key</caption><thead><tr><th scope="col">Nghiệp vụ</th>@foreach(var label in labels){<th scope="col">@label</th>}</tr></thead><tbody>
+        @foreach(var module in group.GroupBy(p => p.Module))
+        {
+            <tr data-permission-row="true" data-search="@(module.First().ModuleName + " " + string.Join(" ", module.Select(p => p.Action + " " + p.Code)))"><th scope="row" class="authv2-module">@module.First().ModuleName</th>
+            @for(var c = 0; c < columns.Length; c++)
+            {
+                var permissions = module.Where(p => p.Column == columns[c]).ToArray();
+                <td data-label="@labels[c]" class="@(columns[c] == PermissionActionV2.Custom ? "authv2-other" : "")">
+                    @if(permissions.Length == 0){<span class="text-muted" aria-label="Không có thao tác @labels[c]">—</span>}
+                    @foreach(var permission in permissions)
+                    {
+                        <div class="authv2-permission" data-code="@permission.Code">
+                            @if(account)
+                            {
+                                <div class="form-check"><input class="form-check-input" type="checkbox" checked="@permission.Allowed" disabled id="effective-@permission.Index" /><label class="form-check-label" for="effective-@permission.Index">@permission.Action<span class="visually-hidden"> · @permission.ModuleName · quyền hiệu lực hiện tại</span></label></div>
+                                <input type="hidden" name="Overrides[@permission.Index].Code" value="@permission.Code" />
+                                <label class="visually-hidden" for="override-@permission.Index">Cấp quyền @permission.ModuleName · @permission.Action</label>
+                                <select class="form-select form-select-sm mt-1" name="Overrides[@permission.Index].Mode" id="override-@permission.Index" disabled="@(!Model.CanWrite)">
+                                    <option value="0" selected="@(permission.OverrideMode == 0)">Kế thừa</option><option value="1" selected="@(permission.OverrideMode == 1)">Cấp riêng</option><option value="2" selected="@(permission.OverrideMode == 2)">Từ chối</option>
+                                </select>
+                                <div class="authv2-sources mt-1">@if(permission.FromRole){<span class="badge text-bg-light border">Vai trò</span>} @if(permission.FromDefault){<span class="badge text-bg-light border">Mặc định</span>} @if(permission.OverrideMode != 0){<span class="badge @(permission.OverrideMode == 2 ? "text-bg-danger" : "text-bg-primary")">@(permission.OverrideMode == 2 ? "Từ chối riêng" : "Cấp riêng")</span>}</div>
+                            }
+                            else
+                            {
+                                <div class="form-check"><input class="form-check-input" type="checkbox" name="Codes" value="@permission.Code" checked="@permission.Selected" disabled="@(!Model.CanWrite)" id="permission-@permission.Index" data-dependencies="@string.Join(",", permission.Dependencies)" /><label class="form-check-label" for="permission-@permission.Index">@permission.Action<span class="visually-hidden"> · @permission.ModuleName</span></label></div>
+                            }
+                            @if(permission.Dependencies.Length > 0){<div class="authv2-dependency small text-muted" data-required-codes="@string.Join(",", permission.Dependencies)">Cần thêm: @string.Join(", ", permission.Dependencies.Select(code => NhatTanHRM.Services.AuthorizationV2.AuthorizationAdministrationDisplayV2.Module(code.Split('.')[0]) + " · " + NhatTanHRM.Services.AuthorizationV2.AuthorizationAdministrationDisplayV2.Action(code.Split('.')[1])))</div>}
+                            @if(permission.Missing.Length > 0 && (permission.Selected || permission.FromRole || permission.FromDefault || permission.OverrideMode == 1)){<div class="small text-danger authv2-missing">Thiếu quyền bắt buộc</div>}
+                        </div>
+                    }
+                </td>
+            }
+            </tr>
+        }
+        </tbody></table></div>
+    </details>
+}

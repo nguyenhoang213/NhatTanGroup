@@ -1,0 +1,28 @@
+@model NhatTanHRM.Models.ViewModels.NewsArticleForm
+@{ ViewData["Title"] = Model.Id == 0 ? "Viết bản tin" : "Sửa bản tin nháp"; }
+<link rel="stylesheet" href="~/css/news.css" asp-append-version="true" />
+<div class="news-editor"><h1 class="h3">@ViewData["Title"]</h1><p class="text-muted">Soạn nội dung và chọn người nhận. Lưu nháp để kiểm tra trước khi công khai.</p>
+    <form asp-action="Edit" method="post" enctype="multipart/form-data">
+        <input asp-for="Id" type="hidden" /><input asp-for="RowVersion" type="hidden" />
+        <div asp-validation-summary="All" class="text-danger"></div>
+        <div class="card card-body mb-3">
+            <label asp-for="Title" class="form-label">Tiêu đề</label><input asp-for="Title" class="form-control mb-3" maxlength="200" required />
+            <label asp-for="Summary" class="form-label">Đoạn giới thiệu</label><textarea asp-for="Summary" class="form-control mb-3" rows="2" maxlength="500"></textarea>
+            <label asp-for="Body" class="form-label">Nội dung bản tin</label><textarea asp-for="Body" class="form-control mb-3" rows="16" maxlength="50000"></textarea>
+            <p class="form-text">Có thể gửi nội dung mà không cần đính kèm tệp, hoặc chỉ gửi tệp đính kèm.</p>
+            <label asp-for="Files" class="form-label">Ảnh và tài liệu đính kèm (không bắt buộc)</label><input asp-for="Files" type="file" multiple class="form-control" accept=".pdf,.docx,.xlsx,.txt,.png,.jpg,.jpeg" />
+            <p class="form-text">Tối đa 10 tệp, mỗi tệp 10 MB, tổng 50 MB. Ảnh đầu tiên được dùng làm ảnh đại diện. Tệp đã lưu vẫn được giữ khi sửa nháp.</p>
+        </div>
+        <fieldset class="card card-body mb-3"><legend class="float-none w-auto px-2 fs-6">Người nhận</legend>
+            <label class="form-check-label mb-3"><input asp-for="AllEmployees" class="form-check-input" /> Gửi toàn bộ nhân viên</label>
+            <div data-news-recipients><label for="newsPeopleSearch" class="form-label">Tìm nhân viên</label><input type="search" id="newsPeopleSearch" class="form-control mb-2" placeholder="Mã hoặc họ tên" />
+                <p class="small text-muted">Bỏ chọn “Gửi toàn bộ nhân viên” để chọn từng người. Giữ Ctrl để chọn nhiều người, hoặc chạm trên điện thoại.</p>
+                <select asp-for="EmployeeIds" class="form-select" size="10" multiple aria-label="Nhân viên nhận bản tin">
+                    @foreach (var person in ViewBag.People) { <option value="@person.Id" selected="@(Model.EmployeeIds.Contains((int)person.Id))">@person.Name</option> }
+                </select>
+            </div>
+        </fieldset>
+        <div class="d-flex gap-2"><button class="btn btn-danger" type="submit">Lưu bản nháp</button><a asp-action="Index" class="btn btn-outline-secondary">Quay lại</a></div>
+    </form>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /><script src="~/js/news.js" asp-append-version="true"></script> }

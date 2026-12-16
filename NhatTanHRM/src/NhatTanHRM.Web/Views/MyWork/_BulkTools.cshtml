@@ -1,0 +1,8 @@
+﻿@model NhatTanHRM.Models.ViewModels.MyWorkViewModel
+<form asp-action="Bulk" method="post" class="wm-bulk-form d-flex gap-2 flex-wrap align-items-center my-2">
+    @Html.AntiForgeryToken()<label><input type="checkbox" class="wm-select-page"/> Chọn trang này</label><span class="wm-selected-count">0 công việc</span>
+    <select name="Operation" class="form-select form-select-sm w-auto" aria-label="Thao tác hàng loạt">@if(ViewBag.CanBulkPriority is true){<option value="priority">Đổi ưu tiên</option>}@if(ViewBag.CanBulkPersonal is true){<option value="personalGroup">Phân nhóm cá nhân</option>}@if(ViewBag.CanBulkArchive is true){<option value="archive">Lưu trữ</option>}</select>
+    <select name="Priority" class="form-select form-select-sm w-auto" aria-label="Ưu tiên hàng loạt">@foreach(var p in Enum.GetValues<NhatTanHRM.Models.WorkTaskPriority>()){<option value="@p">@NhatTanHRM.Models.WorkTaskStatusText.Get(p)</option>}</select>
+    <select name="PersonalGroupId" class="form-select form-select-sm w-auto" aria-label="Nhóm cá nhân hàng loạt"><option value="">Chưa phân nhóm</option>@foreach(var g in Model.Groups){<option value="@g.Id">@g.Name</option>}</select>
+    <button type="submit" class="btn btn-outline-danger btn-sm">Áp dụng cho mục đã chọn</button><div class="wm-bulk-error text-danger" role="alert"></div>
+</form>

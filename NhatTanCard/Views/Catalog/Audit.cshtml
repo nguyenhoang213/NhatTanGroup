@@ -1,0 +1,12 @@
+﻿@model List<Audit>
+@{
+    ViewData["Title"] = "Nhật ký hoạt động";
+    int page = ViewBag.Page;
+}
+<div class="pagehead"><div><h1>Nhật ký hoạt động</h1></div></div>
+<div class="panel flush"><div class="table-wrap"><table><thead><tr><th>Thời gian (Việt Nam)</th><th>Tài khoản</th><th>Công ty</th><th>Thao tác</th></tr></thead><tbody>
+@foreach (var row in Model) { <tr><td>@row.At.AddHours(7).ToString("dd/MM/yyyy HH:mm:ss")</td><td>@row.Actor</td><td>@(row.CompanyId?.ToString() ?? "—")</td><td>@row.Action</td></tr> }
+@if (Model.Count == 0) { <tr><td colspan="4" class="empty">Chưa có hoạt động.</td></tr> }
+</tbody></table></div></div>
+<div class="pager" data-ajax-pager>@if (page > 1) { <a class="btn" asp-route-page="@(page - 1)" asp-route-company="@ViewBag.Company">Trang trước</a> }
+<span>Trang @(page)</span>@if ((bool)ViewBag.More) { <a class="btn" asp-route-page="@(page + 1)" asp-route-company="@ViewBag.Company">Trang tiếp</a> }</div>

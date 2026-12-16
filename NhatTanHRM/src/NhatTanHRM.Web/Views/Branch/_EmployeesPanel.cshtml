@@ -1,0 +1,15 @@
+@model IReadOnlyList<NhatTanHRM.Models.ViewModels.BranchEmployeeRow>
+<table class="table table-hover align-middle" data-mobile-list>
+    <thead><tr><th>Ảnh</th><th>Mã nhân viên</th><th>Họ và tên</th><th>Phòng ban</th><th>Chức vụ</th><th>Điện thoại</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+    <tbody>
+    @foreach (var employee in Model)
+    {
+        <tr data-staff-search="@employee.Code @employee.Name @employee.Department @employee.Position">
+            <td>@if (!string.IsNullOrEmpty(employee.Avatar)) { <img src="@employee.Avatar" alt="" width="36" height="36" class="rounded-circle object-fit-cover" /> } else { <i class="bi bi-person-circle fs-3"></i> }</td>
+            <td>@employee.Code</td><td>@employee.Name</td><td>@employee.Department</td><td>@employee.Position</td><td>@employee.Phone</td>
+            <td>@(employee.Active ? "Đang làm việc" : "Ngừng làm việc")</td>
+            <td><a asp-controller="Employee" asp-action="Edit" asp-route-id="@employee.Id" class="btn btn-sm btn-outline-secondary">Xem</a></td>
+        </tr>
+    }
+    </tbody>
+</table>

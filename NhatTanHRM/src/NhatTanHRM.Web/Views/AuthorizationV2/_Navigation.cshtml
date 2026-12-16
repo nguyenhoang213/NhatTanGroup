@@ -1,0 +1,6 @@
+@model string
+<nav class="nav nav-pills authv2-tabs mb-3" aria-label="Quản trị phân quyền">
+    <a class="nav-link @(Model == "Defaults" ? "active" : "")" aria-current="@(Model == "Defaults" ? "page" : null)" asp-controller="AuthorizationV2" asp-action="Defaults"><i class="bi bi-sliders me-1" aria-hidden="true"></i>Quyền mặc định</a>
+    <a class="nav-link @(Model == "Roles" ? "active" : "")" aria-current="@(Model == "Roles" ? "page" : null)" asp-controller="AuthorizationV2" asp-action="Roles"><i class="bi bi-people me-1" aria-hidden="true"></i>Nhóm vai trò</a>
+    <a class="nav-link @(Model == "Accounts" ? "active" : "")" aria-current="@(Model == "Accounts" ? "page" : null)" asp-controller="AuthorizationV2" asp-action="Accounts"><i class="bi bi-person-lock me-1" aria-hidden="true"></i>Phân quyền tài khoản</a>
+</nav>

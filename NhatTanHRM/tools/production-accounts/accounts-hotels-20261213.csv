@@ -1,0 +1,90 @@
+EmployeeCode,Name,Login,Role,Scope
+NV000031,Hoàng Thị Minh Trang,tranghtm,Nhân viên,Self
+NV000032,Nguyễn Minh Quý,quynm,Nhân viên,Self
+NV000033,Nguyễn Thị Tuyết,tuyetnt,Nhân viên,Self
+NV000034,Hoàng Thị Hoà,hoaht,Nhân viên,Self
+NV000035,Nguyễn Văn Hùng,hungnv,Nhân viên,Self
+NV000036,Nguyễn Văn Thảo,thaonv,Nhân viên,Self
+NV000037,Lê Văn Ngoạn,ngoanlv,Nhân viên,Self
+NV000038,Hoàng Kim Đại,daihk,Nhân viên,Self
+NV000039,Đinh Văn Đạt,datdv,Nhân viên,Self
+NV000040,Vũ Thị Thu Hằng,hangvtt,Nhân viên,Self
+NV000041,Lê Ngọc Tùng,tungln,Nhân viên,Self
+NV000042,Nguyễn Hữu Phương,phuongnh,Nhân viên,Self
+NV000043,Vương Minh Quân,quanvm,Nhân viên,Self
+NV000044,Lê Ngọc Đại,dailn,Nhân viên,Self
+NV000045,Đinh Thị Thành,thanhdt,Nhân viên,Self
+NV000046,Ngô Minh Trắc,tracnm,Nhân viên,Self
+NV000047,Trần Thị Hảo,haott,Nhân viên,Self
+NV000048,Nguyễn Kim Anh,anhnk,Nhân viên,Self
+NV000049,Nguyễn Thị Ánh Ngọc,ngocnta,Nhân viên,Self
+NV000050,Lê Thị Ngọc Ánh,anhltn,Nhân viên,Self
+NV000051,Nguyễn Thị Năm,namnt,Nhân viên,Self
+NV000052,Hoàng Thị Thuận,thuanht,Nhân viên,Self
+NV000053,Hoàng Thị Vượng,vuonght,Nhân viên,Self
+NV000054,Trần Thị Thúy Ngọc,ngocttt,Trưởng bộ phận,OwnBranch
+NV000055,Nguyễn Văn Anh,anhnv,Nhân viên,Self
+NV000056,Trương Thị Khuyên,khuyentt,Nhân viên,Self
+NV000057,Phan Thị Hậu,haupt,Nhân viên,Self
+NV000058,Nguyễn Thị Loan,loannt,Nhân viên,Self
+NV000059,Đào Triều Dương,duongdt,Nhân viên,Self
+NV000060,Lê Minh Hoàng,hoanglm,Nhân viên,Self
+NV000061,Bùi Thị Lương,luongbt,Nhân viên,Self
+NV000062,Nguyễn Đình Huynh,huynhnd,Nhân viên,Self
+NV000063,Hoàng Doãn Hải Yến,yenhdh,Nhân viên,Self
+NV000064,Phạm Thị Phương,phuongpt,Nhân viên,Self
+NV000065,Nghiêm Thanh Chúc,chucnt,Nhân viên,Self
+NV000066,Nguyễn Thị Kim Thảo,thaontk,Nhân viên,Self
+NV000067,Nguyễn Thị Nguyệt,nguyetnt,Nhân viên,Self
+NV000068,Vũ Thị Tuyết,tuyetvt,Nhân viên,Self
+NV000069,Trần Thị Như Trang,trangttn,Nhân viên,Self
+NV000070,Lê Minh Hoàng,hoanglm2,Nhân viên,Self
+NV000071,Hoàng Thị Khiêm,khiemht,Nhân viên,Self
+NV000072,Nguyễn Thị Nhâm,nhamnt,Nhân viên,Self
+NV000073,Trần Thị Thanh Hương,huongttt,Nhân viên,Self
+NV000074,Cao Thị Oanh,oanhct,Nhân viên,Self
+NV000075,Nguyễn Trung Thu,thunt,Nhân viên,Self
+NV000076,Vũ Thị Xuân,xuanvt,Nhân viên,Self
+NV000077,Nguyễn Thị Nhường,nhuongnt,Nhân viên,Self
+NV000078,Ngô Quang Khải,khainq,Nhân viên,Self
+NV000079,Nguyễn Hạo Đình,dinhnh,Nhân viên,Self
+NV000080,Thào Mạnh Long,longtm,Nhân viên,Self
+NV000081,Giàng Thị Số,sogt,Nhân viên,Self
+NV000082,Nguyễn Thị Thuỷ Trang,trangntt2,Nhân viên,Self
+NV000083,Lê Thị Tuyến,tuyenlt,Nhân viên,Self
+NV000084,Vũ Thị Hà,havt,Nhân viên,Self
+NV000085,Bùi Thị Nức,nucbt,Nhân viên,Self
+NV000086,Lê Thị Liệu,lieult,Nhân viên,Self
+NV000087,Nguyễn Thị Ngọc Huyền,huyenntn,Trưởng bộ phận,OwnBranch
+NV000088,Lê Quang Đạo,daolq,Nhân viên,Self
+NV000089,Thế Hà Linh,linhth,Nhân viên,Self
+NV000090,Nguyễn Thu Thuỷ,thuynt,Nhân viên,Self
+NV000091,Nguyễn Kiều Trang,trangnk,Nhân viên,Self
+NV000092,Nguyễn Thị Hiếu,hieunt,Nhân viên,Self
+NV000093,Nguyễn Thị Chiều,chieunt,Nhân viên,Self
+NV000094,Nguyễn Thị Vĩnh,vinhnt,Nhân viên,Self
+NV000095,Nguyễn Ngọc Nam,namnn,Quản lý cơ sở,OwnBranch
+NV000096,Nguyễn Mạnh Hùng,hungnm,Quản lý cơ sở,OwnBranch
+NV000097,Nguyễn Thị Duyên,duyennt,Nhân viên,Self
+NV000098,Phạm Thị Thu Trang,trangptt2,Nhân viên,Self
+NV000099,Nguyễn Quang Hiệp,hiepnq,Nhân viên,Self
+NV000100,Mai Xuân Kiên,kienmx,Nhân viên,Self
+NV000101,Hoàng Anh Trung,trungha,Nhân viên,Self
+NV000102,Nguyễn Ngọc Hoà,hoann,Nhân viên,Self
+NV000103,Hà Tuấn Điệp,diepht,Nhân viên,Self
+NV000104,Nguyễn Văn Học,hocnv,Nhân viên,Self
+NV000105,Lò Văn Khươn,khuonlv,Nhân viên,Self
+NV000106,Vương Đức Quý,quyvd,Nhân viên,Self
+NV000107,Hoàng Mạnh Toán,toanhm,Nhân viên,Self
+NV000108,Phạm Văn Dũng,dungpv,Nhân viên,Self
+NV000109,Hoàng Thị Thanh,thanhht,Nhân viên,Self
+NV000110,Nông Thị Viên,viennt,Nhân viên,Self
+NV000111,Nguyễn Thị Chắc,chacnt,Nhân viên,Self
+NV000112,Đặng Thị Linh,linhdt,Nhân viên,Self
+NV000113,Lê Xuân Hưng,hunglx,Nhân viên,Self
+NV000114,Vàng Thị Ghến (Hương),ghenvt,Nhân viên,Self
+NV000115,Vũ Thị Nga,ngavt,Nhân viên,Self
+NV000116,Ngô Thị Linh,linhnt,Nhân viên,Self
+NV000117,Nguyễn Thị Nhung,nhungnt,Nhân viên,Self
+NV000118,Hoàng Văn Quang,quanghv,Nhân viên,Self
+NV000119,Trần Ngân Giang,giangtn,Nhân viên,Self

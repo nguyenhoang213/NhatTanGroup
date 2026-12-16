@@ -1,0 +1,158 @@
+
+@model NhatTanHRM.Models.Branch
+@using NhatTanHRM.Models
+
+@{
+    ViewData["Title"] = "Sửa chi nhánh";
+}
+
+<link rel="stylesheet" href="~/css/branch-workflow.css" asp-append-version="true" />
+<div class="container-fluid">
+
+
+    <ul class="nav nav-tabs mb-3" role="tablist" id="branch-tabs">
+        <li class="nav-item" role="presentation"><button class="nav-link active" type="button" data-bs-toggle="tab" data-bs-target="#branch-general" role="tab">Thông tin chung</button></li>
+        <li class="nav-item" role="presentation"><button class="nav-link" type="button" data-bs-toggle="tab" data-bs-target="#branch-employees" role="tab">Nhân viên</button></li>
+        <li class="nav-item" role="presentation"><button class="nav-link" type="button" data-bs-toggle="tab" data-bs-target="#branch-workflow" role="tab">Quy trình duyệt</button></li>
+    </ul>
+    <div class="tab-content">
+    <div class="tab-pane fade show active" id="branch-general" role="tabpanel">
+
+    <div class="mb-4">
+        <h3 class="fw-bold mb-1">Sửa chi nhánh</h3>
+        <p class="text-muted mb-0">
+            Cập nhật thông tin chi nhánh trong hệ thống
+        </p>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+
+            <form asp-action="Edit" asp-route-id="@Model.BranchId" method="post">
+
+                <input type="hidden" asp-for="BranchId" />
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3"></div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3"><label asp-for="SortOrder" class="form-label fw-semibold"></label><input asp-for="SortOrder" class="form-control" min="1" step="1" /><span asp-validation-for="SortOrder" class="text-danger"></span><small class="text-muted">Thứ tự sắp xếp chi nhánh trên toàn hệ thống.</small></div>
+                    <div class="col-md-6 mb-3"><label asp-for="WorkScope" class="form-label fw-semibold">Không gian công việc chung</label><select asp-for="WorkScope" class="form-select"><option value="Department">Theo phòng ban</option><option value="Branch">Theo chi nhánh</option></select><span asp-validation-for="WorkScope" class="text-danger"></span></div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="BranchCode"
+                               class="form-label fw-semibold">
+                            Mã chi nhánh *
+                        </label>
+
+                        <input asp-for="BranchCode" class="form-control" />
+
+                        <span asp-validation-for="BranchCode"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="BranchName"
+                               class="form-label fw-semibold">
+                            Tên chi nhánh *
+                        </label>
+
+                        <input asp-for="BranchName" class="form-control" />
+
+                        <span asp-validation-for="BranchName"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="PhoneNumber"
+                               class="form-label fw-semibold">
+                            Số điện thoại
+                        </label>
+
+                        <input asp-for="PhoneNumber" class="form-control" />
+
+                        <span asp-validation-for="PhoneNumber"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Address"
+                               class="form-label fw-semibold">
+                            Địa chỉ
+                        </label>
+
+                        <input asp-for="Address" class="form-control" />
+
+                        <span asp-validation-for="Address"
+                              class="text-danger"></span>
+                    </div>
+                    <div class="col-12 mb-3">
+                        <div class="form-check">
+                            <input asp-for="isActive"
+                                   class="form-check-input" />
+                            <label asp-for="isActive"
+                                   class="form-check-label">
+                                Đang hoạt động
+                            </label>
+                        </div>
+                    </div>
+
+                </div>
+
+                <hr />
+
+                <div class="d-flex justify-content-end gap-2">
+
+                    <a asp-action="Index"
+                       class="btn btn-light border">
+                        Hủy
+                    </a>
+
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-save me-1"></i>
+                        Lưu thay đổi
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    </div>
+    <div class="tab-pane fade" id="branch-employees" role="tabpanel">
+        <div class="card card-body">
+            <div class="d-flex justify-content-between gap-2 mb-3"><h2 class="h5 mb-0">Nhân viên tại cơ sở</h2><span id="branch-employee-count" class="text-muted"></span></div>
+            <input id="branch-employee-search" type="search" class="form-control mb-3" placeholder="Tìm theo tên hoặc mã nhân viên" aria-label="Tìm nhân viên" />
+            <div id="branch-employee-list" class="table-responsive" data-url="@Url.Action("EmployeesPanel", "Branch", new { id = Model.BranchId })"></div>
+        </div>
+    </div>
+    <div class="tab-pane fade" id="branch-workflow" role="tabpanel">
+
+        @if (ViewBag.CanViewWorkflow is true)
+        {
+            <div class="card card-body mb-3">
+                <label for="approval-request-type" class="form-label fw-semibold">Loại đơn cần cấu hình</label>
+                <select id="approval-request-type" class="form-select" data-branch-id="@Model.BranchId" data-url="@Url.Action("WorkflowPanel", "Branch")" data-search-url="@Url.Action("SearchWorkflowApprovers", "Branch")">
+                    @foreach (ApprovalRequestTypeDefinition type in ViewBag.RequestTypes)
+                    {
+                        <option value="@type.Code">@type.Name</option>
+                    }
+                </select>
+                <p class="small text-muted mt-2 mb-0">Thay đổi áp dụng cho đơn gửi mới khi loại đơn được bật quy trình. Đơn đã gửi giữ nguyên người duyệt và các cấp trong snapshot.</p>
+            </div>
+            <div id="approval-workflow-panel" aria-live="polite"></div>
+        }
+        else
+        {
+            <div class="alert alert-secondary">Tài khoản chưa được cấp quyền xem cấu hình quy trình duyệt.</div>
+        }
+    </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/branch-workflow.js" asp-append-version="true" defer></script>
+}

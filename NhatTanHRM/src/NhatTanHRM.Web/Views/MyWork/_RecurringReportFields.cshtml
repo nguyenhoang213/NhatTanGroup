@@ -1,0 +1,4 @@
+@model List<NhatTanHRM.Models.WorkReportField>
+<div class="wm-report-field-list">@for(var i=0;i<Model.Count;i++){<partial name="~/Views/MyWork/_ReportFieldCard.cshtml" model="Model[i]" view-data="@(new Microsoft.AspNetCore.Mvc.ViewFeatures.ViewDataDictionary(ViewData){["ReportFieldPrefix"]=$"Fields[{i}]"})"/>}</div>
+<button type="button" data-report-add class="btn btn-outline-danger btn-sm mt-2">+ Thêm trường báo cáo</button>
+<template class="wm-report-field-template"><partial name="~/Views/MyWork/_ReportFieldCard.cshtml" model="new NhatTanHRM.Models.WorkReportField()" view-data="@(new Microsoft.AspNetCore.Mvc.ViewFeatures.ViewDataDictionary(ViewData){["ReportFieldPrefix"]=null})"/></template>

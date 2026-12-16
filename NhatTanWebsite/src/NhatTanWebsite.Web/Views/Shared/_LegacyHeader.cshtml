@@ -1,0 +1,22 @@
+@model PublicPageModel
+<header class="site-header">
+    <a class="wordmark" href="/@Model.Language" aria-label="Nhật Tân Group">@if(Model.Settings.ImageId!=null){<img class="brand-logo" src="/media/@Model.Settings.ImageId" alt="Nhật Tân Group" />}else{<img class="brand-logo brand-logo-icon" src="~/images/nhat-tan-logo.png" asp-append-version="true" width="54" height="54" alt="" /><span>NHẬT TÂN<small>G R O U P</small></span>}</a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="primary-navigation" aria-label="@Ui.T(Model.Language,"Mở menu")">☰</button>
+    <nav id="primary-navigation" aria-label="Điều hướng chính">
+        <button class="drawer-close" aria-label="@Ui.T(Model.Language,"Đóng menu")">✕</button>
+        @if(Model.Menu.Count>0){<partial name="_Navigation" model="Model.Menu" />}
+        else
+        {
+            <ul class="navigation-list">
+                <li><a href="/@Model.Language">@(Model.Language=="vi"?"Trang chủ":"Home")</a></li>
+                <li><a href="/@Model.Language/pages/gioi-thieu" aria-current="@(Model.Module=="pages"&&Model.Content?.Item.Slug=="gioi-thieu"?"page":null)">@(Model.Language=="vi"?"Giới thiệu":"About us")</a></li>
+                <li><a href="/@Model.Language/sectors" aria-current="@(Model.Module=="sectors"?"page":null)">@(Model.Language=="vi"?"Lĩnh vực":"Expertise")</a></li>
+                <li><a href="/@Model.Language/brands" aria-current="@(Model.Module=="brands"?"page":null)">@(Model.Language=="vi"?"Thương hiệu":"Our brands")</a></li>
+                <li><a href="/@Model.Language/news" aria-current="@(Model.Module=="news"?"page":null)">@(Model.Language=="vi"?"Tin tức":"Journal")</a></li>
+                <li><a href="/@Model.Language/jobs" aria-current="@(Model.Module=="jobs"?"page":null)">@(Model.Language=="vi"?"Tuyển dụng":"Careers")</a></li>
+                <li><a href="/@Model.Language/contact" aria-current="@(Model.Module=="contact"?"page":null)">@(Model.Language=="vi"?"Kết nối":"Contact") <span aria-hidden="true">↗</span></a></li>
+            </ul>
+        }
+        <partial name="_LanguageSwitch" model="Model" />
+    </nav>
+</header>

@@ -1,0 +1,38 @@
+@model NhatTanHRM.Models.ViewModels.NotificationHeader
+@using NhatTanHRM.Models.ViewModels
+
+<div data-notification-unread-count="@Model.UnreadCount">
+    @if (Model.Items.Count == 0)
+    {
+        <p class="text-muted text-center small p-4 mb-0">Không có thông báo trong danh sách này.</p>
+    }
+    @foreach (var day in Model.Items.GroupBy(notification => notification.DayGroup()))
+    {
+        <h3 class="small fw-bold text-muted px-3 mt-3 mb-1">@day.Key</h3>
+        @foreach (var group in NotificationDisplay.GroupSimilar(day))
+        {
+            if (group.Items.Count == 1)
+            {
+                <partial name="~/Views/Notifications/_HeaderNotificationItem.cshtml" model="group.Latest" />
+            }
+            else
+            {
+                <details class="notification-group notification-header-group">
+                    <summary class="dropdown-item text-wrap d-flex align-items-start gap-2 py-2">
+                        <i class="bi @group.Latest.Category.Icon() text-danger" aria-hidden="true"></i>
+                        <span class="flex-grow-1">
+                            <span class="fw-semibold d-block">@group.Latest.Title</span>
+                            <span class="small text-muted">@group.Items.Count thông báo · @group.UnreadCount chưa đọc</span>
+                        </span>
+                    </summary>
+                    <div class="notification-group-items">
+                        @foreach (var notification in group.Items)
+                        {
+                            <partial name="~/Views/Notifications/_HeaderNotificationItem.cshtml" model="notification" />
+                        }
+                    </div>
+                </details>
+            }
+        }
+    }
+</div>

@@ -1,0 +1,9 @@
+@model NhatTanHRM.Models.ViewModels.CandidateApplicantForm
+@{ ViewData["Title"] = "Thêm hồ sơ ứng viên"; }
+<div class="container-fluid">
+    <div class="mb-4"><h1 class="h3 fw-bold mb-1">Thêm hồ sơ ứng viên</h1><p class="text-muted mb-0">Nhập thông tin liên hệ và vị trí ứng tuyển</p></div>
+    <div class="card border-0 shadow-sm"><div class="card-body p-4">
+        <form asp-action="Create" method="post" enctype="multipart/form-data">@Html.AntiForgeryToken()<partial name="_Form" model="Model" /></form>
+    </div></div>
+</div>
+@section Scripts { <partial name="_AdministrativeAddressScripts" /><script src="~/js/candidate-education.js" asp-append-version="true" defer></script> }

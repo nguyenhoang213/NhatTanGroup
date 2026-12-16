@@ -1,0 +1,25 @@
+@model NhatTanHRM.Models.ViewModels.CompanyDocumentDetails
+@{ var document=Model.Document; var versions=document.Versions.OrderByDescending(v=>v.Number).ToArray(); ViewData["Title"]=document.Title; }
+<link rel="stylesheet" href="~/css/documents.css" asp-append-version="true" />
+<div class="documents-page">
+    <header class="documents-header"><div><span class="documents-eyebrow">@document.Folder.Name</span><h1>@document.Title</h1>
+        <p>@(document.DocumentCode??"Chưa có số/ký hiệu") · @(document.IssuedOn?.ToString("dd/MM/yyyy")??"Chưa có ngày ban hành")</p>
+        @if(document.IsArchived){<span class="badge text-bg-secondary">Đã lưu trữ</span>}
+    </div><div class="d-flex flex-wrap gap-2">
+        @if(Model.CanEdit){<a asp-action="Edit" asp-route-id="@document.Id" class="btn btn-danger"><i class="bi bi-pencil-square"></i> Chỉnh sửa / thêm phiên bản</a>}
+        <a asp-action="Index" asp-route-folderId="@document.FolderId" asp-route-archived="@document.IsArchived" class="btn btn-outline-secondary">Danh sách</a>
+    </div></header>
+    <div class="row g-3 mb-3"><div class="col-lg-8"><div class="card card-body h-100"><h2 class="h6">Mô tả tài liệu</h2><div class="documents-description">@(string.IsNullOrWhiteSpace(document.Description)?"Chưa có mô tả.":document.Description)</div></div></div>
+        <div class="col-lg-4"><div class="card card-body h-100"><h2 class="h6">Thông tin lưu trữ</h2><dl class="row small mb-0"><dt class="col-5">Chi nhánh</dt><dd class="col-7">@(document.Folder.Branch?.BranchName??"Toàn công ty")</dd><dt class="col-5">Phòng ban</dt><dd class="col-7">@(document.Folder.Department?.DepartmentName??"Không giới hạn")</dd><dt class="col-5">Cập nhật</dt><dd class="col-7">@document.UpdatedAt.ToOffset(TimeSpan.FromHours(7)).ToString("dd/MM/yyyy HH:mm")</dd></dl></div></div>
+    </div>
+    <div class="card"><div class="card-header bg-white d-flex justify-content-between align-items-center"><h2 class="h6 mb-0">Tệp và lịch sử phiên bản</h2><span class="badge text-bg-light border">@versions.Length phiên bản</span></div>
+        <div class="table-responsive"><table class="table align-middle mb-0"><caption class="visually-hidden">Các phiên bản của tài liệu</caption><thead><tr><th>Phiên bản</th><th>Tên tệp</th><th>Ngày tải lên</th><th>Ghi chú</th><th>Thao tác</th></tr></thead><tbody>
+        @foreach(var version in versions){<tr><td><span class="badge @(version.Number==versions[0].Number?"text-bg-danger":"text-bg-light border")">v@(version.Number)</span></td><td class="document-filename">@version.FileName<div class="small text-muted">@((version.Length/1024d).ToString("N0")) KB</div></td><td class="small text-nowrap">@version.UploadedAt.ToOffset(TimeSpan.FromHours(7)).ToString("dd/MM/yyyy HH:mm")</td><td class="small">@version.Note</td><td>
+            @if(Model.CanDownload){<a asp-action="Download" asp-route-id="@version.Id" class="btn btn-sm btn-outline-secondary" download="@version.FileName"><i class="bi bi-download"></i> Tải xuống</a>}
+            else{<span class="small text-muted">Chưa có quyền tải</span>}
+        </td></tr>}
+        </tbody></table></div>
+    </div>
+    @if(Model.CanArchive){<form asp-action="Archive" method="post" class="mt-3" data-document-confirm="@(document.IsArchived?"Khôi phục tài liệu này?":"Lưu trữ tài liệu này? Các tệp và phiên bản vẫn được giữ nguyên.")"><input type="hidden" name="id" value="@document.Id" /><input type="hidden" name="rowVersion" value="@Convert.ToBase64String(document.RowVersion)" /><input type="hidden" name="archived" value="@(!document.IsArchived?"true":"false")" /><button class="btn btn-outline-secondary" type="submit"><i class="bi @(document.IsArchived?"bi-arrow-counterclockwise":"bi-archive")"></i> @(document.IsArchived?"Khôi phục tài liệu":"Lưu trữ tài liệu")</button></form>}
+</div>
+@section Scripts { <script src="~/js/documents.js" asp-append-version="true"></script> }

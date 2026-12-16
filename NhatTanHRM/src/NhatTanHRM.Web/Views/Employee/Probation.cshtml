@@ -1,0 +1,29 @@
+@model IReadOnlyList<NhatTanHRM.Models.Employee>
+@using NhatTanHRM.Models
+@using NhatTanHRM.Models.ViewModels
+@{ ViewData["Title"] = "Nhân viên thử việc"; var today = NhatTanHRM.Services.CandidateProbationService.Today; var paging = (PageInfo)ViewBag.Pagination; }
+<div data-ajax-region="Employee-Probation">
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3"><div><h1 class="h4 mb-1"><i class="bi bi-person-badge me-2" aria-hidden="true"></i>Nhân viên thử việc</h1><p class="text-muted mb-0">@paging.Total nhân viên · Theo dõi thời hạn và xác nhận chính thức.</p></div>
+    <div class="d-flex flex-wrap gap-2"><a asp-action="Index" class="btn btn-outline-secondary">Nhân viên</a><a asp-controller="CandidateApplicants" asp-action="Index" class="btn btn-outline-danger">Hồ sơ ứng viên</a>
+    <a asp-action="ExportToExcel" asp-route-probation="true" asp-route-keyword="@ViewBag.Keyword" asp-route-branchId="@ViewBag.BranchFilter" asp-route-active="@ViewBag.ActiveFilter" class="btn btn-outline-success">Xuất Excel</a></div>
+</div>
+
+
+<form method="get" data-ajax-auto class="card card-body mb-3"><div class="row g-3">
+    <div class="col-md-5"><label for="probationKeyword" class="form-label">Tìm nhân viên</label><input id="probationKeyword" name="keyword" value="@ViewBag.Keyword" class="form-control" placeholder="Mã, họ tên hoặc số điện thoại" /></div>
+    <div class="col-md-4"><label for="probationBranch" class="form-label">Chi nhánh</label><select id="probationBranch" name="branchId" class="form-select"><option value="">Tất cả chi nhánh</option>@foreach(Branch branch in ViewBag.Branches){<option value="@branch.BranchId" selected="@(ViewBag.BranchFilter == branch.BranchId.ToString())">@branch.BranchName</option>}</select></div>
+    <div class="col-md-3"><label for="probationActive" class="form-label">Hoạt động</label><select id="probationActive" name="active" class="form-select"><option value="">Tất cả</option><option value="true" selected="@((bool?)ViewBag.ActiveFilter == true)">Đang hoạt động</option><option value="false" selected="@((bool?)ViewBag.ActiveFilter == false)">Đã nghỉ việc</option></select></div>
+</div></form>
+<div class="card"><div class="table-responsive"><table data-mobile-list data-mobile-compact class="table table-hover align-middle mb-0"><thead><tr><th>Nhân viên</th><th>Chi nhánh / Phòng ban</th><th>Chức vụ</th><th>Bắt đầu</th><th>Kết thúc dự kiến</th><th>Thời hạn</th><th>Thao tác</th></tr></thead><tbody>
+@foreach(var employee in Model){
+    var days = employee.ProbationEndDate?.DayNumber - today.DayNumber;
+    var label = !employee.isActive ? "Đã nghỉ việc" : employee.ProbationStartDate > today ? "Chưa bắt đầu" : days == null ? "Chưa có ngày kết thúc" : days < 0 ? $"Quá hạn {-days} ngày" : $"Còn {days} ngày";
+    <tr><td><a asp-action="Details" asp-route-id="@employee.EmployeeID" class="fw-semibold">@employee.LastName @employee.FirstName</a><div class="small text-muted">@employee.EmployeeCode</div></td>
+    <td>@employee.Branch?.BranchName<div class="small text-muted">@employee.Department?.DepartmentName</div></td><td>@employee.Position?.PositionName</td><td>@employee.ProbationStartDate?.ToString("dd/MM/yyyy")</td><td>@(employee.ProbationEndDate?.ToString("dd/MM/yyyy") ?? "—")</td>
+    <td><span class="badge text-bg-@(!employee.isActive ? "secondary" : days < 0 ? "danger" : days <= 7 ? "warning" : "info")">@label</span></td><td class="text-nowrap"><a asp-action="Details" asp-route-id="@employee.EmployeeID" class="btn btn-sm btn-outline-secondary">Hồ sơ</a>
+    @if(employee.isActive){<a asp-action="ConfirmOfficial" asp-route-id="@employee.EmployeeID" class="btn btn-sm btn-outline-danger">Xác nhận chính thức</a><a asp-action="Resign" asp-route-id="@employee.EmployeeID" class="btn btn-sm btn-outline-secondary ms-1">Nghỉ việc</a>}</td></tr>
+}
+@if(Model.Count == 0){<tr><td colspan="7" class="text-center text-muted py-4">Không có nhân viên thử việc phù hợp.</td></tr>}
+</tbody></table></div></div>
+<partial name="_ServerPaging" model="paging" />
+</div>

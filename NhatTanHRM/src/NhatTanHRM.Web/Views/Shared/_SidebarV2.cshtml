@@ -1,0 +1,48 @@
+@model NhatTanHRM.Services.AuthorizationV2.SidebarPreviewV2
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+    bool Active(NhatTanHRM.Services.AuthorizationV2.SidebarItemV2 item) =>
+        item.Title == "Kỳ lương" && controller is "Payroll" or "PayrollPayments" ||
+        item.Title == "Thiết lập lương" && controller is "SalarySettings" or "PayrollTemplates" or "PayrollComponents" ||
+        item.Title == "Báo cáo lương" && controller is "PayrollReports" or "PayrollOverview" ||
+        item.Route.Controller == controller && item.Route.Action == action && (item.Route.Kind is null || item.Route.Kind == Context.Request.Query["kind"]) &&
+        (!item.Route.Review.HasValue || item.Route.Review.Value == (bool.TryParse(Context.Request.Query["review"], out var review) && review));
+    string GroupIcon(NhatTanHRM.Services.AuthorizationV2.SidebarGroupV2 group) => group.Title switch
+    {
+        "Tổng quan" => "bi-grid",
+        "Tổng quan và phê duyệt" => "bi-speedometer2",
+        "Hồ sơ" => "bi-person-vcard",
+        "Nhân sự" => "bi-people",
+        "Lịch làm việc" => "bi-calendar-week",
+        "Lịch và chấm công" or "Chấm công" => "bi-calendar2-check",
+        "Đơn từ" => "bi-file-earmark-check",
+        "Thông báo" => "bi-bell",
+        "Công việc" => "bi-kanban",
+        "Cơ cấu tổ chức" => "bi-diagram-3",
+        "Tài khoản" or "Phân quyền" or "Hệ thống" => "bi-shield-lock",
+        _ => group.Items.FirstOrDefault()?.Icon ?? "bi-grid"
+    };
+}
+<aside class="sidebar offcanvas-md offcanvas-start" id="sidebar" tabindex="-1" aria-label="Điều hướng chính" data-sidebar data-user-key="@Model.UserId" data-authorization-bundle="V2">
+    <div class="sidebar-head"><div class="sidebar-brand"><img src="~/assets/images/logo.png" alt="Nhật Tân Group" width="48" height="48" /><span class="sidebar-brand-name">Nhật Tân Group</span><button type="button" class="sidebar-collapse d-none d-md-inline-flex" data-sidebar-collapse aria-label="Thu nhỏ sidebar"><i class="bi bi-layout-sidebar-inset" aria-hidden="true"></i></button><button type="button" class="btn-close d-md-none" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Đóng menu"></button></div><label class="sidebar-search-wrap"><i class="bi bi-search" aria-hidden="true"></i><input type="search" class="sidebar-search" data-sidebar-search placeholder="Tìm chức năng" aria-label="Tìm chức năng" /></label></div>
+    <nav class="sidebar-scroll" aria-label="Menu chức năng">
+        @foreach(var area in Model.Sections)
+        {
+            <div class="menu-title">@area.Title</div>
+            @foreach(var group in area.Groups)
+            {
+                var selected = group.Items.Any(Active);
+                <details class="sidebar-group" data-sidebar-group="@(area.Key + "-" + group.Title)" data-active-group="@(selected ? "true" : "false")" open="@(selected ? "open" : null)"><summary class="menu-link" title="@group.Title"><i class="bi @GroupIcon(group)" aria-hidden="true"></i><span class="sidebar-label">@group.Title</span><i class="bi bi-chevron-down sidebar-chevron" aria-hidden="true"></i></summary><div class="sidebar-children">
+                    @foreach(var item in group.Items)
+                    {
+                        <a asp-controller="@item.Route.Controller" asp-action="@item.Route.Action" asp-route-kind="@item.Route.Kind" asp-route-review="@item.Route.Review" class="menu-link @(Active(item) ? "active" : "")" data-sidebar-link data-menu-key="@item.Key" title="@item.Title" aria-current="@(Active(item) ? "page" : null)"><i class="bi @item.Icon" aria-hidden="true"></i><span class="sidebar-label">@item.Title</span></a>
+                    }
+                </div></details>
+            }
+
+        }
+        <p class="sidebar-empty" data-sidebar-empty hidden>Không tìm thấy chức năng phù hợp.</p>
+    </nav>
+</aside>

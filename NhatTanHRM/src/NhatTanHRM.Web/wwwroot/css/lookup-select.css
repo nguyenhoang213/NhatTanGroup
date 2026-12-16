@@ -1,0 +1,17 @@
+.lookup-select{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px;align-items:start;min-width:0;flex:1}
+.lookup-select>select{min-width:0;width:100%;margin-bottom:0!important}
+.lookup-select-actions{display:flex;gap:2px;align-self:start}
+.lookup-select:has(>select:not([multiple])){align-items:stretch}
+.lookup-select:has(>select:not([multiple]))>.lookup-select-actions{align-self:stretch}
+.lookup-select-actions .btn{padding:4px 8px;min-width:32px;min-height:36px;font-size:18px;line-height:1}
+.lookup-search,.lookup-status{grid-column:1/-1}
+.lookup-status:empty{display:none}
+.lookup-modal .modal-content{max-height:calc(100dvh - 48px)}
+.lookup-modal .modal-body{overflow:auto;min-height:0}
+.lookup-modal form{max-width:100%;min-width:0}
+.lookup-modal [data-record-fragment]>:is(h1,h4){display:none}
+.lookup-modal [data-record-shell]{border:0!important;box-shadow:none!important;background:transparent}
+.lookup-modal [data-record-fragment]>.container-fluid{padding:0}
+.lookup-modal .btn-primary{--bs-btn-bg:#dc2626;--bs-btn-border-color:#dc2626;--bs-btn-hover-bg:#b91c1c;--bs-btn-hover-border-color:#b91c1c}
+@media(max-width:767.98px){.lookup-select-actions .btn{min-height:44px;min-width:34px}}
+@media(max-width:575.98px){.lookup-modal .modal-dialog{margin:8px}.lookup-modal .modal-content{max-height:calc(100dvh - 16px)}}

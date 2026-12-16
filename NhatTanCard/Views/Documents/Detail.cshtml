@@ -1,0 +1,90 @@
+﻿@model Document
+@{
+    ViewData["Title"] = Ledger.Title(Model.Kind);
+    var cost = (bool)ViewBag.Cost;
+    var finance = Model.Kind is DocumentKind.Sale or DocumentKind.CustomerReturn || cost;
+    var confirmed = Model.ConfirmedAt != null;
+    var separateDiscount = Model.DiscountReconciliation != null;
+    var receivingAddress = Model.Kind == DocumentKind.Sale ? HandoverDocument.ReceivingAddress(Model) : Model.ReceiverAddress ?? Model.DeliveryAddress;
+    var count = Model.Lines.Sum(x => x.Quantity);
+    var face = Model.Lines.Sum(x => x.Quantity * (decimal)x.Face);
+    var amount = Model.Lines.Sum(x => x.Amount);
+    decimal capital = ViewBag.CostTotal is decimal c ? c : 0;
+    string N(decimal n) => DocumentExport.N(n);
+}
+<div class="pagehead"><div><h1>@Ledger.Title(Model.Kind) · @Model.Number</h1><p>@Model.Company.Name · @Model.Date.ToString("dd/MM/yyyy") · ID @Model.Id</p></div>
+<div class="actions">
+    <a class="btn" asp-action="Export" asp-route-id="@Model.Id">Excel</a>
+    <a class="btn" asp-action="Export" asp-route-id="@Model.Id" asp-route-format="pdf">PDF</a>
+    @if (confirmed && Model.Kind == DocumentKind.Sale)
+    { <a class="btn primary" asp-action="Export" asp-route-id="@Model.Id" asp-route-format="print" asp-route-handover="true">Biên bản bàn giao</a> }
+    @if (!confirmed && (bool)ViewBag.Confirm)
+    {
+        <form asp-action="Confirm" method="post" data-confirm="Xác nhận phiếu và cập nhật tồn kho?">
+            <input type="hidden" name="id" value="@Model.Id" /><input type="hidden" name="version" value="@Convert.ToBase64String(Model.Version)" />
+            <button class="btn primary">Xác nhận phiếu</button>
+        </form>
+    }
+    @if (!confirmed && (bool)ViewBag.Edit)
+    {
+        <a class="btn primary" asp-action="Edit" asp-route-id="@Model.Id">Sửa phiếu nháp</a>
+        <form asp-action="Delete" method="post" data-confirm="Xóa phiếu nháp này?"><input type="hidden" name="id" value="@Model.Id" />
+        <input type="hidden" name="kind" value="@Model.Kind" /><input type="hidden" name="version" value="@Convert.ToBase64String(Model.Version)" />
+        <button class="btn danger">Xóa nháp</button></form>
+    }
+</div></div>
+<div class="panel">
+    <div class="grid-form">
+        <div><small>Trạng thái</small><p><span class="badge @(confirmed ? "good" : null)">@(confirmed ? "Đã xác nhận" : "Nháp")</span></p></div>
+        <div><small>Người lập</small><p>@Model.CreatedBy</p></div>
+        <div><small>Đối tác</small><p>@(Model.Receiver ?? Model.Partner?.Name ?? "—")</p></div>
+        @if (Model.Kind == DocumentKind.Sale)
+        {
+            <div>
+                <small>Hình thức chiết khấu</small>
+                <p>@(separateDiscount ? "Đối soát riêng" : "Trừ trên phiếu")</p>
+                @if (confirmed && (bool)ViewBag.Confirm)
+                {
+                    <form asp-action="ChangeDiscountReconciliation" method="post"
+                          data-confirm="@(separateDiscount ? "Chuyển chiết khấu sang trừ trên phiếu?" : "Chỉ đối soát riêng nếu khách trả theo tổng mệnh giá. Áp dụng hình thức này?")">
+                        <input type="hidden" name="id" value="@Model.Id" />
+                        <input type="hidden" name="wasSeparate" value="@separateDiscount.ToString().ToLowerInvariant()" />
+                        <input type="hidden" name="separate" value="@((!separateDiscount).ToString().ToLowerInvariant())" />
+                        <button class="btn small">@(separateDiscount ? "Chuyển sang trừ trên phiếu" : "Đưa vào đối soát riêng")</button>
+                    </form>
+                }
+            </div>
+        }
+        @if (Model.ExternalNumber != null) { <div><small>Số chứng từ bên ngoài</small><p>@Model.ExternalNumber</p></div> }
+        @if (receivingAddress != null) { <div><small>Địa chỉ nhận hàng</small><p>@receivingAddress</p></div> }
+        @if (Model.Reason != null) { <div><small>Lý do</small><p>@Model.Reason</p></div> }
+        @if (Model.Note != null) { <div><small>Ghi chú</small><p>@Model.Note</p></div> }
+        @if (Model.AttachmentName != null) { <div><small>Tệp đính kèm</small><p><a asp-action="Attachment" asp-route-id="@Model.Id">@Model.AttachmentName</a></p></div> }
+        @if (Model.LinkedId != null) { <div><small>Chứng từ nội bộ liên kết</small><p><a asp-action="Detail" asp-route-id="@Model.LinkedId">Phiếu #@Model.LinkedId</a></p></div> }
+        @if (Model.OriginalId != null) { <div><small>Chứng từ gốc</small><p><a asp-action="Detail" asp-route-id="@Model.OriginalId">Phiếu #@Model.OriginalId</a></p></div> }
+        @foreach (var d in ViewBag.Related) { <div><small>Chứng từ điều chỉnh</small><p><a asp-action="Detail" asp-route-id="@d.Id">@d.Number</a></p></div> }
+    </div>
+</div>
+<div class="panel flush"><div class="table-wrap"><table><thead><tr><th>Nhà mạng</th><th class="num">Mệnh giá</th><th>Sêri đầu</th><th>Sêri cuối</th><th class="num">Số lượng</th>
+@if (finance) { <th class="num">CK (%)</th><th class="num">Thành tiền</th> }</tr></thead><tbody>
+@foreach (var line in Model.Lines)
+{
+    <tr><td>@line.CarrierName</td><td class="num">@N(line.Face)</td><td class="serial">@line.Start</td><td class="serial">@line.End</td>
+    <td class="num">@N(line.Quantity)</td>@if (finance) { <td class="num">@line.Rate.ToString("0.####", CultureInfo.GetCultureInfo("vi-VN"))</td><td class="num">@N(line.Amount)</td> }</tr>
+}
+</tbody></table></div>
+<div class="totals"><div><span>Số lượng</span><b>@N(count)</b></div><div><span>Tổng mệnh giá</span><b>@N(face)</b></div>
+@if (finance) { <div><span>Tiền chiết khấu</span><b>@N(face - amount)</b></div><div><span>Sau chiết khấu</span><b>@N(amount)</b></div> }
+@if (separateDiscount) { <div><span>Tiền thu theo mệnh giá</span><b>@N(face)</b></div> }
+@if (confirmed && cost && Model.Kind == DocumentKind.Sale) { <div><span>Giá vốn</span><b>@N(capital)</b></div> }
+@if (confirmed && (bool)ViewBag.Profit && Model.Kind == DocumentKind.Sale) { <div><span>Lợi nhuận gộp</span><b>@N(amount - capital)</b></div> }
+</div></div>
+@if (confirmed && (bool)ViewBag.Adjust)
+{
+    <div class="actions">
+        @if (Model.Kind == DocumentKind.Sale) { <a class="btn" asp-action="Edit" asp-route-kind="CustomerReturn" asp-route-original="@Model.Id">Khách hàng trả thẻ</a> }
+        @if (Model.Kind == DocumentKind.Receipt) { <a class="btn" asp-action="Edit" asp-route-kind="SupplierReturn" asp-route-original="@Model.Id">Trả nhà cung cấp</a> }
+        @if (Model.Kind is not (DocumentKind.TransferIn or DocumentKind.Reversal)) { <a class="btn danger" asp-action="Edit" asp-route-kind="Reversal" asp-route-original="@Model.Id">Đảo giao dịch</a> }
+    </div>
+}
+

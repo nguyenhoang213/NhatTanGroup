@@ -1,0 +1,161 @@
+@model NhatTanHRM.Models.ViewModels.BranchWorkflowPanel
+@using System.Text.Json
+@{
+    string Names(IEnumerable<int> ids) => string.Join(", ", ids.Select(id => Model.ApproverNames.GetValueOrDefault(id, $"#{id}")));
+    var payroll = Model.RequestTypeCode == NhatTanHRM.Models.ApprovalRequestTypes.Payroll;
+    var schedule = Model.RequestTypeCode == NhatTanHRM.Models.ApprovalRequestTypes.WorkSchedule;
+    var closing = Model.RequestTypeCode == NhatTanHRM.Models.ApprovalRequestTypes.AttendanceClosing || payroll || schedule;
+    var inherited = Model.Employees.Count - Model.Overrides.Count;
+}
+<script type="application/json" id="approval-approver-names">@Html.Raw(JsonSerializer.Serialize(Model.ApproverNames))</script>
+<section class="card card-body mb-3 approval-default-card">
+    @if (schedule) { <p class="small text-muted">Lịch dùng người duyệt chung của chi nhánh. Sau khi xác nhận, HCNS công khai lịch bằng thao tác riêng; thông báo tự gửi khi công khai.</p> }
+    else if (payroll) { <p class="small text-muted">Bảng lương dùng cấu hình chung chi nhánh. Bắt buộc đủ hai cấp độc lập; không bỏ qua cấp 1, không duyệt tự động, người gửi không duyệt đơn của mình.</p> }
+    else if (closing) { <p class="small text-muted">Chốt công dùng cấu hình chung chi nhánh. Bỏ qua cấp 1 nếu để trống hoặc người gửi được phân công cấp 1; cấp 2 bắt buộc có người khác duyệt.</p> }
+    else { <p class="small text-muted">Ưu tiên: riêng nhân viên → phòng ban tại cơ sở → mặc định cơ sở. Cấp 1 có thể để trống; nếu người gửi thuộc cấp 1 thì cũng chuyển thẳng cấp 2. Cấp 2 luôn bắt buộc có người khác duyệt.</p> }
+    <h2 class="h5">Cấu hình mặc định toàn cơ sở</h2>
+    @if (!Model.CanEdit)
+    {
+        <div class="row g-3 mb-3">
+            <div class="col-md-6"><div class="border rounded p-3"><span class="small text-muted d-block">Người duyệt cấp 1</span><strong>@(Model.DefaultLevel1.Count == 0 ? "Chuyển thẳng cấp 2" : Names(Model.DefaultLevel1))</strong></div></div>
+            <div class="col-md-6"><div class="border rounded p-3"><span class="small text-muted d-block">Người duyệt cấp 2</span><strong>@(Model.DefaultLevel2.Count == 0 ? "Chưa cấu hình" : Names(Model.DefaultLevel2))</strong></div></div>
+        </div>
+    }
+    <p class="small text-muted" hidden="@closing">@inherited nhân viên kế thừa · @Model.Overrides.Count nhân viên có cấu hình riêng · @(Model.DefaultLevel2.Count == 0 ? "Chưa có người duyệt cấp 2" : Model.DefaultLevel1.Count == 0 ? "Chuyển thẳng cấp 2" : "Quy trình hai cấp")</p>
+    @if (Model.CanEdit)
+    {
+    <form asp-action="SaveWorkflow" asp-route-id="@Model.BranchId" method="post" class="approval-config-form">
+        <input type="hidden" name="requestType" value="@Model.RequestTypeCode" />
+        <div class="row g-3">
+            <div class="col-md-6 approval-level-card"><label class="form-label fw-semibold" for="default-level1">Người duyệt cấp 1 @(payroll ? "(bắt buộc)" : "(có thể để trống)")</label>
+                <input type="search" class="form-control mb-1 approval-search" placeholder="Tìm người duyệt" aria-label="Tìm người duyệt cấp 1" />
+                <select id="default-level1" name="level1" multiple class="form-select approval-people" size="5">
+                    @foreach (var id in Model.DefaultLevel1) { <option value="@id" selected>@Model.ApproverNames.GetValueOrDefault(id, $"#{id}")</option> }
+                </select></div>
+            <div class="col-md-6 approval-level-card"><label class="form-label fw-semibold" for="default-level2">Người duyệt cấp 2 (bắt buộc)</label>
+                <input type="search" class="form-control mb-1 approval-search" placeholder="Tìm người duyệt" aria-label="Tìm người duyệt cấp 2" />
+                <select id="default-level2" name="level2" multiple class="form-select approval-people" size="5">
+                    @foreach (var id in Model.DefaultLevel2) { <option value="@id" selected>@Model.ApproverNames.GetValueOrDefault(id, $"#{id}")</option> }
+                </select></div>
+        </div>
+        <partial name="_WorkflowRequestTypes" model="Model.DefaultRequestTypes" />
+        <button type="submit" class="btn btn-danger mt-3">Lưu cấu hình mặc định</button>
+    </form>
+    }
+</section>
+@if (!closing || Model.AllRequestTypes)
+{
+<section class="card card-body mb-3">
+    <h2 class="h5">Cấu hình theo phòng ban tại cơ sở</h2>
+    <p class="small text-muted">Nhân viên chưa có cấu hình riêng sẽ kế thừa phòng ban; phòng ban chưa cấu hình kế thừa cơ sở.</p>
+    @if (Model.Departments.Count == 0)
+    {
+        <div class="alert alert-info mb-0" role="status">Chưa có phòng ban để thiết lập. Vui lòng kiểm tra danh mục Phòng ban và phạm vi quyền truy cập.</div>
+    }
+    @foreach (var department in Model.Departments)
+    {
+        var configured = Model.DepartmentDefaults.TryGetValue(department.Key, out var selection);
+        <details class="border rounded p-2 mb-2">
+            <summary>@department.Value · @(configured ? "Đã cấu hình" : "Kế thừa cơ sở")</summary>
+            @if (configured) { <p class="small mt-2">Cấp 1: @Names(selection.Level1) · Cấp 2: @Names(selection.Level2)</p> }
+            @if (Model.CanEdit)
+            {
+            <form asp-action="SaveWorkflow" asp-route-id="@Model.BranchId" method="post" class="approval-config-form mt-2">
+                <input type="hidden" name="requestType" value="@Model.RequestTypeCode" />
+                <input type="hidden" name="departmentId" value="@department.Key" />
+                <div class="row g-2">
+                @for (var level = 1; level <= 2; level++)
+                {
+                    var people = configured ? (level == 1 ? selection.Level1 : selection.Level2) : Array.Empty<int>();
+                    <div class="col-md-6"><label class="form-label" for="department-@(department.Key)-level@(level)">Cấp @level @(level == 2 ? "(bắt buộc)" : "(có thể để trống)")</label>
+                        <input type="search" class="form-control mb-1 approval-search" placeholder="Tìm người duyệt" aria-label="Tìm người duyệt cấp @level" />
+                        <select id="department-@(department.Key)-level@(level)" name="level@(level)" multiple class="form-select approval-people" size="3">
+                            @foreach (var id in people) { <option value="@id" selected>@Model.ApproverNames.GetValueOrDefault(id, $"#{id}")</option> }
+                        </select>
+                    </div>
+                }
+                </div>
+                <partial name="_WorkflowRequestTypes" model="@(Model.DepartmentRequestTypes.GetValueOrDefault(department.Key) ?? new[] { Model.RequestTypeCode })" />
+                <button type="submit" class="btn btn-danger mt-2">Lưu phòng ban</button>
+                @if (configured) { <button type="submit" name="reset" value="true" class="btn btn-outline-secondary mt-2">Kế thừa cơ sở</button> }
+            </form>
+            }
+        </details>
+    }
+</section>
+<section class="card card-body">
+    <h2 class="h5">Cấu hình theo nhân viên</h2>
+    <div class="row g-2 mb-3">
+        <div class="col-md-3"><input type="search" class="form-control approval-filter" data-filter="text" placeholder="Tìm nhân viên" aria-label="Tìm nhân viên" /></div>
+        <div class="col-md-3"><select class="form-select approval-filter" data-filter="department" aria-label="Lọc phòng ban"><option value="">Mọi phòng ban</option>@foreach (var name in Model.Employees.Select(row => row.Department).Where(name => !string.IsNullOrWhiteSpace(name)).Distinct().Order()) { <option>@name</option> }</select></div>
+        <div class="col-md-3"><select class="form-select approval-filter" data-filter="position" aria-label="Lọc chức vụ"><option value="">Mọi chức vụ</option>@foreach (var name in Model.Employees.Select(row => row.Position).Where(name => !string.IsNullOrWhiteSpace(name)).Distinct().Order()) { <option>@name</option> }</select></div>
+        <div class="col-md-3"><select class="form-select approval-filter" data-filter="source" aria-label="Lọc nguồn cấu hình"><option value="">Mọi nguồn</option><option value="override">Riêng nhân viên</option><option value="department">Phòng ban</option><option value="default">Mặc định cơ sở</option></select></div>
+    </div>
+    @if (Model.InvalidEmployeeIds.Count > 0)
+    {
+        <div class="alert alert-warning" role="status">@Model.InvalidEmployeeIds.Count nhân viên chưa có người duyệt hợp lệ ở ít nhất một cấp.</div>
+    }
+    <form action="@Url.Action("SaveWorkflowBulk", new { id = Model.BranchId })" method="post" class="approval-config-form">
+        @Html.AntiForgeryToken()
+        <fieldset disabled="@(!Model.CanEdit)">
+        <input type="hidden" name="requestType" value="@Model.RequestTypeCode" />
+        <div class="row g-2 mb-3">
+            <div class="col-md-6"><label for="bulk-level1" class="form-label">Thiết lập hàng loạt: cấp 1</label><input type="search" class="form-control mb-1 approval-search" placeholder="Tìm người duyệt" aria-label="Tìm người duyệt cấp 1" /><select id="bulk-level1" name="level1" multiple class="form-select approval-people" size="3"></select></div>
+            <div class="col-md-6"><label for="bulk-level2" class="form-label">Cấp 2 (bắt buộc)</label><input type="search" class="form-control mb-1 approval-search" placeholder="Tìm người duyệt" aria-label="Tìm người duyệt cấp 2" /><select id="bulk-level2" name="level2" multiple class="form-select approval-people" size="3"></select></div>
+        </div>
+    <div class="table-responsive"><table class="table table-sm align-middle @(Model.AllRequestTypes ? "approval-employee-overview" : "")" data-mobile-list>
+        <thead><tr><th><input type="checkbox" class="form-check-input" id="approval-select-all" aria-label="Chọn tất cả nhân viên đang hiển thị" /></th><th>Mã</th><th>Họ tên</th><th>Phòng ban</th><th>Chức vụ</th>@if (Model.AllRequestTypes) { <th colspan="5">Quy trình theo từng loại đơn</th> } else { <th>Cấp 1</th><th>Cấp 2</th><th>Nguồn</th><th>Thao tác</th><th>Trạng thái</th> }</tr></thead>
+        <tbody>
+        @if (Model.AllRequestTypes)
+        {
+            <partial name="_WorkflowAllEmployeeRows" model="Model" />
+        }
+        else
+        {
+        @foreach (var employee in Model.Employees)
+        {
+            var own = Model.Overrides.TryGetValue(employee.Id, out var selection);
+            var departmentId = Model.EmployeeDepartments.GetValueOrDefault(employee.Id);
+            var hasDepartment = departmentId.HasValue && Model.DepartmentDefaults.ContainsKey(departmentId.Value);
+            var inheritedSelection = hasDepartment ? Model.DepartmentDefaults[departmentId!.Value] : (Model.DefaultLevel1.ToArray(), Model.DefaultLevel2.ToArray());
+            var first = (own ? selection.Level1 : inheritedSelection.Item1).ToArray();
+            var second = (own ? selection.Level2 : inheritedSelection.Item2).ToArray();
+            <tr data-employee-search="@employee.Code @employee.Name @employee.Department @employee.Position" data-department="@employee.Department" data-position="@employee.Position" data-source="@(own ? "override" : hasDepartment ? "department" : "default")">
+                <td><input type="checkbox" class="form-check-input approval-employee-check" name="employeeIds" value="@employee.Id" aria-label="Chọn @employee.Name" /></td>
+                <td>@employee.Code</td><td>@employee.Name</td><td>@employee.Department</td><td>@employee.Position</td>
+                <td>@(first.Length == 0 ? "Bỏ qua cấp 1" : Names(first)) @if (first.Contains(employee.Id)) { <small class="d-block text-muted">Bỏ qua khi nhân viên này gửi đơn</small> }</td><td>@Names(second)</td>
+                <td>@(own ? "Riêng nhân viên" : hasDepartment ? "Phòng ban" : "Mặc định cơ sở")</td>
+                <td><button type="button" class="btn btn-sm btn-outline-danger approval-edit" disabled="@(!Model.CanEdit)" data-id="@employee.Id" data-name="@employee.Name" data-level1="@string.Join(",", first)" data-level2="@string.Join(",", second)" data-request-types="@string.Join(",", Model.EmployeeRequestTypes.GetValueOrDefault(employee.Id) ?? new[] { Model.RequestTypeCode })" data-configured-types="@string.Join(", ", (Model.EmployeeConfiguredRequestTypes.GetValueOrDefault(employee.Id) ?? Array.Empty<string>()).Select(code => NhatTanHRM.Models.ApprovalRequestTypes.Find(code)?.Name))">Chỉnh sửa</button></td>
+                <td>@(Model.InvalidEmployeeIds.Contains(employee.Id) ? "Cần cấu hình" : "Hợp lệ")</td>
+            </tr>
+        }
+        }
+        </tbody>
+    </table></div>
+    <partial name="_WorkflowRequestTypes" model="@(new[] { Model.RequestTypeCode })" />
+    @if (Model.CanEdit) { <button type="submit" class="btn btn-outline-danger mt-3">Lưu cho nhân viên đã chọn</button> }
+    </fieldset>
+    </form>
+</section>
+<div class="modal fade" id="approval-employee-modal" tabindex="-1" aria-labelledby="approval-modal-title">
+    <div class="modal-dialog modal-dialog-scrollable"><div class="modal-content">
+        <form asp-action="SaveWorkflow" asp-route-id="@Model.BranchId" method="post" class="approval-config-form">
+            <div class="modal-header"><h2 class="modal-title h5" id="approval-modal-title">Cấu hình riêng</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button></div>
+            <div class="modal-body">
+                <input type="hidden" name="requestType" value="@Model.RequestTypeCode" />
+                <input type="hidden" name="employeeId" id="approval-employee-id" />
+                <p id="approval-configured-types" class="small text-muted"></p>
+                <label class="form-label" for="employee-level1">Người duyệt cấp 1</label>
+                <input type="search" class="form-control mb-1 approval-search" placeholder="Tìm người duyệt" aria-label="Tìm người duyệt cấp 1" />
+                <select id="employee-level1" name="level1" multiple class="form-select approval-people mb-3" size="5"></select>
+                <label class="form-label" for="employee-level2">Người duyệt cấp 2</label>
+                <input type="search" class="form-control mb-1 approval-search" placeholder="Tìm người duyệt" aria-label="Tìm người duyệt cấp 2" />
+                <select id="employee-level2" name="level2" multiple class="form-select approval-people" size="5"></select>
+                <partial name="_WorkflowRequestTypes" model="@(new[] { Model.RequestTypeCode })" />
+            </div>
+            <div class="modal-footer"><button type="submit" class="btn btn-danger">Lưu cấu hình riêng</button><button type="submit" name="reset" value="true" class="btn btn-outline-secondary">Khôi phục mặc định</button></div>
+        </form>
+    </div></div>
+</div>
+
+}

@@ -1,0 +1,7 @@
+.overtime-rate-table td:last-child {
+    width: clamp(7rem, 24vw, 13rem);
+}
+
+.overtime-rate-table td:last-child > .input-group {
+    min-width: 6.5rem;
+}

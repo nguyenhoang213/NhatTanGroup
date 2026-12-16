@@ -1,0 +1,98 @@
+@model NhatTanHRM.Controllers.AttendanceController.Dashboard
+@using NhatTanHRM.Controllers
+@using NhatTanHRM.Services
+@inject NhatTanHRM.Services.Biometrics.BiometricAccess BiometricAccess
+@{
+    ViewData["Title"] = "Quản lý máy chấm công";
+    PermissionScopeSnapshot? editScope = ViewBag.EditScope;
+    PermissionScopeSnapshot? eventScope = ViewBag.EventScope;
+    var actor=User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+    var canImport=actor!=null&&await BiometricAccess.AllowsCompany(actor,"Biometrics.Sync",Context.RequestAborted)&&await BiometricAccess.AllowsCompany(actor,"Biometrics.Register",Context.RequestAborted);
+    var canBulk=actor!=null&&await BiometricAccess.AllowsCompany(actor,"Biometrics.Sync",Context.RequestAborted);
+}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h1 class="h3 mb-0">@ViewData["Title"]</h1>
+    <div class="d-flex flex-wrap justify-content-end gap-2 ms-auto">
+        @if(canBulk){<a asp-controller="EmployeeBiometrics" asp-action="BulkSync" class="btn btn-outline-danger"><i class="bi bi-cloud-upload me-1" aria-hidden="true"></i>Đồng bộ nhân viên xuống máy</a>}
+        @if (editScope is not null && (editScope.Company || editScope.BranchIds.Count > 0))
+        {
+            <a asp-action="Device" class="btn btn-danger"><i class="bi bi-plus-lg" aria-hidden="true"></i> Thêm thiết bị</a>
+        }
+    </div>
+</div>
+<partial name="_Navigation" />
+
+
+<ul class="nav nav-tabs mb-3" role="tablist" aria-label="Trạng thái thiết bị chấm công">
+    <li class="nav-item"><a asp-action="Index" asp-route-tab="registered" class="nav-link @(Model.Tab == "registered" ? "active" : "")" aria-current="@(Model.Tab == "registered" ? "page" : null)">Thiết bị đã đăng ký <span class="badge text-bg-light">@Model.Registered.Count</span></a></li>
+    <li class="nav-item"><a asp-action="Index" asp-route-tab="pending" class="nav-link @(Model.Tab == "pending" ? "active" : "")" aria-current="@(Model.Tab == "pending" ? "page" : null)">Chờ đăng ký <span class="badge text-bg-light">@Model.Pending.Count</span></a></li>
+</ul>
+
+@if (Model.Tab == "registered")
+{
+    <div class="card"><div class="table-responsive device-list-scroll">
+        <table data-mobile-list class="table table-hover align-middle mb-0">
+            <thead><tr><th>Thiết bị</th><th>Chi nhánh</th><th>Kết nối</th><th>Đồng bộ đã xác minh gần nhất</th><th class="text-end">Nhân viên đã ánh xạ</th><th class="text-end">Thao tác</th></tr></thead>
+            <tbody>
+            @foreach (var row in Model.Registered)
+            {
+                var device = row.Device;
+                <tr>
+                    <td><a asp-action="DeviceDetails" asp-route-id="@device.Id" class="fw-bold">@device.Name</a><div class="small text-body-secondary">@device.Code · @(device.Model ?? "Hikvision")</div></td>
+                    <td>@row.Branch</td>
+                    <td data-isup-device-id="@device.Id">@if (!device.IsActive) { <span class="badge text-bg-secondary">Dừng hoạt động</span> <span class="small text-muted">@AttendanceController.LocalTime(device.IsupLastSeenAt)</span> } else if (device.IsupDeviceId is not null) { <span class="badge @(AttendanceController.IsupCurrentlyOnline(device) ? "text-bg-success" : "text-bg-secondary")">ISUP CMS: @(AttendanceController.IsupCurrentlyOnline(device) ? "Online" : device.IsupLastSeenAt is null ? "Chưa xác định" : "Offline")</span> <span class="small text-muted">@AttendanceController.LocalTime(device.IsupLastSeenAt)</span> } else { <span class="text-muted">Chưa cấu hình ISUP</span> }</td>
+                    <td>@AttendanceController.LocalTime(row.LastVerifiedSync)</td><td class="text-end">@row.EmployeeCount</td>
+                    <td class="text-end"><details class="device-actions"><summary class="btn btn-light btn-sm" aria-label="Thao tác thiết bị @device.Name"><i class="bi bi-three-dots" aria-hidden="true"></i></summary><div class="ui-action-menu">
+                        @if(canImport && device.IsActive){<a asp-controller="EmployeeBiometrics" asp-action="Import" asp-route-deviceId="@device.Id" class="btn btn-sm btn-outline-primary"><i class="bi bi-cloud-download me-1" aria-hidden="true"></i>Đồng bộ từ máy</a>}
+                        @if(canBulk && device.IsActive){<a asp-controller="EmployeeBiometrics" asp-action="BulkSync" asp-route-deviceId="@device.Id" class="btn btn-sm btn-outline-danger"><i class="bi bi-cloud-upload me-1" aria-hidden="true"></i>Đồng bộ xuống máy</a>}
+                        @if (editScope?.Allows(editScope.EmployeeId, device.BranchId, null) == true) { <a asp-action="Device" asp-route-id="@device.Id" class="btn btn-sm btn-outline-primary">Sửa</a> }
+                        @if (editScope?.Allows(editScope.EmployeeId, device.BranchId, null) == true) {
+                            <form asp-action="SetDeviceActive" asp-route-id="@device.Id" method="post" class="d-inline" onsubmit="return confirm('@(device.IsActive ? "Dừng hoạt động máy này và hủy các lệnh đang chờ?" : "Cho máy này hoạt động trở lại? Các lệnh đã hủy sẽ không tự chạy lại.")');">
+                                <input type="hidden" name="version" value="@device.Version" />
+                                <input type="hidden" name="active" value="@((!device.IsActive).ToString().ToLowerInvariant())" />
+                                <button type="submit" class="btn btn-sm @(device.IsActive ? "btn-outline-warning" : "btn-outline-success")">@(device.IsActive ? "Dừng hoạt động" : "Hoạt động trở lại")</button>
+                            </form>
+                            <form asp-action="DeleteDevice" asp-route-id="@device.Id" method="post" class="d-inline" onsubmit="return confirm('Xóa thiết bị này? Chỉ xóa được khi chưa có ánh xạ hoặc dữ liệu chấm công.');">
+                                <input type="hidden" name="version" value="@device.Version" />
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Xóa</button>
+                            </form>
+                        }
+                        @if (eventScope?.Allows(eventScope.EmployeeId, device.BranchId, null) == true) { <a asp-action="Events" asp-route-deviceId="@device.Id" class="btn btn-sm btn-outline-secondary">Sự kiện</a> }
+                    </div></details></td>
+                </tr>
+            }
+            @if (Model.Registered.Count == 0) { <tr><td colspan="6" class="text-center text-muted py-4">Chưa có thiết bị đã đăng ký.</td></tr> }
+            </tbody>
+        </table>
+    </div></div>
+}
+else if (Model.Tab == "pending")
+{
+    <div class="card"><div class="table-responsive device-list-scroll">
+        <table data-mobile-list class="table table-hover align-middle mb-0">
+            <thead><tr><th>Thiết bị</th><th>Model</th><th>MAC</th><th>SerialNumber</th><th>IP</th><th>Lần liên lạc cuối</th><th class="text-end">Thao tác</th></tr></thead>
+            <tbody>
+            @foreach (var row in Model.Pending)
+            {
+                var device = row.Device;
+                <tr>
+                    <td><strong>@device.Code</strong><div class="small text-muted">DeviceID @device.Id</div></td>
+                    <td>@(device.Model ?? "—")</td><td>@(device.MacAddress ?? "—")</td><td>@(device.SerialNumber ?? "—")</td><td>@(device.IpAddress ?? "—")</td>
+                    <td>@AttendanceController.LocalTime(device.LastContactAt)</td><td class="text-end">@if (editScope?.Company == true) {
+                        <a asp-action="Device" asp-route-id="@device.Id" class="btn btn-sm btn-danger">Đăng ký</a>
+                        <form asp-action="DeleteDevice" asp-route-id="@device.Id" method="post" class="d-inline" onsubmit="return confirm('Xóa thiết bị chờ đăng ký này?');">
+                            <input type="hidden" name="version" value="@device.Version" />
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Xóa</button>
+                        </form>
+                    }</td>
+                </tr>
+            }
+            @if (Model.Pending.Count == 0) { <tr><td colspan="7" class="text-center text-muted py-4">Không có thiết bị chờ đăng ký.</td></tr> }
+            </tbody>
+        </table>
+    </div></div>
+}
+@section Scripts {
+    <script src="~/js/attendance-device-actions.js" asp-append-version="true" defer></script>
+    <script src="~/js/attendance-device-status.js" asp-append-version="true" defer data-status-url="@Url.Action("DeviceStatuses", "Attendance")"></script>
+}

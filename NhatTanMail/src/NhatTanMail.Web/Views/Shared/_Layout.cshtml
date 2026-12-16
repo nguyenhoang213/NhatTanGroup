@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#dc2626">
+    <title>@ViewData["Title"] · Nhật Tân Mail</title>
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" href="/img/mail-192.png">
+    <link rel="stylesheet" href="/css/mail.css" asp-append-version="true">
+</head>
+<body>
+    @RenderBody()
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/js/common.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

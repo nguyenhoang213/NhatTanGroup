@@ -1,0 +1,103 @@
+@model NhatTanHRM.Models.ViewModels.ManagedAttendanceViewModel
+<div data-ajax-region="ManagedAttendance-Index">
+@{
+    ViewData["Title"] = "Quản lý chấm công";
+    var previous = Model.Month.AddMonths(-1);
+    var next = Model.Month.AddMonths(1);
+}
+<h1 class="h3 mb-2">Quản lý chấm công</h1>
+<p class="text-muted">Xem ca làm và các lần chấm công của nhân viên theo tháng.</p>
+<form asp-action="Index" method="get" data-ajax-auto class="card card-body mb-3">
+    <input type="hidden" name="year" value="@Model.Month.Year" />
+    <input type="hidden" name="month" value="@Model.Month.Month" />
+    <div class="row g-2 align-items-end">
+        <div class="col-md-4">
+            <label class="form-label" for="keyword">Mã hoặc tên nhân viên</label>
+            <input class="form-control" id="keyword" name="keyword" maxlength="100" value="@Model.Keyword" />
+        </div>
+        <div class="col-md-4">
+            <label class="form-label" for="branchId">Chi nhánh nhân viên</label>
+            <select class="form-select" id="branchId" name="branchId">
+                <option value="">Tất cả chi nhánh được phép xem</option>
+                @foreach (var branch in Model.Branches)
+                {
+                    <option value="@branch.Id" selected="@(Model.BranchId == branch.Id)">@branch.Name</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-4 d-flex gap-2">
+            <button type="submit" class="btn btn-primary"><i class="bi bi-search" aria-hidden="true"></i> Lọc</button>
+            <a asp-action="Index" asp-route-year="@Model.Month.Year" asp-route-month="@Model.Month.Month" class="btn btn-outline-secondary">Xóa lọc</a>
+        </div>
+    </div>
+</form>
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div class="btn-group" role="group" aria-label="Điều hướng tháng">
+        <a class="btn btn-outline-secondary btn-sm" asp-action="Index" asp-route-year="@previous.Year" asp-route-month="@previous.Month" asp-route-branchId="@Model.BranchId" asp-route-keyword="@Model.Keyword" aria-label="Tháng trước"><i class="bi bi-chevron-left"></i></a>
+        <a class="btn btn-outline-secondary btn-sm" asp-action="Index">Hôm nay</a>
+        <a class="btn btn-outline-secondary btn-sm" asp-action="Index" asp-route-year="@next.Year" asp-route-month="@next.Month" asp-route-branchId="@Model.BranchId" asp-route-keyword="@Model.Keyword" aria-label="Tháng sau"><i class="bi bi-chevron-right"></i></a>
+    </div>
+    <strong>Tháng @Model.Month.Month/@Model.Month.Year</strong>
+</div>
+<div class="card">
+    <div class="table-responsive">
+        <table data-mobile-list data-mobile-compact class="table table-hover align-middle mb-0">
+            <thead><tr><th>Nhân viên</th><th>ID trên máy</th><th>Chi nhánh</th><th class="text-end">Ca đã xếp</th><th class="text-end">Lần chấm công</th><th class="text-end">Ngày đến muộn</th><th class="text-end">Giờ đi muộn</th><th class="text-end">Giờ về muộn</th><th></th></tr></thead>
+            <tbody>
+            @foreach (var employee in Model.Employees)
+            {
+                <tr>
+                    <td><strong>@employee.Name</strong><br /><small class="text-muted">@employee.Code</small></td>
+                    <td data-attendance-device-ids style="min-width:120px;max-width:220px">
+                        @foreach (var deviceId in employee.DeviceIds)
+                        {
+                            <div class="mb-1" title="@deviceId.Devices">
+                                <span class="fw-semibold text-nowrap">@deviceId.Code</span>
+                                @if (deviceId.DeviceCount == 0)
+                                { <small class="text-muted d-block">ID chung</small> }
+                                else if (employee.DeviceIds.Count > 1)
+                                { <small class="text-muted d-block">@(deviceId.DeviceCount == 1 ? deviceId.Devices : $"{deviceId.DeviceCount} máy")</small> }
+                                @if (!deviceId.Verified && deviceId.DeviceCount > 0)
+                                { <small class="text-muted d-block">Chưa xác minh</small> }
+                            </div>
+                        }
+                        @if (employee.DeviceIds.Count == 0)
+                        { <span class="text-muted">Chưa có ID</span> }
+                    </td>
+                    <td>@employee.Branch</td>
+                    <td class="text-end">@employee.ScheduledShiftCount</td>
+                    <td class="text-end">@employee.PunchCount</td>
+                    <td class="text-end">@employee.LateDays</td>
+                    <td class="text-end">@((employee.LateArrivalMinutes / 60m).ToString("0.##"))</td>
+                    <td class="text-end">@((employee.LateDepartureMinutes / 60m).ToString("0.##"))</td>
+                    <td class="text-end">
+                        <div class="d-flex flex-wrap justify-content-end gap-2">
+                            <a class="btn btn-outline-primary btn-sm text-nowrap" asp-action="Details" asp-route-employeeId="@employee.Id" asp-route-year="@Model.Month.Year" asp-route-month="@Model.Month.Month">Xem chấm công</a>
+                            @if (employee.CanViewBiometrics)
+                            {
+                                <a class="btn btn-outline-primary btn-sm text-nowrap" asp-controller="Employee" asp-action="Details" asp-route-id="@employee.Id" asp-route-tab="biometrics"><i class="bi bi-fingerprint me-1" aria-hidden="true"></i>Sinh trắc học</a>
+                            }
+                        </div>
+                    </td>
+                </tr>
+            }
+            @if (Model.Employees.Count == 0)
+            {
+                <tr><td colspan="9" class="text-center text-muted py-4">Không có nhân viên phù hợp.</td></tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>
+@if (Model.PageCount > 1)
+{
+    <nav class="d-flex justify-content-between align-items-center mt-3" aria-label="Phân trang nhân viên">
+        <span>Trang @Model.Page / @Model.PageCount · @Model.TotalCount nhân viên</span>
+        <div class="btn-group">
+            @if (Model.Page > 1) { <a class="btn btn-outline-secondary btn-sm" asp-action="Index" asp-route-year="@Model.Month.Year" asp-route-month="@Model.Month.Month" asp-route-branchId="@Model.BranchId" asp-route-keyword="@Model.Keyword" asp-route-page="@(Model.Page - 1)">Trước</a> }
+            @if (Model.Page < Model.PageCount) { <a class="btn btn-outline-secondary btn-sm" asp-action="Index" asp-route-year="@Model.Month.Year" asp-route-month="@Model.Month.Month" asp-route-branchId="@Model.BranchId" asp-route-keyword="@Model.Keyword" asp-route-page="@(Model.Page + 1)">Sau</a> }
+        </div>
+    </nav>
+}
+
+</div>

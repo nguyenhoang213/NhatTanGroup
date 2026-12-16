@@ -1,0 +1,6 @@
+﻿@{ViewData["Title"]="Tổng quan";var counts=(Dictionary<string,int>)ViewBag.Counts;}
+<div class="dashboard-intro"><div><p>Quản lý nội dung, thương hiệu và những kết nối mới của Nhật Tân Group.</p></div><span class="studio-label">WEBSITE STUDIO</span></div>
+<div class="metric-grid">
+@foreach(var metric in new[]{("Tin tức",counts.GetValueOrDefault("news")),("Thương hiệu",counts.GetValueOrDefault("brands")),("Tin tuyển dụng",counts.GetValueOrDefault("jobs")),("Hồ sơ ứng viên",(int)ViewBag.Applications),("Liên hệ mới",(int)ViewBag.Contacts)}){<div class="metric"><span>@metric.Item1</span><strong>@metric.Item2</strong></div>}
+</div><div class="panel"><h2>Bắt đầu công việc</h2><div class="quick-actions"><a class="button primary" href="/admin/content?module=home">Chỉnh sửa trang chủ ↗</a><a class="button" href="/admin/content/edit?module=news">Viết bài mới</a><a class="button" href="/admin/media">Tải hình ảnh</a></div><p class="help-text">Các nội dung mẫu được khởi tạo dưới dạng bản nháp. Kiểm tra placeholder, hình ảnh và bản dịch trước khi xuất bản.</p></div>
+

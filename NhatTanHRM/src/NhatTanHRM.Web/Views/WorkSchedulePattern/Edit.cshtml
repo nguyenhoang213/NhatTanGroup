@@ -1,0 +1,52 @@
+@model WorkSchedulePattern
+@using NhatTanHRM.Services
+@{
+    ViewData["Title"] = Model.Id == 0 ? "Thêm mẫu lịch" : "Chỉnh sửa mẫu lịch";
+}
+<h1 class="h3 mb-3">@ViewData["Title"]</h1>
+<form asp-action="Edit" asp-route-id="@(Model.Id == 0 ? null : Model.Id)" method="post" class="card card-body shadow-sm" id="patternForm">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <input asp-for="Configuration" type="hidden" />
+    <div class="row g-2 mb-3">
+        <label class="col-md" asp-for="Name">Tên mẫu lịch
+            <input asp-for="Name" class="form-control" required maxlength="100" />
+        </label>
+        <label class="col-md" asp-for="CycleDays">Số ngày trong chu kỳ
+            <input asp-for="CycleDays" class="form-control" type="number" min="1" max="366" list="cycleOptions" required />
+            <datalist id="cycleOptions"><option value="7"></option><option value="14"></option><option value="21"></option><option value="28"></option></datalist>
+        </label>
+    </div>
+    <div class="table-responsive mb-3">
+        <table data-mobile-compare class="table table-sm align-middle">
+            <thead><tr><th>Ngày trong chu kỳ</th><th>Ca hoặc ngày nghỉ</th><th>Thao tác</th></tr></thead>
+            <tbody id="patternItems"></tbody>
+        </table>
+    </div>
+    <fieldset class="border rounded p-3 mb-3" id="patternEditor">
+        <legend class="float-none w-auto fs-6 px-2">Thêm hoặc sửa mục trong chu kỳ</legend>
+        <div class="d-flex flex-wrap align-items-end gap-2 mb-2">
+            <label>Ngày trong chu kỳ <input id="patternDay" value="1" type="number" min="1" class="form-control" /></label>
+            <label>Ca hoặc ngày nghỉ
+                <select id="patternShift" class="form-select">
+                    <option value="">Ca tùy chỉnh</option><option value="off">Ngày nghỉ</option>
+                    @foreach (WorkShift shift in ViewBag.Shifts)
+                    {
+                        <option value="@shift.Id" data-configuration="@shift.Configuration">@shift.Code · @ShiftRules.Read(shift.Configuration).Name @(!shift.IsActive ? "(Ngừng sử dụng)" : "")</option>
+                    }
+                </select>
+            </label>
+            <button type="button" class="btn btn-outline-primary" id="patternItemSave">Lưu mục vào mẫu</button>
+            <button type="button" class="btn btn-outline-secondary" id="patternItemCancel" hidden>Hủy chỉnh mục</button>
+        </div>
+        <p class="text-danger mb-2" id="patternError" role="status"></p>
+        <div data-shift-editor></div>
+    </fieldset>
+    <div class="d-flex justify-content-end gap-2">
+        <a asp-action="Index" class="btn btn-outline-secondary">Quay lại</a>
+        <button class="btn btn-danger">Lưu mẫu lịch</button>
+    </div>
+</form>
+@section Scripts {
+    <script src="~/js/work-shift.js" asp-append-version="true" defer></script>
+    <script src="~/js/work-schedule-pattern.js" asp-append-version="true" defer></script>
+}

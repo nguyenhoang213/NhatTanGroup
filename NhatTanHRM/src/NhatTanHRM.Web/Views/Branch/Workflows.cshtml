@@ -1,0 +1,47 @@
+@model NhatTanHRM.Models.ViewModels.ApprovalWorkflowPage
+@using NhatTanHRM.Models
+@{
+    ViewData["Title"] = "Quy trình duyệt đơn";
+}
+<link rel="stylesheet" href="~/css/branch-workflow.css" asp-append-version="true" />
+<div class="mb-4">
+    <h1 class="h4 fw-bold">Quy trình duyệt đơn</h1>
+    <p class="text-muted mb-0">Thiết lập người duyệt theo chi nhánh, phòng ban và nhân viên.</p>
+</div>
+@if (Model.Branches.Count == 0)
+{
+    <div class="alert alert-info" role="status">Không có chi nhánh trong phạm vi được phép xem quy trình duyệt.</div>
+}
+else
+{
+    <section class="card card-body mb-3">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label for="approval-branch" class="form-label fw-semibold">Chi nhánh</label>
+                <select id="approval-branch" class="form-select" data-lookup-ignore>
+                    @foreach (var branch in Model.Branches)
+                    {
+                        <option value="@branch.Id" selected="@(branch.Id == Model.BranchId)">@branch.Name</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label for="approval-request-type" class="form-label fw-semibold">Loại đơn cần cấu hình</label>
+                <select id="approval-request-type" class="form-select" data-branch-id="@Model.BranchId"
+                        data-url="@Url.Action("WorkflowPanel", "Branch")" data-search-url="@Url.Action("SearchWorkflowApprovers", "Branch")">
+                    <option value="ALL">Toàn bộ đơn</option>
+                    @foreach (var type in ApprovalRequestTypes.All)
+                    {
+                        <option value="@type.Code" selected="@(type.Code == Model.RequestType)">@type.Name</option>
+                    }
+                </select>
+            </div>
+        </div>
+        <p id="approval-all-types-note" class="small text-muted mt-3 mb-0" hidden></p>
+        <p class="small text-muted mt-3 mb-0">Thay đổi áp dụng cho đơn gửi mới. Đơn đã gửi giữ nguyên người duyệt và các cấp trong snapshot.</p>
+    </section>
+    <div id="approval-workflow-panel" aria-live="polite"></div>
+}
+@section Scripts {
+    <script src="~/js/branch-workflow.js" asp-append-version="true" defer></script>
+}

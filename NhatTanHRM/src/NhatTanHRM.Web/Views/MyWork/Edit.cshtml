@@ -1,0 +1,37 @@
+@model NhatTanHRM.Models.ViewModels.WorkTaskEditModel
+@using NhatTanHRM.Models.ViewModels
+@{ViewData["Title"]="Chỉnh sửa công việc";var report=ViewBag.WorkReport as WorkReportDetail;}
+<link rel="stylesheet" href="~/css/work-management.css" asp-append-version="true"/>
+<article class="wm-detail wm-edit-dialog wm-task-form" data-task-id="@Model.Id">
+<div class="card">
+    <header class="card-header"><h1 class="h5 mb-1">Chỉnh sửa công việc</h1><small class="text-muted">@Model.Title</small></header>
+    <form asp-action="Edit" method="post" class="wm-task-edit-form" data-task-edit-form>
+        @Html.AntiForgeryToken()<input asp-for="Id" type="hidden"/><input asp-for="RowVersion" type="hidden"/><input asp-for="WorkspaceVersion" type="hidden"/><input asp-for="WorkspaceId" type="hidden"/><input asp-for="Space" type="hidden"/><input asp-for="ParentTaskId" type="hidden"/>
+        <nav class="wm-composer-tabs" role="tablist" aria-label="Chỉnh sửa công việc">
+            @foreach(var tab in new[]{("general","Thông tin chung"),("items","Hạng mục thực hiện"),("reports","Báo cáo"),("settings","Thiết lập")}){
+                <button type="button" role="tab" id="task-edit-tab-@tab.Item1" aria-controls="task-edit-pane-@tab.Item1" aria-selected="@(tab.Item1=="general"?"true":"false")" data-task-edit-tab="@tab.Item1" class="@(tab.Item1=="general"?"active":"")">@tab.Item2</button>
+            }
+        </nav>
+        <div class="wm-edit-scroll card-body">
+            <section data-task-edit-pane="general" role="tabpanel" id="task-edit-pane-general" aria-labelledby="task-edit-tab-general"><partial name="_TaskGeneralFields" model="Model"/></section>
+            <section data-task-edit-pane="items" role="tabpanel" id="task-edit-pane-items" aria-labelledby="task-edit-tab-items" hidden>
+                <h2 class="h6">Hạng mục thực hiện</h2><p class="text-muted">Quản lý công việc con và checklist trong chi tiết công việc.</p>
+                <a asp-action="Details" asp-route-id="@Model.Id" asp-fragment="wm-items" class="btn btn-outline-danger btn-sm wm-open-detail" data-task-id="@Model.Id" data-detail-tab="#wm-items">Mở hạng mục thực hiện</a>
+            </section>
+            <section data-task-edit-pane="reports" role="tabpanel" id="task-edit-pane-reports" aria-labelledby="task-edit-tab-reports" hidden>
+                <h2 class="h6">Báo cáo</h2><p class="text-muted">Quản lý biểu mẫu và dữ liệu báo cáo trong chi tiết công việc.</p>
+                @if(report?.Fields.Count>0 || report?.CanManage==true){
+                    var target=report!.Fields.Count>0?"wm-report":"wm-report-config";
+                    <a asp-action="Details" asp-route-id="@Model.Id" asp-fragment="@target" class="btn btn-outline-danger btn-sm wm-open-detail" data-task-id="@Model.Id" data-detail-tab="#@target">Mở báo cáo</a>
+                }else{<p class="small text-muted">Công việc chưa có biểu mẫu báo cáo. Bạn có thể xem báo cáo tiến độ trong Tổng quan.</p>}
+            </section>
+            <section data-task-edit-pane="settings" role="tabpanel" id="task-edit-pane-settings" aria-labelledby="task-edit-tab-settings" hidden><partial name="_TaskExecutionSettings" model="Model"/></section>
+        </div>
+        <footer class="wm-edit-footer card-footer">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div><div class="wm-edit-errors text-danger mb-2" role="alert"></div>
+            <div class="d-flex justify-content-end gap-2"><a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-light wm-open-detail" data-task-id="@Model.Id">Hủy</a><button class="btn btn-danger" type="submit">Lưu thay đổi</button></div>
+        </footer>
+    </form>
+</div>
+</article>
+@section Scripts{<script src="~/js/work-task-editing.js" asp-append-version="true"></script><script src="~/js/work-task-form.js" asp-append-version="true"></script>}

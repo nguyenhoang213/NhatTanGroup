@@ -1,0 +1,374 @@
+
+@model NhatTanHRM.Models.ViewModels.EmployeeContractViewModel
+
+@{
+    ViewData["Title"] = "Chỉnh sửa hợp đồng";
+
+    var employeeName = Model.Employees
+        .FirstOrDefault(e =>
+            e.Value == Model.Contract.EmployeeID.ToString())?.Text;
+}
+
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="fw-bold mb-1">Chỉnh sửa hợp đồng</h3>
+            <p class="text-muted mb-0">
+                Cập nhật thông tin hợp đồng lao động
+            </p>
+        </div>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            <i class="bi bi-arrow-left me-1"></i>
+            Quay lại
+        </a>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+
+            <form asp-action="Edit" data-date-range
+                  asp-route-id="@Model.Contract.ContractID"
+                  method="post"
+                  enctype="multipart/form-data">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden"
+                       asp-for="Contract.ContractID" />
+
+                <input type="hidden"
+                       asp-for="Contract.EmployeeID" />
+
+                <div asp-validation-summary="All"
+                     class="text-danger mb-3"></div>
+
+                <!-- THÔNG TIN CHUNG -->
+                <h5 class="fw-bold mb-3">
+                    <i class="bi bi-file-earmark-text me-1"></i>
+                    Thông tin chung
+                </h5>
+
+                <div class="row">
+
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label fw-semibold">
+                            Mã hợp đồng
+                        </label>
+
+                        <input asp-for="Contract.ContractCode"
+                               class="form-control bg-light"
+                               readonly />
+
+                        <small class="text-muted">
+                            Không thể thay đổi mã hợp đồng
+                        </small>
+                    </div>
+
+                    <div class="col-md-5 mb-3">
+                        <label class="form-label fw-semibold">
+                            Nhân viên
+                        </label>
+
+                        <input type="text"
+                               value="@employeeName"
+                               class="form-control bg-light"
+                               readonly />
+
+                        <small class="text-muted">
+                            Không thể thay đổi nhân viên
+                        </small>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label fw-semibold">
+                            Loại hợp đồng
+                            <span class="text-danger">*</span>
+                        </label>
+
+                        <select asp-for="Contract.ContractTypeID"
+                                asp-items="Model.ContractTypes"
+                                class="form-select">
+
+                            <option value="">
+                                -- Chọn loại hợp đồng --
+                            </option>
+
+                        </select>
+
+                        <span asp-validation-for="Contract.ContractTypeID"
+                              class="text-danger"></span>
+                    </div>
+
+                </div>
+
+                <hr class="my-4" />
+
+                <!-- THỜI HẠN HỢP ĐỒNG -->
+                <h5 class="fw-bold mb-3">
+                    <i class="bi bi-calendar-range me-1"></i>
+                    Thời hạn hợp đồng
+                </h5>
+
+                <div class="row">
+
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label fw-semibold">
+                            Ngày ký
+                        </label>
+
+                        <input asp-for="Contract.SignedDate"
+                               type="date"
+                               class="form-control" />
+
+                        <span asp-validation-for="Contract.SignedDate"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label fw-semibold">
+                            Ngày bắt đầu
+                            <span class="text-danger">*</span>
+                        </label>
+
+                        <input asp-for="Contract.StartDate"
+                               type="date"
+                               class="form-control"
+                               id="contractStartDate" data-date-start />
+
+                        <span asp-validation-for="Contract.StartDate"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label fw-semibold">
+                            Ngày hết hạn
+                        </label>
+
+                        <input asp-for="Contract.EndDate"
+                               type="date"
+                               class="form-control"
+                               id="contractEndDate" data-date-end />
+
+                        <span asp-validation-for="Contract.EndDate"
+                              class="text-danger"></span>
+
+                        <small class="text-muted">
+                            Để trống nếu không xác định thời hạn
+                        </small>
+                    </div>
+
+                </div>
+
+                <hr class="my-4" />
+
+                <!-- THÔNG TIN THỎA THUẬN -->
+                <h5 class="fw-bold mb-3">
+                    <i class="bi bi-cash-stack me-1"></i>
+                    Thông tin thỏa thuận
+                </h5>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">
+                            Mức lương cơ bản
+                        </label>
+
+                        <div class="input-group">
+
+                            <input asp-for="Contract.BasicSalary"
+                                   type="number"
+                                   min="0"
+                                   step="1"
+                                   class="form-control"
+                                   id="contractSalary" />
+
+                            <span class="input-group-text">
+                                VNĐ
+                            </span>
+
+                        </div>
+
+                        <span asp-validation-for="Contract.BasicSalary"
+                              class="text-danger"></span>
+
+                        <small id="salaryPreview"
+                               class="text-muted"></small>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold">
+                            Người ký hợp đồng
+                        </label>
+
+                        <input asp-for="Contract.SignedBy"
+                               class="form-control"
+                               placeholder="Nhập họ tên người ký" />
+
+                        <span asp-validation-for="Contract.SignedBy"
+                              class="text-danger"></span>
+                    </div>
+
+                </div>
+
+                <hr class="my-4" />
+
+                <!-- TÀI LIỆU HỢP ĐỒNG -->
+                <h5 class="fw-bold mb-3">
+                    <i class="bi bi-folder2-open me-1"></i>
+                    Tài liệu đính kèm và ghi chú
+                </h5>
+
+                <div class="row">
+
+                    <!-- FILE HIỆN TẠI -->
+                    <div class="col-md-12 mb-3">
+
+                        <label class="form-label fw-semibold">
+                            File hợp đồng hiện tại
+                        </label>
+
+                        @if (!string.IsNullOrWhiteSpace(
+                            Model.Contract.FilePath))
+                        {
+                            <div class="border rounded p-3
+                                        d-flex justify-content-between
+                                        align-items-center">
+
+                                <div class="d-flex align-items-center gap-3">
+
+                                    <i class="bi bi-file-earmark-text
+                                              fs-2 text-danger"></i>
+
+                                    <div>
+
+                                        <div class="fw-semibold">
+                                            @(Model.Contract.ContractCode +
+                                                System.IO.Path.GetExtension(
+                                                    Model.Contract.FilePath))
+                                        </div>
+
+                                        <small class="text-muted">
+                                            File hợp đồng đang sử dụng
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                                <a asp-action="Download"
+                                   asp-route-id="@Model.Contract.ContractID"
+                                   class="btn btn-sm btn-outline-danger">
+
+                                    <i class="bi bi-download me-1"></i>
+                                    Tải xuống
+
+                                </a>
+
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="border rounded bg-light p-3
+                                        text-muted">
+
+                                <i class="bi bi-folder-x me-1"></i>
+                                Chưa có file hợp đồng đính kèm.
+
+                            </div>
+                        }
+
+                    </div>
+
+                    <!-- THAY THẾ FILE -->
+                    <div class="col-md-12 mb-3">
+
+                        <label class="form-label fw-semibold">
+                            Thay thế file hợp đồng
+                        </label>
+
+                        <input asp-for="ContractFile"
+                               type="file"
+                               class="form-control"
+                               id="contractFile"
+                               accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" />
+
+                        <span asp-validation-for="ContractFile"
+                              class="text-danger"></span>
+
+                        <div id="contractFileError"
+                             class="text-danger small mt-1"></div>
+
+                        <small class="text-muted">
+                            Định dạng: PDF, DOC, DOCX, JPG, JPEG, PNG.
+                            Tối đa 10MB.
+                        </small>
+
+                        <div class="alert alert-info mt-2 mb-0">
+
+                            <i class="bi bi-info-circle me-1"></i>
+
+                            Để trống nếu muốn giữ nguyên file hiện tại.
+                            Nếu chọn file mới, file cũ sẽ được thay thế
+                            sau khi lưu thành công.
+
+                        </div>
+
+                    </div>
+
+                    <!-- GHI CHÚ -->
+                    <div class="col-md-12 mb-3">
+
+                        <label class="form-label fw-semibold">
+                            Ghi chú
+                        </label>
+
+                        <textarea asp-for="Contract.Note"
+                                  class="form-control"
+                                  rows="4"
+                                  placeholder="Nhập ghi chú..."></textarea>
+
+                        <span asp-validation-for="Contract.Note"
+                              class="text-danger"></span>
+
+                    </div>
+
+                </div>
+
+                <hr class="my-4" />
+
+                <!-- THAO TÁC -->
+                <div class="d-flex justify-content-end gap-2">
+
+                    <a asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        Hủy bỏ
+                    </a>
+
+                    <button type="submit"
+                            class="btn btn-danger">
+
+                        <i class="bi bi-floppy me-1"></i>
+                        Lưu thay đổi
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+
+    <partial name="_ValidationScriptsPartial" />
+
+    <script src="~/js/employee-contract-form.js"
+            asp-append-version="true"></script>
+
+}

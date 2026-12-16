@@ -1,0 +1,54 @@
+@model NhatTanHRM.Models.ViewModels.WorkAnalyticsPage
+@using NhatTanHRM.Models
+@using NhatTanHRM.Services
+@{
+    var f=Model.Filter;
+    var metricLabels=new Dictionary<string,string>{["todo"]="Chưa thực hiện",["inProgress"]="Đang thực hiện",["completed"]="Hoàn thành",["overdue"]="Đang quá hạn",["dueSoon"]="Sắp đến hạn",["dueToday"]="Đến hạn hôm nay",["noDeadline"]="Không deadline",["onTime"]="Hoàn thành đúng hạn",["late"]="Hoàn thành trễ hạn",["pendingReview"]="Chờ nghiệm thu",["noCompletedDeadline"]="Hoàn thành không deadline"};
+    var choices=new Dictionary<string,string>{["DepartmentIds"]="Phòng ban",["PositionIds"]="Chức vụ",["WorkspaceIds"]="Không gian chung",["GroupIds"]="Nhóm công việc",["EmployeeIds"]="Người phụ trách",["CreatorIds"]="Người giao",["ParticipantIds"]="Người tham gia",["FollowerIds"]="Người theo dõi",["CustomStatusIds"]="Trạng thái tùy chỉnh",["LabelIds"]="Nhãn"};
+    int[] Selected(string name)=>(int[])(typeof(NhatTanHRM.Models.ViewModels.WorkAnalyticsFilter).GetProperty(name)!.GetValue(f)??Array.Empty<int>());
+}
+<form class="wa-filters" method="get" asp-action="Index">
+<input type="hidden" name="tab" value="@f.Tab"/><input type="hidden" name="asOf" value="@f.AsOf?.ToString("O")"/>
+<input type="hidden" name="overdueBand" value="@f.OverdueBand"/>
+<input type="hidden" name="personId" value="@f.PersonId"/><input type="hidden" name="parentId" value="@f.ParentId"/>
+<input type="hidden" name="groupView" value="@f.GroupView"/>
+<div class="wa-filter-main">
+    <label class="wa-search"><i class="bi bi-search"></i><input name="keyword" value="@f.Keyword" placeholder="Tìm tên công việc, nhân viên…" aria-label="Tìm kiếm"/></label>
+    <label><span class="visually-hidden">Khoảng thời gian</span><select name="datePreset" aria-label="Khoảng thời gian">@foreach(var preset in WorkTaskDateRange.Presets){<option value="@preset.Code" selected="@(f.DatePreset==preset.Code)">@preset.Name</option>}</select></label>
+    <label><span class="visually-hidden">Cơ sở thời gian</span><select name="dateBasis" aria-label="Cơ sở thời gian"><option value="activity" selected="@(f.DateBasis=="activity")">Trong kỳ + việc tồn đọng</option><option value="created" selected="@(f.DateBasis=="created")">Ngày tạo</option><option value="due" selected="@(f.DateBasis=="due")">Deadline</option><option value="completed" selected="@(f.DateBasis=="completed")">Ngày hoàn thành</option><option disabled>Ngày giao: chưa có mốc tin cậy</option></select></label>
+    <label>Từ<input type="date" name="fromDate" value="@f.FromDate?.ToString("yyyy-MM-dd")" aria-label="Từ ngày"/></label>
+    <label>Đến<input type="date" name="toDate" value="@f.ToDate?.ToString("yyyy-MM-dd")" aria-label="Đến ngày"/></label>
+    <details class="wa-branch-picker"><summary><i class="bi bi-building"></i> Chi nhánh · @(f.BranchIds.Length==0?"Tất cả":f.BranchIds.Length+" đã chọn") <i class="bi bi-chevron-down"></i></summary><div>
+        @foreach(var o in Model.Options.GetValueOrDefault("BranchIds")??[]){<label><input type="checkbox" name="branchIds" value="@o.Id" checked="@f.BranchIds.Contains(o.Id)"/>@o.Name</label>}
+        <button class="btn btn-danger btn-sm">Áp dụng</button>
+    </div></details>
+</div>
+<div class="collapse" id="waAdvanced"><div class="wa-advanced-grid">
+    @foreach(var pair in choices){<label>@pair.Value<select name="@pair.Key" multiple aria-label="@pair.Value">@foreach(var o in Model.Options.GetValueOrDefault(pair.Key)??[]){<option value="@o.Id" selected="@Selected(pair.Key).Contains(o.Id)">@o.Name</option>}</select></label>}
+    <label>Trạng thái<select name="statuses" multiple>@foreach(var s in Enum.GetValues<WorkTaskStatus>()){<option value="@s" selected="@f.Statuses.Contains(s)">@WorkTaskStatusText.Get(s)</option>}</select></label>
+    <label>Ưu tiên<select name="priorities" multiple>@foreach(var p in Enum.GetValues<WorkTaskPriority>()){<option value="@p" selected="@f.Priorities.Contains(p)">@WorkTaskStatusText.Get(p)</option>}</select></label>
+    <label>Cấu trúc<select name="tree">@foreach(var pair in new[]{("all","Tất cả cha và con"),("roots","Chỉ cấp gốc"),("children","Chỉ công việc con"),("leaves","Chỉ cuối cây")}){<option value="@pair.Item1" selected="@(f.Tree==pair.Item1)">@pair.Item2</option>}</select></label>
+    <label>Tình trạng<select name="metric">@foreach(var pair in new[]{("all","Tất cả"),("todo","Chưa thực hiện"),("inProgress","Đang thực hiện"),("completed","Hoàn thành"),("dueToday","Đến hạn hôm nay"),("noCompletedDeadline","Hoàn thành không deadline"),("overdue","Đang quá hạn"),("dueSoon","Sắp đến hạn trong 7 ngày"),("noDeadline","Không có deadline"),("onTime","Hoàn thành đúng hạn"),("late","Hoàn thành trễ hạn"),("pendingReview","Chờ nghiệm thu")}){<option value="@pair.Item1" selected="@(f.Metric==pair.Item1)">@pair.Item2</option>}</select></label>
+    <label>Tiến độ từ (%)<input type="number" name="progressFrom" min="0" max="100" step="0.01" value="@f.ProgressFrom"/></label>
+    <label>Tiến độ đến (%)<input type="number" name="progressTo" min="0" max="100" step="0.01" value="@f.ProgressTo"/></label>
+    @foreach(var dates in new[]{("Created","Ngày tạo"),("Due","Deadline"),("Completed","Ngày hoàn thành")}){
+        <label>@dates.Item2 từ<input type="date" name="@(dates.Item1)From" value="@(((DateOnly?)typeof(NhatTanHRM.Models.ViewModels.WorkAnalyticsFilter).GetProperty(dates.Item1+"From")!.GetValue(f))?.ToString("yyyy-MM-dd"))"/></label>
+        <label>@dates.Item2 đến<input type="date" name="@(dates.Item1)To" value="@(((DateOnly?)typeof(NhatTanHRM.Models.ViewModels.WorkAnalyticsFilter).GetProperty(dates.Item1+"To")!.GetValue(f))?.ToString("yyyy-MM-dd"))"/></label>
+    }
+    <label class="wa-check"><input type="checkbox" name="recurringOnly" value="true" checked="@f.RecurringOnly"/> Chỉ công việc lặp lại đã tạo</label>
+    @if(Model.CanViewArchived){<label class="wa-check"><input type="checkbox" name="includeArchived" value="true" checked="@f.IncludeArchived"/> Gồm công việc lưu trữ</label>}
+</div><div class="wa-filter-actions"><small>Chọn nhiều giá trị bằng Ctrl/Command. Mỗi công việc bắt buộc có một người phụ trách; không có nhóm “chưa giao”.</small><button class="btn btn-danger btn-sm">Áp dụng</button><a asp-action="Index" asp-route-tab="@f.Tab" asp-route-datePreset="all" data-wa-link>Xóa bộ lọc</a><a asp-action="Index" asp-route-tab="@f.Tab" data-wa-link>Đặt lại mặc định</a></div></div>
+@if(f.Tab=="employees"){
+    <div class="wa-extra-filters"><label>Vai trò<select name="role">@foreach(var role in new[]{("assignee","Người phụ trách"),("creator","Người giao"),("collaborator","Người tham gia"),("reviewer","Người nghiệm thu"),("follower","Người theo dõi")}){<option value="@role.Item1" selected="@(f.Role==role.Item1)">@role.Item2</option>}</select></label>@if(Model.CanViewEmptyEmployees){<label class="wa-check"><input type="checkbox" name="includeEmptyEmployees" value="true" checked="@f.IncludeEmptyEmployees"/> Gồm nhân viên chưa có công việc</label>}</div>
+}else{<input type="hidden" name="role" value="@f.Role"/>}
+<div class="wa-extra-filters"><label>Sắp xếp<select name="sort">@foreach(var pair in f.Tab=="all"?new[]{("newest","Mới nhất"),("name","Tên"),("due","Deadline"),("priority","Ưu tiên")}:new[]{("name","Tên"),("total","Tổng công việc"),("overdue","Quá hạn"),("completion","Tỷ lệ hoàn thành")}){<option value="@pair.Item1" selected="@(f.Sort==pair.Item1)">@pair.Item2</option>}</select></label>
+    @if(f.Tab=="overview"){<label>Độ phân giải<select name="resolution">@foreach(var pair in new[]{("auto","Tự động"),("day","Ngày"),("week","Tuần"),("month","Tháng"),("quarter","Quý"),("year","Năm")}){<option value="@pair.Item1" selected="@(f.Resolution==pair.Item1)">@pair.Item2</option>}</select></label><label class="wa-check"><input type="checkbox" name="percent" value="true" checked="@f.Percent"/> Biểu đồ theo tỷ lệ (%)</label>}
+</div>
+</form>
+<div class="wa-chips" aria-label="Bộ lọc đang áp dụng">
+@foreach(var key in choices.Keys.Prepend("BranchIds")){foreach(var id in Selected(key)){var name=Model.Options.GetValueOrDefault(key)?.FirstOrDefault(o=>o.Id==id)?.Name??"Lựa chọn không còn trong quyền xem";<button type="button" data-wa-remove="@key" data-value="@id">@name <i class="bi bi-x"></i></button>}}
+@foreach(var s in f.Statuses){<button type="button" data-wa-remove="Statuses" data-value="@((int)s)">@WorkTaskStatusText.Get(s) <i class="bi bi-x"></i></button>}
+@foreach(var p in f.Priorities){<button type="button" data-wa-remove="Priorities" data-value="@((int)p)">@WorkTaskStatusText.Get(p) <i class="bi bi-x"></i></button>}
+@if(f.Metric!="all"){<button type="button" data-wa-clear-metric>@metricLabels.GetValueOrDefault(f.Metric,"Chỉ số đang chọn") <i class="bi bi-x"></i></button>}
+@if(f.PersonId.HasValue){<button type="button" data-wa-remove="PersonId" data-value="@f.PersonId">@(Model.Options["PersonId"].FirstOrDefault(p=>p.Id==f.PersonId)?.Name??"Nhân viên trong bộ lọc") <i class="bi bi-x"></i></button>}
+</div>

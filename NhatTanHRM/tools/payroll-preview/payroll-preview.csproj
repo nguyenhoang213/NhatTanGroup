@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><StaticWebAssetsEnabled>false</StaticWebAssetsEnabled></PropertyGroup>
+  <ItemGroup><ProjectReference Include="../../src/NhatTanHRM.Web/NhatTanHRM.csproj" /></ItemGroup>
+  <ItemGroup>
+    <Content Include="../../src/NhatTanHRM.Web/Views/Shared/_PayrollWorkspace.cshtml" Link="Views/Shared/_PayrollWorkspace.cshtml" />
+    <Content Include="../../src/NhatTanHRM.Web/Views/PayrollComponents/*.cshtml" Link="Views/PayrollComponents/%(Filename)%(Extension)" />
+    <Content Include="../../src/NhatTanHRM.Web/Views/PayrollTemplates/*.cshtml" Link="Views/PayrollTemplates/%(Filename)%(Extension)" />
+    <Content Include="../../src/NhatTanHRM.Web/Views/SalarySettings/*.cshtml" Link="Views/SalarySettings/%(Filename)%(Extension)" />
+    <Content Include="../../src/NhatTanHRM.Web/Views/Payroll/*.cshtml" Link="Views/Payroll/%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

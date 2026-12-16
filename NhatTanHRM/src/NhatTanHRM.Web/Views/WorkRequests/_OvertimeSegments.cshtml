@@ -1,0 +1,16 @@
+@model IReadOnlyList<NhatTanHRM.Services.OvertimeRules.Segment>
+@using NhatTanHRM.Services
+<div class="table-responsive"><table data-mobile-compare class="table table-sm mb-0">
+    <thead><tr><th scope="col">Khoảng thời gian</th><th scope="col">Loại tăng ca</th><th scope="col">Phút</th><th scope="col">Hệ số</th></tr></thead>
+    <tbody>
+    @foreach (var row in Model)
+    {
+        <tr>
+            <td>@row.Start.ToString("dd/MM HH:mm") – @row.End.ToString("dd/MM HH:mm")</td>
+            <td>@(row.Band is { } band ? OvertimeRules.Label(band) : "Cần kiểm tra")</td>
+            <td>@row.Minutes.ToString("0.##")</td>
+            <td>@(row.Percent is decimal percent ? percent.ToString("0.########") + "%" : "—") @(!row.ConfirmedRate && row.Percent.HasValue ? "(chưa xác nhận)" : "")</td>
+        </tr>
+    }
+    </tbody>
+</table></div>

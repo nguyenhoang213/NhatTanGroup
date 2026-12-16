@@ -1,0 +1,77 @@
+@using NhatTanHRM.Models.AuthorizationV2
+@using NhatTanHRM.Services.AuthorizationV2
+@model AuthorizationEditorV2
+@{
+    var account = Model.Mode is "Account" or "Preview";
+    var preview = Model.Mode == "Preview";
+    var tab = account ? "Accounts" : Model.Mode == "Role" ? "Roles" : "Defaults";
+    var postAction = Model.Mode == "Defaults" ? "Defaults" : Model.Mode == "Role" ? "Role" : "Account";
+    ViewData["Title"] = preview ? "Quyền hiệu lực" : Model.Mode == "Defaults" ? "Quyền mặc định" : Model.Mode == "Role" ? "Quyền của nhóm vai trò" : "Phân quyền tài khoản";
+}
+<link rel="stylesheet" href="~/css/authorization-v2-admin.css" asp-append-version="true" />
+<div class="authv2-admin">
+    <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3"><div><h1 class="h4">@ViewData["Title"]</h1><p class="text-muted mb-0">@Model.TargetName <span class="small">· Phiên bản @Model.PolicyVersion</span></p></div>
+        @if(account){<a class="btn btn-outline-secondary" asp-action="@(preview ? "Account" : "Preview")" asp-route-id="@Model.TargetId"><i class="bi bi-eye me-1" aria-hidden="true"></i>@(preview ? "Cấu hình tài khoản" : "Xem quyền hiệu lực")</a>}
+    </div>
+    <partial name="_Navigation" model="tab" />
+    <div class="@(Model.Mode == "Role" ? "authv2-two-panel" : "") mt-3">
+    @if(Model.Mode == "Role"){
+        <aside class="authv2-role-panel" aria-label="Danh sách vai trò"><h2 class="h6">Vai trò</h2><label class="visually-hidden" for="authv2-role-filter">Tìm vai trò</label><input class="form-control form-control-sm mb-2" id="authv2-role-filter" type="search" placeholder="Tìm vai trò…"/><nav class="nav flex-column">@foreach(var role in Model.Roles){<a class="nav-link @(role.Id == Model.TargetId ? "active" : "")" asp-action="Role" asp-route-id="@role.Id" aria-current="@(role.Id == Model.TargetId ? "page" : null)">@role.Name@(!role.Active ? " (ngừng sử dụng)" : "")</a>}</nav></aside>
+    }
+    <div class="min-width-0">
+    @if(account){<p class="mt-3"><a asp-action="Sidebar" asp-route-id="@Model.TargetId" class="btn btn-outline-danger">Xem trước Sidebar</a></p>}
+
+
+    @if(!Model.CanWrite){<div class="alert alert-info" data-authv2-readonly="true"><i class="bi bi-eye me-1" aria-hidden="true"></i>Màn hình chỉ đọc đối với bản xem trước quyền hiệu lực, đối tượng được bảo vệ hoặc cấu hình chưa hợp lệ.</div>}
+    @if(Model.Protected){<div class="alert alert-secondary"><i class="bi bi-shield-lock me-1" aria-hidden="true"></i>SuperAdmin được xác minh riêng. Không đổi vai trò, phạm vi hoặc cấp/từ chối riêng cho tài khoản hay vai trò cố định này.</div>}
+    @if(Model.Mode == "Defaults") {<p class="small text-muted">Quyền mặc định áp dụng cho tài khoản gắn nhân viên đang hoạt động, độc lập tên vai trò. Hiện có @Model.AffectedAccounts tài khoản hoạt động liên kết nhân viên hoạt động. Quyền từ chối riêng luôn được ưu tiên.</p>}
+    @if(Model.Mode == "Role") {<p class="small text-muted">@Model.AffectedAccounts tài khoản thuộc nhóm. Quyền của vai trò kết hợp với quyền mặc định; phạm vi thuộc từng tài khoản, không đặt tại từng checkbox.</p>}
+    @if(preview)
+    {
+        <div class="card border-0 shadow-sm mb-3"><div class="card-body"><p><strong>Phạm vi quản lý:</strong> @Model.ScopeDescription. Quyền cá nhân vẫn chỉ áp dụng theo chủ sở hữu hoặc quan hệ hợp lệ.</p><p class="small text-muted mb-0">Đây là quyền hiệu lực theo cấu hình đã lưu, không phải quyền mở mọi bản ghi. Trạng thái nghiệp vụ, người được phân công và phạm vi tài nguyên tiếp tục được kiểm tra tại chức năng tương ứng.</p></div></div>
+        <partial name="_Effective" model="Model" />
+    }
+    else
+    {
+        <form method="post" asp-controller="AuthorizationV2" asp-action="@postAction" asp-route-id="@Model.TargetId" id="authv2-editor">
+            <input type="hidden" asp-for="PolicyVersion" />
+            <div asp-validation-summary="All" class="text-danger mb-3" role="alert"></div>
+            @if(account)
+            {
+                <div class="card border-0 shadow-sm mb-3"><div class="card-body"><h2 class="h6">Vai trò và phạm vi dữ liệu chung</h2><div class="row g-3">
+                    <div class="col-md-5"><label class="form-label" for="RoleId">Một vai trò</label><select id="RoleId" name="RoleId" class="form-select" disabled="@(!Model.CanWrite)" required>
+                        @if(Model.RoleId.Length == 0){<option value="">Chọn một vai trò</option>}
+                        @foreach(var role in Model.Roles){<option value="@role.Id" selected="@(role.Id == Model.RoleId)" disabled="@(!role.Active)">@role.Name@(!role.Active ? " (không khả dụng)" : "")</option>}
+                    </select><span asp-validation-for="RoleId" class="text-danger"></span></div>
+                    <div class="col-md-7"><label class="form-label" for="ScopeKind">Một phạm vi chung cho quyền quản lý</label><select id="ScopeKind" name="ScopeKind" class="form-select" disabled="@(!Model.CanWrite)" required>
+                        @if(Model.ScopeKind is null){<option value="">Chọn phạm vi</option>}
+                        @foreach(var scope in Enum.GetValues<DataScopeV2>()){<option value="@((int)scope)" selected="@(scope == Model.ScopeKind)">@AuthorizationAdministrationDisplayV2.Scope(scope)</option>}
+                    </select><p class="small text-muted mt-1 mb-0">Phòng ban phải đồng thời thuộc chi nhánh của nhân viên. Không có phạm vi riêng cho từng quyền.</p></div>
+                    <div class="col-12" id="authv2-branches" hidden="@(Model.ScopeKind != DataScopeV2.CustomBranches)"><fieldset disabled="@(!Model.CanWrite)"><legend class="h6">Chi nhánh được chọn</legend><div class="authv2-branch-options">
+                        @foreach(var branch in Model.Branches){<label class="form-check"><input class="form-check-input" type="checkbox" name="BranchIds" value="@branch.Id" checked="@(Model.BranchIds.Contains(int.Parse(branch.Id)))" /><span class="form-check-label">@branch.Name@(!branch.Active ? " (ngừng sử dụng)" : "")</span></label>}
+                    </div></fieldset></div>
+                </div></div></div>
+            }
+            <div class="card border-0 shadow-sm mb-3"><div class="card-body">
+                <div class="d-flex flex-wrap justify-content-between gap-2 align-items-center mb-3"><h2 class="h6 mb-0">Ma trận quyền theo nghiệp vụ</h2><div><label class="visually-hidden" for="authv2-permission-search">Lọc module hoặc thao tác</label><input class="form-control form-control-sm" id="authv2-permission-search" placeholder="Lọc module hoặc thao tác…" type="search" /></div></div>
+                <p class="small text-muted">Chỉ hiển thị thao tác có trong danh mục. Dấu — là không có thao tác. Thiếu quyền phụ thuộc sẽ được thông báo; hệ thống không tự chọn thêm quyền Xem.</p>
+                <div class="d-flex gap-2 flex-wrap mb-3"><button type="button" class="btn btn-light btn-sm" data-authv2-expand="true">Mở rộng tất cả</button><button type="button" class="btn btn-light btn-sm" data-authv2-expand="false">Thu gọn tất cả</button><span class="small ms-auto" id="authv2-dirty" role="status">Đã lưu</span></div>
+                <partial name="_Matrix" model="Model" />
+                <p class="small text-muted mt-2 mb-0" id="authv2-filter-status" role="status" aria-live="polite"></p>
+            </div></div>
+            @if(Model.CanWrite)
+            {
+                <div class="card border-0 shadow-sm authv2-save"><div class="card-body"><label asp-for="Reason" class="form-label">Lý do thay đổi <span class="text-danger" aria-hidden="true">*</span></label><textarea asp-for="Reason" class="form-control" rows="2" maxlength="1000" required></textarea><span asp-validation-for="Reason" class="text-danger"></span><div class="mt-3"><button class="btn btn-danger" type="submit"><i class="bi bi-check2-circle me-1" aria-hidden="true"></i>Lưu cấu hình</button></div></div></div>
+            }
+        </form>
+        @if(account)
+        {
+            <div class="card border-0 shadow-sm mt-3"><div class="card-body"><h2 class="h6">Khôi phục mặc định</h2><p class="small text-muted">Bỏ toàn bộ quyền cấp riêng và từ chối riêng để kế thừa quyền từ vai trò và quyền mặc định. Giữ nguyên vai trò và phạm vi chung.</p>
+                @if(Model.CanWrite){<form method="post" asp-action="Reset" asp-route-id="@Model.TargetId" data-authv2-reset="true"><input type="hidden" name="PolicyVersion" value="@Model.PolicyVersion" /><label for="authv2-reset-reason" class="form-label">Lý do khôi phục</label><input class="form-control mb-2" id="authv2-reset-reason" name="Reason" maxlength="1000" required /><button type="submit" class="btn btn-outline-danger"><i class="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i>Khôi phục mặc định</button></form>}
+                else {<button class="btn btn-outline-secondary" type="button" disabled>Khôi phục mặc định</button>}
+            </div></div>
+        }
+    }
+    @if(Model.Audit.Count > 0){<details class="card border-0 shadow-sm mt-3"><summary class="card-header bg-white">Lịch sử thay đổi gần đây</summary><div class="card-body"><ul class="list-group list-group-flush">@foreach(var audit in Model.Audit){<li class="list-group-item px-0"><strong>@audit.Actor</strong> · @audit.At.ToOffset(TimeSpan.FromHours(7)).ToString("dd/MM/yyyy HH:mm") · phiên bản @audit.Version<div class="text-muted">@audit.Reason</div></li>}</ul></div></details>}
+</div></div></div>
+@section Scripts { <script src="~/js/authorization-v2-admin.js" asp-append-version="true"></script> }

@@ -1,0 +1,2 @@
+@model NhatTanHRM.Models.ViewModels.MyWorkViewModel
+@if(ViewBag.CanExportWorkList is true){<a class="btn btn-sm btn-outline-danger wm-export-list" href="@ViewBag.WorkListExportUrl" title="Xuất toàn bộ công việc phù hợp bộ lọc, không chỉ trang hiện tại; tối đa 10.000 dòng"><i class="bi bi-file-earmark-excel" aria-hidden="true"></i> Xuất Excel</a>}

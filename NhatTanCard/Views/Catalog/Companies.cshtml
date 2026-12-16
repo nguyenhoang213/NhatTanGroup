@@ -1,0 +1,21 @@
+﻿@model List<Company>
+@{
+    ViewData["Title"] = "Công ty";
+}
+<div class="pagehead"><div><h1>Công ty</h1></div>@if ((bool)ViewBag.Admin) { <button class="btn primary" type="button" data-open="company-dialog" data-record="{}">+ Thêm công ty</button> }</div>
+<div class="panel flush"><div class="table-wrap"><table><thead><tr><th>Tên công ty</th><th>Mã số thuế</th><th>Địa chỉ</th><th>Người đại diện</th><th>Liên hệ</th><th></th></tr></thead><tbody>
+@foreach (var row in Model)
+{
+    <tr><td><b>@row.Name</b></td><td>@row.TaxCode</td><td>@row.Address</td><td>@row.Representative</td><td>@row.Contact</td>
+    <td><button class="btn small" type="button" data-open="company-dialog" data-record="@System.Text.Json.JsonSerializer.Serialize(row)">Sửa</button></td></tr>
+}
+@if (Model.Count == 0) { <tr><td colspan="6" class="empty">Chưa có công ty.</td></tr> }
+</tbody></table></div></div>
+<dialog id="company-dialog"><div class="dialog-head"><h2>Thông tin công ty</h2><button class="btn small" data-close type="button">Đóng</button></div>
+<form asp-action="Company" method="post" class="stack" data-ajax>
+    <input type="hidden" name="Id" value="0" />
+    <div class="grid-form"><label>Tên công ty<input name="Name" maxlength="150" required /></label><label>Mã số thuế<input name="TaxCode" maxlength="30" /></label>
+    <label>Người đại diện<input name="Representative" maxlength="100" /></label><label>Liên hệ<input name="Contact" maxlength="100" /></label>
+    <label class="span-all">Địa chỉ<input name="Address" maxlength="250" /></label></div><p class="form-error" role="alert"></p><div><button class="btn primary">Lưu công ty</button></div>
+</form></dialog>
+@section Scripts { <script src="~/js/catalog.js" asp-append-version="true"></script> }

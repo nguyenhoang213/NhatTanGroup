@@ -1,0 +1,6 @@
+@model NhatTanHRM.Models.ViewModels.WorkAnalyticsPage
+<div class="wm-page wa-page" data-index-url="@Url.Action("Index","WorkManagement")" data-detail-url="@Url.Action("Details","WorkManagement")" data-status-url="@Url.Action("ChangeStatus","MyWork")" data-delete-url="@Url.Action("DeleteTask","MyWork")" data-save-url="@Url.Action("SaveDashboard","WorkManagement")" data-list-url="@Context.Request.Path@Context.Request.QueryString">
+    <form id="wmKanbanToken" hidden>@Html.AntiForgeryToken()</form>
+    <div id="wmRefreshArea"><partial name="_Body" model="Model"/></div>
+</div>
+<partial name="_WorkTaskDetailHost"/>

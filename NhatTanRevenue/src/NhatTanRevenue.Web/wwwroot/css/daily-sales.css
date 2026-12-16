@@ -1,0 +1,13 @@
+.daily-sales-controls{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+.daily-sales-controls label{display:flex;align-items:center;gap:8px;font-size:12px}
+.daily-sales-controls input{font:inherit;border:1px solid #dfe3e9;border-radius:5px;padding:7px 10px;color:#374151}
+.daily-sales-controls .hint{margin-left:auto}
+.daily-sales-legend{display:flex;flex-wrap:wrap;gap:9px 20px;font-size:11px;color:#667080;margin:8px 0 12px}
+.daily-sales-legend span{display:flex;align-items:center;gap:6px}
+.daily-sales-legend i{width:11px;height:11px;border-radius:2px}
+.daily-chart-scroll{width:100%;overflow-x:auto}
+.daily-chart-area{height:345px;position:relative}
+.daily-sales-details{margin-top:14px;border-top:1px solid #eef0f3;padding-top:12px}
+.daily-sales-details summary{font-size:11px;color:#697586}
+.daily-sales-details .table-wrap{margin-top:12px}
+@media(max-width:600px){.daily-sales-controls{gap:8px}.daily-sales-controls .hint{margin-left:0;flex-basis:100%}.daily-chart-area{height:310px}}

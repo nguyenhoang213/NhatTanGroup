@@ -1,0 +1,82 @@
+﻿@{
+    ViewData["Title"] = "Quản lý";
+    var attendanceScope = await Context.RequestServices.GetRequiredService<NhatTanHRM.Services.PermissionService>()
+        .GetScopeAsync(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ?? "", "ManagedAttendance.View");
+    var items = new[]
+    {
+        ("Nhân viên", "bi-people", "Employee"),
+        ("Hợp đồng lao động", "bi-file-earmark-text", "EmployeeContract"),
+        ("Quản lý lịch làm việc", "bi-calendar-week", "WorkSchedule"),
+        ("Quản lý tài khoản", "bi-person-gear", "AccountManagement")
+    };
+    var organization = new[]
+    {
+        ("Chi nhánh", "bi-buildings", "Branch"),
+        ("Phòng ban", "bi-diagram-3", "Department"),
+        ("Chức vụ", "bi-person-badge", "Position")
+    };
+}
+@model NhatTanHRM.Models.ViewModels.DashboardViewModel
+<link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
+<div class="dashboard dashboard-stack">
+    <h1 class="mb-0">@ViewData["Title"]</h1>
+    @if (Model?.Management is { } management) { <partial name="_DashboardStatistics" model="management" /> }
+    <div class="dashboard-panel">
+        <div class="dashboard-shortcuts">
+            @foreach (var (label, icon, controller) in items)
+            {
+                <a asp-controller="@controller" asp-action="Index">
+                    <span class="dashboard-icon"><i class="bi @icon" aria-hidden="true"></i></span>
+                    <span>@label</span>
+                </a>
+            }
+            <a asp-controller="WorkRequests" asp-action="Index" asp-route-review="true">
+                <span class="dashboard-icon"><i class="bi bi-clipboard-check" aria-hidden="true"></i></span>
+                <span>Quản lý nghỉ phép, tăng ca</span>
+            </a>
+            @if (User.IsInRole("SuperAdmin"))
+            {
+                <button type="button" class="border-0" data-bs-toggle="collapse" data-bs-target="#managementOrganization"
+                        aria-expanded="false" aria-controls="managementOrganization">
+                    <span class="dashboard-icon"><i class="bi bi-diagram-3" aria-hidden="true"></i></span>
+                    <span>Danh mục tổ chức <i class="bi bi-chevron-down" aria-hidden="true"></i></span>
+                </button>
+            }
+            @if (attendanceScope is not null && (attendanceScope.Company || attendanceScope.BranchIds.Count > 0))
+            {
+            <a asp-controller="ManagedAttendance" asp-action="Index">
+                <span class="dashboard-icon"><i class="bi bi-clipboard-data" aria-hidden="true"></i></span>
+                <span>Quản lý chấm công</span>
+            </a>
+            }
+            <button type="button" class="border-0" disabled>
+                <span class="dashboard-icon"><i class="bi bi-cash-stack" aria-hidden="true"></i></span>
+                <span>Quản lý tiền lương</span>
+            </button>
+            @if (User.IsInRole("SuperAdmin"))
+            {
+                <a asp-controller="LeaveManagement" asp-action="Index">
+                    <span class="dashboard-icon"><i class="bi bi-calendar-range" aria-hidden="true"></i></span>
+                    <span>Loại nghỉ và số dư phép</span>
+                </a>
+                <a asp-controller="Admin" asp-action="Index">
+                    <span class="dashboard-icon"><i class="bi bi-shield-lock" aria-hidden="true"></i></span>
+                    <span>Quản trị hệ thống</span>
+                </a>
+            }
+        </div>
+        @if (User.IsInRole("SuperAdmin"))
+        {
+            <div class="collapse" id="managementOrganization">
+                <div class="list-group mt-3">
+                    @foreach (var (label, icon, controller) in organization)
+                    {
+                        <a asp-controller="@controller" asp-action="Index" class="list-group-item list-group-item-action py-3">
+                            <i class="bi @icon me-2" aria-hidden="true"></i>@label
+                        </a>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,33 @@
+@model NhatTanHRM.Models.ViewModels.PageInfo
+@using Microsoft.AspNetCore.WebUtilities
+@{
+    string PageUrl(int page) {
+        var values = Context.Request.Query.ToDictionary(p => p.Key, p => p.Value, StringComparer.OrdinalIgnoreCase);
+        values["page"] = page.ToString(); values["pageSize"] = Model.PageSize.ToString();
+        return QueryHelpers.AddQueryString(Context.Request.PathBase + Context.Request.Path, values);
+    }
+}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3" data-server-paging>
+    <form method="get" class="d-flex align-items-center gap-2">
+        @foreach (var parameter in Context.Request.Query.Where(p => !p.Key.Equals("page",StringComparison.OrdinalIgnoreCase) && !p.Key.Equals("pageSize",StringComparison.OrdinalIgnoreCase)))
+        {
+            @foreach(var value in parameter.Value){<input type="hidden" name="@parameter.Key" value="@value" />}
+        }
+        <label for="pageSize" class="small text-muted">Số dòng/trang</label>
+        <select id="pageSize" name="pageSize" class="form-select form-select-sm w-auto">
+            @foreach (var size in (Model.PageSize is 25 or 50 or 100 ? new[] {25, 50, 100} : new[] {Model.PageSize})) { <option value="@size" selected="@(Model.PageSize == size)">@size</option> }
+        </select>
+        <button class="btn btn-sm btn-outline-secondary" type="submit">Áp dụng</button>
+        <span class="small text-muted" data-server-count>@Model.Total bản ghi</span>
+    </form>
+    <nav aria-label="Phân trang">
+        <ul class="pagination pagination-sm mb-0">
+            @if (Model.Page > 1) { <li class="page-item"><a class="page-link" href="@PageUrl(Model.Page - 1)" rel="prev">Trước</a></li> }
+            @for (var pageNumber = Math.Max(1, Model.Page - 2); pageNumber <= Math.Min(Model.Pages, Model.Page + 2); pageNumber++)
+            {
+                <li class="page-item @(pageNumber == Model.Page ? "active" : "")"><a class="page-link" href="@PageUrl(pageNumber)" aria-current="@(pageNumber == Model.Page ? "page" : null)">@pageNumber</a></li>
+            }
+            @if (Model.Page < Model.Pages) { <li class="page-item"><a class="page-link" href="@PageUrl(Model.Page + 1)" rel="next">Sau</a></li> }
+        </ul>
+    </nav>
+</div>

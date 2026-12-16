@@ -1,0 +1,115 @@
+@model NhatTanHRM.Models.Employee
+@{
+    var uid="bio-"+Guid.NewGuid().ToString("N");
+    var names=NhatTanHRM.Services.Biometrics.FingerSlots.Names;
+}
+<section class="employee-biometrics" data-biometrics data-employee-id="@Model.EmployeeID" data-base="@Url.Content("~/EmployeeBiometrics")" aria-label="Sinh trắc học nhân viên">
+    @Html.AntiForgeryToken()
+    <div class="d-flex align-items-center gap-3 mb-3"><i class="bi bi-person-circle fs-2" aria-hidden="true"></i><div><strong>@Model.LastName @Model.FirstName</strong><div class="text-muted">@Model.EmployeeCode · Sinh trắc học</div></div></div>
+    <div data-bio-error class="bio-inline-message" role="status" aria-live="polite" hidden></div>
+    <div class="bio-stats" aria-live="polite">
+        <div class="bio-stat"><span>Vân tay</span><strong data-bio-count>—</strong><small>Mẫu đã lưu</small></div>
+        <div class="bio-stat"><span>Khuôn mặt</span><strong data-bio-face-count>—</strong><small>Hồ sơ khuôn mặt đã lưu</small></div>
+        <div class="bio-stat"><span>Thẻ</span><strong data-bio-card-count>—</strong><small>Thẻ chấm công đã lưu</small></div>
+        <div class="bio-stat"><span>Thiết bị đồng bộ</span><strong data-bio-synced>—</strong><small data-bio-sync-summary>Đang tải trạng thái</small></div>
+    </div>
+    <div class="d-flex flex-wrap gap-2 my-3" role="group" aria-label="Loại sinh trắc học"><button type="button" class="btn btn-outline-danger active" data-bio-type="fingerprint" aria-pressed="true">Vân tay</button><button type="button" class="btn btn-outline-danger" data-bio-type="face" aria-pressed="false">Khuôn mặt</button><button type="button" class="btn btn-outline-danger" data-bio-type="card" aria-pressed="false">Thẻ</button></div>
+    <div data-bio-fingerprint-panel>
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 my-3"><h2 class="h6 mb-0 fw-bold">Danh sách vân tay</h2><button type="button" class="btn btn-danger" data-bio-open hidden><i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Đăng ký vân tay</button></div>
+    <div class="table-responsive"><table class="table align-middle bio-table"><thead><tr><th>Ngón tay</th><th>Thiết bị thu thập</th><th>Đăng ký lúc</th><th>Đồng bộ</th><th><span class="visually-hidden">Thao tác</span></th></tr></thead><tbody data-bio-fingers><tr><td colspan="5" class="text-muted">Mở tab để tải dữ liệu.</td></tr></tbody></table></div>
+    </div>
+    <div data-bio-face-panel hidden>
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 my-3"><h2 class="h6 mb-0 fw-bold">Khuôn mặt nhân viên</h2><button type="button" class="btn btn-danger" data-bio-face-open hidden><i class="bi bi-person-bounding-box me-1" aria-hidden="true"></i>Đăng ký khuôn mặt</button></div>
+        <div data-bio-face-record class="mb-3 text-muted">Mở tab để tải dữ liệu.</div>
+        <button type="button" class="btn btn-outline-danger mb-3" data-bio-face-upload-open hidden><i class="bi bi-camera me-1" aria-hidden="true"></i>Chụp / tải ảnh khuôn mặt</button>
+    </div>
+    <div data-bio-card-panel hidden>
+        <div class="bio-card-heading"><div><h2 class="h6 fw-bold mb-1">Thẻ chấm công <span class="bio-card-count" data-card-count>0</span></h2><p class="text-muted mb-0">Quản lý thẻ và đồng bộ với máy chấm công.</p></div><button type="button" data-card-refresh class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i>Làm mới</button></div>
+        <div class="bio-card-tools">
+            <form data-card-add hidden class="bio-card-box">
+                <h3 class="bio-card-box-title"><i class="bi bi-credit-card-2-front" aria-hidden="true"></i>Thêm thẻ vào hồ sơ</h3>
+                <label class="form-label" for="@uid-card-number">Số thẻ</label><input id="@uid-card-number" data-card-number class="form-control" maxlength="32" pattern="[A-Za-z0-9]+" autocomplete="off" required aria-describedby="@uid-card-number-help" placeholder="Nhập số in trên thẻ" /><small class="text-muted d-block mt-1" id="@uid-card-number-help">Nhập đủ số thẻ, bao gồm các số 0 ở đầu.</small>
+                <label class="form-label mt-3" for="@uid-card-note">Ghi chú <span class="text-muted fw-normal">(không bắt buộc)</span></label><input id="@uid-card-note" data-card-note class="form-control" maxlength="200" placeholder="Ví dụ: Thẻ chính" />
+                <div class="bio-card-box-footer"><button class="btn btn-danger" type="submit"><i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Thêm thẻ</button></div>
+            </form>
+            <div class="bio-card-box" data-card-device-box>
+                <h3 class="bio-card-box-title"><i class="bi bi-hdd-network" aria-hidden="true"></i>Đồng bộ với thiết bị</h3>
+                <label for="@uid-card-device" class="form-label">Máy chấm công</label><select id="@uid-card-device" data-card-device class="form-select" aria-describedby="@uid-card-device-help"></select>
+                <div class="bio-card-device-info" data-card-device-info></div>
+                <p class="text-muted mb-0" id="@uid-card-device-help">Lấy thẻ đã có trên máy về hồ sơ, hoặc chọn “Đồng bộ sang máy” tại thẻ bên dưới.</p>
+                <div class="bio-card-box-footer"><button type="button" data-card-read class="btn btn-outline-primary" hidden><i class="bi bi-cloud-download me-1" aria-hidden="true"></i>Đồng bộ thẻ từ máy</button></div>
+            </div>
+        </div>
+        <p data-card-message class="bio-card-feedback" role="status" aria-live="polite" hidden></p>
+        <div class="bio-card-list"><div class="bio-card-list-heading"><h3 class="h6 fw-bold mb-0">Danh sách thẻ</h3></div><div class="table-responsive"><table class="table align-middle bio-card-table mb-0"><thead><tr><th scope="col">Số thẻ</th><th scope="col">Ghi chú</th><th scope="col">Trạng thái theo máy</th><th scope="col">Thao tác</th></tr></thead><tbody data-card-rows><tr><td colspan="4" class="text-muted p-4">Đang tải danh sách thẻ…</td></tr></tbody></table></div></div>
+        <details class="bio-card-history mt-3"><summary><i class="bi bi-clock-history me-1" aria-hidden="true"></i>Hoạt động gần đây</summary><div data-card-operations class="bio-card-operation-list" aria-live="polite"></div></details>
+    </div>
+    <div data-bio-common>
+    <div class="d-flex flex-wrap gap-2"><button type="button" class="btn btn-outline-secondary" data-bio-sync hidden><i class="bi bi-arrow-repeat me-1" aria-hidden="true"></i>Đồng bộ thiết bị</button><button type="button" class="btn btn-outline-secondary" data-bio-history hidden><i class="bi bi-clock-history me-1" aria-hidden="true"></i>Nhật ký</button><button type="button" class="btn btn-outline-secondary" data-bio-refresh><i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i>Làm mới</button></div>
+    <div class="table-responsive mt-3"><table class="table align-middle"><caption class="caption-top fw-semibold">ID và trạng thái theo từng máy</caption><thead><tr><th>Thiết bị</th><th>ID trên máy</th><th>Nhân viên</th><th>Đồng bộ / nguyên nhân</th><th>Thao tác</th></tr></thead><tbody data-bio-device-status><tr><td colspan="5">Đang tải</td></tr></tbody></table></div>
+    <a asp-controller="EmployeeBiometrics" asp-action="Import" asp-route-employeeId="@Model.EmployeeID" data-bio-pull hidden class="btn btn-outline-primary my-3"><i class="bi bi-cloud-download me-1" aria-hidden="true"></i>Đồng bộ từ máy</a>
+    </div>
+
+    <dialog class="bio-dialog" data-bio-face-upload-dialog aria-labelledby="@uid-face-upload-title">
+        <div class="modal-header"><h2 class="modal-title" id="@uid-face-upload-title">Chụp hoặc tải ảnh khuôn mặt</h2><button type="button" class="btn-close" data-bio-face-upload-close aria-label="Đóng"></button></div>
+        <div class="modal-body">
+            <p>Chụp chính diện, đủ ánh sáng, không che mặt. Ảnh được xem trước tại đây trước khi lưu.</p>
+            <label class="form-label" for="@uid-face-source-device">Máy ưu tiên đồng bộ</label>
+            <select class="form-select mb-3" id="@uid-face-source-device" data-bio-face-source-device></select>
+            <div class="d-flex flex-wrap gap-2 mb-3"><button type="button" class="btn btn-outline-primary" data-bio-camera-start>Bật camera</button><label class="btn btn-outline-secondary mb-0" for="@uid-face-file">Chọn ảnh JPEG/PNG</label><input id="@uid-face-file" class="visually-hidden" type="file" accept="image/jpeg,image/png" capture="user" data-bio-face-file /></div>
+            <video class="bio-face-preview" data-bio-camera autoplay playsinline muted hidden aria-label="Xem trước camera"></video>
+            <img class="bio-face-preview" data-bio-face-image hidden alt="Ảnh khuôn mặt đã chọn, chưa lưu" />
+            <button type="button" class="btn btn-outline-primary mt-2" data-bio-camera-shutter hidden>Chụp ảnh</button>
+            <button type="button" class="btn btn-outline-secondary mt-2" data-bio-camera-retake hidden>Chụp lại</button>
+            <label class="form-check mt-3" data-bio-upload-overwrite-row hidden><input type="checkbox" class="form-check-input" data-bio-upload-overwrite /><span class="form-check-label">Thay hồ sơ khuôn mặt đang lưu. Mẫu khác trên từng máy vẫn cần xác nhận riêng.</span></label>
+            <div class="form-text">JPEG/PNG tối đa 5 MB. Máy offline sẽ chờ đồng bộ; chỉ máy hỗ trợ khuôn mặt mới nhận ảnh.</div>
+            <div class="bio-inline-message mt-2" data-bio-face-upload-error role="status" aria-live="polite" hidden></div>
+            <div data-bio-face-upload-status role="status" aria-live="polite"></div>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bio-face-upload-close>Hủy</button><button type="button" class="btn btn-danger" data-bio-face-upload-save disabled>Lưu ảnh và đồng bộ</button></div>
+    </dialog>
+
+    <dialog class="bio-dialog" data-bio-capture aria-labelledby="@uid-title">
+        <div class="modal-header"><h2 class="modal-title" id="@uid-title" data-bio-dialog-title>Đăng ký vân tay</h2><button type="button" class="btn-close" data-bio-close aria-label="Đóng"></button></div>
+        <div class="modal-body">
+            <div class="mb-3"><label class="form-label">Nhân viên</label><div class="bio-employee">@Model.EmployeeCode – @Model.LastName @Model.FirstName</div></div>
+            <div class="mb-3"><label class="form-label" for="@uid-device">Máy chấm công thu thập</label><div class="d-flex gap-2"><select class="form-select" id="@uid-device" data-bio-device aria-describedby="@uid-device-help"><option value="">Đang tải thiết bị</option></select><button type="button" class="btn btn-outline-secondary" data-bio-probe title="Kiểm tra khả năng hỗ trợ">Kiểm tra</button></div><small class="text-muted" id="@uid-device-help" data-bio-device-help>Chỉ chọn máy online và đã xác nhận hỗ trợ thu thập.</small></div>
+            <fieldset data-bio-hand-selection><legend class="fs-6 fw-bold">Chọn ngón tay</legend>
+                <div class="bio-hands">
+                    @for(var hand=0;hand<2;hand++){
+                        <div><svg viewBox="0 0 240 280" class="bio-hand" role="group" aria-label="@(hand==0?"Tay trái":"Tay phải")">
+                            <path class="bio-hand-outline" transform="@(hand==0?"translate(240 0) scale(-1 1)":"")" d="M76 258 L73 222 C54 197 33 176 26 159 C21 148 30 138 40 144 L70 169 L61 92 Q59 77 72 75 Q85 74 87 89 L94 144 L94 56 Q94 42 107 42 Q120 42 120 56 L121 140 L127 69 Q129 55 141 59 Q152 62 151 76 L147 146 L160 100 Q164 87 176 93 Q187 99 182 115 L168 185 Q163 215 145 231 L143 258 Z" />
+                            @for(var finger=0;finger<5;finger++){
+                                var slot=hand*5+finger+1;var x=new[]{36,74,107,139,171}[finger];var y=new[]{155,88,56,73,105}[finger];
+                                <g data-finger-slot="@slot" role="button" tabindex="0" aria-label="@names[slot-1]" aria-pressed="false"><circle cx="@(hand==0?240-x:x)" cy="@y" r="16"/><text x="@(hand==0?240-x:x)" y="@(y+5)" text-anchor="middle">@slot</text></g>
+                            }
+                        </svg><div class="text-center fw-semibold">@(hand==0?"Tay trái":"Tay phải")</div></div>
+                    }
+                </div>
+                <div class="bio-legend"><span><i class="bio-dot registered"></i>Đã đăng ký</span><span><i class="bio-dot selected"></i>Đang chọn</span><span><i class="bio-dot"></i>Chưa đăng ký</span></div>
+                <div class="bio-finger-buttons">
+                    @for(var hand=0;hand<2;hand++){<div>@for(var finger=0;finger<5;finger++){
+                        var slot=hand*5+finger+1;<button type="button" class="bio-finger-button" data-finger-slot="@slot" aria-pressed="false">@names[slot-1]<i class="bi bi-check-circle" aria-hidden="true"></i></button>
+                    }</div>}
+                </div>
+            </fieldset>
+            <div class="bio-face-guide" data-bio-face-guide hidden>
+                <svg viewBox="0 0 240 220" role="img" aria-label="Hướng mặt vào camera thiết bị"><path d="M40 60V30h35m90 0h35v30M40 160v30h35m90 0h35v-30" fill="none" stroke="#dc2626" stroke-width="3"/><ellipse cx="120" cy="95" rx="43" ry="56" fill="#f5f7fb" stroke="#94a3b8" stroke-width="2"/><path d="M66 180q7-38 54-38t54 38" fill="#f5f7fb" stroke="#94a3b8" stroke-width="2"/></svg>
+                <strong>Nhìn thẳng vào camera máy chấm công</strong><small>Giữ khuôn mặt trong vùng nhận diện, không che mắt và làm theo hướng dẫn của thiết bị.</small>
+            </div>
+            <div class="bio-capture-state" role="status" aria-live="polite"><i class="bi bi-fingerprint" aria-hidden="true"></i><strong data-bio-state>Sẵn sàng thu thập</strong><span data-bio-selected-name></span><small data-bio-instruction>Nhân viên cần có mặt tại máy được chọn.</small><div data-bio-quality hidden></div></div>
+            <label class="form-check mt-2" data-bio-overwrite-row hidden><input type="checkbox" class="form-check-input" data-bio-overwrite/><span class="form-check-label">Tôi xác nhận thay thế mẫu đang có ở đúng vị trí này trên máy được chọn và mẫu đã lưu của nhân viên.</span></label>
+            <div data-bio-dialog-error class="bio-inline-message mt-2" role="status" aria-live="polite" hidden></div>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bio-cancel>Hủy</button><button type="button" class="btn btn-outline-secondary" data-bio-retry hidden>Thu thập lại</button><button type="button" class="btn btn-outline-danger" data-bio-confirm-stopped hidden>Xác nhận đã kết thúc tại máy</button><button type="button" class="btn btn-danger" data-bio-start>Bắt đầu thu thập</button><button type="button" class="btn btn-danger" data-bio-save hidden>Lưu vân tay</button></div>
+    </dialog>
+
+    <dialog class="bio-dialog bio-dialog-wide" data-bio-sync-dialog aria-labelledby="@uid-sync-title">
+        <div class="modal-header"><h2 class="modal-title" id="@uid-sync-title">Đồng bộ sinh trắc học theo thiết bị</h2><button type="button" class="btn-close" data-bio-sync-close aria-label="Đóng"></button></div>
+        <div class="modal-body"><label class="form-label" for="@uid-sync-finger">Nội dung cần đồng bộ</label><select id="@uid-sync-finger" class="form-select mb-3" data-bio-sync-finger></select><label class="form-check mb-3"><input type="checkbox" class="form-check-input" data-bio-select-all/><span class="form-check-label">Chọn tất cả máy được phép đồng bộ, kể cả máy offline</span></label>
+            <div class="table-responsive"><table class="table align-middle"><thead><tr><th>Chọn</th><th>Chi nhánh / Thiết bị</th><th>Trạng thái</th><th>Kết quả</th></tr></thead><tbody data-bio-sync-devices></tbody></table></div>
+            <label class="form-check"><input type="checkbox" class="form-check-input" data-bio-sync-overwrite/><span class="form-check-label">Tôi xác nhận ghi đè nếu vị trí này đã có mẫu khác trên các máy đã chọn.</span></label><p class="text-muted mt-3 mb-0" data-bio-sync-progress role="status" aria-live="polite"></p><div data-bio-sync-error class="bio-inline-message mt-2" role="status" aria-live="polite" hidden></div>
+        </div><div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-bio-sync-retry hidden>Thử lại các máy thất bại</button><button type="button" class="btn btn-danger" data-bio-sync-start>Bắt đầu đồng bộ</button></div>
+    </dialog>
+    <dialog class="bio-dialog bio-dialog-wide" data-bio-log-dialog aria-labelledby="@uid-log-title"><div class="modal-header"><h2 class="modal-title" id="@uid-log-title">Nhật ký sinh trắc học</h2><button type="button" class="btn-close" data-bio-log-close aria-label="Đóng"></button></div><div class="modal-body"><div data-bio-log class="bio-log">Đang tải nhật ký</div></div></dialog>
+</section>

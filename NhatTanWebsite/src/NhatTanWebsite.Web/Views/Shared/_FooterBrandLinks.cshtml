@@ -1,0 +1,2 @@
+@model PublicPageModel
+@foreach(var brand in Model.Collections.GetValueOrDefault("brands",[]).Take(6)){<a href="/@Model.Language/brands/@brand.Item.Slug">@brand.Document.Title</a>}

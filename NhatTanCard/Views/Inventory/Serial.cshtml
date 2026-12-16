@@ -1,0 +1,48 @@
+﻿@model List<SerialEvent>
+@{
+    ViewData["Title"] = "Tra cứu sêri";
+    var companies = ViewBag.CompanyNames as Dictionary<int, string> ?? new();
+    var links = ViewBag.Links as Dictionary<DocumentKind, int[]> ?? new();
+    int page = ViewBag.Page;
+    int? company = ViewBag.Company, carrier = ViewBag.Carrier;
+    var locations = ViewBag.Locations as List<SerialLocation> ?? [];
+    string Label(int? id) => id == null ? "—" : companies.GetValueOrDefault(id.Value, "Ngoài phạm vi truy cập");
+}
+<div class="pagehead"><div><h1>Tra cứu sêri</h1><p>Nhập một sêri hoặc khoảng sêri để xem nguồn nhập và lịch sử giao dịch.</p></div></div>
+<form data-ajax-list method="get" class="filters">
+    <input type="hidden" name="company" value="@company" />
+    <label>Sêri đầu<input name="start" inputmode="numeric" maxlength="38" pattern="[0-9]+" required value="@ViewBag.Start" /></label>
+    <label>Sêri cuối<input name="end" inputmode="numeric" maxlength="38" pattern="[0-9]+" value="@ViewBag.End" /></label>
+    <label>Nhà mạng<select name="carrier"><option value="">Tất cả</option>@foreach (var c in (List<Carrier>)ViewBag.Carriers) { <option value="@c.Id" selected="@(c.Id == carrier)">@c.Name</option> }</select></label>
+    <button class="btn primary">Tra cứu</button>
+</form>
+@if (ViewBag.Error is string error) { <p class="notice error">@error</p> }
+@if (locations.Count > 0)
+{
+    <section class="panel flush"><div class="panel-head"><h2>Trạng thái hiện tại</h2></div><div class="table-wrap"><table>
+    <thead><tr><th>Nhà mạng</th><th>Sêri đầu</th><th>Sêri cuối</th><th>Công ty đang giữ</th><th>Trạng thái</th></tr></thead><tbody>
+    @foreach (var row in locations)
+    { <tr><td>@row.Carrier</td><td class="serial">@row.Start</td><td class="serial">@row.End</td><td>@Label(row.Owner)</td><td><span class="badge @(row.Owner.HasValue ? "good" : null)">@(row.Owner.HasValue ? "Còn tồn" : "Đã xuất khỏi kho")</span></td></tr> }
+    </tbody></table></div></section>
+}
+@if (ViewBag.Start is string start && !string.IsNullOrWhiteSpace(start) && ViewBag.Error == null)
+{
+    <section class="panel flush"><div class="panel-head"><h2>Lịch sử giao dịch</h2></div><div class="table-wrap"><table><thead><tr>
+        <th>Ngày</th><th>Chứng từ</th><th>Hàng hóa</th><th>Sêri đầu</th><th>Sêri cuối</th><th>Nguồn nhập gốc</th><th>Công ty giao</th><th>Công ty nhận</th><th>Đối tác</th></tr></thead><tbody>
+    @foreach (var row in Model)
+    {
+        <tr><td>@row.Date.ToString("dd/MM/yyyy")</td><td>
+            @if (links.GetValueOrDefault(row.Kind)?.Contains(row.CompanyId) == true) { <a asp-controller="Documents" asp-action="Detail" asp-route-id="@row.Id">@row.Number</a> }
+            else if (row.Kind == DocumentKind.TransferOut && row.To is int target && links.GetValueOrDefault(DocumentKind.TransferIn)?.Contains(target) == true)
+            { <a asp-controller="Documents" asp-action="Detail" asp-route-id="@row.LinkedId">Phiếu nhận #@row.LinkedId</a> }
+            else { <span>@row.Number</span> }
+            <br /><small>@Ledger.Title(row.Kind)</small></td>
+            <td>@row.Carrier · @DocumentExport.N(row.Face)</td><td class="serial">@row.Start</td><td class="serial">@row.End</td>
+            <td>@row.Root · @row.RootDate.ToString("dd/MM/yyyy")<br /><small>@row.Supplier</small></td>
+            <td>@Label(row.From)</td><td>@Label(row.To)</td><td>@(row.Partner ?? "—")</td></tr>
+    }
+    @if (Model.Count == 0) { <tr><td colspan="9" class="empty">Không tìm thấy sêri trong phạm vi công ty đã chọn.</td></tr> }
+    </tbody></table></div></section>
+    <div class="pager">@if (page > 1) { <a class="btn" asp-route-page="@(page - 1)" asp-route-start="@ViewBag.Start" asp-route-end="@ViewBag.End" asp-route-company="@company" asp-route-carrier="@carrier">Trang trước</a> }
+    <span>Trang @(page)</span>@if ((bool)ViewBag.More) { <a class="btn" asp-route-page="@(page + 1)" asp-route-start="@ViewBag.Start" asp-route-end="@ViewBag.End" asp-route-company="@company" asp-route-carrier="@carrier">Trang tiếp</a> }</div>
+}

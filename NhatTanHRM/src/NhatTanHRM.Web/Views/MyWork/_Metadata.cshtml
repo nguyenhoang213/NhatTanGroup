@@ -1,0 +1,29 @@
+@model NhatTanHRM.Models.WorkTask
+@using NhatTanHRM.Models
+@using NhatTanHRM.Models.ViewModels
+@using NhatTanHRM.Services
+@using System.Text.Json
+@{
+    var catalog=ViewBag.MetadataCatalog as WorkMetadataCatalog ?? new();
+    var dependencies=ViewBag.Dependencies as List<WorkDependencyItem> ?? [];
+    var editable=ViewBag.CanEditTask is true && Model.Status is not (WorkTaskStatus.PendingReview or WorkTaskStatus.Completed or WorkTaskStatus.Cancelled);
+    var choices=catalog.Statuses.Where(s=>!s.IsArchived && WorkTaskMetadataPolicy.CanSelect(Model,(int?)ViewBag.CurrentEmployeeId??0,s.Status)).ToList();
+    var initial=choices.SingleOrDefault(s=>s.Id==Model.CustomStatusId)??choices.FirstOrDefault();
+}
+<div class="wm-metadata mt-3">
+@if(initial!=null && (ViewBag.CanAct is true || ViewBag.CanReview is true)){
+    <details class="mb-3"><summary>Chuyển trạng thái tùy chỉnh</summary><form asp-controller="MyWork" asp-action="ChangeStatus" method="post">
+        @Html.AntiForgeryToken()<input name="Id" type="hidden" value="@Model.Id"/><input name="RowVersion" type="hidden" value="@Convert.ToBase64String(Model.RowVersion)"/><input name="Status" type="hidden" value="@initial.Status"/>
+        <label class="form-label">Trạng thái mới</label><select name="CustomStatusId" data-metadata-status class="form-select">@foreach(var status in choices){<option value="@status.Id" data-status="@status.Status" selected="@(initial.Id==status.Id)">@status.Name · @WorkTaskStatusText.Get(status.Status)</option>}</select>
+        <label class="form-label">Lý do hoặc nhận xét</label><input name="Note" maxlength="1000" class="form-control"/>
+        @if(ViewBag.CanReview is true){<label class="form-label">Đánh giá chất lượng</label><select name="Rating" class="form-select"><option value="">Chọn khi chấp nhận nghiệm thu</option>@for(var stars=1;stars<=5;stars++){<option value="@stars">@stars sao</option>}</select>}
+        <button class="btn btn-outline-danger btn-sm mt-2">Chuyển trạng thái</button>
+    </form></details>
+}
+@if(dependencies.Count > 0 || ViewBag.HiddenDependencies is true){
+<h2 class="mt-3">Phụ thuộc công việc</h2>
+@foreach(var link in dependencies){<div class="d-flex gap-2 mb-2 align-items-center"><span>@(link.Predecessor?"Tiền nhiệm":"Kế nhiệm"):</span><a asp-controller="@(ViewBag.ManagedDetailController as string??"MyWork")" asp-action="Details" asp-route-mode="@ViewBag.ManagedReportMode" asp-route-workspaceId="@ViewBag.ManagedReportWorkspaceId" asp-route-id="@link.Id" class="wm-open-detail" data-task-id="@link.Id">@link.Title</a><small>@WorkTaskStatusText.Get(link.Status)</small>@if(editable && link.Predecessor){<form asp-controller="MyWork" asp-action="SaveDependency" method="post" data-confirm="Gỡ quan hệ phụ thuộc này?">@Html.AntiForgeryToken()<input name="taskId" type="hidden" value="@Model.Id"/><input name="rowVersion" type="hidden" value="@Convert.ToBase64String(Model.RowVersion)"/><input name="predecessorId" type="hidden" value="@link.Id"/><input name="remove" type="hidden" value="true"/><button class="btn btn-sm btn-outline-secondary">Gỡ</button></form>}</div>}
+@if(ViewBag.HiddenDependencies is true){<p>Có quan hệ phụ thuộc với công việc ngoài phạm vi xem hiện tại.</p>}
+}
+@if(editable && Model.Status==WorkTaskStatus.Todo && Model.Progress==0){<details class="wm-edit-reveal mt-3"><summary>Thiết lập nâng cao · Phụ thuộc công việc</summary><form asp-controller="MyWork" asp-action="SaveDependency" method="post">@Html.AntiForgeryToken()<input name="taskId" type="hidden" value="@Model.Id"/><input name="rowVersion" type="hidden" value="@Convert.ToBase64String(Model.RowVersion)"/><label class="form-label">Thêm công việc tiền nhiệm</label><input class="form-control wm-dependency-search" data-url="@Url.Action("DependencyTasks","MyWork",new{taskId=Model.Id})" placeholder="Tìm tên công việc" aria-label="Tìm công việc tiền nhiệm"/><select name="predecessorId" required class="form-select mt-1" aria-label="Công việc tiền nhiệm"><option value="">Chọn công việc</option></select><button class="btn btn-outline-danger btn-sm mt-1">Thêm phụ thuộc</button></form></details>}
+</div>

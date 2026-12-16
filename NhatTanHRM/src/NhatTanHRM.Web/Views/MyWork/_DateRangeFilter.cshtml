@@ -1,0 +1,9 @@
+@model NhatTanHRM.Models.ViewModels.MyWorkViewModel
+@using NhatTanHRM.Services
+<div class="wm-date-range">
+<label class="wm-date-filter">Từ ngày<input name="fromDate" type="date" value="@Model.FromDate?.ToString("yyyy-MM-dd")" aria-label="Từ ngày" /></label>
+<label class="wm-date-filter">Đến ngày<input name="toDate" type="date" value="@Model.ToDate?.ToString("yyyy-MM-dd")" aria-label="Đến ngày" /></label>
+<select name="datePreset" aria-label="Chọn nhanh khoảng ngày">
+    @foreach(var preset in WorkTaskDateRange.Presets){<option value="@preset.Code" selected="@(Model.DatePreset==preset.Code)">@preset.Name</option>}
+</select>
+</div>

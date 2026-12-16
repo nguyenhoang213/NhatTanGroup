@@ -1,0 +1,14 @@
+Mail__Mode=Production
+Mail__Domain=nhattangroup.vn
+Mail__ImapHost=mx.nhattangroup.vn
+Mail__ImapPort=993
+Mail__SmtpHost=mx.nhattangroup.vn
+Mail__SmtpPort=587
+Mail__ApiBase=https://mx.nhattangroup.vn
+Mail__ApiKey=
+Security__KeyDirectory=/var/lib/nhattanmail/keys
+ConnectionStrings__NhatTanMail=
+Database__ApplyMigrations=false
+Bootstrap__Email=
+Bootstrap__Password=
+Integration__DirectoryToken=

@@ -1,0 +1,23 @@
+@model NhatTanHRM.Models.ViewModels.PayrollComponentForm
+@using NhatTanHRM.Services.Payroll
+@{ ViewData["Title"] = Model.Id == 0 ? "Thêm thành phần lương" : "Sửa thành phần lương"; }
+<h1 class="h4 mb-3">@ViewData["Title"]</h1>
+<form asp-action="Edit" method="post" class="card card-body">
+    <input asp-for="Id" type="hidden" /><input asp-for="RowVersion" type="hidden" />
+    <div asp-validation-summary="All" class="text-danger" role="alert"></div>
+    <div class="row g-3">
+        <div class="col-md-6"><label asp-for="Code" class="form-label">Mã biến</label><input asp-for="Code" class="form-control" readonly="@(Model.Id != 0)" /><span asp-validation-for="Code" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="Name" class="form-label">Tên thành phần</label><input asp-for="Name" class="form-control" /><span asp-validation-for="Name" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="Group" class="form-label">Nhóm</label><select asp-for="Group" class="form-select">@foreach(var value in Enum.GetValues<PayrollValueGroup>()){<option value="@((int)value)">@PayrollDisplay.Group(value)</option>}</select></div>
+        <div class="col-md-6"><label asp-for="Source" class="form-label">Phương thức</label><select asp-for="Source" class="form-select">@foreach(var value in Enum.GetValues<PayrollValueSource>()){<option value="@((int)value)">@PayrollDisplay.Source(value)</option>}</select></div>
+        <div class="col-md-4"><label asp-for="Unit" class="form-label">Đơn vị</label><input asp-for="Unit" class="form-control" /></div>
+        <div class="col-md-4"><label asp-for="DefaultValue" class="form-label">Giá trị mặc định</label><input asp-for="DefaultValue" type="number" step="any" class="form-control" /></div>
+        <div class="col-md-4"><label asp-for="RoundingDigits" class="form-label">Chữ số làm tròn</label><input asp-for="RoundingDigits" type="number" min="0" max="12" class="form-control" /></div>
+        <div class="col-12"><label asp-for="Formula" class="form-label">Công thức</label><textarea asp-for="Formula" class="form-control" rows="3"></textarea></div>
+        <div class="col-md-4"><label asp-for="SortOrder" class="form-label">Thứ tự</label><input asp-for="SortOrder" type="number" class="form-control" /></div>
+        <div class="col-md-8"><label asp-for="Description" class="form-label">Mô tả</label><textarea asp-for="Description" class="form-control" rows="2"></textarea></div>
+        <div class="col-12 d-flex flex-wrap gap-3"><label class="form-check"><input asp-for="Required" class="form-check-input" /> Bắt buộc</label><label class="form-check"><input asp-for="ShowOnPayslip" class="form-check-input" /> Hiện trên phiếu lương</label><label class="form-check"><input asp-for="IsActive" class="form-check-input" /> Đang sử dụng</label></div>
+    </div>
+    <div class="d-flex gap-2 mt-3"><button class="btn btn-danger" type="submit">Lưu</button><a asp-action="Index" data-record-close class="btn btn-outline-secondary">Quay lại</a></div>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

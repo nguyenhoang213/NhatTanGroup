@@ -1,0 +1,49 @@
+@model NhatTanHRM.Models.ViewModels.AttendanceExplanationForm
+@using NhatTanHRM.Services
+@{
+    var start = (DateTime)ViewBag.ExpectedStart;
+    var end = (DateTime)ViewBag.ExpectedEnd;
+    var makeUpPunch = ViewBag.ActionKind is AttendanceExplanationAction.MakeUpPunch;
+}
+<form asp-controller="AttendanceExplanation" asp-action="Create" method="post" enctype="multipart/form-data" data-explanation-form>
+    @Html.AntiForgeryToken()
+    <input asp-for="WorkScheduleId" type="hidden" />
+    <input asp-for="PeriodIndex" type="hidden" />
+    <input asp-for="WorkDate" type="hidden" />
+    <div class="alert alert-danger" data-explanation-error hidden role="alert"></div>
+    <p class="mb-2"><strong>Ngày công:</strong> @Model.WorkDate.ToString("dd/MM/yyyy")</p>
+    <p class="mb-2"><strong>Khung ca:</strong> @start.ToString("dd/MM/yyyy HH:mm") – @end.ToString("dd/MM/yyyy HH:mm")</p>
+    <div class="mb-3">
+        <label asp-for="Type" class="form-label"></label>
+        <select asp-for="Type" class="form-select" data-explanation-type>
+            @if (makeUpPunch)
+            {
+                @if (ViewBag.MissingCheckIn is true && ViewBag.MissingCheckOut is true) { <option value="2">Quên chấm công cả hai</option> }
+                else if (ViewBag.MissingCheckIn is true) { <option value="0">Quên chấm công giờ vào</option> }
+                else { <option value="1">Quên chấm công giờ ra</option> }
+            }
+            else
+            {
+                @if (ViewBag.LateArrival is true) { <option value="3">Đi muộn</option> }
+                @if (ViewBag.EarlyDeparture is true) { <option value="4">Về sớm</option> }
+            }
+            <option value="5">Máy chấm công gặp lỗi</option>
+            <option value="6">Làm việc tại chi nhánh khác</option><option value="7">Dữ liệu chấm công không chính xác</option>
+            <option value="8">Lý do khác</option>
+        </select>
+    </div>
+    <div class="row g-3 mb-3">
+        <div class="col-sm-6" data-explanation-in><label asp-for="RequestedCheckIn" class="form-label"></label>
+            <input asp-for="RequestedCheckIn" type="datetime-local" class="form-control" /></div>
+        <div class="col-sm-6" data-explanation-out><label asp-for="RequestedCheckOut" class="form-label"></label>
+            <input asp-for="RequestedCheckOut" type="datetime-local" class="form-control" /></div>
+    </div>
+    <div class="mb-3"><label asp-for="Reason" class="form-label"></label>
+        <textarea asp-for="Reason" class="form-control" rows="3" maxlength="500" required></textarea>
+        <span asp-validation-for="Reason" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="Attachments" class="form-label"></label>
+        <input asp-for="Attachments" type="file" class="form-control" multiple accept=".pdf,.jpg,.jpeg,.png,.webp,image/*,application/pdf" />
+        <small class="text-muted">Tối đa 5 file, mỗi file 5 MB.</small><div data-explanation-preview class="d-flex flex-wrap gap-2 mt-2"></div></div>
+    <div class="d-flex justify-content-end gap-2"><button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Đóng</button>
+        <button type="submit" class="btn btn-danger">@(makeUpPunch ? "Gửi chấm công bù" : "Gửi giải trình")</button></div>
+</form>

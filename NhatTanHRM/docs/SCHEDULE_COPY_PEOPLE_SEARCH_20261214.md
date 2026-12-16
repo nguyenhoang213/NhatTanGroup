@@ -1,0 +1,9 @@
+# Tìm nhân viên khi sao chép lịch và nhãn duyệt — 14/12/2026
+
+**Đã triển khai VPS ngày 14/12/2026:** staging `web-update-6zWEAR`, Web PID 40928. Kiểm trên tên miền thật cho thấy cả ô Lịch nguồn và Nhân viên nhận có tìm kiếm, nhãn duyệt mới được nạp; không lưu hoặc duyệt lịch thử. Cùng lần cập nhật [vị trí bảng thông báo mobile](NOTIFICATION_MOBILE_20261214.md). Không chạy migration hoặc restart Worker/SQL.
+
+Hai ô Lịch nguồn / Nhân viên nhận dùng lại bộ chọn nhân sự của MyWork, có ô tìm ngay trong danh sách mở. Tìm không dấu theo tên, mã và chi nhánh bằng các lựa chọn mà CopyPeople hiện có trả về; không mở rộng phạm vi nhân viên. Giữ nguyên select, tên trường, giá trị ID, lựa chọn nguồn riêng cho từng người nhận và các chế độ theo nhân viên / cơ sở / toàn bộ. Khi đóng và mở lại modal, form reset cả từ khóa tìm và lựa chọn; ô nhân viên nhận vẫn bị vô hiệu hóa khi không dùng chế độ theo nhân viên. Hai cột giữ vị trí trên cùng khi mở tìm kiếm.
+
+Đổi nhãn Gửi HCNS → Duyệt cấp 1, HCNS xác nhận trực tiếp → Duyệt cấp 2. Nút approve của lịch đang chờ duyệt hiển thị cấp từ step thực tế. Thay đổi chỉ ở nhãn và hướng dẫn: giữ action submit/confirmDirect/approve, CSRF, RowVersion, kiểm quyền và quy trình hiện hành. Chưa đổi nghiệp vụ submit thành một quyết định approve.
+
+Release build đạt 0 lỗi/0 cảnh báo. `tools/work-ui/browser_schedule_copy_search.py` đạt 26 kiểm tra desktop/mobile bằng Razor, JavaScript thật, host Identity/EF InMemory và phản hồi Grid/Reviews/CopyPeople mô phỏng. Kiểm tìm tên không dấu, mã, chi nhánh, giữ hai lựa chọn độc lập, ẩn/vô hiệu hóa theo chế độ nhận, reset khi mở lại, Escape, nhãn theo cấp và action/CSRF không đổi. Chạy lại 41 kiểm tra MyWork/định kỳ dùng chung bộ chọn đều đạt. Các kiểm tra trước triển khai không kết nối hoặc ghi HRM_DB, không tạo migration.

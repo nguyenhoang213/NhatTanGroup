@@ -1,0 +1,20 @@
+﻿@model NhatTanHRM.Models.ViewModels.DashboardViewModel
+<div class="dashboard-mobile-stack">
+    <partial name="_DashboardWelcome" model="Model" />
+    @if (Model.Personal is not null)
+    {
+        <partial name="_DashboardToday" model="Model" />
+    }
+    <partial name="_DashboardQuickActions" model="Model" />
+    @if (Model.Management is { } management)
+    {
+        <partial name="_DashboardStatistics" model="management" />
+        <partial name="_DashboardWork" model="management" />
+    }
+    @if (Model.Personal is { } personal)
+    {
+        <partial name="_DashboardSchedule" model="Model" />
+        <partial name="_DashboardRequests" model="personal.Requests" />
+    }
+    <partial name="_DashboardNotifications" model="Model" />
+</div>

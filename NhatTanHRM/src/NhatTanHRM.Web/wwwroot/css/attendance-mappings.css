@@ -1,0 +1,34 @@
+.attendance-mappings-table .mapping-code-input {
+    width: 110px;
+    max-width: 100%;
+}
+
+.attendance-mappings-table .mapping-actions .btn {
+    margin-block: .125rem;
+    white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+    .attendance-mappings-table {
+        width: 100%;
+        min-width: 780px;
+        table-layout: fixed;
+    }
+
+    .attendance-mappings-table .mapping-name-column { width: 26%; }
+    .attendance-mappings-table .mapping-position-column { width: 16%; }
+    .attendance-mappings-table .mapping-branch-column { width: 20%; }
+    .attendance-mappings-table .mapping-code-column { width: 14%; }
+    .attendance-mappings-table .mapping-actions-column { width: 24%; }
+
+    .attendance-mappings-table th,
+    .attendance-mappings-table td {
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .attendance-mappings-table colgroup {
+        display: none;
+    }
+}

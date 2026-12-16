@@ -1,0 +1,36 @@
+﻿@model List<StockRow>
+@{
+    ViewData["Title"] = "Tồn kho";
+    var cost = (bool)ViewBag.Cost;
+    int page = ViewBag.Page;
+    int? company = ViewBag.Company, carrier = ViewBag.Carrier, product = ViewBag.Product, supplier = ViewBag.Supplier, lot = ViewBag.Lot;
+    string? search = ViewBag.Search;
+    bool low = ViewBag.Low;
+    string N(decimal n) => DocumentExport.N(n);
+}
+<div class="pagehead"><div><h1>Tồn kho</h1><p>Theo dõi số lượng, giá trị và tuổi tồn theo mệnh giá.</p></div>
+    <a class="btn" asp-route-excel="true" asp-route-company="@company" asp-route-carrier="@carrier" asp-route-product="@product" asp-route-supplier="@supplier" asp-route-lot="@lot" asp-route-search="@search" asp-route-low="@low">Xuất Excel</a>
+</div>
+<form data-ajax-list method="get" class="filters">
+    <input type="hidden" name="company" value="@company" />
+    <label>Nhà mạng<select name="carrier"><option value="">Tất cả</option>@foreach (var c in (List<Carrier>)ViewBag.Carriers) { <option value="@c.Id" selected="@(c.Id == carrier)">@c.Name</option> }</select></label>
+    <label>Mệnh giá<select name="product"><option value="">Tất cả</option>@foreach (var p in (List<Product>)ViewBag.Products) { <option value="@p.Id" selected="@(p.Id == product)">@ProductCodes.Label(p)</option> }</select></label>
+    <label>Nhà cung cấp<select name="supplier"><option value="">Tất cả</option>@foreach (var p in (List<Partner>)ViewBag.Suppliers) { <option value="@p.Id" selected="@(p.Id == supplier)">@p.Name</option> }</select></label>
+    <label>ID lô nhập<input type="number" name="lot" min="1" value="@lot" /></label>
+    <label>Tìm kiếm<input type="search" name="search" value="@search" /></label>
+    <label><input type="checkbox" name="low" value="true" checked="@low" /> Tồn thấp</label><button class="btn">Lọc</button>
+</form>
+<div class="panel flush"><div class="table-wrap"><table>
+<thead><tr><th>Nhà mạng</th><th class="num">Mệnh giá</th><th class="num">Tổng nhập</th><th class="num">Tổng xuất</th><th class="num">Tồn kho</th><th class="num">Tổng mệnh giá</th>
+@if (cost) { <th class="num">Giá vốn tồn</th> }<th>Tuổi lô tồn lâu nhất</th></tr></thead><tbody>
+@foreach (var row in Model)
+{
+    <tr><td><a asp-action="Ranges" asp-route-product="@row.ProductId" asp-route-company="@company" asp-route-supplier="@supplier" asp-route-lot="@lot">@row.Carrier</a></td>
+    <td class="num">@N(row.Face)</td><td class="num">@N(row.In)</td><td class="num">@N(row.Out)</td><td class="num"><span class="badge @(row.Quantity <= row.Threshold ? "low" : "good")">@N(row.Quantity)</span></td>
+    <td class="num">@N(row.Quantity * (decimal)row.Face)</td>@if (cost) { <td class="num">@N(row.Value)</td> }
+    <td>@(row.Oldest is DateOnly date ? $"{Ledger.Today.DayNumber - date.DayNumber} ngày" : "—")</td></tr>
+}
+@if (Model.Count == 0) { <tr><td colspan="8" class="empty">Chưa có mặt hàng phù hợp.</td></tr> }
+</tbody></table></div></div>
+<div class="pager">@if (page > 1) { <a class="btn" asp-route-page="@(page - 1)" asp-route-company="@company" asp-route-carrier="@carrier" asp-route-product="@product" asp-route-supplier="@supplier" asp-route-lot="@lot" asp-route-search="@search" asp-route-low="@low">Trang trước</a> }
+<span>Trang @(page)</span>@if ((bool)ViewBag.More) { <a class="btn" asp-route-page="@(page + 1)" asp-route-company="@company" asp-route-carrier="@carrier" asp-route-product="@product" asp-route-supplier="@supplier" asp-route-lot="@lot" asp-route-search="@search" asp-route-low="@low">Trang tiếp</a> }</div>

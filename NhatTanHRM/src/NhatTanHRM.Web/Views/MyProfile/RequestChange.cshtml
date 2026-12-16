@@ -1,0 +1,958 @@
+@model NhatTanHRM.Models.ViewModels.EmployeeChangeRequestViewModel
+
+@{
+    ViewData["Title"] = "Gửi yêu cầu chỉnh sửa";
+
+    var employeeName = $"{Model.Employee.LastName} {Model.Employee.FirstName}".Trim();
+}
+
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="fw-bold mb-1">Gửi yêu cầu chỉnh sửa hồ sơ</h3>
+            <p class="text-muted mb-0">
+                Đề xuất cập nhật thông tin cá nhân và hồ sơ nhân viên
+            </p>
+        </div>
+
+
+        <a asp-action="Index" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Quay lại
+        </a>
+    </div>
+
+
+
+
+
+    <div class="alert alert-info">
+        <i class="bi bi-info-circle me-2"></i>
+        Những thay đổi tại đây chỉ là đề xuất. Hồ sơ chính thức chỉ được cập nhật
+        sau khi Admin/HR kiểm tra và phê duyệt.
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <form asp-action="RequestChange"
+                  method="post"
+                  enctype="multipart/form-data">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden" asp-for="Employee.EmployeeID" />
+
+                <div asp-validation-summary="All"
+                     class="text-danger mb-3"></div>
+
+                <!-- DANH SÁCH 7 TAB -->
+                <ul class="nav nav-tabs mb-4" id="employeeTabs" role="tablist">
+
+                    <li class="nav-item">
+                        <button class="nav-link active"
+                                id="work-tab"
+                                data-bs-toggle="tab"
+                                data-bs-target="#work"
+                                type="button">
+                            <i class="bi bi-briefcase"></i> Công việc
+                        </button>
+                    </li>
+
+                    <li class="nav-item">
+                        <button class="nav-link"
+                                id="personal-tab"
+                                data-bs-toggle="tab"
+                                data-bs-target="#personal"
+                                type="button">
+                            <i class="bi bi-person"></i> Cá nhân
+                        </button>
+                    </li>
+
+                    <li class="nav-item">
+                        <button class="nav-link"
+                                id="documents-tab"
+                                data-bs-toggle="tab"
+                                data-bs-target="#documents"
+                                type="button">
+                            <i class="bi bi-card-text"></i> Giấy tờ và địa chỉ
+                        </button>
+                    </li>
+
+                    <li class="nav-item">
+                        <button class="nav-link"
+                                id="education-tab"
+                                data-bs-toggle="tab"
+                                data-bs-target="#education"
+                                type="button">
+                            <i class="bi bi-mortarboard"></i> Học vấn
+                        </button>
+                    </li>
+
+                    <li class="nav-item">
+                        <button class="nav-link"
+                                id="emergency-tab"
+                                data-bs-toggle="tab"
+                                data-bs-target="#emergency"
+                                type="button">
+                            <i class="bi bi-telephone"></i> Người thân
+                        </button>
+                    </li>
+
+                    <li class="nav-item">
+                        <button class="nav-link"
+                                id="bank-tab"
+                                data-bs-toggle="tab"
+                                data-bs-target="#bankAccounts"
+                                type="button">
+                            <i class="bi bi-bank"></i> Tài khoản ngân hàng
+                        </button>
+                    </li>
+
+                    <li class="nav-item">
+                        <button class="nav-link"
+                                id="employee-documents-tab"
+                                data-bs-toggle="tab"
+                                data-bs-target="#employeeDocuments"
+                                type="button">
+                            <i class="bi bi-folder2-open"></i> Tài liệu
+                        </button>
+                    </li>
+
+                </ul>
+
+                <div class="tab-content">
+
+                    <!-- TAB 1: CÔNG VIỆC -->
+                    <div class="tab-pane fade show active" id="work">
+
+                        <h5 class="mb-3">Thông tin nhân viên</h5>
+
+                        <div class="row">
+
+                            <!-- Mã nhân viên: không được sửa -->
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Mã nhân viên</label>
+                                <input value="@Model.Employee.EmployeeCode"
+                                       class="form-control bg-light"
+                                       readonly />
+                            </div>
+
+                            <!-- Trạng thái: không được sửa -->
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Trạng thái làm việc</label>
+                                <input value="@(Model.Employee.isActive ? "Đang làm việc" : "Đã nghỉ việc")"
+                                       class="form-control bg-light"
+                                       readonly />
+                            </div>
+
+                            <!-- Họ và tên đệm: được sửa -->
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Employee.LastName" class="form-label">
+                                    Họ và tên đệm
+                                </label>
+                                <input asp-for="Employee.LastName"
+                                       class="form-control"
+                                       placeholder="Nhập họ và tên đệm" />
+                                <span asp-validation-for="Employee.LastName"
+                                      class="text-danger"></span>
+                            </div>
+
+                            <!-- Tên: được sửa -->
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Employee.FirstName" class="form-label">
+                                    Tên
+                                </label>
+                                <input asp-for="Employee.FirstName"
+                                       class="form-control"
+                                       placeholder="Nhập tên" />
+                                <span asp-validation-for="Employee.FirstName"
+                                      class="text-danger"></span>
+                            </div>
+
+                            <!-- Giới tính: được sửa -->
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Employee.Gender" class="form-label">
+                                    Giới tính
+                                </label>
+                                <select asp-for="Employee.Gender" class="form-select">
+                                    <option value="true">Nam</option>
+                                    <option value="false">Nữ</option>
+                                </select>
+                            </div>
+
+                            <!-- Ngày sinh: được sửa -->
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Employee.DateOfBirth" class="form-label">
+                                    Ngày sinh
+                                </label>
+                                <input asp-for="Employee.DateOfBirth"
+                                       type="date"
+                                       class="form-control" />
+                                <span asp-validation-for="Employee.DateOfBirth"
+                                      class="text-danger"></span>
+                            </div>
+
+                            <!-- Email: được sửa -->
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Employee.Email" class="form-label">
+                                    Email
+                                </label>
+                                <input asp-for="Employee.Email"
+                                       type="email"
+                                       class="form-control"
+                                       placeholder="Nhập địa chỉ email" />
+                                <span asp-validation-for="Employee.Email"
+                                      class="text-danger"></span>
+                            </div>
+
+                            <!-- Số điện thoại: được sửa -->
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Employee.PhoneNumber" class="form-label">
+                                    Số điện thoại
+                                </label>
+                                <input asp-for="Employee.PhoneNumber"
+                                       type="tel"
+                                       class="form-control"
+                                       placeholder="Nhập số điện thoại" />
+                                <span asp-validation-for="Employee.PhoneNumber"
+                                      class="text-danger"></span>
+                            </div>
+
+                            <!-- Ngày vào làm: không được sửa -->
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Ngày vào làm</label>
+                                <input value="@Model.Employee.StartDate?.ToString("dd/MM/yyyy")"
+                                       class="form-control bg-light"
+                                       readonly />
+                            </div>
+
+                        </div>
+
+                        <hr />
+
+                        <h5 class="mb-3">Thông tin công tác hiện tại</h5>
+
+                        <div class="row">
+
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">Chi nhánh</label>
+                                <input value="@Model.Employee.Branch?.BranchName"
+                                       class="form-control bg-light"
+                                       readonly />
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">Phòng ban</label>
+                                <input value="@Model.Employee.Department?.DepartmentName"
+                                       class="form-control bg-light"
+                                       readonly />
+                            </div>
+
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label">Chức vụ</label>
+                                <input value="@Model.Employee.Position?.PositionName"
+                                       class="form-control bg-light"
+                                       readonly />
+                            </div>
+
+                        </div>
+
+                        <div class="alert alert-secondary mb-0">
+                            <i class="bi bi-lock me-1"></i>
+                            Mã nhân viên, ngày vào làm, trạng thái làm việc,
+                            chi nhánh, phòng ban và chức vụ do Admin/HR quản lý.
+                            Nhân viên không thể tự thay đổi những thông tin này.
+                        </div>
+
+                    </div>
+
+                    <!-- TAB 2: CÁ NHÂN -->
+                    <div class="tab-pane fade" id="personal">
+
+                        <h5 class="mb-3">Thông tin cá nhân</h5>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Profile.Nationality" class="form-label">
+                                    Quốc tịch
+                                </label>
+                                <input asp-for="Profile.Nationality"
+                                       class="form-control"
+                                       placeholder="Ví dụ: Việt Nam" />
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Profile.Ethnicity" class="form-label">
+                                    Dân tộc
+                                </label>
+                                <input asp-for="Profile.Ethnicity"
+                                       class="form-control"
+                                       placeholder="Ví dụ: Kinh" />
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Profile.Religion" class="form-label">
+                                    Tôn giáo
+                                </label>
+                                <input asp-for="Profile.Religion"
+                                       class="form-control" />
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Profile.MaritalStatus" class="form-label">
+                                    Tình trạng hôn nhân
+                                </label>
+                                <select asp-for="Profile.MaritalStatus"
+                                        class="form-select">
+                                    <option value="">-- Chọn tình trạng --</option>
+                                    <option value="Độc thân">Độc thân</option>
+                                    <option value="Đã kết hôn">Đã kết hôn</option>
+                                    <option value="Ly hôn">Ly hôn</option>
+                                    <option value="Khác">Khác</option>
+                                </select>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: GIẤY TỜ VÀ ĐỊA CHỈ -->
+                    <div class="tab-pane fade" id="documents">
+
+                        <h5 class="mb-3">Thông tin căn cước công dân</h5>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Profile.IdentityNumber" class="form-label">
+                                    Số CCCD/CMND
+                                </label>
+                                <input asp-for="Profile.IdentityNumber"
+                                       class="form-control"
+                                       maxlength="12" />
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Profile.IdentityIssueDate" class="form-label">
+                                    Ngày cấp
+                                </label>
+                                <input asp-for="Profile.IdentityIssueDate"
+                                       type="date"
+                                       class="form-control" />
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Profile.IdentityIssuePlace" class="form-label">
+                                    Nơi cấp
+                                </label>
+                                <input asp-for="Profile.IdentityIssuePlace"
+                                       class="form-control" />
+                            </div>
+
+                        </div>
+
+                        <hr />
+
+                        <h5 class="mb-3">Địa chỉ thường trú</h5>
+
+                        <partial name="_AdministrativeAddress" model='new NhatTanHRM.Models.ViewModels.AddressEditorModel("Profile.PermanentProvinceCode", "Profile.PermanentWardCode", "Profile.PermanentAddressDetail", "Profile.PermanentAddressInput", Model.Profile.PermanentProvinceCode, Model.Profile.PermanentWardCode, Model.Profile.PermanentAddressDetail, Model.Profile.PermanentAddressSnapshot, Input: Model.Profile.PermanentAddressInput)' />
+
+                        <hr />
+
+                        <h5 class="mb-3">Địa chỉ tạm trú</h5>
+
+                        <partial name="_AdministrativeAddress" model='new NhatTanHRM.Models.ViewModels.AddressEditorModel("Profile.TemporaryProvinceCode", "Profile.TemporaryWardCode", "Profile.TemporaryAddressDetail", "Profile.TemporaryAddressInput", Model.Profile.TemporaryProvinceCode, Model.Profile.TemporaryWardCode, Model.Profile.TemporaryAddressDetail, Model.Profile.TemporaryAddressSnapshot, Input: Model.Profile.TemporaryAddressInput)' />
+                    </div>
+
+                    <!-- TAB 4: HỌC VẤN -->
+                    <div class="tab-pane fade" id="education">
+
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div>
+                                <h5 class="mb-1">Quá trình học vấn</h5>
+                                <p class="text-muted mb-0">
+                                    Đề xuất thêm hoặc điều chỉnh thông tin học vấn
+                                </p>
+                            </div>
+
+                            <button type="button"
+                                    class="btn btn-primary btn-sm"
+                                    id="addEducation">
+                                <i class="bi bi-plus-lg"></i> Thêm học vấn
+                            </button>
+                        </div>
+
+                        <div id="educationContainer">
+
+                            @for (int i = 0; i < Model.Educations.Count; i++)
+                            {
+                                <div class="card mb-3 education-item" data-date-range>
+
+                                    <div class="card-header d-flex justify-content-between align-items-center">
+                                        <strong class="education-title">Học vấn @(i + 1)</strong>
+
+                                        <button type="button"
+                                                class="btn btn-outline-danger btn-sm remove-education">
+                                            <i class="bi bi-trash"></i> Xóa
+                                        </button>
+                                    </div>
+
+                                    <div class="card-body">
+
+                                        <input type="hidden"
+                                               name="Educations[@i].EducationID"
+                                               value="@Model.Educations[i].EducationID" />
+
+                                        <input type="hidden"
+                                               name="Educations[@i].EmployeeID"
+                                               value="@Model.Employee.EmployeeID" />
+
+                                        <div class="row">
+
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Trường học</label>
+                                                <input name="Educations[@i].SchoolName"
+                                                       value="@Model.Educations[i].SchoolName"
+                                                       class="form-control"
+                                                       data-name="SchoolName" />
+                                            </div>
+
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Chuyên ngành</label>
+                                                <input name="Educations[@i].Major"
+                                                       value="@Model.Educations[i].Major"
+                                                       class="form-control"
+                                                       data-name="Major" />
+                                            </div>
+
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Trình độ học vấn</label>
+                                                <select name="Educations[@i].EducationLevel"
+                                                        class="form-select"
+                                                        data-name="EducationLevel">
+                                                    <option value="">-- Chọn trình độ --</option>
+                                                    <option value="Trung học phổ thông" selected="@(Model.Educations[i].EducationLevel == "Trung học phổ thông")">Trung học phổ thông</option>
+                                                    <option value="Trung cấp" selected="@(Model.Educations[i].EducationLevel == "Trung cấp")">Trung cấp</option>
+                                                    <option value="Cao đẳng" selected="@(Model.Educations[i].EducationLevel == "Cao đẳng")">Cao đẳng</option>
+                                                    <option value="Đại học" selected="@(Model.Educations[i].EducationLevel == "Đại học")">Đại học</option>
+                                                    <option value="Thạc sĩ" selected="@(Model.Educations[i].EducationLevel == "Thạc sĩ")">Thạc sĩ</option>
+                                                    <option value="Tiến sĩ" selected="@(Model.Educations[i].EducationLevel == "Tiến sĩ")">Tiến sĩ</option>
+                                                    <option value="Khác" selected="@(Model.Educations[i].EducationLevel == "Khác")">Khác</option>
+                                                </select>
+                                            </div>
+
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Bằng cấp</label>
+                                                <input name="Educations[@i].Degree"
+                                                       value="@Model.Educations[i].Degree"
+                                                       class="form-control"
+                                                       data-name="Degree" />
+                                            </div>
+
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Từ ngày</label>
+                                                <input name="Educations[@i].StartDate"
+                                                       value="@Model.Educations[i].StartDate?.ToString("yyyy-MM-dd")"
+                                                       type="date"
+                                                       class="form-control"
+                                                       data-name="StartDate" data-date-start />
+                                            </div>
+
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Đến ngày</label>
+                                                <input name="Educations[@i].EndDate"
+                                                       value="@Model.Educations[i].EndDate?.ToString("yyyy-MM-dd")"
+                                                       type="date"
+                                                       class="form-control"
+                                                       data-name="EndDate" data-date-end />
+                                            </div>
+
+                                            <div class="col-12 mb-3">
+                                                <label class="form-label">Mô tả</label>
+                                                <textarea name="Educations[@i].Description"
+                                                          class="form-control"
+                                                          rows="2"
+                                                          data-name="Description">@Model.Educations[i].Description</textarea>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+
+                        </div>
+
+                        <template id="educationTemplate">
+                            <div class="card mb-3 education-item" data-date-range>
+                                <div class="card-header d-flex justify-content-between align-items-center">
+                                    <strong class="education-title">Học vấn mới</strong>
+                                    <button type="button"
+                                            class="btn btn-outline-danger btn-sm remove-education">
+                                        <i class="bi bi-trash"></i> Xóa
+                                    </button>
+                                </div>
+
+                                <div class="card-body">
+                                    <div class="row">
+
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Trường học</label>
+                                            <input class="form-control" data-name="SchoolName" />
+                                        </div>
+
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Chuyên ngành</label>
+                                            <input class="form-control" data-name="Major" />
+                                        </div>
+
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Trình độ học vấn</label>
+                                            <select class="form-select" data-name="EducationLevel">
+                                                <option value="">-- Chọn trình độ --</option>
+                                                <option value="Trung học phổ thông">Trung học phổ thông</option>
+                                                <option value="Trung cấp">Trung cấp</option>
+                                                <option value="Cao đẳng">Cao đẳng</option>
+                                                <option value="Đại học">Đại học</option>
+                                                <option value="Thạc sĩ">Thạc sĩ</option>
+                                                <option value="Tiến sĩ">Tiến sĩ</option>
+                                                <option value="Khác">Khác</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Bằng cấp</label>
+                                            <input class="form-control" data-name="Degree" />
+                                        </div>
+
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Từ ngày</label>
+                                            <input type="date" class="form-control" data-name="StartDate" data-date-start />
+                                        </div>
+
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Đến ngày</label>
+                                            <input type="date" class="form-control" data-name="EndDate" data-date-end />
+                                        </div>
+
+                                        <div class="col-12 mb-3">
+                                            <label class="form-label">Mô tả</label>
+                                            <textarea class="form-control" rows="2" data-name="Description"></textarea>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+
+                    </div>
+
+                    <!-- TAB 5: NGƯỜI THÂN -->
+                    <div class="tab-pane fade" id="emergency">
+                        <partial name="_EmployeeRelativesForm" model="Model.EmergencyContacts" />
+                    </div>
+
+                    <!-- TAB 6: NGÂN HÀNG -->
+                    <div class="tab-pane fade" id="bankAccounts">
+
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div>
+                                <h5 class="mb-1">Tài khoản ngân hàng</h5>
+                                <p class="text-muted mb-0">
+                                    Đề xuất thêm hoặc điều chỉnh tài khoản nhận lương
+                                </p>
+                            </div>
+
+                            <button type="button"
+                                    class="btn btn-primary btn-sm"
+                                    id="addBankAccount">
+                                <i class="bi bi-plus-lg"></i> Thêm tài khoản
+                            </button>
+                        </div>
+
+                        <div id="bankAccountContainer">
+
+                            @for (int i = 0; i < Model.BankAccounts.Count; i++)
+                            {
+                                <div class="card mb-3 bank-account-item">
+
+                                    <div class="card-header d-flex justify-content-between align-items-center">
+                                        <strong class="bank-account-title">Tài khoản @(i + 1)</strong>
+                                        <button type="button"
+                                                class="btn btn-outline-danger btn-sm remove-bank-account">
+                                            <i class="bi bi-trash"></i> Xóa
+                                        </button>
+                                    </div>
+
+                                    <div class="card-body">
+
+                                        <input type="hidden"
+                                               name="BankAccounts[@i].BankAccountID"
+                                               value="@Model.BankAccounts[i].BankAccountID" />
+
+                                        <input type="hidden"
+                                               name="BankAccounts[@i].EmployeeID"
+                                               value="@Model.Employee.EmployeeID" />
+
+                                        <div class="row">
+
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Tên ngân hàng</label>
+                                                <input name="BankAccounts[@i].BankName"
+                                                       value="@Model.BankAccounts[i].BankName"
+                                                       class="form-control"
+                                                       data-name="BankName" />
+                                            </div>
+
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Số tài khoản</label>
+                                                <input name="BankAccounts[@i].AccountNumber"
+                                                       value="@Model.BankAccounts[i].AccountNumber"
+                                                       class="form-control"
+                                                       data-name="AccountNumber" />
+                                            </div>
+
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Chủ tài khoản</label>
+                                                <input name="BankAccounts[@i].AccountHolder"
+                                                       value="@Model.BankAccounts[i].AccountHolder"
+                                                       class="form-control"
+                                                       data-name="AccountHolder" />
+                                            </div>
+
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Chi nhánh ngân hàng</label>
+                                                <input name="BankAccounts[@i].BranchName"
+                                                       value="@Model.BankAccounts[i].BranchName"
+                                                       class="form-control"
+                                                       data-name="BranchName" />
+                                            </div>
+
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Tài khoản chính</label>
+                                                <select name="BankAccounts[@i].IsPrimary"
+                                                        class="form-select"
+                                                        data-name="IsPrimary">
+                                                    <option value="false" selected="@(!Model.BankAccounts[i].IsPrimary)">Không</option>
+                                                    <option value="true" selected="@(Model.BankAccounts[i].IsPrimary)">Có</option>
+                                                </select>
+                                            </div>
+
+                                            <div class="col-md-6 mb-3">
+                                                <label class="form-label">Trạng thái</label>
+                                                <select name="BankAccounts[@i].IsActive"
+                                                        class="form-select"
+                                                        data-name="IsActive">
+                                                    <option value="true" selected="@(Model.BankAccounts[i].IsActive)">Đang sử dụng</option>
+                                                    <option value="false" selected="@(!Model.BankAccounts[i].IsActive)">Ngừng sử dụng</option>
+                                                </select>
+                                            </div>
+
+                                            <div class="col-12 mb-3">
+                                                <label class="form-label">Ghi chú</label>
+                                                <textarea name="BankAccounts[@i].Note"
+                                                          class="form-control"
+                                                          rows="2"
+                                                          data-name="Note">@Model.BankAccounts[i].Note</textarea>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+
+                        </div>
+
+                        <template id="bankAccountTemplate">
+                            <div class="card mb-3 bank-account-item">
+                                <div class="card-header d-flex justify-content-between align-items-center">
+                                    <strong class="bank-account-title">Tài khoản mới</strong>
+                                    <button type="button"
+                                            class="btn btn-outline-danger btn-sm remove-bank-account">
+                                        <i class="bi bi-trash"></i> Xóa
+                                    </button>
+                                </div>
+
+                                <div class="card-body">
+                                    <div class="row">
+
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Tên ngân hàng</label>
+                                            <input class="form-control" data-name="BankName" />
+                                        </div>
+
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Số tài khoản</label>
+                                            <input class="form-control" data-name="AccountNumber" />
+                                        </div>
+
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Chủ tài khoản</label>
+                                            <input class="form-control" data-name="AccountHolder" />
+                                        </div>
+
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Chi nhánh ngân hàng</label>
+                                            <input class="form-control" data-name="BranchName" />
+                                        </div>
+
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Tài khoản chính</label>
+                                            <select class="form-select" data-name="IsPrimary">
+                                                <option value="false" selected>Không</option>
+                                                <option value="true">Có</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Trạng thái</label>
+                                            <select class="form-select" data-name="IsActive">
+                                                <option value="true" selected>Đang sử dụng</option>
+                                                <option value="false">Ngừng sử dụng</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="col-12 mb-3">
+                                            <label class="form-label">Ghi chú</label>
+                                            <textarea class="form-control" rows="2" data-name="Note"></textarea>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+
+                    </div>
+
+                    <!-- TAB 7: TÀI LIỆU -->
+                    <div class="tab-pane fade" id="employeeDocuments">
+
+                        <h5 class="mb-2">Tài liệu nhân viên</h5>
+                        <p class="text-muted">
+                            Xem tài liệu hiện có và đề xuất bổ sung tài liệu mới.
+                        </p>
+
+                        <div class="mb-4">
+
+                            <h6 class="fw-semibold mb-3">
+                                <i class="bi bi-folder-check"></i>
+                                Tài liệu hiện có
+                            </h6>
+
+                            @if (Model.Documents != null && Model.Documents.Any())
+                            {
+                                <div class="table-responsive">
+                                    <table data-mobile-list class="table table-bordered table-hover align-middle">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>Tên tài liệu</th>
+                                                <th>Loại tài liệu</th>
+                                                <th>Ngày tải lên</th>
+                                                <th>Mô tả</th>
+                                                <th class="text-center">Thao tác</th>
+                                            </tr>
+                                        </thead>
+
+                                        <tbody>
+                                            @foreach (var document in Model.Documents)
+                                            {
+                                                <tr>
+                                                    <td>@document.DocumentName</td>
+                                                    <td>@document.DocumentType</td>
+                                                    <td>@document.UploadDate.ToString("dd/MM/yyyy")</td>
+                                                    <td>@document.Description</td>
+                                                    <td class="text-center">
+                                                        @if (!string.IsNullOrEmpty(document.FilePath))
+                                                        {
+                                                            <a href="@document.FilePath"
+                                                               target="_blank"
+                                                               class="btn btn-outline-primary btn-sm">
+                                                                <i class="bi bi-eye"></i> Xem tệp
+                                                            </a>
+                                                        }
+                                                    </td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="alert alert-light border">
+                                    Nhân viên chưa có tài liệu đính kèm.
+                                </div>
+                            }
+
+                        </div>
+
+                        <hr />
+
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <div>
+                                <h6 class="fw-semibold mb-1">Đề xuất tải lên tài liệu mới</h6>
+                                <p class="text-muted mb-0">
+                                    Tài liệu mới sẽ được gửi kèm yêu cầu để Admin/HR kiểm tra.
+                                </p>
+                            </div>
+
+                            <button type="button"
+                                    class="btn btn-primary btn-sm"
+                                    id="addDocument">
+                                <i class="bi bi-plus-lg"></i> Thêm tài liệu
+                            </button>
+                        </div>
+
+                        <div id="documentContainer">
+
+                            @if (Model.NewDocuments != null)
+                            {
+                                @for (int i = 0; i < Model.NewDocuments.Count; i++)
+                                {
+                                    <div class="card mb-3 document-item">
+
+                                        <div class="card-header d-flex justify-content-between align-items-center">
+                                            <strong class="document-title">Tài liệu mới @(i + 1)</strong>
+                                            <button type="button"
+                                                    class="btn btn-outline-danger btn-sm remove-document">
+                                                <i class="bi bi-trash"></i> Xóa
+                                            </button>
+                                        </div>
+
+                                        <div class="card-body">
+                                            <div class="row">
+
+                                                <div class="col-md-6 mb-3">
+                                                    <label class="form-label">Tên tài liệu</label>
+                                                    <input name="NewDocuments[@i].DocumentName"
+                                                           value="@Model.NewDocuments[i].DocumentName"
+                                                           class="form-control"
+                                                           data-name="DocumentName" />
+                                                </div>
+
+                                                <div class="col-md-6 mb-3">
+                                                    <label class="form-label">Loại tài liệu</label>
+                                                    <select name="NewDocuments[@i].DocumentType"
+                                                            class="form-select"
+                                                            data-name="DocumentType">
+                                                        <option value="">-- Chọn loại tài liệu --</option>
+                                                        <option value="CCCD" selected="@(Model.NewDocuments[i].DocumentType == "CCCD")">CCCD</option>
+                                                        <option value="Hợp đồng lao động" selected="@(Model.NewDocuments[i].DocumentType == "Hợp đồng lao động")">Hợp đồng lao động</option>
+                                                        <option value="Bằng cấp" selected="@(Model.NewDocuments[i].DocumentType == "Bằng cấp")">Bằng cấp</option>
+                                                        <option value="Sơ yếu lý lịch" selected="@(Model.NewDocuments[i].DocumentType == "Sơ yếu lý lịch")">Sơ yếu lý lịch</option>
+                                                        <option value="Khác" selected="@(Model.NewDocuments[i].DocumentType == "Khác")">Khác</option>
+                                                    </select>
+                                                </div>
+
+                                                <div class="col-md-12 mb-3">
+                                                    <label class="form-label">Chọn tệp</label>
+                                                    <input type="file"
+                                                           name="NewDocuments[@i].File"
+                                                           class="form-control"
+                                                           data-name="File"
+                                                           accept=".pdf,.jpg,.jpeg,.png,.doc,.docx,.xls,.xlsx" />
+                                                </div>
+
+                                                <div class="col-12 mb-3">
+                                                    <label class="form-label">Mô tả</label>
+                                                    <textarea name="NewDocuments[@i].Description"
+                                                              class="form-control"
+                                                              rows="2"
+                                                              data-name="Description">@Model.NewDocuments[i].Description</textarea>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            }
+
+                        </div>
+
+                        <template id="documentTemplate">
+                            <div class="card mb-3 document-item">
+                                <div class="card-header d-flex justify-content-between align-items-center">
+                                    <strong class="document-title">Tài liệu mới</strong>
+                                    <button type="button"
+                                            class="btn btn-outline-danger btn-sm remove-document">
+                                        <i class="bi bi-trash"></i> Xóa
+                                    </button>
+                                </div>
+
+                                <div class="card-body">
+                                    <div class="row">
+
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Tên tài liệu</label>
+                                            <input class="form-control" data-name="DocumentName" />
+                                        </div>
+
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Loại tài liệu</label>
+                                            <select class="form-select" data-name="DocumentType">
+                                                <option value="">-- Chọn loại tài liệu --</option>
+                                                <option value="CCCD">CCCD</option>
+                                                <option value="Hợp đồng lao động">Hợp đồng lao động</option>
+                                                <option value="Bằng cấp">Bằng cấp</option>
+                                                <option value="Sơ yếu lý lịch">Sơ yếu lý lịch</option>
+                                                <option value="Khác">Khác</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="col-md-12 mb-3">
+                                            <label class="form-label">Chọn tệp</label>
+                                            <input type="file"
+                                                   class="form-control"
+                                                   data-name="File"
+                                                   accept=".pdf,.jpg,.jpeg,.png,.doc,.docx,.xls,.xlsx" />
+                                        </div>
+
+                                        <div class="col-12 mb-3">
+                                            <label class="form-label">Mô tả</label>
+                                            <textarea class="form-control" rows="2" data-name="Description"></textarea>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
+
+                    </div>
+
+                </div>
+
+                <hr />
+
+                <div class="alert alert-warning">
+                    <i class="bi bi-exclamation-triangle me-2"></i>
+                    Vui lòng kiểm tra kỹ thông tin trước khi gửi.
+                    Các đề xuất sẽ được Admin/HR xem xét trước khi cập nhật hồ sơ.
+                </div>
+
+                <div class="d-flex justify-content-end gap-2">
+                    <a asp-action="Index" class="btn btn-light">
+                        Hủy
+                    </a>
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-send"></i>
+                        Gửi yêu cầu chỉnh sửa
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+
+    <partial name="_AdministrativeAddressScripts" />
+
+
+    <script src="~/js/employee-education.js" asp-append-version="true"></script>
+    <script src="~/js/employee-emergency-contact.js" asp-append-version="true"></script>
+    <script src="~/js/employee-bank-account.js" asp-append-version="true"></script>
+    <script src="~/js/employee-document.js" asp-append-version="true"></script>
+}

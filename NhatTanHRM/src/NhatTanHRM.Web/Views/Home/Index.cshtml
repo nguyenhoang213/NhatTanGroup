@@ -1,0 +1,16 @@
+@model NhatTanHRM.Models.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = "Tổng quan";
+    ViewData["DashboardHeaderNotifications"] = Model.Notifications;
+    ViewData["IsDashboard"] = true;
+}
+<link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
+<div class="dashboard">
+    <partial name="_DashboardDesktop" model="Model" />
+</div>
+@section Scripts {
+    @if (Model.Personal is not null)
+    {
+        <script src="~/js/dashboard.js" asp-append-version="true" defer></script>
+    }
+}

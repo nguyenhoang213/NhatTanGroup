@@ -1,0 +1,28 @@
+@model NhatTanHRM.Models.WorkReportField
+@using NhatTanHRM.Models
+@using NhatTanHRM.Services
+@using System.Globalization
+@if(Model.SourceTaskIds.Length>0){<input type="hidden" data-report-mapped-task-ids value="@string.Join(',',Model.SourceTaskIds)"/>}
+<div class="wm-report-source"><label>Nguồn dữ liệu<select data-report-name="InputSource" class="form-select"><option value="Manual" selected="@(Model.InputSource==WorkReportInputSource.Manual)">Người dùng nhập</option><option value="Aggregate" selected="@(Model.InputSource==WorkReportInputSource.Aggregate)">Tổng hợp từ công việc con</option></select></label></div>
+<section class="wm-report-aggregation" data-report-show="aggregate"><h4>Thiết lập tổng hợp</h4><div class="wm-report-grid">
+<label>Phương thức tính<select data-report-name="Aggregate" class="form-select">@foreach(var op in Enum.GetValues<WorkReportAggregate>()){<option value="@op" selected="@(Model.Aggregate==op)">@WorkTaskReportService.AggregateName(op)</option>}</select></label>
+<label>Trường dữ liệu nguồn<input data-report-name="SourceCode" value="@Model.SourceCode" class="form-control" maxlength="64" placeholder="Chọn hoặc nhập mã chỉ tiêu nguồn"/></label>
+<label>Phạm vi<select data-report-name="SourceScope" class="form-select"><option value="Children" selected="@(Model.SourceScope==WorkReportSourceScope.Children)">Công việc con trực tiếp</option><option value="Leaves" selected="@(Model.SourceScope==WorkReportSourceScope.Leaves)">Công việc cấp cuối</option><option value="Selected" selected="@(Model.SourceScope==WorkReportSourceScope.Selected)">Chọn công việc cụ thể</option></select></label>
+<label>Điều kiện dữ liệu<select data-report-name="SourceCondition" class="form-select"><option value="Submitted" selected="@(Model.SourceCondition==WorkReportSourceCondition.Submitted)">Đã nộp báo cáo</option><option value="Accepted" selected="@(Model.SourceCondition==WorkReportSourceCondition.Accepted)">Đã nghiệm thu / hoàn thành</option></select></label>
+<label class="wm-report-wide" data-report-show="selected">Khóa công việc nguồn<input data-report-node-keys value="@string.Join(',',Model.SourceNodeKeys)" class="form-control" placeholder="Chọn ở danh sách công việc nguồn bên dưới"/><small>Chỉ dùng các công việc thuộc cây đang thiết kế.</small></label>
+<div class="wm-report-wide wm-report-grid" data-report-show="weighted">
+<label>Mã trường trọng số<input data-report-name="SourceWeightCode" value="@Model.SourceWeightCode" class="form-control" maxlength="64" placeholder="Chọn trường số từ công việc nguồn"/></label>
+<label>Trọng số cố định<input data-report-name="SourceWeight" value="@Model.SourceWeight.ToString(CultureInfo.InvariantCulture)" type="number" step="any" min="0.0001" max="100000" class="form-control"/></label>
+<label class="wm-report-check wm-report-wide"><input data-report-name="UseTaskWeights" type="checkbox" value="true" checked="@Model.UseTaskWeights"/><input data-report-name="UseTaskWeights" type="hidden" value="false"/> Dùng trọng số của công việc nguồn khi chưa chọn trường trọng số</label>
+</div>
+<label class="wm-report-check wm-report-wide"><input data-report-name="RequireAllSources" type="checkbox" value="true" checked="@Model.RequireAllSources"/><input data-report-name="RequireAllSources" type="hidden" value="false"/> Chỉ tính khi đã đủ dữ liệu nguồn</label>
+</div></section>
+<details class="wm-report-options"><summary>Hướng dẫn và điều kiện nhập liệu</summary><div class="wm-report-grid">
+<label class="wm-report-wide">Mã chỉ tiêu dùng chung<input data-report-name="IndicatorCode" class="form-control" value="@Model.IndicatorCode" maxlength="64" placeholder="Ví dụ: doanh_thu"/><small>Dùng để liên kết trường giữa các công việc khi tổng hợp.</small></label>
+<label>Mô tả<textarea data-report-name="Description" class="form-control" maxlength="1000" rows="2">@Model.Description</textarea></label><label>Hướng dẫn nhập<textarea data-report-name="Help" class="form-control" maxlength="1000" rows="2">@Model.Help</textarea></label>
+<label data-report-show="manual">Giá trị mặc định<input data-report-name="DefaultValue" class="form-control" value="@Model.DefaultValue" maxlength="4000"/></label>
+<label data-report-show="numeric">Số chữ số thập phân<input data-report-name="Precision" type="number" min="0" max="10" class="form-control" value="@Model.Precision"/></label>
+<label data-report-show="numeric">Giá trị nhỏ nhất<input data-report-name="Min" type="number" step="any" class="form-control" value="@Model.Min?.ToString(CultureInfo.InvariantCulture)"/></label><label data-report-show="numeric">Giá trị lớn nhất<input data-report-name="Max" type="number" step="any" class="form-control" value="@Model.Max?.ToString(CultureInfo.InvariantCulture)"/></label>
+<label data-report-show="text">Độ dài tối thiểu<input data-report-name="MinLength" type="number" min="0" max="4000" class="form-control" value="@Model.MinLength"/></label><label data-report-show="text">Độ dài tối đa<input data-report-name="MaxLength" type="number" min="0" max="4000" class="form-control" value="@Model.MaxLength"/></label>
+</div></details>
+<details class="wm-report-technical"><summary>Thông tin kỹ thuật</summary><label>ID trường<input class="form-control" value="@Model.Key" readonly aria-label="ID ổn định" data-report-key-display/></label></details>

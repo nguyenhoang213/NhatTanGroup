@@ -1,0 +1,68 @@
+@model WorkSchedule
+@using NhatTanHRM.Services
+@{
+    var shift = Model.IsDayOff ? null : ShiftRules.Read(Model.Configuration!);
+    string TimeLabel(string time, int offset, bool includeDate) =>
+        includeDate ? $"{time} · {Model.WorkDate.AddDays(offset):dd/MM}" : time;
+}
+<article class="personal-shift @(shift is null ? "personal-shift-off" : "")" style="--shift-color: @(shift?.Color ?? "#64748b")">
+    <div class="personal-shift-header">
+        <h3 class="h6 mb-0">
+            @if (shift is null)
+            {
+                <i class="bi bi-calendar-minus me-1" aria-hidden="true"></i>
+            }
+            @(shift?.Name ?? "Ngày nghỉ")
+        </h3>
+        @if (shift?.IsDispatch == true)
+        {
+            <span class="badge text-bg-info">Điều động</span>
+        }
+        @if (Model.Status == WorkScheduleStatus.Locked)
+        {
+            <span class="badge text-bg-light border">Đã khóa</span>
+        }
+    </div>
+    @if (shift is not null && Model.Branch is { } branch)
+    {
+        <div class="small text-body-secondary"><i class="bi bi-geo-alt me-1" aria-hidden="true"></i>@branch.BranchName</div>
+    }
+    @if (shift is not null)
+    {
+        <ul class="list-unstyled personal-shift-periods mb-0">
+            @foreach (var period in shift.Periods.OrderBy(period => ShiftRules.Interval(period).Start))
+            {
+                var includeDate = period.StartDay != 0 || period.EndDay != 0;
+                <li>
+                    <div class="personal-shift-hours">
+                        <i class="bi bi-clock" aria-hidden="true"></i>
+                        <span>@TimeLabel(period.Start, period.StartDay, includeDate)</span>
+                        <span aria-hidden="true">–</span><span class="visually-hidden">đến</span>
+                        <span>@TimeLabel(period.End, period.EndDay, includeDate)</span>
+                    </div>
+                    @if (period.Breaks.Length > 0)
+                    {
+                        <ul class="list-unstyled small text-body-secondary mt-1 mb-0">
+                            @foreach (var pause in period.Breaks.OrderBy(pause => ShiftRules.Minute(pause.Start, pause.StartDay)))
+                            {
+                                <li>Nghỉ @TimeLabel(pause.Start, pause.StartDay, includeDate) – @TimeLabel(pause.End, pause.EndDay, includeDate)
+                                    (@(pause.Paid ? "tính giờ làm" : "không tính giờ làm"))</li>
+                            }
+                        </ul>
+                    }
+                </li>
+            }
+        </ul>
+        <div class="personal-shift-meta small text-body-secondary">
+            <span>Thời lượng dự kiến <strong>@(Model.WorkMinutes / 60) giờ @(Model.WorkMinutes % 60) phút</strong></span>
+            @if (shift.WorkCredit.HasValue)
+            {
+                <span>Công quy đổi <strong>@shift.WorkCredit</strong></span>
+            }
+        </div>
+    }
+    @if (!string.IsNullOrWhiteSpace(Model.Note))
+    {
+        <div class="small text-body-secondary"><strong>Ghi chú</strong> @Model.Note</div>
+    }
+</article>

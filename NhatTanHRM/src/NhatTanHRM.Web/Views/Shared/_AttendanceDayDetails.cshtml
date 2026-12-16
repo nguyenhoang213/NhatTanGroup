@@ -1,0 +1,350 @@
+﻿@model NhatTanHRM.Models.ViewModels.PersonalAttendanceDayViewModel
+@using NhatTanHRM.Services
+@using NhatTanHRM.Controllers
+@{
+    var day = Model.Day;
+    var shifts = Model.Report.Shifts.GetValueOrDefault(day) ?? [];
+    var punches = Model.Report.Punches.GetValueOrDefault(day) ?? [];
+    var leaves = Model.Report.Leaves.GetValueOrDefault(day) ?? [];
+    var overtime = Model.Report.Overtime.GetValueOrDefault(day) ?? [];
+    bool AdjustedIn(PersonalPeriodResult period) => period.ExplanationStatus == NhatTanHRM.Models.WorkRequestStatus.Approved &&
+        !period.ExplanationConflict && !period.CheckInFromSchedule && period.CheckIn.HasValue && period.CheckIn != period.OriginalCheckIn;
+    bool AdjustedOut(PersonalPeriodResult period) => period.ExplanationStatus == NhatTanHRM.Models.WorkRequestStatus.Approved &&
+        !period.ExplanationConflict && !period.CheckOutFromSchedule && period.CheckOut.HasValue && period.CheckOut != period.OriginalCheckOut;
+    bool ShiftAdjustedIn(PersonalShiftResult shift) => shift.Periods.Any(period => AdjustedIn(period) && period.CheckIn == shift.CheckIn);
+    bool ShiftAdjustedOut(PersonalShiftResult shift) => shift.Periods.Any(period => AdjustedOut(period) && period.CheckOut == shift.CheckOut);
+    bool ScheduledIn(PersonalShiftResult shift)=>shift.Periods.Any(p=>p.CheckInFromSchedule && p.CheckIn==shift.CheckIn);
+    bool ScheduledOut(PersonalShiftResult shift)=>shift.Periods.Any(p=>p.CheckOutFromSchedule && p.CheckOut==shift.CheckOut);
+    decimal LateValue(PersonalShiftResult shift)=>shift.Periods.Sum(p=>p.LateViolationMinutes)>0?shift.Periods.Sum(p=>p.LateViolationMinutes):shift.LateMinutes??0;
+    decimal EarlyValue(PersonalShiftResult shift)=>shift.Periods.Sum(p=>p.EarlyViolationMinutes)>0?shift.Periods.Sum(p=>p.EarlyViolationMinutes):shift.EarlyMinutes??0;
+    string PunchTime(DateTimeOffset? value) => value?.ToOffset(TimeSpan.FromHours(7)).ToString("HH:mm (dd-MM)") ?? "—";
+}
+
+
+                <div class="pa-detail-date">
+                    @day.ToString("dd/MM/yyyy")
+                </div>
+
+                @if (Model.Report.HolidayCalendarDates.Contains(day) && !shifts.Any(shift => shift.IsHolidayExcused) && !Model.Report.UnscheduledHolidayCredits.ContainsKey(day))
+                {
+                    <div class="alert alert-warning py-2">Ngày lễ: danh sách hưởng công và định mức cần được quản lý xác nhận theo kỳ; chưa tự cộng công lễ.</div>
+                }
+                @if (Model.Report.UnscheduledHolidayCredits.TryGetValue(day, out var holidayEntitlement))
+                {
+                    <div class="pa-detail-stats"><div class="pa-detail-stat"><span>Công lễ theo định mức đã xác nhận</span><strong>@holidayEntitlement.ToString("0.##")</strong><small>Ngày lễ không có lịch; không tự mặc định một công.</small></div></div>
+                }
+                @foreach (var shift in shifts)
+                {
+                    <div class="pa-detail-shift" style="--pa-shift-color: @shift.Color">
+
+                        <div class="pa-detail-heading">
+                            @shift.Name
+                        </div>
+
+                        <div class="pa-detail-row">
+                            <span>Lịch ban đầu</span>
+                            <strong>@shift.Start – @shift.End</strong>
+                        </div>
+
+                        @if (shift.IsHolidayExcused)
+                        {
+                            <div class="pa-detail-adjusted">Nghỉ lễ hưởng lương đã xác nhận · định mức theo ngày bắt đầu ca</div>
+                        }
+                        else if (shift.IsFullyExcused)
+                        {
+                            <div class="pa-detail-adjusted">
+                                Nghỉ đã duyệt toàn bộ ca
+                            </div>
+                        }
+                        else if (shift.ApprovedLeaveMinutes > 0)
+                        {
+                            <div class="pa-detail-row pa-detail-adjusted">
+                                <span>Lịch điều chỉnh</span>
+                                <strong>
+                                    @(shift.RequiredStart?.ToString("HH:mm (dd-MM)"))
+                                    –
+                                    @(shift.RequiredEnd?.ToString("HH:mm (dd-MM)"))
+                                </strong>
+                            </div>
+                        }
+                    </div>
+
+                    @foreach (var period in shift.Periods)
+                    {
+                        var explanationAction = AttendanceExplanationActions.For(period);
+                        <div class="card card-body my-2">
+                            <div><strong>Khung @(period.PeriodIndex + 1):</strong>
+                                @period.ExpectedStart.ToString("dd/MM HH:mm") – @period.ExpectedEnd.ToString("dd/MM HH:mm")</div>
+                            @if(period.CheckInFromSchedule || period.CheckOutFromSchedule){<small class="d-block text-muted">Mốc không bắt buộc: @(period.CheckInFromSchedule?"vào "+PunchTime(period.CheckIn):"") @(period.CheckOutFromSchedule?"ra "+PunchTime(period.CheckOut):"") · dùng giờ lịch, không phải lượt chấm từ thiết bị.</small>}
+                            @if(period.RawLateMinutes>0 || period.RawEarlyMinutes>0){<small class="d-block text-muted">Thiếu thời gian thực tế: đến muộn @period.RawLateMinutes.ToString("0.##") phút, về sớm @period.RawEarlyMinutes.ToString("0.##") phút. Dung sai/miễn vi phạm không cộng thêm công.</small>}
+                            <small>Giờ gốc: @(period.OriginalCheckIn?.ToOffset(TimeSpan.FromHours(7)).ToString("dd/MM HH:mm") ?? "—")
+                                – @(period.OriginalCheckOut?.ToOffset(TimeSpan.FromHours(7)).ToString("dd/MM HH:mm") ?? "—")</small>
+                            @if (AdjustedIn(period) || AdjustedOut(period))
+                            {
+                                <div class="pa-explained-line">
+                                    <span>Giờ sau giải trình:</span>
+                                    <strong class="@(AdjustedIn(period) ? "pa-explained-time" : null)">@PunchTime(period.CheckIn) @(AdjustedIn(period) ? "Chấm công bù" : "")</strong>
+                                    <span>–</span>
+                                    <strong class="@(AdjustedOut(period) ? "pa-explained-time" : null)">@PunchTime(period.CheckOut) @(AdjustedOut(period) ? "Chấm công bù" : "")</strong>
+                                </div>
+                                @if (!string.IsNullOrWhiteSpace(period.ExplanationReason))
+                                {
+                                    <div class="pa-explained-reason"><span>Lý do chấm công bù:</span> @period.ExplanationReason</div>
+                                }
+                            }
+                            @if (period.ExplanationConflict) { <span class="text-danger">Giải trình cần kiểm tra lại do dữ liệu đã thay đổi.</span> }
+                            else if (period.ExplanationStatus is { } explanationStatus) { <small class="pa-explanation-status">Giải trình: @WorkRequestsController.StatusName(explanationStatus)</small> }
+                            @if (period.ExplanationRequestId is int requestId)
+                            {
+                                <a asp-controller="AttendanceExplanation" asp-action="Details" asp-route-id="@requestId" class="btn btn-outline-secondary btn-sm mt-2">Xem đơn giải trình</a>
+                            }
+                            else if (Model.AllowCreateExplanation && explanationAction != AttendanceExplanationAction.None &&
+                                Model.Report.Schedules.GetValueOrDefault(day)?.Any(row => row.Id == shift.ScheduleId && row.Status == NhatTanHRM.Models.WorkScheduleStatus.Published) == true &&
+                                period.ExpectedEnd <= DateTimeOffset.UtcNow.ToOffset(TimeSpan.FromHours(7)).DateTime)
+                            {
+                                <button type="button" class="btn btn-outline-danger btn-sm mt-2"
+                                        data-explain-url="@Url.Action("Create", "AttendanceExplanation", new { scheduleId = shift.ScheduleId, periodIndex = period.PeriodIndex })"
+                                        data-action-label="@(explanationAction == AttendanceExplanationAction.MakeUpPunch ? "Chấm công bù" : "Giải trình")">@(explanationAction == AttendanceExplanationAction.MakeUpPunch ? "Chấm công bù" : "Giải trình")</button>
+                            }
+                        </div>
+                    }
+
+                    <div class="pa-detail-stats">
+
+                        <div class="pa-detail-stat pa-stat-in">
+                            <span>Giờ đến</span>
+                            <strong class="@(ShiftAdjustedIn(shift) ? "pa-explained-time" : null)">
+                                @PunchTime(shift.CheckIn) @(ShiftAdjustedIn(shift) ? "Chấm công bù" : ScheduledIn(shift)?"Giờ theo lịch":"")
+                            </strong>
+                        </div>
+
+                        <div class="pa-detail-stat pa-stat-out">
+                            <span>Giờ về</span>
+                            <strong class="@(ShiftAdjustedOut(shift) ? "pa-explained-time" : null)">
+                                @PunchTime(shift.CheckOut) @(ShiftAdjustedOut(shift) ? "Chấm công bù" : ScheduledOut(shift)?"Giờ theo lịch":"")
+                            </strong>
+                        </div>
+
+                        <div class="pa-detail-stat">
+                            <span>Thời gian làm việc</span>
+                            <strong>
+                                @(shift.WorkedMinutes.HasValue
+                                    ? $"{shift.WorkedMinutes} phút"
+                                    : "—")
+                            </strong>
+                        </div>
+
+                        <div class="pa-detail-stat">
+                            <span>Công thực tế</span>
+                            <strong>
+                                @(shift.ActualCredit?.ToString("0.##") ?? "—")
+                            </strong>
+                        </div>
+                        <div class="pa-detail-stat">
+                            <span>Công kế hoạch</span>
+                            <strong>@(shift.PlannedCredit?.ToString("0.##") ?? "—")</strong>
+                        </div>
+                        <div class="pa-detail-stat">
+                            <span>Công nghỉ phép hưởng lương</span>
+                            <strong>@(shift.PaidLeaveCredit?.ToString("0.##") ?? "—")</strong>
+                            <small>@shift.PaidLeaveMinutes.ToString("0.##") phút hợp lệ</small>
+                        </div>
+                        @if (shift.IsHolidayExcused)
+                        {
+                            <div class="pa-detail-stat">
+                                <span>Công hưởng lương ngày lễ</span>
+                                <strong>@(shift.HolidayCredit?.ToString("0.##") ?? "—")</strong>
+                            </div>
+                        }
+                        @if (shift.NightWorkedMinutes > 0)
+                        {
+                            <div class="pa-detail-stat">
+                                <span>Giờ làm ban đêm</span>
+                                <strong>@((shift.NightWorkedMinutes.Value / 60m).ToString("0.##")) giờ</strong>
+                                <small>Theo khung giờ ban đêm hiện có của hệ thống.</small>
+                            </div>
+                        }
+                        @if (shift.HolidayWorkedMinutes > 0)
+                        {
+                            <div class="pa-detail-stat">
+                                <span>Giờ thực tế làm ngày lễ</span>
+                                <strong>@((shift.HolidayWorkedMinutes.Value / 60m).ToString("0.##")) giờ</strong>
+                                <small>Tách theo ngày dương lịch, không quy đổi hệ số lương thành công.</small>
+                            </div>
+                        }
+                        <div class="pa-detail-stat">
+                            <span>@(shift.IsHolidayExcused ? "Tổng công hưởng lương đã xác định" : "Công làm việc và phép hưởng lương")</span>
+                            <strong>@(shift.TotalPaidCredit?.ToString("0.##") ?? "—")</strong>
+                            <small>Chưa bao gồm định mức công lễ cần xác nhận theo kỳ.</small>
+                        </div>
+
+                    </div>
+
+        <div class="pa-detail-deviations">
+
+            @if (shift.HasLateViolation)
+            {
+                <div class="text-danger">
+                    Đến muộn @LateValue(shift).ToString("0.##") phút
+                </div>
+            }
+
+            @if (shift.HasEarlyViolation)
+            {
+                <div class="text-danger">
+                    Về sớm @EarlyValue(shift).ToString("0.##") phút
+                </div>
+            }
+
+            @if (shift.EarlyArrivalMinutes is > 0)
+            {
+                <div class="text-muted">
+                    Đến sớm @shift.EarlyArrivalMinutes phút
+                </div>
+            }
+
+            @if (shift.LateDepartureMinutes is > 0)
+            {
+                <div class="text-muted">
+                    Về muộn @shift.LateDepartureMinutes phút
+                </div>
+            }
+
+        </div>
+    }
+
+    <h6 class="pa-detail-title">
+        Lượt chấm công
+    </h6>
+
+    @{
+        var schedules = Model.Report.Schedules.GetValueOrDefault(day) ?? [];
+        var windows = schedules.Where(schedule => !schedule.IsDayOff && schedule.Configuration != null)
+            .Select(PersonalAttendanceCalculator.ReceivingEnvelope).ToArray();
+        var evidence = Model.Report.PunchEvidence.Where(row =>
+        {
+            var local = row.OccurredAt.ToOffset(TimeSpan.FromHours(7)).DateTime;
+            return DateOnly.FromDateTime(local) == day || windows.Any(window => row.OccurredAt >= window.From && row.OccurredAt <= window.To);
+        }).OrderBy(row => row.OccurredAt).ThenBy(row => row.Id).ToArray();
+        var firstAtTime = evidence.GroupBy(row => row.OccurredAt).ToDictionary(group => group.Key, group => group.First().Id);
+        var detailPunches = evidence.Select(row => (Id: (long?)row.Id, Time: row.OccurredAt,
+            Duplicate: firstAtTime[row.OccurredAt] != row.Id)).ToList();
+        var extraTimes = punches.Concat(shifts.SelectMany(shift => shift.Periods)
+            .SelectMany(period => new[] { period.CheckInFromSchedule ? null : period.CheckIn,
+                period.CheckOutFromSchedule ? null : period.CheckOut })
+            .Where(time => time.HasValue).Select(time => time!.Value));
+        foreach (var time in extraTimes.Distinct().Where(time => !firstAtTime.ContainsKey(time)))
+            detailPunches.Add((null, time, false));
+        detailPunches = detailPunches.OrderBy(row => row.Time).ThenBy(row => row.Id).ToList();
+
+    }
+
+    @if (detailPunches.Count == 0)
+    {
+        <div class="pa-detail-empty">
+            Không có dữ liệu chấm công
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-sm align-middle">
+                <thead>
+                    <tr>
+                        <th>Thời gian</th>
+                        <th>Kết quả ghép</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var evidenceRow in detailPunches)
+                    {
+                        var punch = evidenceRow.Time;
+                        var explainedPunch = shifts.Any(shift => shift.Periods.Any(period =>
+                            AdjustedIn(period) && period.CheckIn == punch || AdjustedOut(period) && period.CheckOut == punch));
+                        var isCheckIn = shifts.SelectMany(s=>s.Periods).Any(p=>!p.CheckInFromSchedule && p.CheckIn==punch);
+
+                        var isCheckOut = shifts.SelectMany(s=>s.Periods).Any(p=>!p.CheckOutFromSchedule && p.CheckOut==punch);
+
+                        <tr data-attendance-event-id="@evidenceRow.Id">
+                            <td class="@(explainedPunch ? "pa-explained-time" : null)">
+                                <i class="bi bi-clock me-1"></i>
+                                @punch.ToOffset(TimeSpan.FromHours(7)).ToString("HH:mm:ss (dd-MM)")
+                                @if (explainedPunch) { <span>Chấm công bù</span> }
+                                @if (ViewData["CanEditReceivedPunch"] is true && evidenceRow.Id is long eventId &&
+                                     ViewData["ManagedAttendanceEmployeeId"] is int editedEmployeeId)
+                                {
+                                    <button type="button" class="btn btn-outline-secondary btn-sm ms-1"
+                                            data-edit-punch-url="@Url.Action("EditPunch", "ManagedAttendance", new { id = eventId, employeeId = editedEmployeeId })"
+                                            aria-label="Sửa thời điểm chấm công @punch.ToOffset(TimeSpan.FromHours(7)).ToString("dd/MM HH:mm:ss")">Sửa giờ</button>
+                                }
+                            </td>
+
+                            <td>
+                                @if (evidenceRow.Duplicate)
+                                {
+                                    <span class="text-muted">Trùng thời điểm · giữ lượt gốc, không ghép lại</span>
+                                }
+                                else if (isCheckIn)
+                                {
+                                    <span class="text-success">
+                                        Giờ đến
+                                    </span>
+                                }
+                                else if (isCheckOut)
+                                {
+                                    <span class="text-success">
+                                        Giờ về
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">
+                                        Chưa ghép
+                                    </span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+    <h6 class="pa-detail-title">
+        Đơn liên quan
+    </h6>
+
+    @if (leaves.Count == 0 && overtime.Count == 0)
+    {
+        <div class="pa-detail-empty">
+            Không có đơn đã duyệt
+        </div>
+    }
+
+    @foreach (var leave in leaves.Distinct())
+    {
+        var isPartialLeave =
+            leave.StartsWith("Xin về sớm",
+                StringComparison.OrdinalIgnoreCase) ||
+            leave.StartsWith("Xin đến muộn",
+                StringComparison.OrdinalIgnoreCase);
+
+        <div class="pa-detail-request @(isPartialLeave
+             ? "pa-request-partial"
+             : "pa-request-leave")">
+
+            <span>@leave</span>
+            <small>Đã duyệt</small>
+
+        </div>
+    }
+
+    @foreach (var extra in overtime.Distinct())
+    {
+        <div class="pa-detail-request pa-request-overtime">
+            <span>@extra</span>
+            <small>Đã duyệt</small>
+        </div>
+    }
+

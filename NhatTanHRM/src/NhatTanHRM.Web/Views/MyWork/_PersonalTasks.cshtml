@@ -1,0 +1,25 @@
+@model NhatTanHRM.Models.ViewModels.MyWorkViewModel
+@using NhatTanHRM.Models.ViewModels
+@if(Model.Total == 0){<p class="wm-empty">Không có công việc phù hợp.</p>}
+@foreach(var group in Model.DisplayGroups){
+    var groupData = new Microsoft.AspNetCore.Mvc.ViewFeatures.ViewDataDictionary(ViewData) {
+        ["ChildrenByTask"] = group.Children, ["AncestorPaths"] = group.AncestorPaths, ["TaskTreeDepth"] = 0
+    };
+    if(Model.GroupBy == "none"){
+        foreach(var task in group.Tasks){<partial name="_TaskRow" model="task" view-data="groupData"/>}
+    }else{
+        <details class="wm-group wm-personal-display-group" data-display-group="@group.Key" data-personal-group="@group.PersonalGroupId" open="@(!group.IsCollapsed)">
+            <summary>
+                <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                <i class="bi @group.Icon wm-display-group-icon" style="color:@group.Color" aria-hidden="true"></i>
+                <strong>@group.Name</strong>
+                <span class="wm-display-group-total">@group.TaskCount công việc</span>
+                <span class="wm-display-group-progress" aria-label="Tiến độ nhóm @group.Progress.ToString("0.#")%"><span class="wm-progress-bar"><span style="width:@group.Progress.ToString(System.Globalization.CultureInfo.InvariantCulture)%"></span></span><small>@group.Progress.ToString("0.#")%</small></span>
+                @if(group.WorkspaceId is int sourceId){<a class="wm-source-shortcut" asp-action="Index" asp-route-space="shared" asp-route-workspaceId="@sourceId" title="Mở không gian @group.Name" aria-label="Mở không gian @group.Name"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i><span>Mở không gian</span></a>}
+                @if(group.PersonalGroupId.HasValue){<a href="#wmGroupTools" class="wm-group-open wm-group-menu" aria-label="Tùy chỉnh nhóm @group.Name"><i class="bi bi-three-dots" aria-hidden="true"></i></a>}
+            </summary>
+            @foreach(var task in group.Tasks){<partial name="_TaskRow" model="task" view-data="groupData"/>}
+            @if((group.PersonalGroupId.HasValue || group.Key=="personal:unassigned") && ViewBag.CanCreate is true){<button type="button" class="wm-quick-add" data-group-id="@group.PersonalGroupId"><i class="bi bi-plus" aria-hidden="true"></i> Thêm công việc</button>}
+        </details>
+    }
+}

@@ -1,0 +1,62 @@
+@model NhatTanHRM.Controllers.WorkShiftController.ShiftForm
+@{
+    bool details = ViewBag.Details;
+    ViewData["Title"] = details ? "Chi tiết ca làm việc" : Model.Id.HasValue ? "Sửa ca làm việc" : "Thêm ca làm việc";
+}
+<link rel="stylesheet" href="~/css/work-schedule.css" asp-append-version="true" />
+<div class="schedule-page">
+<h1 class="h3 mb-3">@ViewData["Title"]</h1>
+<form asp-action="Edit" method="post" class="card card-body shadow-sm" data-shift-form>
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <input asp-for="Id" type="hidden" />
+    <input asp-for="Configuration" type="hidden" data-shift-configuration />
+    @if (details)
+    {
+        <dl class="row mb-3">
+            <dt class="col-md-3">Trạng thái</dt><dd class="col-md-9">@(Model.IsActive ? "Đang sử dụng" : "Ngừng sử dụng")</dd>
+            <dt class="col-md-3">Ngày tạo</dt><dd class="col-md-9">@DateTime.SpecifyKind(Model.CreatedAtUtc, DateTimeKind.Utc).ToLocalTime().ToString("dd/MM/yyyy HH:mm")</dd>
+            <dt class="col-md-3">Ngày cập nhật</dt><dd class="col-md-9">@DateTime.SpecifyKind(Model.UpdatedAtUtc, DateTimeKind.Utc).ToLocalTime().ToString("dd/MM/yyyy HH:mm")</dd>
+        </dl>
+    }
+    <fieldset disabled="@details">
+        <div class="mb-3">
+            <label asp-for="Code" class="form-label">Mã ca</label>
+            <input asp-for="Code" class="form-control" maxlength="30" required readonly />
+        </div>
+        <fieldset class="mb-3">
+            <legend class="form-label fs-6">Chi nhánh áp dụng</legend>
+            <div class="border rounded overflow-auto w-100" style="max-height: 18rem;">
+                @if (!details)
+                {
+                    <div class="sticky-top bg-white border-bottom px-3 py-2">
+                        <button type="button" class="btn btn-sm btn-outline-secondary" data-select-all-branches>
+                            Chọn tất cả
+                        </button>
+                    </div>
+                }
+                @foreach (Branch branch in ViewBag.Branches)
+                {
+                    <label class="d-flex align-items-start gap-2 px-3 py-2 border-bottom">
+                        <input type="checkbox" class="form-check-input flex-shrink-0" name="BranchIds"
+                               value="@branch.BranchId" checked="@Model.BranchIds.Contains(branch.BranchId)" />
+                        <span>@branch.BranchName</span>
+                    </label>
+                }
+            </div>
+        </fieldset>
+        <div data-shift-editor data-readonly="@(details ? "true" : "false")"></div>
+    </fieldset>
+    <div class="d-flex justify-content-end gap-2 mt-3">
+        <a asp-action="Index" class="btn btn-outline-secondary">Quay lại</a>
+        @if (!details)
+        {
+            <button class="btn btn-danger">Lưu ca</button>
+        }
+    </div>
+</form>
+</div>
+@section Scripts {
+    <script src="~/js/work-shift.js" asp-append-version="true" defer></script>
+}
+<link rel="stylesheet" href="~/css/work-schedule.css" asp-append-version="true" />
+<div class="schedule-page">

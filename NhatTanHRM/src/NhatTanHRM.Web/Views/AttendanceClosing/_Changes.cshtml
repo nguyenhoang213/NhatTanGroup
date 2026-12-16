@@ -1,0 +1,9 @@
+@model NhatTanHRM.Models.ViewModels.AttendanceClosingChangeSet
+<p class="alert alert-warning py-2">Đối chiếu với snapshot phiên bản @Model.Version. Không tự sửa dữ liệu đang duyệt hoặc đã chốt.</p>
+@if (Model.Changes.Count == 0) { <p>Chưa có chênh lệch được ghi nhận bởi lần kiểm tra nền gần nhất.</p> }
+else
+{
+    <div class="table-responsive"><table class="table table-sm"><thead><tr><th>Nhân viên</th><th>Ngày</th><th>Công cũ</th><th>Công mới</th><th>Chênh lệch</th><th>Nguyên nhân</th></tr></thead><tbody>
+    @foreach (var change in Model.Changes) { <tr><td>@change.EmployeeName</td><td>@(change.Day?.ToString("dd/MM/yyyy") ?? "Căn cứ kỳ công")</td><td>@(change.Before?.ToString("0.##") ?? "—")</td><td>@(change.After?.ToString("0.##") ?? "—")</td><td>@((change.Before.HasValue && change.After.HasValue ? change.After - change.Before : null)?.ToString("0.##") ?? "—")</td><td>@change.Reason</td></tr> }
+    </tbody></table></div>
+}

@@ -1,0 +1,84 @@
+[
+  {
+    "id": "UI-01",
+    "priority": "P1",
+    "title": "HTTP 500 khi IT mở chi tiết từ Quản lý/Báo cáo công việc",
+    "route": "/WorkManagement/Details?id={id}; /WorkReports/Details?id={id}",
+    "observed": "Tài khoản IT có liên kết nhân viên nhận HTTP 500 với id công việc hiện có. Drawer thật hiển thị “Không thể mở công việc. Kiểm tra quyền hoặc tải lại trang.” Server báo không tìm thấy partial _TaskManagement. Đã tái hiện độc lập ở cả hai endpoint, tắt theo redirect khi kiểm HTTP. SuperAdmin không liên kết nhân viên nhận 302 sang AccessDenied cho bản ghi này; không tính đó là mở thành công.",
+    "reproduce": "IT → Quản lý công việc → Tất cả công việc → Xem chi tiết. Với cùng phạm vi, gọi chi tiết từ Báo cáo công việc cũng lỗi. Không thay đổi trạng thái hay dữ liệu công việc.",
+    "source": "src/NhatTanHRM.Web/Views/MyWork/Details.cshtml:17; src/NhatTanHRM.Web/Controllers/WorkManagementController.cs:30; src/NhatTanHRM.Web/Controllers/WorkReportsController.Analytics.cs:52. Cần kiểm tra ngữ cảnh tìm partial khi dùng lại view MyWork từ controller khác.",
+    "evidence": [
+      "mobile/actor-02-workmanagement-details-render-failure-actual-error-panel.png"
+    ],
+    "next": "Ưu tiên kiểm tra đường dẫn partial/context render; bổ sung regression theo vai trò IT. Chưa sửa trong đợt này."
+  },
+  {
+    "id": "UI-02",
+    "priority": "P2",
+    "title": "Kanban mobile: bộ lọc/thống kê đẩy công việc xuống dưới khung đầu",
+    "route": "/MyWork?view=kanban",
+    "observed": "Ở 390×844, vùng điều hướng, bộ lọc và nhiều badge thống kê chiếm phần lớn chiều cao. Khung đầu bắt đầu bằng cột Chưa thực hiện đang rỗng; việc có dữ liệu nằm ở cột kế tiếp và phải cuộn thêm.",
+    "evidence": [
+      "mobile/actor-02-mywork-index-kanban-default.png",
+      "mobile/actor-02-mywork-index-kanban-existing-card.png"
+    ],
+    "next": "Xem xét thu gọn bộ lọc/thống kê trên mobile và chỉ dẫn cuộn ngang hoặc lối vào cột có dữ liệu."
+  },
+  {
+    "id": "UI-03",
+    "priority": "P2",
+    "title": "Thiết lập lương mobile: form lọc chiếm gần trọn khung nhìn",
+    "route": "/SalarySettings",
+    "observed": "Khung 390×844 hiển thị nhiều hàng bộ lọc; danh sách nhân viên nằm bên dưới thanh điều hướng ở ảnh đầu. Điều này tăng số lần cuộn trước khi bắt đầu công việc chính.",
+    "evidence": [
+      "mobile/actor-01-salarysettings-index-default-default.png"
+    ],
+    "next": "Xem xét nhóm bộ lọc chính/phụ hoặc vùng lọc có thể thu gọn; chưa thay đổi giao diện."
+  },
+  {
+    "id": "UI-04",
+    "priority": "P2",
+    "title": "Một số nhãn phụ của lịch chấm công còn rất nhỏ trên mobile",
+    "route": "/PersonalAttendance; /ManagedAttendance/Details?employeeId={id}",
+    "observed": "Các nhãn ca/trạng thái sử dụng cỡ .6rem trong media mobile (khoảng 9,6px với font gốc 16px). Nội dung giờ chính đã đọc được nhưng nhãn phụ vẫn nhỏ, nhất là với nhiều dữ liệu trong ngày.",
+    "source": "src/NhatTanHRM.Web/wwwroot/css/personal-attendance.css, các media rule .pa-label/.pa-credit/.pa-extra.",
+    "evidence": [
+      "mobile/actor-02-personalattendance-index-attendance-calendar.png"
+    ],
+    "next": "Đánh giá cỡ chữ/độ tương phản của nhãn phụ trên điện thoại thật, đồng thời giữ ô ngày và vùng cuộn hiện tại."
+  },
+  {
+    "id": "UI-05",
+    "priority": "P2",
+    "title": "Nút nhỏ/đóng modal cần xem lại kích thước thao tác chạm",
+    "route": "Các form/modal, đặc biệt công việc định kỳ và thẻ nhân viên",
+    "observed": "Phép đo DOM ghi nhận các button/btn có chiều cao dưới 32px ở một số trạng thái mobile. Footer modal định kỳ và cụm nút biểu tượng sát nhau là các vị trí nên kiểm tra thao tác ngón tay.",
+    "evidence": [
+      "mobile/actor-02-mywork-repeating-recurring-new-editor-modal-tab-2.png",
+      "mobile/actor-01-employee-index-default-default.png"
+    ],
+    "next": "Cân nhắc vùng bấm và khoảng cách giữa thao tác đối lập; không tự sửa trong lượt chụp."
+  },
+  {
+    "id": "UI-06",
+    "priority": "P3",
+    "title": "Thẻ tài khoản còn dàn một trường mỗi dòng",
+    "route": "/AccountManagement",
+    "observed": "Một tài khoản chiếm gần một màn hình mobile trong khi nhiều trường ngắn. Trải nghiệm mật độ thông tin chưa đồng nhất với thẻ nhân viên và chấm công đã dùng hai cột.",
+    "evidence": [
+      "mobile/actor-01-accountmanagement-index-default-default.png"
+    ],
+    "next": "Cân nhắc bố trí gọn các trường ngắn khi rà thiết kế tiếp theo."
+  },
+  {
+    "id": "UI-07",
+    "priority": "P3 / cần đối chiếu môi trường",
+    "title": "Ô giờ native hiển thị 12:00 AM trong form tiếng Việt",
+    "route": "/MyWork → Công việc định kỳ → Tạo mới → Thiết lập lặp lại",
+    "observed": "Bản chụp Edge/Windows hiển thị AM/PM ở ô giờ mặc dù nhãn có UTC+7 và nhiều màn khác dùng HH:mm. Có thể phụ thuộc trình duyệt/hệ điều hành; chưa kết luận là lỗi nghiệp vụ hoặc lỗi trên Android/iOS.",
+    "evidence": [
+      "mobile/actor-02-mywork-repeating-recurring-new-editor-modal-tab-2.png"
+    ],
+    "next": "Đối chiếu cách nhập/đọc giờ trên thiết bị thật trước khi quyết định thay đổi."
+  }
+]

@@ -1,0 +1,109 @@
+@model NhatTanMail.Data.MailUser
+@{
+    ViewData["Title"] = "Hộp thư";
+    var initial = Model.DisplayName.Split(' ', StringSplitOptions.RemoveEmptyEntries).LastOrDefault()?[0].ToString().ToUpperInvariant() ?? "N";
+}
+<div id="mail-app" class="mail-app" data-theme="@Model.Theme" data-reading="@Model.ReadingMode" data-demo="@((bool)ViewBag.Demo ? "true" : "false")">
+    <header class="topbar">
+        <div class="top-brand"><button class="icon-button" id="toggle-nav" title="Thu gọn / mở menu" aria-label="Menu" data-icon="menu" data-ui-attributes="title"></button>
+            <a class="brand" href="/"><span class="brand-mark" data-icon="mail"></span><span>Nhật Tân <b>Mail</b></span></a>
+        </div>
+        <form id="search-form" class="search">
+            <button class="icon-button" title="Tìm kiếm" aria-label="Tìm kiếm" data-icon="search" data-ui-attributes="title aria-label"></button>
+            <input name="q" data-ui-attributes="aria-label placeholder" aria-label="Tìm kiếm email" placeholder="Tìm kiếm trong thư">
+            <button type="button" id="advanced-toggle" class="icon-button" title="Tìm kiếm nâng cao" aria-label="Tìm kiếm nâng cao" data-icon="sliders" data-ui-attributes="title aria-label"></button>
+        </form>
+        <div class="top-actions">
+            <button id="theme-toggle" class="icon-button hide-phone" title="Chế độ sáng/tối" aria-label="Chế độ sáng hoặc tối" data-icon="moon" data-ui-attributes="title aria-label"></button>
+            <button class="icon-button hide-phone" title="Cài đặt" aria-label="Cài đặt" data-view="settings" data-icon="settings" data-ui-attributes="title aria-label"></button>
+            <button id="profile-toggle" class="profile-btn" title="Tài khoản" aria-label="Menu tài khoản" aria-expanded="false" data-ui-attributes="title aria-label">
+                @if (Model.Avatar is not null) { <img src="/api/settings/avatar" alt=""> } else { <span>@initial</span> }
+            </button>
+            <div id="profile-menu" class="popover profile-menu" hidden>
+                <strong>@Model.DisplayName</strong><small>@Model.Email</small>
+                <button type="button" data-view="settings" data-icon="settings"><span data-ui>Cài đặt tài khoản</span></button>
+                @if (ViewBag.Admin) { <a href="/Admin" data-icon="shield"><span data-ui>Quản trị hệ thống</span></a> }
+                <form method="post" action="/Account/Logout">@Html.AntiForgeryToken()<button data-icon="logout"><span data-ui>Đăng xuất</span></button></form>
+            </div>
+        </div>
+    </header>
+    <div id="nav-mask" hidden></div>
+    <aside class="sidebar" aria-label="Thư mục thư">
+        <button id="compose-trigger" class="primary compose-trigger" data-icon="write"><span data-ui>Soạn thư</span></button>
+        <nav id="folder-nav">
+            <button data-folder="inbox" data-icon="inbox"><span data-ui>Hộp thư đến</span><b id="inbox-unread"></b></button>
+            <button data-folder="starred" data-icon="star"><span data-ui>Đã đánh dấu sao</span></button>
+            <button data-folder="important" data-icon="flag"><span data-ui>Quan trọng</span></button>
+            <button data-folder="sent" data-icon="send"><span data-ui>Đã gửi</span></button>
+            <button data-folder="drafts" data-icon="file"><span data-ui>Bản nháp</span></button>
+            <button data-view="jobs" data-icon="clock"><span data-ui>Hẹn giờ gửi</span></button>
+            <button data-folder="all" data-icon="layers"><span data-ui>Tất cả thư</span></button>
+            <button data-folder="archive" data-icon="archive"><span data-ui>Lưu trữ</span></button>
+            <button data-folder="spam" data-icon="alert"><span data-ui>Thư rác</span></button>
+            <button data-folder="trash" data-icon="trash"><span data-ui>Thùng rác</span></button>
+        </nav>
+        <div class="labels-title"><span data-ui>Nhãn và thư mục</span><button id="folder-add" class="icon-button" aria-label="Thêm thư mục" title="Thêm thư mục" data-icon="plus" data-ui-attributes="aria-label title"></button></div>
+        <nav id="custom-folders"></nav>
+        <div class="sidebar-bottom">
+            <button data-view="contacts" data-icon="users"><span data-ui>Danh bạ</span></button>
+            @if (ViewBag.Admin) { <a href="/Admin" data-icon="shield"><span data-ui>Quản trị</span></a> }
+            @if (ViewBag.Demo) { <div class="demo-label"><i></i><span data-ui>Chế độ Demo</span></div> }
+        </div>
+    </aside>
+    <main class="workspace">
+        <div class="workspace-top">
+            <div class="breadcrumb"><span data-icon="mail"></span><span data-ui>Thư</span><span data-icon="chevron-right"></span><span id="crumb">Hộp thư đến</span></div>
+            <h1 id="view-title">Hộp thư đến</h1>
+            <p id="view-description" class="muted">Quản lý thư đến và các cuộc hội thoại của bạn.</p>
+        </div>
+        <section id="mail-card" class="mail-card" aria-label="Danh sách thư" data-ui-attributes="aria-label">
+            <div id="list-pane">
+                <div class="mail-toolbar">
+                    <label class="check-control" title="Chọn tất cả"><input id="select-all" type="checkbox" aria-label="Chọn tất cả" data-ui-attributes="aria-label"></label>
+                    <button id="refresh" class="icon-button" title="Làm mới" aria-label="Làm mới" data-icon="refresh" data-ui-attributes="title aria-label"></button>
+                    <div id="bulk-actions" class="bulk-actions" hidden>
+                        <button class="icon-button" data-op="archive" title="Lưu trữ" aria-label="Lưu trữ" data-icon="archive" data-ui-attributes="title aria-label"></button>
+                        <button class="icon-button" data-op="trash" title="Chuyển vào thùng rác" aria-label="Xóa" data-icon="trash" data-ui-attributes="title aria-label"></button>
+                        <button class="icon-button" data-op="read" title="Đánh dấu đã đọc" aria-label="Đánh dấu đã đọc" data-icon="mail-open" data-ui-attributes="title aria-label"></button>
+                        <button class="icon-button" data-op="unread" title="Đánh dấu chưa đọc" aria-label="Đánh dấu chưa đọc" data-icon="mail" data-ui-attributes="title aria-label"></button>
+                        <button class="icon-button" data-op="important" title="Đánh dấu quan trọng" aria-label="Đánh dấu quan trọng" data-icon="flag" data-ui-attributes="title aria-label"></button>
+                        <select id="move-target" aria-label="Di chuyển hoặc gắn nhãn" data-ui-attributes="aria-label"><option value="" data-ui>Di chuyển / Nhãn</option></select>
+                    </div>
+                    <span class="toolbar-space"></span>
+                    <span id="page-count" class="muted"></span>
+                    <button id="page-prev" class="icon-button" title="Trang trước" aria-label="Trang trước" data-icon="chevron-left" data-ui-attributes="title aria-label"></button>
+                    <button id="page-next" class="icon-button" title="Trang sau" aria-label="Trang sau" data-icon="chevron-right" data-ui-attributes="title aria-label"></button>
+                    <button id="reading-toggle" class="icon-button hide-phone" title="Đổi bố cục đọc thư" aria-label="Đổi bố cục đọc thư" data-icon="panel" data-ui-attributes="title aria-label"></button>
+                </div>
+                <div class="mail-columns"><span></span><span></span><span data-ui>Người gửi</span><span data-ui>Chủ đề</span><span data-ui>Thời gian</span></div>
+                <div id="messages"></div>
+            </div>
+            <article id="reader" hidden></article>
+        </section>
+        <section id="other-view" class="mail-card other-view" hidden></section>
+    </main>
+    <div id="compose-stack" aria-label="Cửa sổ soạn thư" data-ui-attributes="aria-label"></div>
+    <dialog id="advanced" class="dialog">
+        <form id="advanced-form">
+            <div class="dialog-title"><h2 data-ui>Tìm kiếm nâng cao</h2><button type="button" class="icon-button" data-close="advanced" aria-label="Đóng" data-icon="x" data-ui-attributes="aria-label"></button></div>
+            <label><span data-ui>Người gửi</span><input name="from"></label><label><span data-ui>Người nhận</span><input name="to"></label>
+            <label><span data-ui>Chủ đề</span><input name="subject"></label>
+            <div class="form-grid"><label><span data-ui>Từ ngày</span><input type="date" name="after"></label><label><span data-ui>Trước ngày</span><input type="date" name="before"></label></div>
+            <label class="inline-check"><input name="attachment" type="checkbox"> <span data-ui>Có tệp đính kèm</span></label>
+            <button class="primary" data-icon="search"><span data-ui>Tìm thư</span></button>
+        </form>
+    </dialog>
+    <dialog id="folder-dialog" class="dialog">
+        <form id="folder-form">
+            <div class="dialog-title"><h2 data-ui>Tạo nhãn hoặc thư mục</h2><button type="button" class="icon-button" data-close="folder-dialog" aria-label="Đóng" data-icon="x" data-ui-attributes="aria-label"></button></div>
+            <label><span data-ui>Tên</span><input name="name" maxlength="80" required></label>
+            <label><span data-ui>Loại</span><select name="type"><option value="folder" data-ui>Thư mục</option><option value="label" data-ui>Nhãn</option></select></label>
+            <button class="primary" data-ui>Tạo</button>
+        </form>
+    </dialog>
+    <div id="csrf" hidden>@Html.AntiForgeryToken()</div>
+</div>
+
+@section Scripts {
+    <script type="module" src="/js/webmail.js" asp-append-version="true"></script>
+}

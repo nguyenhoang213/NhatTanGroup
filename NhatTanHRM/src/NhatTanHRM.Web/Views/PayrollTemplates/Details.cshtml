@@ -1,0 +1,27 @@
+@model NhatTanHRM.Models.ViewModels.PayrollTemplateEditor
+@using NhatTanHRM.Services.Payroll
+@{ ViewData["Title"] = "Chi tiết mẫu bảng lương"; var form = Model.Form; }
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h1 class="h4 mb-0">Chi tiết mẫu bảng lương</h1>
+    <div class="d-flex gap-2"><a asp-action="Edit" asp-route-id="@form.Id" class="btn btn-outline-danger">Sửa</a><a asp-action="Index" class="btn btn-outline-secondary">Quay lại</a></div>
+</div>
+<div class="card card-body mb-3"><dl class="row mb-0">
+    <dt class="col-sm-4">Mã mẫu</dt><dd class="col-sm-8">@form.Code</dd>
+    <dt class="col-sm-4">Tên mẫu</dt><dd class="col-sm-8">@form.Name</dd>
+    <dt class="col-sm-4">Mô tả</dt><dd class="col-sm-8">@(form.Description ?? "—")</dd>
+    <dt class="col-sm-4">Hiệu lực từ</dt><dd class="col-sm-8">@form.EffectiveFrom.ToString("dd/MM/yyyy")</dd>
+    <dt class="col-sm-4">Trạng thái</dt><dd class="col-sm-8">@(form.IsActive ? "Đang sử dụng" : "Ngừng sử dụng")</dd>
+    <dt class="col-sm-4">Chính sách công thiếu</dt><dd class="col-sm-8">@PayrollDisplay.Shortfall(form.Shortfall)</dd>
+    <dt class="col-sm-4">Chính sách công vượt</dt><dd class="col-sm-8">@PayrollDisplay.Excess(form.Excess)</dd>
+    <dt class="col-sm-4">Hệ số công vượt</dt><dd class="col-sm-8">@(form.ExcessFactor?.ToString("0.##########") ?? "—")</dd>
+    <dt class="col-sm-4">Số chữ số làm tròn tổng</dt><dd class="col-sm-8">@form.TotalRoundingDigits</dd>
+    <dt class="col-sm-4">Điều kiện lương cố định</dt><dd class="col-sm-8">@(form.FixedSalaryCondition ?? "—")</dd>
+    <dt class="col-sm-4">Công thức lương cơ bản</dt><dd class="col-sm-8">@(form.CustomBaseFormula ?? "—")</dd>
+    <dt class="col-sm-4">Công thức công vượt</dt><dd class="col-sm-8">@(form.CustomExcessFormula ?? "—")</dd>
+</dl></div>
+<div class="card table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Thành phần</th><th>Nguồn</th><th>Công thức / mặc định</th><th>Làm tròn</th><th>Bắt buộc</th></tr></thead><tbody>
+@foreach (var line in form.Lines)
+{
+    <tr><td>@line.DisplayName</td><td>@PayrollDisplay.Source(line.Source)</td><td style="overflow-wrap:anywhere">@(line.Formula ?? line.DefaultValue?.ToString("0.##########") ?? "—")</td><td>@line.RoundingDigits</td><td>@(line.Required ? "Có" : "Không")</td></tr>
+}
+</tbody></table></div>

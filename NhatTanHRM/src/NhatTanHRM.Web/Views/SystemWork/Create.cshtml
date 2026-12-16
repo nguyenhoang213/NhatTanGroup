@@ -1,0 +1,22 @@
+@model NhatTanHRM.Models.ViewModels.SystemWorkCreateModel
+@using NhatTanHRM.Models.ViewModels
+@{ ViewData["Title"]="Tạo và phân công công việc"; var people=((ViewBag.Employees as IEnumerable<WorkEmployeeLookup>)??[]).Concat((ViewBag.SelectedTaskPeople as IEnumerable<WorkEmployeeLookup>)??[]).DistinctBy(p=>p.Id); }
+<link rel="stylesheet" href="~/css/work-management.css" asp-append-version="true"/>
+<div class="wm-create"><div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center"><h1 class="h5 mb-0" id="wmCreateModalTitle">Tạo và phân công công việc</h1><a asp-action="Index" asp-route-workspaceId="@Model.WorkspaceId" data-task-form-cancel class="btn btn-light btn-sm" aria-label="Đóng"><i class="bi bi-x-lg" aria-hidden="true"></i></a></div>
+    <form asp-action="Create" method="post" id="workCreateForm">
+        @Html.AntiForgeryToken()<input asp-for="RequestId" type="hidden"/><input asp-for="Space" type="hidden"/><input asp-for="WorkspaceId" type="hidden"/><input asp-for="WorkspaceVersion" type="hidden"/>
+        <div class="card-body wm-composer-scroll">
+            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+            <label class="form-label" for="assignmentWorkspace">Dự án / không gian</label>
+            <select id="assignmentWorkspace" class="form-select mb-3 wm-create-workspace" data-create-url="@Url.Action("Create")">@foreach(var w in (ViewBag.TaskWorkspaces as IEnumerable<WorkWorkspaceTab>)??[]){<option value="@w.Id" selected="@(w.Id==Model.WorkspaceId)">@w.Name</option>}</select>
+            <label asp-for="IssuerEmployeeId" class="form-label">Người giao</label>
+            <select asp-for="IssuerEmployeeId" class="form-select" data-work-person><option value="">Hệ thống</option>@foreach(var p in people){<option value="@p.Id">@p.Name (@p.Code)</option>}</select>
+            <small class="text-muted d-block mb-3">Chọn Hệ thống hoặc nhân viên giao việc thay mặt. Lịch sử luôn ghi nhận tài khoản SuperAdmin thực hiện.</small>
+            <span asp-validation-for="IssuerEmployeeId" class="text-danger"></span>
+            <partial name="_TaskGeneralFields" model="Model"/>
+            <details class="mt-3"><summary>Thiết lập nghiệm thu và tiến độ</summary><partial name="_TaskExecutionSettings" model="Model"/></details>
+        </div>
+        <div class="card-footer d-flex justify-content-end gap-2"><a asp-action="Index" asp-route-workspaceId="@Model.WorkspaceId" data-task-form-cancel class="btn btn-light">Hủy</a><button type="submit" class="btn btn-danger">Tạo và phân công</button></div>
+    </form>
+</div></div>

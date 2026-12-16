@@ -1,0 +1,35 @@
+﻿@using NhatTanHRM.Models.ViewModels
+@model IReadOnlyList<DashboardShift>
+@functions {
+    private static string TimeWithOffset(string time, int offset) => offset == 0 ? time : $"{time} (+{offset} ngày)";
+}
+@if (Model.Count == 0)
+{
+    <p class="dashboard-empty">Chưa được xếp lịch.</p>
+}
+else
+{
+    <ul class="dashboard-shifts">
+        @foreach (var shift in Model)
+        {
+            <li>
+                <div><strong>@(shift.Configuration?.Name ?? "Ngày nghỉ")</strong><span class="dashboard-detail">@shift.Branch</span></div>
+                @if (shift.Configuration is { } configuration)
+                {
+                    <div class="dashboard-detail">Bắt đầu từ @shift.StartDate.ToString("dd/MM/yyyy")</div>
+                    @foreach (var period in configuration.Periods)
+                    {
+                        <div>
+                            <i class="bi bi-clock" aria-hidden="true"></i>
+                            @TimeWithOffset(period.Start, period.StartDay) – @TimeWithOffset(period.End, period.EndDay)
+                        </div>
+                        @foreach (var pause in period.Breaks)
+                        {
+                            <div class="dashboard-detail">Nghỉ @TimeWithOffset(pause.Start, pause.StartDay) – @TimeWithOffset(pause.End, pause.EndDay)</div>
+                        }
+                    }
+                }
+            </li>
+        }
+    </ul>
+}

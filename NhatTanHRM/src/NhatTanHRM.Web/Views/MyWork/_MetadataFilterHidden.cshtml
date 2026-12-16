@@ -1,0 +1,5 @@
+@model NhatTanHRM.Models.ViewModels.MyWorkViewModel
+<input name="pageSize" type="hidden" value="@(Model.PageSize is 25 or 50 or 100 ? Model.PageSize : 25)"/>
+<input name="customStatusId" type="hidden" value="@Model.CustomStatusId"/>
+@if(Model.ViewMode!="kanban"){<input name="kanbanGroup" type="hidden" value="@Model.KanbanGroup"/>}
+@if(Model.ViewMode!="calendar"){<input name="calendarBasis" type="hidden" value="@Model.CalendarBasis"/>}

@@ -1,0 +1,94 @@
+@model NhatTanHRM.Models.ViewModels.AttendanceClosingBranch
+@using NhatTanHRM.Models
+@using NhatTanHRM.Services
+@{
+    var editable = AttendanceClosingProjection.Editable(Model.Status) && Model.ViewVersion == 0;
+    var allIssues = Model.Employees.SelectMany(e => e.Issues).ToArray();
+    var canSelect = editable && Model.Actions.Contains("Confirm");
+    var holidays = Model.Employees.SelectMany(e => e.Summary.HolidayDates).ToHashSet();
+    var today = DateOnly.FromDateTime(DateTimeOffset.UtcNow.ToOffset(TimeSpan.FromHours(7)).DateTime);
+    var last = Model.Month.AddMonths(1).AddDays(-1);
+}
+<section class="ac-branch card mb-3" data-closing-branch="@Model.BranchId" data-row-version="@Model.RowVersion" data-version="@Model.Version" data-view-version="@Model.ViewVersion" data-state="@((int)Model.Status)" data-employees="@Model.Employees.Count">
+    <header class="ac-branch-header">
+        <button type="button" class="btn btn-light btn-sm" data-ac-collapse aria-label="Thu gọn hoặc mở rộng chi nhánh" aria-expanded="@(Model.Employees.Count > 0 ? "true" : "false")"><i class="bi bi-chevron-down"></i></button>
+        <div><strong><i class="bi bi-building" aria-hidden="true"></i> @Model.Name</strong><small class="d-block text-muted">@Model.Employees.Count nhân viên · @allIssues.Count(i => i.Blocking) mục cần xử lý · @(Model.CalculatedAt?.ToOffset(TimeSpan.FromHours(7)).ToString("dd/MM HH:mm") ?? "Chưa tính dữ liệu")</small></div>
+        <span class="badge @(Model.Status == AttendanceClosingStatus.Closed ? "text-bg-success" : "text-bg-light border")">@AttendanceClosingProjection.StatusName(Model.Status) · v@(Model.Version)</span>
+        @if (Model.Status == AttendanceClosingStatus.PendingLevel1 || Model.Status == AttendanceClosingStatus.PendingLevel2) { <small>@(Model.Level1Skipped ? "Bỏ qua cấp 1 · Chờ cấp 2" : Model.Status == AttendanceClosingStatus.PendingLevel1 ? "Duyệt 0/2" : "Duyệt 1/2")</small> }
+        @if (Model.Level1EditingLocked) { <span class="badge text-bg-warning"><i class="bi bi-lock"></i> Đã khóa sửa công cấp 1</span> }
+        <div class="ac-actions ms-auto">
+            @if (Model.ViewVersion == 0 && Model.Actions.Contains("LockEditing")) { <button type="button" class="btn btn-outline-danger btn-sm" data-ac-action="LockEditing"><i class="bi bi-lock"></i> Khóa sửa công</button> }
+            @if (Model.ViewVersion == 0 && Model.Actions.Contains("UnlockEditing")) { <button type="button" class="btn btn-outline-secondary btn-sm" data-ac-action="UnlockEditing"><i class="bi bi-unlock"></i> Mở khóa sửa công</button> }
+            @if (editable && Model.Actions.Contains("Recalculate")) { <button type="button" class="btn btn-outline-secondary btn-sm" data-ac-action="Refresh"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i> Làm mới / tính lại</button> }
+            @if (editable && Model.PeriodId.HasValue && Model.Actions.Contains("Submit")) { <button type="button" class="btn btn-danger btn-sm" data-ac-action="Submit"><i class="bi bi-send-check" aria-hidden="true"></i> Gửi duyệt chốt công</button> }
+            @if (Model.Actions.Contains("Decide")) { <button type="button" class="btn btn-danger btn-sm" data-ac-action="Decide" data-approve="true"><i class="bi bi-check2-circle" aria-hidden="true"></i> Duyệt</button><button type="button" class="btn btn-outline-danger btn-sm" data-ac-action="Decide" data-approve="false"><i class="bi bi-x-circle" aria-hidden="true"></i> Từ chối / trả lại</button> }
+            @if (Model.Actions.Contains("Withdraw")) { <button type="button" class="btn btn-outline-secondary btn-sm" data-ac-action="Withdraw"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> @(Model.Status == AttendanceClosingStatus.PendingLevel2 && !Model.Level1Skipped ? "Thu hồi duyệt cấp 1" : "Thu hồi yêu cầu")</button> }
+            @if (Model.Status == AttendanceClosingStatus.Closed && Model.Actions.Contains("Reopen")) { <button type="button" class="btn btn-outline-danger btn-sm" data-ac-action="Reopen"><i class="bi bi-unlock" aria-hidden="true"></i> Mở lại</button> }
+            @if (Model.Actions.Contains("History")) { <button type="button" class="btn btn-light btn-sm" data-ac-get="History"><i class="bi bi-clock-history" aria-hidden="true"></i> Lịch sử</button> }
+            @if (Model.Actions.Contains("Export")) { <a class="btn btn-light btn-sm" asp-action="Export" asp-route-branchId="@Model.BranchId" asp-route-year="@Model.Month.Year" asp-route-month="@Model.Month.Month" asp-route-version="@Model.ViewVersion"><i class="bi bi-file-earmark-excel" aria-hidden="true"></i> Excel</a> }
+        </div>
+    </header>
+    <div class="ui-branch-progress px-3 pb-2">
+@{ var completed = Model.Status == AttendanceClosingStatus.Closed ? 3 : Model.Status == AttendanceClosingStatus.PendingLevel2 ? 2 : Model.Status == AttendanceClosingStatus.PendingLevel1 ? 1 : 0; }
+<ol class="ui-process" aria-label="Duyệt chốt công hai cấp">
+@{ var approvalSteps = new[]{"Kiểm tra và gửi duyệt", Model.Level1Skipped ? "Cấp 1 được bỏ qua theo cấu hình" : "Duyệt cấp 1", "Duyệt cấp 2", "Đã chốt"}; }
+@for(var i=0;i<approvalSteps.Length;i++){<li class="@(i < completed ? "is-done" : i == completed ? "is-current" : "")" aria-current="@(i == completed ? "step" : null)"><span>@(i+1)</span>@approvalSteps[i]</li>}
+</ol>
+<div class="d-flex gap-3 flex-wrap small"><span>Thiếu lượt chấm: <strong>@Model.Employees.Count(e=>e.Issues.Any(i=>i.Code == "MissingPunch")) nhân viên</strong></span><span>Chờ xử lý đơn / giải trình: <strong>@Model.Employees.Count(e=>e.Issues.Any(i=>i.Code is "PendingRequest" or "PendingExplanation")) nhân viên</strong></span><span>Cần xử lý: <strong>@Model.Employees.Count(e=>e.Issues.Any(i=>i.Blocking)) nhân viên</strong></span><span>Có cảnh báo: <strong>@Model.Employees.Count(e=>e.Issues.Any(i=>!i.Blocking)) nhân viên</strong></span><span>Không có bất thường: <strong>@Model.Employees.Count(e=>e.Issues.Count == 0) nhân viên</strong></span>
+<a class="ms-auto" asp-v2-permission="Payroll.View" asp-controller="Payroll" asp-action="Index" asp-route-year="@Model.Month.Year" asp-route-month="@Model.Month.Month" asp-route-branchId="@Model.BranchId">Kỳ lương tương ứng <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div>
+</div>
+<div data-ac-content hidden="@(Model.Employees.Count == 0)">
+        @if (Model.SourceChanged) { <div class="alert alert-warning m-2 py-2">Có dữ liệu nguồn mới ảnh hưởng đến kỳ công. Phiên bản đang duyệt/đã chốt được giữ nguyên; cần thu hồi hoặc mở lại trước khi cập nhật. <button type="button" class="btn btn-link btn-sm p-0" data-ac-get="Changes"><i class="bi bi-file-diff" aria-hidden="true"></i> Xem chênh lệch</button></div> }
+        @if (Model.ViewVersion > 0) { <div class="alert alert-info m-2 py-2">Snapshot phiên bản @Model.ViewVersion. Chi tiết ngày cũng đọc dữ liệu của phiên bản này.</div> }
+        @if (Model.Status == AttendanceClosingStatus.Reopened) { <div class="alert alert-warning m-2 py-2">Đang mở lại. Dữ liệu này chưa phải phiên bản công chính thức mới; phải duyệt lại đủ hai cấp.</div> }
+        @if (Model.Employees.Count == 0) { <p class="ac-branch-empty"><i class="bi bi-calendar2-plus" aria-hidden="true"></i> Làm mới để nạp nhân viên theo chi nhánh đang làm việc và tính bảng công tháng.</p> }
+        else
+        {
+            <div class="ac-grid" tabindex="0" aria-label="Bảng công tháng @Model.Month.Month chi nhánh @Model.Name">
+                <table class="table table-sm mb-0"><thead><tr><th class="ac-person">@if (canSelect) { <input type="checkbox" data-ac-select-all aria-label="Chọn tất cả nhân viên của chi nhánh" /> } Nhân viên</th>
+                    @for (var day = Model.Month; day <= last; day = day.AddDays(1)) { <th class="ac-date @(day == today ? "ac-today" : "") @(holidays.Contains(day) ? "ac-holiday" : "") @(day.DayOfWeek is DayOfWeek.Saturday or DayOfWeek.Sunday ? "ac-weekend" : "")">@day.Day.ToString("00")<small>@(new[] { "CN", "T2", "T3", "T4", "T5", "T6", "T7" }[(int)day.DayOfWeek])</small></th> }
+                    <th class="ac-total">Tổng công</th></tr></thead>
+                    <tbody>@foreach (var person in Model.Employees)
+                    {
+                        var days = person.Summary.Days.ToDictionary(d => d.Day);
+                        <tr data-ac-person data-search="@(person.Code + " " + person.Name)" data-department="@person.Summary.DepartmentId" data-department-name="@person.Summary.DepartmentName" data-blocking="@person.Issues.Any(i => i.Blocking).ToString().ToLowerInvariant()" data-warning="@person.Issues.Any(i => !i.Blocking).ToString().ToLowerInvariant()"><th class="ac-person">@if (canSelect) { <input type="checkbox" data-ac-employee value="@person.EmployeeId" aria-label="Chọn @person.Name" /> } <span>@person.Name<small class="text-muted">@person.Code</small></span></th>
+                            @for (var day = Model.Month; day <= last; day = day.AddDays(1))
+                            {
+                                var value = days.GetValueOrDefault(day);
+                                var issues = person.Issues.Where(i => i.Day == day).ToArray();
+                                var blocked = issues.Any(i => i.Blocking);
+                                var corrected = !blocked && value is { Planned: > 0, Total: { } paid } && paid >= value.Planned &&
+                                    (value.HasCorrection || value.Adjustment != 0m);
+                                var meaning = value is null ? "Ngoài khoảng làm việc trong tháng" : value.Symbol switch {
+                                    "…" => "Ngày hoặc ca chưa kết thúc", "?" => "Chưa đủ căn cứ tính công", "L" => "Có công lễ đã xác nhận",
+                                    "P" => "Có công phép hưởng lương", "N" => "Ngày nghỉ theo lịch", "—" => "Không có ca làm việc",
+                                    _ => "Công theo ca làm việc" };
+                                var tooltip = value is null ? meaning : AttendanceClosingProjection.Tooltip(value);
+                                if (corrected) tooltip += "\nĐủ công sau điều chỉnh hoặc giải trình đã duyệt";
+                                if (issues.Length > 0) tooltip += "\n" + string.Join("\n", issues.Select(i => i.Message));
+                                <td class="ac-date @(blocked ? "ac-warning" : corrected ? "ac-corrected" : value?.Holiday > 0 ? "ac-holiday" : "")"><button type="button" class="ac-day" disabled="@(value is null)" data-ac-day="@day.ToString("yyyy-MM-dd")" data-employee="@person.EmployeeId" title="@tooltip" aria-label="@person.Name, @day.ToString("dd/MM/yyyy"): @tooltip">@(value is null ? "?" : value.Symbol == "…" ? "…" : value.Total?.ToString("0.##") ?? "?")<small>@if (corrected) { <i class="bi bi-pencil-square" aria-hidden="true"></i> } else { @(blocked ? "" : value?.Symbol == "…" ? "" : value?.Symbol) }</small></button></td>
+                            }
+                            <td class="ac-total">@person.Summary.Total.ToString("0.##")</td></tr>
+                    }</tbody></table>
+            </div>
+        }
+        @if (allIssues.Length > 0)
+        {
+            <details class="p-2 ac-issues"><summary>Kiểm tra bất thường: @allIssues.Count(i => i.Blocking) cần xử lý, @allIssues.Count(i => !i.Blocking) cảnh báo</summary><ul class="mb-0 mt-2">@foreach (var issue in allIssues) { <li>@Model.Employees.First(e => e.EmployeeId == issue.EmployeeId).Name · @issue.Day.ToString("dd/MM"): @issue.Message @if (issue.Code != "Employment" && issue.Code != "EmploymentChanged") { <button type="button" class="btn btn-link btn-sm p-0" data-ac-day="@issue.Day.ToString("yyyy-MM-dd")" data-employee="@issue.EmployeeId">Xử lý</button> }</li> }</ul></details>
+        }
+        @if (canSelect)
+        {
+            <details class="p-2 border-top"><summary>Xác nhận công lễ hàng loạt</summary>
+                <form asp-action="Confirm" method="post" data-ac-confirm class="row g-2 mt-1">
+                    <input type="hidden" name="Kind" value="2" />
+                    <div class="col-6 col-md-2"><label class="form-label">Từ ngày<input type="date" class="form-control form-control-sm" name="From" value="@Model.Month.ToString("yyyy-MM-dd")" min="@Model.Month.ToString("yyyy-MM-dd")" max="@last.ToString("yyyy-MM-dd")" required /></label></div>
+                    <div class="col-6 col-md-2"><label class="form-label">Đến ngày<input type="date" class="form-control form-control-sm" name="Until" value="@last.ToString("yyyy-MM-dd")" min="@Model.Month.ToString("yyyy-MM-dd")" max="@last.ToString("yyyy-MM-dd")" required /></label></div>
+                    <div class="col-md-2"><label class="form-label">Kết luận<select name="Eligible" class="form-select form-select-sm"><option value="true">Có / đủ điều kiện</option><option value="false">Không / không đủ điều kiện</option></select></label></div>
+                    <div class="col-md-3"><label class="form-label">Định mức lễ nếu không có lịch<input name="Credit" type="number" step="any" min="0" class="form-control form-control-sm" placeholder="Không tự mặc định" /></label></div>
+                    <div class="col-md-10"><label class="form-label w-100">Lý do / căn cứ xác nhận<input name="Reason" maxlength="500" required class="form-control form-control-sm" /></label></div><div class="col-md-2 d-flex align-items-end"><button class="btn btn-danger btn-sm mb-2" type="submit">Xác nhận đã chọn</button></div>
+                    <p class="small text-muted mt-0">Chọn nhân viên và ngày lễ cần xác nhận. Chi nhánh chịu trách nhiệm mặc định là chi nhánh nhân viên đang làm việc.</p>
+                </form>
+            </details>
+        }
+    </div>
+</section>

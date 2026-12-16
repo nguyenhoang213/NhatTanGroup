@@ -1,0 +1,20 @@
+@model NhatTanHRM.Models.Notification
+@using NhatTanHRM.Models.ViewModels
+@{ var unread = Model.ReadAtUtc is null; }
+<form asp-controller="Notifications" asp-action="Open" method="post" class="mb-0">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <button type="submit" class="dropdown-item text-wrap d-flex align-items-start gap-2 py-2 @(unread ? "notification-unread" : "")">
+        <i class="bi @Model.Category.Icon() text-danger" aria-hidden="true"></i>
+        <span class="flex-grow-1">
+            <span class="fw-semibold d-block">@Model.Title</span>
+            <span class="small d-block">@Model.Message</span>
+            <time class="small text-muted" datetime="@(Model.SentAtUtc.ToString("s") + "Z")"
+                  title="@Model.LocalTime().ToString("dd/MM/yyyy HH:mm")">@Model.RelativeTime()</time>
+        </span>
+        @if (unread)
+        {
+            <span class="notification-dot" aria-hidden="true"></span>
+            <span class="visually-hidden">Chưa đọc</span>
+        }
+    </button>
+</form>

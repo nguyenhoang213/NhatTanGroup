@@ -1,0 +1,12 @@
+'use strict';
+document.querySelectorAll('[data-confirm]').forEach(button=>button.addEventListener('click',e=>{if(!confirm(button.dataset.confirm))e.preventDefault();}));
+document.querySelector('[data-admin-menu]')?.addEventListener('click',e=>{const open=document.querySelector('.admin-sidebar').classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',String(open));});
+document.querySelectorAll('.admin-sidebar nav a').forEach(a=>{if(a.pathname===location.pathname&&a.search===location.search)a.classList.add('active');});
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Đã sao chép';}catch{b.textContent=b.dataset.copy;}}));
+document.querySelectorAll('.upload-zone').forEach(zone=>{const input=zone.querySelector('input[type=file]');['dragenter','dragover'].forEach(name=>zone.addEventListener(name,e=>{e.preventDefault();zone.classList.add('dragover');}));zone.addEventListener('dragleave',()=>zone.classList.remove('dragover'));zone.addEventListener('drop',e=>{e.preventDefault();input.files=e.dataTransfer.files;zone.classList.remove('dragover');});});
+document.querySelectorAll('[data-preview-mobile]').forEach(b=>b.addEventListener('click',()=>{const dialog=document.getElementById('mobile-preview');dialog.querySelector('iframe').src=b.dataset.previewMobile;dialog.showModal();}));
+document.querySelectorAll('[data-close-dialog]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
+const title=document.querySelector('[data-title]'),slug=document.querySelector('[data-slug]');
+let slugTouched=!!slug?.value;slug?.addEventListener('input',()=>slugTouched=!!slug.value);
+title?.addEventListener('input',()=>{if(!slugTouched)slug.value=title.value.toLowerCase().replaceAll('đ','d').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');});
+document.querySelector('[data-gallery-picker]')?.addEventListener('change',e=>{document.getElementById('GalleryIds').value=[...e.target.selectedOptions].map(o=>o.value).join(',');});

@@ -1,0 +1,9 @@
+@model PublicPageModel
+@{Layout=null;string slot=ViewBag.SharedSlot;}
+<!doctype html><html lang="@Model.Language"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><meta name="robots" content="noindex,nofollow" /><title>@(slot=="header"?"Menu / Header":"Footer") · Nhật Tân Studio</title><link rel="stylesheet" href="~/css/website.css" /><link rel="stylesheet" href="~/css/visual-page.css" /><link rel="stylesheet" href="~/css/signature-fonts.css" /><link rel="stylesheet" href="~/css/signature.css" /><link rel="stylesheet" href="~/css/hospitality-header.css" /></head>
+<body class="signature-site isolated-shared-design">
+@if(Model.Content?.Document.VisualPage!=null){<partial name="_VisualPage" model="@((Model.Content,Model))" />}
+else if(slot=="header"){<partial name="_LegacyHeader" model="Model" />}
+else{<partial name="_LegacyFooter" model="Model" />}
+<script src="~/js/visual-page.js" defer></script><script src="~/js/website.js" defer></script><script src="~/js/preview-sandbox.js" defer></script>
+</body></html>

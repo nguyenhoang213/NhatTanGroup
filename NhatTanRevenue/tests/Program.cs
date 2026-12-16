@@ -1,0 +1,55 @@
+using NhatTanRevenue.Web.Models;
+using NhatTanRevenue.Web.Services;
+using System.IO.Compression;
+using System.Xml.Linq;
+var source = new MockRevenueDataSource();
+var service = new RevenueService(source);
+int checks=0;
+void Check(bool condition,string name) { if(!condition) throw new Exception(name); Console.WriteLine("PASS "+name); checks++; }
+var today=source.Today;
+var start=new DateOnly(today.Year,today.Month,1);
+var prev=start.AddMonths(-1);
+var q=service.Validate(start,today,prev,prev.AddDays(today.Day-1),[]);
+var result=service.Dashboard(q,"day");
+Check(source.Hotels.Count==9,"Nine initial hotels");
+Check(source.HistoryStart<=today.AddMonths(-24),"At least 24 months history");
+Check(source.Transactions.GroupBy(t=>t.Id).All(g=>g.Count()==1),"Unique transaction identifiers");
+Check(result.Current.Total==result.Current.RoomRevenue+result.Current.ServiceRevenue,"Revenue components reconcile");
+Check(result.Current.Total==result.Hotels.Sum(h=>h.Current.Total),"Hotel totals reconcile");
+Check(result.Current.Total==result.Series.Sum(s=>s.Current.Total),"Daily series reconciles");
+Check(result.RentalTypes.Sum(t=>t.Value)==result.Current.Total&&result.Channels.Sum(t=>t.Value)==result.Current.Total,"Rental and channel totals reconcile");
+Check(result.Current.Occupancy==result.Current.Sold*100m/result.Current.Available,"Weighted occupancy");
+Check(result.Current.Adr==result.Current.RoomRevenue/result.Current.Sold&&result.Current.Revpar==result.Current.RoomRevenue/result.Current.Available,"ADR and RevPAR formula");
+Check(result.Series.Count==today.Day,"Equivalent elapsed period length");
+Check(result.Current.Total==service.Transactions(q).Sum(t=>t.Amount),"Transactions reconcile with dashboard");
+var dailySales=service.DailySales(today,[]);
+Check(dailySales.Hotels.Sum(h=>h.Revenue)==service.Metrics(today,today,[]).Total,"Daily sales revenue matches shared dashboard source");
+Check(dailySales.Hotels.All(h=>h.Hourly+h.Overnight+h.FullDay==h.TotalRentals),"Stacked rental types reconcile for every hotel");
+Check(dailySales.Hotels.Sum(h=>h.TotalRentals)==service.Metrics(today,today,[]).Rentals,"Daily sold room counts equal rental KPI, not aggregated transaction row count");
+Check(service.DailySales(today.AddDays(-1),["NT01"]).Hotels.Single().Revenue==service.Metrics(today.AddDays(-1),today.AddDays(-1),["NT01"]).Total,"Daily sales respects date and hotel filter");
+Check(service.DailySales(today.AddYears(-10),[]).Hotels.All(h=>h.Revenue==null&&h.TotalRentals==null),"Daily sales missing history is N/A");
+Check(result.RoomTypePerformance.Sum(t=>t.Revenue)==result.Current.RoomRevenue,"Room type revenues reconcile with room revenue");
+Check(result.RoomTypePerformance.Sum(t=>t.Sold)==result.Current.Sold&&result.RoomTypePerformance.Sum(t=>t.Available)==result.Current.Available,"Room type capacity and sold nights reconcile");
+foreach(var unit in new[]{"week","month","quarter","year"}) Check(service.Dashboard(q,unit).Series.Sum(s=>s.Current.Total)==result.Current.Total,"Aggregation "+unit);
+foreach(var h in source.Hotels) { var rs=source.Rooms.Where(r=>r.HotelId==h.Id).ToArray();Check(rs.Length==h.Rooms&&rs.Count(r=>r.Status is "Đang có khách" or "Khách ra ngoài")==source.Days.Last(d=>d.HotelId==h.Id).Sold,"Room states reconcile "+h.Id); }
+var noData=service.Metrics(today.AddYears(-10),today.AddYears(-10),[]);
+Check(noData.Occupancy==null&&noData.Adr==null&&noData.Revpar==null&&noData.Completion==null,"Missing denominator returns N/A");
+try { service.Validate(today,start.AddDays(-1),prev,prev,[]); throw new Exception("Accepted invalid range"); } catch(ArgumentException) { Check(true,"Invalid range rejected"); }
+try { service.Validate(start,today,prev,prev,["MISSING"]); throw new Exception("Accepted invalid hotel"); } catch(ArgumentException) { Check(true,"Unknown hotel rejected"); }
+source.SetTarget("NT01",today.Year,today.Month,310000000m);
+var fullMonth=service.Metrics(start,start.AddMonths(1).AddDays(-1),["NT01"]);
+Check(fullMonth.Target.HasValue&&Math.Abs(fullMonth.Target.Value-310000000m)<.01m,"Full month target includes remaining days");
+var elapsedTarget=service.Metrics(start,today,["NT01"]).Target;
+Check(elapsedTarget.HasValue&&Math.Abs(elapsedTarget.Value-310000000m/DateTime.DaysInMonth(today.Year,today.Month)*today.Day)<.01m,"Elapsed target prorated consistently");
+var before=source.Transactions.Count; source.SimulateSync(["NT01"]);
+Check(before==source.Transactions.Count&&source.Logs[0].Success==0,"Sync simulation cannot add transactions");
+source.SaveHotel(new("TEST","Test hotel","Mock address",20,null));
+var added=service.Metrics(start,today,["TEST"]);
+Check(added.Total==null&&added.Target==null&&added.Adr==null&&added.Occupancy==null,"New hotel has N/A instead of fabricated zero metrics");
+var bytes=ExcelExport.Write(new List<object[]>{new object[]{"Cơ sở","Doanh thu"},new object[]{"=SUM(A1)",123456m}});
+using var zip=new ZipArchive(new MemoryStream(bytes));
+foreach(var entry in zip.Entries) using(var stream=entry.Open()) XDocument.Load(stream);
+using var sheet=zip.GetEntry("xl/worksheets/sheet1.xml")!.Open(); var xml=XDocument.Load(sheet);
+Check(xml.Descendants().Any(x=>x.Name.LocalName=="v"&&x.Value=="123456"),"Excel stores real numeric cells");
+Check(!xml.Descendants().Any(x=>x.Name.LocalName=="f"),"Excel strings cannot inject formulas");
+Console.WriteLine($"{checks} checks passed.");

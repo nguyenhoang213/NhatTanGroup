@@ -1,0 +1,34 @@
+﻿@model NhatTanHRM.Models.ViewModels.DashboardManagement
+@{
+    var charts = new[] { ("Nhân sự theo chi nhánh", Model.ByBranch, "Branch"),
+        ("Nhân sự theo phòng ban", Model.ByDepartment, "Department"),
+        ("Tình trạng hợp đồng", Model.ByContract, "EmployeeContract") };
+}
+<section class="dashboard-panel">
+    <div class="dashboard-panel-heading"><h2>Phân bố và tình trạng</h2></div>
+    <div class="dashboard-charts">
+        @foreach (var (title, values, controller) in charts)
+        {
+            var visible = values.Take(6).ToArray();
+            var maximum = Math.Max(1, visible.Select(value => value.Count).DefaultIfEmpty().Max());
+            <div>
+                <h3>@title</h3>
+                @if (visible.Length == 0)
+                {
+                    <p class="dashboard-empty">Chưa có dữ liệu.</p>
+                }
+                @foreach (var item in visible)
+                {
+                    <div class="dashboard-bar">
+                        <div><span>@item.Label</span><strong>@item.Count</strong></div>
+                        <meter min="0" max="@maximum" value="@item.Count" aria-label="@item.Label"></meter>
+                    </div>
+                }
+                @if (values.Count > visible.Length)
+                {
+                    <a asp-controller="@controller" asp-action="Index" class="dashboard-detail">Xem danh mục đầy đủ</a>
+                }
+            </div>
+        }
+    </div>
+</section>

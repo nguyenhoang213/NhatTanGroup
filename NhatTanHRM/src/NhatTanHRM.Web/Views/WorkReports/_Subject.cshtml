@@ -1,0 +1,65 @@
+@model NhatTanHRM.Models.ViewModels.WorkReportSubject
+@using NhatTanHRM.Models
+@using NhatTanHRM.Models.ViewModels
+@using NhatTanHRM.Services
+@{
+    var f=Model.Filter;
+    string Link(object patch){
+        var changes=System.Text.Json.JsonSerializer.SerializeToNode(patch,WorkAnalyticsLinks.Json)!.AsObject();
+        changes["groupBy"]=Model.GroupBy;
+        return WorkReportLinks.Link(f,changes,"Subject");
+    }
+    var displayGroups=WorkReportSubjectGrouping.Build(Model.Tasks,Model.GroupBy,f.AsOf!.Value.AddHours(7));
+}
+<section class="wr-subject-content" data-subject-url="@Link(new{view=Model.View})">
+    <header class="wr-subject-heading"><div><span class="wa-eyebrow">@WorkReportDisplay.Dimension(f.DrillDimension!)</span><h2 id="wrSubjectTitle">@Model.Name</h2><p>@Model.Total công việc · Chỉ xem · Theo bộ lọc báo cáo đang áp dụng</p></div><button type="button" class="btn-close" data-wr-subject-close aria-label="Đóng báo cáo đối tượng"></button></header>
+    <div class="wr-subject-metrics">
+        <span>Tổng <strong>@Model.Total</strong></span><span>Hoàn thành <strong>@Model.Summary.Completed</strong></span><span class="text-danger">Quá hạn <strong>@Model.Summary.Overdue</strong></span><span>Tiến độ việc lá <strong>@(Model.Summary.AverageProgress?.ToString("0.#")??"—")%</strong></span>
+    </div>
+    <nav class="wr-subject-tools" aria-label="Cách xem công việc">
+        @foreach(var item in new[]{("list","bi-list-task","Danh sách"),("board","bi-kanban","Bảng trạng thái"),("calendar","bi-calendar-week","Theo hạn xử lý")}){
+            <a data-wr-subject href="@Link(new{view=item.Item1,page=1})" class="btn btn-sm @(Model.View==item.Item1?"btn-danger":"btn-outline-secondary")" aria-current="@(Model.View==item.Item1?"page":null)"><i class="bi @item.Item2" aria-hidden="true"></i> @item.Item3</a>
+        }
+        @if(Model.View=="list"){
+            <label>Nhóm theo <select class="form-select form-select-sm" data-wr-subject-group aria-label="Nhóm công việc theo">@foreach(var option in WorkReportSubjectGrouping.Options){<option value="@option.Key" selected="@(Model.GroupBy==option.Key)">@option.Value</option>}</select></label>
+        }
+        <label class="ms-auto">Trạng thái <select class="form-select form-select-sm" data-wr-subject-status aria-label="Lọc trạng thái công việc"><option value="">Tất cả</option>@foreach(var status in Enum.GetValues<WorkTaskStatus>()){<option value="@status" selected="@(f.Status==status)">@WorkTaskStatusText.Get(status)</option>}</select></label>
+    </nav>
+    @if(Model.Tasks.Count==0){<p class="wm-empty">Không có công việc phù hợp với bộ lọc.</p>}
+    else if(Model.View=="list"){
+        <div class="wm-work-module wr-observed-list">
+            <div class="wm-list-head"><span data-column="title">Công việc</span><span data-column="assignee">Người phụ trách</span><span data-column="creator">Người giao</span><span data-column="due">Hạn xử lý</span><span data-column="priority">Ưu tiên</span><span data-column="progress">Tiến độ</span><span data-column="status">Trạng thái</span><span data-column="source">Không gian nguồn</span></div>
+            @foreach(var group in displayGroups){
+                var groupData=new Microsoft.AspNetCore.Mvc.ViewFeatures.ViewDataDictionary(ViewData){["ChildrenByTask"]=group.Children,["AncestorPaths"]=group.AncestorPaths,["TaskTreeDepth"]=0};
+                @if(Model.GroupBy=="none"){
+                    @foreach(var task in group.Tasks){<partial name="/Views/MyWork/_TaskRow.cshtml" model="task" view-data="groupData"/>}
+                }else{
+                    <details class="wm-group" open><summary><i class="bi bi-chevron-down" aria-hidden="true"></i> <strong>@group.Name</strong><small>@group.TaskCount công việc trên trang</small></summary>
+                        @foreach(var task in group.Tasks){<partial name="/Views/MyWork/_TaskRow.cshtml" model="task" view-data="groupData"/>}
+                    </details>
+                }
+            }
+        </div>
+    }else if(Model.View=="board"){
+        <div class="wm-kanban wr-observed-board">
+            @foreach(var group in Model.Tasks.GroupBy(t=>t.Status).OrderBy(g=>g.Key)){
+                <section class="wm-kanban-column"><h3>@WorkTaskStatusText.Get(group.Key) <span>@group.Count()</span></h3>
+                    @foreach(var task in group){<a class="wm-kanban-card wm-open-detail" data-task-id="@task.Id" href="@WorkReportLinks.Link(f,new{id=task.Id},"Details")"><strong>@task.Title</strong><small>@task.Assignee · @task.WorkspaceName</small><div class="wm-card-bottom"><span class="@(task.IsOverdue?"text-danger":"")">@(task.DueAt?.ToString("dd/MM/yyyy")??"Không hạn")</span><span>@task.Progress.ToString("0.#")%</span></div></a>}
+                </section>
+            }
+        </div>
+    }else{
+        <div class="wr-observed-calendar">
+            @foreach(var day in Model.Tasks.GroupBy(t=>t.DueAt?.Date).OrderBy(g=>g.Key==null).ThenBy(g=>g.Key)){
+                <section class="wm-calendar-cell"><h3>@(day.Key?.ToString("dddd, dd/MM/yyyy",System.Globalization.CultureInfo.GetCultureInfo("vi-VN"))??"Chưa có hạn xử lý")</h3>
+                    @foreach(var task in day){<a class="wm-calendar-entry wm-open-detail" data-task-id="@task.Id" href="@WorkReportLinks.Link(f,new{id=task.Id},"Details")"><span>@task.Title<small>@task.Assignee · @WorkTaskStatusText.Get(task.Status)</small></span><small>@task.Progress.ToString("0.#")%</small></a>}
+                </section>
+            }
+        </div>
+    }
+    <nav class="wa-pagination" aria-label="Phân trang công việc đối tượng">
+        @if(f.Page>1){<a data-wr-subject href="@Link(new{view=Model.View,page=f.Page-1})">Trước</a>}
+        <span>Trang @f.Page/@Math.Max(1,(Model.Total+24)/25) · Hiển thị @Model.Tasks.Count/@Model.Total công việc</span>
+        @if((long)f.Page*25<Model.Total){<a data-wr-subject href="@Link(new{view=Model.View,page=f.Page+1})">Sau</a>}
+    </nav>
+</section>

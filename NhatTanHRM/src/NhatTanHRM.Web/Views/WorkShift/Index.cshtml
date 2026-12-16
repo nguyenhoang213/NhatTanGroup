@@ -1,0 +1,109 @@
+@model List<WorkShift>
+@using NhatTanHRM.Services
+<div data-ajax-region="WorkShift-Index">
+@{
+    ViewData["Title"] = "Ca làm việc";
+}
+<link rel="stylesheet" href="~/css/work-schedule.css" asp-append-version="true" />
+<div class="schedule-page">
+<div class="d-flex justify-content-between flex-wrap gap-2 mb-3">
+    <h1 class="h3 mb-0">@ViewData["Title"]</h1>
+    <div class="d-flex flex-wrap gap-2">
+        <a asp-controller="WorkSchedule" asp-action="Index" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Quay lại
+        </a>
+        <a asp-action="Edit" class="btn btn-danger"><i class="bi bi-plus-lg"></i> Thêm ca</a>
+    </div>
+</div>
+
+<link rel="stylesheet" href="~/css/work-schedule.css" asp-append-version="true" />
+<div class="schedule-page">
+
+<link rel="stylesheet" href="~/css/work-schedule.css" asp-append-version="true" />
+<div class="schedule-page">
+<form method="get" data-ajax-auto class="card card-body mb-3">
+    <div class="row g-2">
+        <div class="col-md">
+            <label for="keyword" class="form-label">Tên hoặc mã ca</label>
+            <input id="keyword" name="keyword" value="@Context.Request.Query["keyword"]" class="form-control" />
+        </div>
+        <div class="col-md">
+            <label for="branchId" class="form-label">Áp dụng tại chi nhánh</label>
+            <select id="branchId" name="branchId" class="form-select">
+                <option value="">Tất cả</option>
+                @foreach (Branch branch in ViewBag.Branches)
+                {
+                    <option value="@branch.BranchId" selected="@(Context.Request.Query["branchId"] == branch.BranchId.ToString())">@branch.BranchName</option>
+                }
+            </select>
+        </div>
+        <div class="col-md">
+            <label for="active" class="form-label">Trạng thái</label>
+            <select id="active" name="active" class="form-select">
+                <option value="">Tất cả</option>
+                <option value="true" selected="@(Context.Request.Query["active"] == "true")">Đang sử dụng</option>
+                <option value="false" selected="@(Context.Request.Query["active"] == "false")">Ngừng sử dụng</option>
+            </select>
+        </div>
+        <div class="col-md-auto align-self-end"><button class="btn btn-outline-primary">Lọc</button></div>
+    </div>
+</form>
+<div class="card shadow-sm"><div class="table-responsive" tabindex="0" role="region" aria-label="Danh sách ca làm việc">
+    <table data-mobile-list class="table schedule-data-table align-middle mb-0">
+        <thead><tr><th>Mã ca</th><th>Tên ca</th><th>Chi nhánh</th><th>Thời gian làm</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+        <tbody>
+        @foreach (var shift in Model)
+        {
+            var configuration = ShiftRules.Read(shift.Configuration);
+            <tr>
+                <td>@shift.Code</td>
+                <td><span class="badge border" style="background-color:@configuration.Color" aria-hidden="true">&nbsp;</span> @configuration.Name</td>
+                <td>
+                    @if (shift.Branches.Count == 0)
+                    {
+                        <span>Tất cả</span>
+                    }
+                    else
+                    {
+                        foreach (var branch in shift.Branches.OrderBy(b => b.Branch.SortOrder <= 0 ? int.MaxValue : b.Branch.SortOrder).ThenBy(b => b.BranchId))
+                        {
+                            <div>@branch.Branch.BranchName</div>
+                        }
+                    }
+                </td>
+                <td>@(shift.WorkMinutes / 60) giờ @(shift.WorkMinutes % 60) phút</td>
+                <td><span class="badge @(shift.IsActive ? "text-bg-success" : "text-bg-secondary")">@(shift.IsActive ? "Đang sử dụng" : "Ngừng sử dụng")</span></td>
+                <td>
+                    <div class="d-flex flex-wrap gap-1">
+                        <a asp-action="Details" asp-route-id="@shift.Id" class="btn btn-sm btn-outline-info">Chi tiết</a>
+                        <a asp-action="Edit" asp-route-id="@shift.Id" class="btn btn-sm btn-outline-primary">Sửa</a>
+                        <a asp-action="Edit" asp-route-id="@shift.Id" asp-route-copy="true" class="btn btn-sm btn-outline-secondary">Tạo bản sao</a>
+                        <form asp-action="ChangeStatus" asp-route-id="@shift.Id" method="post">
+                            <button name="active" value="@((!shift.IsActive).ToString().ToLowerInvariant())" class="btn btn-sm btn-outline-secondary">@(shift.IsActive ? "Ngừng sử dụng" : "Khôi phục")</button>
+                        </form>
+                        @if (!shift.WasScheduled)
+                        {
+                            <form asp-action="Delete" asp-route-id="@shift.Id" method="post" data-confirm-delete>
+                                <button class="btn btn-sm btn-outline-danger">Xóa</button>
+                            </form>
+                        }
+                    </div>
+                </td>
+            </tr>
+        }
+        @if (Model.Count == 0)
+        {
+            <tr><td colspan="6" class="text-muted text-center">Chưa có ca phù hợp.</td></tr>
+        }
+        </tbody>
+    </table>
+</div></div>
+</div>
+
+<link rel="stylesheet" href="~/css/work-schedule.css" asp-append-version="true" />
+<div class="schedule-page">
+
+</div>
+@section Scripts {
+    <script src="~/js/work-shift.js" asp-append-version="true" defer></script>
+}

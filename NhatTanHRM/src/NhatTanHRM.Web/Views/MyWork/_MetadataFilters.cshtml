@@ -1,0 +1,13 @@
+@model NhatTanHRM.Models.ViewModels.MyWorkViewModel
+@using NhatTanHRM.Models
+@{var statuses=ViewBag.FilterStatuses as List<WorkWorkspaceStatus>??[];}
+<details class="mb-2"><summary>Trạng thái và chế độ hiển thị</summary>
+<form method="get" asp-action="Index" class="row g-2 mt-1 wm-metadata-filters">
+    <input name="workspaceId" type="hidden" value="@Model.WorkspaceId"/><input name="sourceWorkspaceId" type="hidden" value="@Model.SourceWorkspaceId"/><input name="space" type="hidden" value="@Model.Space"/>
+    <input name="tab" type="hidden" value="@Model.Tab"/><input name="view" type="hidden" value="@Model.ViewMode"/><input name="keyword" type="hidden" value="@Model.Keyword"/><input name="status" type="hidden" value="@Model.Status"/><input name="priority" type="hidden" value="@Model.Priority"/><input name="groupId" type="hidden" value="@Model.GroupId"/><input name="workGroupId" type="hidden" value="@ViewBag.WorkGroupId"/><input name="creator" type="hidden" value="@ViewBag.CreatorFilter"/><input name="assignee" type="hidden" value="@ViewBag.AssigneeFilter"/><input name="due" type="hidden" value="@ViewBag.DueFilter"/><input name="sort" type="hidden" value="@Model.Sort"/><input name="date" type="hidden" value="@Model.CalendarDate.ToString("yyyy-MM-dd")"/><input name="calendarMode" type="hidden" value="@Model.CalendarMode"/>
+    <div class="col-md-3"><label class="form-label">Trạng thái</label><select name="customStatusId" class="form-select"><option value="">Tất cả</option>@foreach(var status in statuses){<option value="@status.Id" selected="@(status.Id==Model.CustomStatusId)">@status.Name</option>}</select></div>
+    <div class="col-md-3"><label class="form-label">Nhóm Kanban</label><select name="kanbanGroup" class="form-select">@foreach(var item in new[]{("status","Trạng thái"),("assignee","Người phụ trách"),("group","Nhóm công việc")}){<option value="@item.Item1" selected="@(Model.KanbanGroup==item.Item1)">@item.Item2</option>}</select></div>
+    <div class="col-md-3"><label class="form-label">Ngày trên lịch</label><select name="calendarBasis" class="form-select">@foreach(var item in new[]{("due","Hạn hoàn thành"),("start","Ngày bắt đầu"),("span","Khoảng thực hiện")}){<option value="@item.Item1" selected="@(Model.CalendarBasis==item.Item1)">@item.Item2</option>}</select></div>
+    <div class="col-md-3"><label class="form-label d-block">Thời hạn</label><label><input name="noDeadline" value="true" type="checkbox" checked="@(ViewBag.NoDeadline is true)"/> Chỉ việc không có hạn</label></div>
+    <div class="col-12"><button class="btn btn-outline-danger btn-sm">Áp dụng</button></div>
+</form></details>

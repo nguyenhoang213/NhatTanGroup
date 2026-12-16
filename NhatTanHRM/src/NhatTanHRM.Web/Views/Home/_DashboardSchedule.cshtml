@@ -1,0 +1,47 @@
+﻿@model NhatTanHRM.Models.ViewModels.DashboardViewModel
+@{
+    var personal = Model.Personal!;
+    var names = new[] { "CN", "T2", "T3", "T4", "T5", "T6", "T7" };
+}
+<section class="dashboard-panel" data-dashboard-week>
+    <div class="dashboard-panel-heading">
+        <h2>Lịch làm việc trong tuần</h2>
+        <a asp-controller="MySchedule" asp-action="Index">Xem lịch</a>
+    </div>
+    <div class="dashboard-week" role="group" aria-label="Chọn ngày trong tuần">
+        @foreach (var day in personal.Week)
+        {
+            var state = day.Status == "Có ca" ? "has-shift" : day.Status == "Ngày nghỉ" ? "day-off" : "no-shift";
+            <button type="button" class="dashboard-day @state" data-dashboard-date="@day.Date.ToString("yyyy-MM-dd")"
+                    aria-current="@(day.Date == Model.Today ? "date" : null)" aria-pressed="@(day.Date == Model.Today ? "true" : "false")"
+                    aria-label="@day.Date.ToString("dd/MM/yyyy"), @day.Status">
+                <span>@names[(int)day.Date.DayOfWeek]</span>
+                <strong>@day.Date.Day</strong>
+                <span class="dashboard-day-dot" aria-hidden="true"></span>
+            </button>
+        }
+    </div>
+    <p class="dashboard-legend">
+        <span class="has-shift"><i class="dashboard-day-dot" aria-hidden="true"></i>Có ca</span>
+        <span class="day-off"><i class="dashboard-day-dot" aria-hidden="true"></i>Ngày nghỉ</span>
+        <span class="no-shift"><i class="dashboard-day-dot" aria-hidden="true"></i>Chưa xếp</span>
+    </p>
+    @foreach (var day in personal.Week)
+    {
+        <div data-dashboard-day="@day.Date.ToString("yyyy-MM-dd")" hidden="@(day.Date != Model.Today)">
+            <h3 class="dashboard-day-title">@day.Date.ToString("dd/MM/yyyy") · @day.Status</h3>
+            <partial name="_DashboardShifts" model="day.Shifts" />
+        </div>
+    }
+    <div class="dashboard-upcoming">
+        <h3>Ca sắp tới</h3>
+        @if (personal.Upcoming.Count == 0)
+        {
+            <p class="dashboard-empty">Chưa có ca sắp tới được sắp xếp.</p>
+        }
+        else
+        {
+            <partial name="_DashboardShifts" model="personal.Upcoming" />
+        }
+    </div>
+</section>

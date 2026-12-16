@@ -1,0 +1,29 @@
+@model NhatTanHRM.Models.ViewModels.WorkRecurringScheduleModel
+@using NhatTanHRM.Models
+@using NhatTanHRM.Models.ViewModels
+@using NhatTanHRM.Services
+@{ViewData["Title"]=Model.Id.HasValue?"Cấu hình lịch định kỳ":"Tạo lịch định kỳ";}
+<div class="card wm-module"><div class="card-body"><a asp-action="Repeating" class="btn btn-light btn-sm mb-3">← Mẫu và định kỳ</a><h1 class="h4">@ViewData["Title"]</h1>
+@if(ViewBag.ScheduleError is string error){<p class="text-danger">@error</p>}
+@if(ViewBag.HasOccurrences is true){<p>Lịch đã xử lý mốc. Bạn có thể sửa tên, thời gian kết thúc, cách xử lý mốc bị lỡ và tạm dừng. Để đổi phiên bản mẫu, chu kỳ, thời điểm bắt đầu hoặc đích, hãy tạo lịch mới.</p>}
+@if(ViewBag.ScheduleArchived is true){<p>Lịch đã lưu trữ. Khôi phục ở danh sách lịch trước khi chỉnh sửa.</p>}
+<form asp-action="Schedule" method="post" class="wm-repeat-form" data-preview-url="@Url.Action("PreviewSchedule","MyWork")">@Html.AntiForgeryToken()<input name="Id" type="hidden" value="@Model.Id"/><input name="RowVersion" type="hidden" value="@Model.RowVersion"/>
+<label class="form-label">Tên lịch</label><input name="Name" value="@Model.Name" required maxlength="120" class="form-control mb-3"/>
+<partial name="_RepeatFields" model="Model"/>
+<div class="row g-3 mt-2">
+<div class="col-md-6"><label class="form-label">Chu kỳ</label><select name="Frequency" class="form-select">@foreach(var frequency in Enum.GetValues<WorkRepeatFrequency>()){<option value="@frequency" selected="@(Model.Frequency==frequency)">@WorkRecurrencePolicy.FrequencyName(frequency)</option>}</select></div>
+<div class="col-md-6"><label class="form-label">Lặp sau mỗi</label><input name="Interval" type="number" value="@Model.Interval" min="1" max="366" required class="form-control"/><small>Ngày, tuần, tháng hoặc năm theo chu kỳ đã chọn; tùy chỉnh tính theo số ngày.</small><button type="button" class="btn btn-light btn-sm wm-repeat-quarter mt-1">Hằng quý · mỗi 3 tháng</button></div>
+<div class="col-12"><fieldset><legend class="h6">Ngày thực hiện khi lặp hằng tuần</legend>@foreach(var day in Enumerable.Range(0,7)){<label class="me-3"><input name="SelectedWeekdays" type="checkbox" value="@day" checked="@Model.SelectedWeekdays.Contains(day)"/>@(day==6?"Chủ nhật":"Thứ "+(day+2))</label>}</fieldset></div>
+<div class="col-md-6"><label class="form-label">Kết thúc (cùng múi giờ bắt đầu)</label><input name="EndsAtLocal" type="datetime-local" value="@Model.EndsAtLocal?.ToString("yyyy-MM-ddTHH:mm")" class="form-control"/><small>Bỏ trống để tiếp tục lặp.</small></div>
+<div class="col-md-6"><label class="form-label">Khi tháng/năm không có ngày đã chọn</label><select name="MissingDay" class="form-select"><option value="Skip" selected="@(Model.MissingDay==WorkRepeatMissingDay.Skip)">Bỏ mốc không tồn tại</option><option value="LastDay" selected="@(Model.MissingDay==WorkRepeatMissingDay.LastDay)">Dùng ngày cuối tháng</option></select></div>
+<div class="col-md-8"><label class="form-label">Khi bỏ lỡ mốc thực hiện</label><select name="CatchUp" class="form-select"><option value="All" selected="@(Model.CatchUp==WorkRepeatCatchUp.All)">Tạo bù từng mốc, xử lý dần đến khi bắt kịp</option><option value="Latest" selected="@(Model.CatchUp==WorkRepeatCatchUp.Latest)">Chỉ tạo mốc gần nhất, bỏ các mốc cũ hơn</option><option value="Skip" selected="@(Model.CatchUp==WorkRepeatCatchUp.Skip)">Bỏ mốc đã trễ quá thời gian cho phép</option></select></div>
+<div class="col-md-4"><label class="form-label">Cho phép trễ (phút, khi chọn bỏ mốc)</label><input name="GraceMinutes" value="@Model.GraceMinutes" type="number" min="1" max="1440" required class="form-control"/></div>
+<div class="col-12"><label><input name="IsPaused" type="checkbox" value="true" checked="@Model.IsPaused"/> Tạm dừng lịch sau khi lưu</label><p class="small text-muted mt-2">Giờ bị bỏ qua khi đổi giờ mùa hè không tạo việc; giờ xuất hiện hai lần chỉ tạo một việc ở lần đầu. Các ngày theo chu kỳ luôn tính từ ngày bắt đầu, không trôi theo ngày cuối tháng thay thế.</p></div>
+</div>
+<div class="wm-repeat-error text-danger mt-2" role="alert"></div><div class="wm-repeat-preview mt-2" aria-live="polite"></div>
+<button type="button" class="btn btn-outline-secondary mt-2 wm-preview-repeat">Xem 10 mốc đầu</button><button class="btn btn-danger mt-2" disabled="@(ViewBag.ScheduleArchived is true)">Lưu lịch</button>
+</form>
+@if(ViewBag.Occurrences is List<WorkOccurrenceItem> occurrences && occurrences.Count>0){<h2 class="h5 mt-4">50 lần xử lý gần nhất</h2><div class="table-responsive"><table class="table"><thead><tr><th>Mốc thực hiện (UTC)</th><th>Kết quả</th><th>Phiên bản mẫu</th><th>Công việc</th></tr></thead><tbody>@foreach(var occurrence in occurrences){<tr><td>@occurrence.ScheduledAtUtc.ToString("dd/MM/yyyy HH:mm")</td><td>@(occurrence.Status==WorkOccurrenceStatus.Created?"Đã tạo":"Bỏ qua theo cấu hình")</td><td>@occurrence.TemplateVersion</td><td>@if(occurrence.VisibleTaskId is int id){<a asp-action="Details" asp-route-id="@id">Mở công việc</a>}</td></tr>}</tbody></table></div>}
+@if(ViewBag.RepeatAudit is List<WorkTaskRepeatAudit> audit && audit.Count>0){<h2 class="h5 mt-4">Lịch sử cấu hình và xử lý</h2>@foreach(var entry in audit){<details class="border rounded p-2 mb-2"><summary>@entry.CreatedAtUtc.ToString("dd/MM/yyyy HH:mm") UTC · @(entry.IsBackground?"Xử lý tự động theo lịch của bạn":"Bạn") · @(entry.Action switch{"ScheduleSaved"=>"Lưu cấu hình","OccurrenceProcessed"=>"Xử lý mốc","SchedulePausedByGuard"=>"Tạm dừng do điều kiện thay đổi","Schedule:pause"=>"Tạm dừng","Schedule:resume"=>"Tiếp tục","Schedule:archive"=>"Lưu trữ","Schedule:restore"=>"Khôi phục",_=>"Thay đổi lịch"})</summary><strong>Trước</strong><pre class="text-wrap">@entry.BeforeJson</pre><strong>Sau</strong><pre class="text-wrap">@entry.AfterJson</pre></details>}}
+</div></div>
+@section Scripts{<script src="~/js/work-task-repeating.js" asp-append-version="true"></script>}

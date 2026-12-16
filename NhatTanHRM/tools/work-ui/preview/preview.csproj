@@ -1,0 +1,19 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><StaticWebAssetsEnabled>false</StaticWebAssetsEnabled></PropertyGroup>
+  <ItemGroup><ProjectReference Include="../../../src/NhatTanHRM.Web/NhatTanHRM.csproj" /></ItemGroup>
+  <ItemGroup>
+    <Content Include="../../../src/NhatTanHRM.Web/Views/Shared/*.cshtml" Exclude="../../../src/NhatTanHRM.Web/Views/Shared/_WorkTaskDetailHost.cshtml;../../../src/NhatTanHRM.Web/Views/Shared/_ServerPaging.cshtml;../../../src/NhatTanHRM.Web/Views/Shared/_AttendanceDay*.cshtml" Link="Views/Shared/%(Filename)%(Extension)" />
+    <Content Include="../../../src/NhatTanHRM.Web/Views/SystemWork/*.cshtml" Link="Views/SystemWork/%(Filename)%(Extension)" />
+    <Content Include="../../../src/NhatTanHRM.Web/Views/WorkManagement/*.cshtml" Link="Views/WorkManagement/%(Filename)%(Extension)" />
+    <Content Include="../../../src/NhatTanHRM.Web/Views/WorkReports/*.cshtml" Link="Views/WorkReports/%(Filename)%(Extension)" />
+    <Content Include="../../../src/NhatTanHRM.Web/Views/Shared/_WorkTaskDetailHost.cshtml" Link="Views/Shared/_WorkTaskDetailHost.cshtml" />
+    <Content Include="../../../src/NhatTanHRM.Web/Views/Shared/_ServerPaging.cshtml" Link="Views/Shared/_ServerPaging.cshtml" />
+    <Content Include="../../../src/NhatTanHRM.Web/Views/Home/_DashboardRequests.cshtml" Link="Views/Home/_DashboardRequests.cshtml" />
+    <Content Include="../../../src/NhatTanHRM.Web/Views/MyWork/*.cshtml" Link="Views/MyWork/%(Filename)%(Extension)" />
+    <Content Include="../../../src/NhatTanHRM.Web/Views/MySchedule/*.cshtml" Link="Views/MySchedule/%(Filename)%(Extension)" />
+    <Content Include="../../../src/NhatTanHRM.Web/Views/Workspaces/*.cshtml" Link="Views/Workspaces/%(Filename)%(Extension)" />
+    <Content Include="../../../src/NhatTanHRM.Web/Views/PersonalAttendance/Index.cshtml" Link="Views/PersonalAttendance/Index.cshtml" />
+    <Content Include="../../../src/NhatTanHRM.Web/Views/AttendanceClosing/*.cshtml" Link="Views/AttendanceClosing/%(Filename)%(Extension)" />
+    <Content Include="../../../src/NhatTanHRM.Web/Views/Shared/_AttendanceDay*.cshtml" Link="Views/Shared/%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

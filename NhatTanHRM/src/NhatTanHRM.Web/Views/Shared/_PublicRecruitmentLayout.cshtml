@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>@ViewData["Title"] - Nhật Tân Group</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/public-recruitment.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/design-system.css" asp-append-version="true" />
+</head>
+<body class="hrms-ui auth-page">
+    <header class="recruitment-brand"><div class="container d-flex align-items-center gap-3">
+        <img src="~/assets/images/logo.png" width="52" height="52" alt="Nhật Tân Group" />
+        <div><strong>Nhật Tân Group</strong><div class="text-muted small">Đồng hành cùng đội ngũ của chúng tôi</div></div>
+    </div></header>
+    <main class="container content recruitment-content">@RenderBody()</main>
+    <footer class="container py-4 small text-muted text-center"><partial name="_Copyright" /> · Tuyển dụng</footer>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/ui-lifecycle.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

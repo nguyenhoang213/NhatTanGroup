@@ -1,0 +1,58 @@
+﻿@model PublicPageModel
+@inject IConfiguration Configuration
+@{
+    var doc=Model.LayoutContent?.Document??Model.Content?.Document;
+    var detail=Model.LayoutContent==null&&Model.Content!=null&&Model.Content.Item.Module==Model.Module;
+    var title=doc?.MetaTitle is { Length:>0 } ? doc.MetaTitle : doc?.Title ?? (Catalog.Modules.GetValueOrDefault(Model.Module) ?? "Nhật Tân Group");
+    var description=doc?.MetaDescription is { Length:>0 } ? doc.MetaDescription : doc?.Summary ?? Model.Settings.Summary;
+    var origin=(Configuration["Website:Origin"] ?? "https://localhost:7240").TrimEnd('/');
+    var canonical=origin+Context.Request.Path;
+}
+<!doctype html>
+<html lang="@Model.Language">
+<head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@title | Nhật Tân Group</title><meta name="description" content="@description" />
+    <link rel="canonical" href="@canonical" /><meta property="og:title" content="@title" /><meta property="og:description" content="@description" /><meta property="og:url" content="@canonical" /><meta property="og:type" content="@(Model.Module=="news"&&detail?"article":"website")" />
+    @if(Model.Settings.SearchConsoleCode.Length>0){<meta name="google-site-verification" content="@Model.Settings.SearchConsoleCode" />}
+    @if(!Model.Preview&&Model.Settings.AnalyticsId.Length>0){<meta name="analytics-id" content="@Model.Settings.AnalyticsId" />}
+    @{
+        var schema=new Dictionary<string,object?> { ["@context"]="https://schema.org",["@type"]=Model.Module switch {"news" when detail&&doc!=null=>"NewsArticle","jobs" when detail&&doc!=null=>"JobPosting","brands" when detail&&doc!=null=>"LocalBusiness",_=>"Organization"},["name"]=doc?.Title??Model.Settings.Title,["url"]=canonical };
+        if(Model.Module=="news"&&detail&&doc!=null){schema["headline"]=doc.Title;schema["datePublished"]=Model.Content!.Item.UpdatedAt.ToString("O");schema["description"]=description;schema["publisher"]=new Dictionary<string,string>{{"@type","Organization"},{"name",Model.Settings.Title}};}
+        if(Model.Module=="jobs"&&detail&&doc!=null){schema["title"]=doc.Title;schema["description"]=doc.Body;schema["datePosted"]=Model.Content!.Item.UpdatedAt.ToString("O");if(doc.ClosingAt.HasValue)schema["validThrough"]=doc.ClosingAt.Value.ToString("O");schema["hiringOrganization"]=new Dictionary<string,string>{{"@type","Organization"},{"name",Model.Settings.Title}};if(doc.Location.Length>0)schema["jobLocation"]=new Dictionary<string,object>{{"@type","Place"},{"address",new Dictionary<string,string>{{"@type","PostalAddress"},{"addressLocality",doc.Location}}}};}
+        if(doc?.ImageId!=null)schema["image"]=origin+"/media/"+doc.ImageId;
+        if(Model.Module=="brands"&&detail&&doc!=null){schema["address"]=doc.Address;schema["telephone"]=doc.Phone;}
+    }
+    <script type="application/ld+json">@Html.Raw(System.Text.Json.JsonSerializer.Serialize(schema))</script>
+    @if(doc?.ImageId!=null){<meta property="og:image" content="@(origin+"/media/"+doc.ImageId)" />}
+    @if(Model.Preview){<meta name="robots" content="noindex,nofollow" />}
+    <link rel="alternate" hreflang="@Model.Language" href="@canonical" />
+    @if(Model.AlternateUrl!=null){<link rel="alternate" hreflang="@(Model.Language=="vi"?"en":"vi")" href="@(origin+Model.AlternateUrl)" />}
+    <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/lib/bootstrap/bootstrap.min.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/website.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/visual-page.css" asp-append-version="true" />
+    <link rel="stylesheet" href="/design/global/@(Model.Language).css" />
+    <link rel="stylesheet" href="~/css/signature-fonts.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/signature.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/hospitality-header.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/hospitality-about.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/hospitality-home.css" asp-append-version="true" />
+</head>
+<body class="signature-site signature-@Model.Module">
+<a class="skip-link" href="#main">@(Model.Language=="vi"?"Đến nội dung chính":"Skip to content")</a>
+@if(!Model.IsolatedDesign&&doc?.VisualPage?.UseSiteLayout!=false){if(Model.HeaderContent?.Document.VisualPage!=null){<partial name="_VisualPage" model="@((Model.HeaderContent,Model))" />}else{<partial name="_LegacyHeader" model="Model" />}}
+@if(Model.Preview){<div class="preview-notice">@(Model.PreviewCurrent?"Phiên bản đang hoạt động · Chế độ xem trước an toàn":"Bạn đang xem bản nháp. Nội dung này chưa được xuất bản.")</div>}
+<main id="main">
+    @if(TempData["Success"]!=null){<div class="notice success" role="status">@TempData["Success"]</div>}
+    @RenderBody()
+</main>
+@if(!Model.IsolatedDesign&&doc?.VisualPage?.UseSiteLayout!=false){if(Model.FooterContent?.Document.VisualPage!=null){<partial name="_VisualPage" model="@((Model.FooterContent,Model))" />}else{<partial name="_LegacyFooter" model="Model" />}}
+<script src="~/js/visual-page.js" asp-append-version="true" defer></script>
+<script src="~/js/website.js" asp-append-version="true" defer></script>
+@if(Model.SandboxPreview){<script src="~/js/preview-sandbox.js" asp-append-version="true" defer></script>}
+@await RenderSectionAsync("Scripts",required:false)
+</body></html>
+
+

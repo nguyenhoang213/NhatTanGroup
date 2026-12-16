@@ -1,0 +1,12 @@
+bin/
+obj/
+artifacts/
+App_Data/
+*.user
+*.log
+.env
+tests/**/bin/
+tests/**/obj/
+
+/logs/*
+!/logs/.gitkeep

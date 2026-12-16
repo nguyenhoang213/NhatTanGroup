@@ -1,0 +1,21 @@
+@model NhatTanHRM.Models.ViewModels.CandidateApplicantForm
+@{
+    Layout = "_PublicRecruitmentLayout";
+    ViewData["Title"] = "Ứng tuyển tại Nhật Tân Group";
+    ViewData["PublicApplication"] = true;
+}
+<section class="mb-4">
+    <h1 class="h3 fw-bold">Ứng tuyển tại Nhật Tân Group</h1>
+    <p class="text-muted mb-2">Điền thông tin và gửi hồ sơ của bạn. Bạn không cần đăng nhập hoặc tạo tài khoản.</p>
+    <p class="small text-muted">Các trường có dấu * là bắt buộc. Vui lòng cung cấp số điện thoại hoặc email để chúng tôi liên hệ.</p>
+</section>
+<div class="card border-0 shadow-sm"><div class="card-body p-4">
+    <form asp-action="Apply" asp-controller="CandidateApplicants" method="post" enctype="multipart/form-data">
+        @Html.AntiForgeryToken()
+        <partial name="_Form" model="Model" />
+    </form>
+</div></div>
+@section Scripts {
+    <partial name="_AdministrativeAddressScripts" />
+    <script src="~/js/candidate-education.js" asp-append-version="true" defer></script>
+}

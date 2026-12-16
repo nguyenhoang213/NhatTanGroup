@@ -1,0 +1,48 @@
+﻿@model List<DiscountRow>
+@{
+    ViewData["Title"] = "Chiết khấu";
+    int company = ViewBag.Company;
+    int? partner = ViewBag.Partner;
+    bool outgoing = ViewBag.Outgoing;
+    bool edit = ViewBag.Edit;
+    var companies = (List<Company>)ViewBag.Companies;
+    var partners = (List<Partner>)ViewBag.Partners;
+    var selectedCompany = companies.FirstOrDefault(x => x.Id == company)?.Name ?? "Chưa chọn công ty";
+    var selectedPartner = partners.FirstOrDefault(x => x.Id == partner)?.Name ?? "Mặc định chung";
+}
+<div class="pagehead"><div><h1>Chiết khấu</h1><p>Thiết lập mức mặc định hoặc mức riêng theo đối tác và mệnh giá.</p></div></div>
+<div class="tabs" data-ajax-tabs><a class="@(!outgoing ? "active" : null)" asp-route-company="@company" asp-route-outgoing="false">Chiết khấu nhập</a>
+<a class="@(outgoing ? "active" : null)" asp-route-company="@company" asp-route-outgoing="true">Chiết khấu xuất</a></div>
+<form data-ajax-list method="get" asp-action="Discounts" class="filters" data-discount-scope><input type="hidden" name="outgoing" value="@outgoing.ToString().ToLowerInvariant()" />
+    <label>Công ty<select name="company">@foreach (var c in companies) { <option value="@c.Id" selected="@(c.Id == company)">@c.Name</option> }</select></label>
+    <label>@(outgoing ? "Khách hàng" : "Nhà cung cấp")<select name="partner"><option value="">Mặc định chung</option>@foreach (var p in partners) { <option value="@p.Id" selected="@(p.Id == partner)">@p.Name</option> }</select></label>
+    <button class="btn">Áp dụng bộ lọc</button>
+</form>
+<form asp-action="Discounts" method="post" data-discounts class="panel flush">
+    <input type="hidden" name="company" value="@company" /><input type="hidden" name="outgoing" value="@outgoing.ToString().ToLowerInvariant()" /><input type="hidden" name="partner" value="@partner" />
+    <div class="panel-head"><h2>@(outgoing ? "Chiết khấu xuất" : "Chiết khấu nhập") · @selectedCompany · @selectedPartner</h2></div>
+    @if (edit)
+    {
+        <div class="panel-head"><div class="actions"><label for="discount-bulk">Chiết khấu hàng loạt (%)</label><input id="discount-bulk" type="number" min="0" max="100" step="0.0001" style="width:100px" />
+        <button class="btn" type="button" data-discount-bulk>Điền các dòng đã chọn</button></div><button class="btn primary">Lưu thay đổi</button></div>
+    }
+    <p class="form-error" role="alert"></p>
+    <div class="table-wrap"><table><thead><tr>@if (edit) { <th><input type="checkbox" aria-label="Chọn tất cả" data-select-all /></th> }<th>Nhà mạng</th><th class="num">Mệnh giá</th><th>Chiết khấu (%)</th></tr></thead><tbody>
+    @foreach (var row in Model)
+    {
+        <tr data-product="@row.Product.Id">
+            @if (edit) { <td><input type="checkbox" class="mark" aria-label="Chọn @row.Product.Carrier.Name @row.Product.Face" /></td> }
+            <td>@row.Product.Carrier.Name · @(row.Product.Code ?? ProductCodes.Default(row.Product.CarrierId, row.Product.Face))</td><td class="num">@DocumentExport.N(row.Product.Face)</td><td>
+            @if (edit)
+            {
+                var rate = row.Rate?.ToString("0.####", CultureInfo.InvariantCulture) ?? "";
+                <input aria-label="Chiết khấu @row.Product.Carrier.Name @row.Product.Face" class="rate" type="number" min="0" max="100" step="0.0001" value="@rate" data-original="@rate" style="max-width:160px" placeholder="Chưa thiết lập" />
+            }
+            else { <span>@(row.Rate?.ToString("0.####", CultureInfo.GetCultureInfo("vi-VN")) ?? "—")</span> }
+            </td>
+        </tr>
+    }
+    @if (Model.Count == 0 || company == 0) { <tr><td colspan="4" class="empty">Thêm công ty và mệnh giá để thiết lập chiết khấu.</td></tr> }
+    </tbody></table></div>
+</form>
+@section Scripts { <script src="~/js/catalog.js" asp-append-version="true"></script> }

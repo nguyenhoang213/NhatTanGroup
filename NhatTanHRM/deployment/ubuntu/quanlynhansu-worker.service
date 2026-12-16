@@ -1,0 +1,26 @@
+[Unit]
+Description=NhatTanHRM ISUP Worker
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=quanlynhansu
+Group=quanlynhansu
+WorkingDirectory=/opt/quanlynhansu/worker
+EnvironmentFile=/etc/quanlynhansu/common.env
+EnvironmentFile=/etc/quanlynhansu/worker.env
+ExecStart=/usr/bin/dotnet /opt/quanlynhansu/worker/NhatTanHRM.ISUP.Worker.dll
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=75
+LimitNOFILE=65536
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=true
+PrivateTmp=false
+SyslogIdentifier=quanlynhansu-worker
+
+[Install]
+WantedBy=multi-user.target

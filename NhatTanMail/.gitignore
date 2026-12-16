@@ -1,0 +1,13 @@
+**/bin/
+**/obj/
+**/__pycache__/
+.vs/
+*.user
+*.log
+.artifacts/
+keys/
+App_Data/
+artifacts/publish/
+artifacts/*.sql
+deployment/environment
+

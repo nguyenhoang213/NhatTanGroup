@@ -1,0 +1,48 @@
+@model NhatTanMail.Services.MailOptions
+@{
+    ViewData["Title"] = "Đăng nhập";
+}
+<div class="login-shell">
+    <aside class="login-brand">
+        <a class="brand brand-inverse" href="/"><span class="brand-mark" data-icon="mail"></span><span>Nhật Tân <b>Mail</b></span></a>
+        <div class="login-intro"><span class="login-emblem" data-icon="mail"></span>
+            <h1><span data-ui>Email doanh nghiệp</span><br>Nhật Tân Group</h1>
+            <p data-ui>Kết nối đồng nghiệp và quản lý thư công việc ở một nơi.</p>
+        </div>
+        <span class="login-footer">NHẬT TÂN GROUP</span>
+    </aside>
+    <main class="login-main">
+        <form method="post" class="login-form">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="returnUrl" value="@ViewBag.ReturnUrl">
+            <div class="section-head">
+                <h2 data-ui>Đăng nhập</h2>
+                <select id="login-language" aria-label="Ngôn ngữ" data-ui-attributes="aria-label">
+                    <option value="vi">Tiếng Việt</option>
+                    <option value="en">English</option>
+                </select>
+            </div>
+            <p class="muted" data-ui>Sử dụng tài khoản email doanh nghiệp của bạn.</p>
+            @if (ViewBag.Error is string error)
+            {
+                <p class="form-error" role="alert" data-ui>@error</p>
+            }
+            <label><span data-ui>Địa chỉ email</span><input name="email" value="@ViewBag.Email" type="email" autocomplete="username" placeholder="username@@nhattangroup.vn" required></label>
+            <label><span data-ui>Mật khẩu</span><input name="password" type="password" autocomplete="current-password" required></label>
+            <details class="totp-login" open="@(ViewBag.Error is string msg && msg.StartsWith("Nhập mã") ? "open" : null)">
+                <summary data-ui>Mã xác thực hai lớp</summary>
+                <label><span data-ui>Mã từ ứng dụng xác thực</span><input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="12"></label>
+                <label><span data-ui>Mã khôi phục</span><input name="recoveryCode" autocomplete="off" maxlength="20"></label>
+            </details>
+            <button class="primary login-submit"><span data-ui>Đăng nhập</span> <span data-icon="arrow-right"></span></button>
+            @if (Model.Demo)
+            {
+                <div class="demo-login"><strong data-ui>Tài khoản dùng thử</strong>
+                    <span><span data-ui>Nhân viên</span> <code>minh@@@Model.Domain</code></span>
+                    <span><span data-ui>Quản trị</span> <code>admin@@@Model.Domain</code></span>
+                    <span><span data-ui>Mật khẩu</span> <code>@NhatTanMail.Data.Seed.DemoPassword</code></span>
+                </div>
+            }
+        </form>
+    </main>
+</div>

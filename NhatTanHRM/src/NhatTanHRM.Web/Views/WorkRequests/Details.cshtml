@@ -1,0 +1,204 @@
+@model NhatTanHRM.Models.ViewModels.WorkRequestDetails
+@using NhatTanHRM.Controllers
+@using NhatTanHRM.Services
+@{
+    var item = Model.Request;
+    var leave = item.Kind == WorkRequestKind.Leave;
+    var pending = item.Status == WorkRequestStatus.Pending;
+    var approved = item.Status == WorkRequestStatus.Approved;
+    var actors = (IReadOnlyDictionary<string, string?>)ViewBag.Actors;
+    var overtimeLabels = ViewBag.OvertimeLabels as IReadOnlyDictionary<OvertimeDayType, string>;
+    var analysis = ViewBag.OvertimeAnalysis as OvertimeRules.Analysis;
+    var payrollSegments = ViewBag.PayrollSegments as IReadOnlyList<OvertimeRules.Segment>;
+    ViewData["Title"] = (leave ? "Đơn nghỉ phép" : "Đăng ký tăng ca") + " #" + item.Id;
+}
+@if (ViewBag.ApprovalTimeline is NhatTanHRM.Models.ApprovalInstance timeline)
+{
+    <partial name="_ApprovalTimeline" model="timeline" />
+}
+<div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+    <h1 class="h3 mb-0">@ViewData["Title"]</h1>
+    <span class="badge @WorkRequestsController.StatusBadgeClass(item.Status)">@(leave ? WorkRequestsController.StatusName(item.Status) :
+        WorkRequestsController.OvertimeStatus(item.Status, item.ActualMinutes, item.ApprovedEnd ?? item.EndsAt))</span>
+</div>
+
+
+<div class="row g-3">
+    <div class="col-lg-7">
+        <section class="card card-body mb-3">
+            <h2 class="h5">Thông tin đơn</h2>
+            <dl class="row mb-0">
+                <dt class="col-sm-4">Nhân viên</dt><dd class="col-sm-8">@item.Employee.LastName @item.Employee.FirstName</dd>
+                <dt class="col-sm-4">Chi nhánh</dt><dd class="col-sm-8">@item.Branch.BranchName</dd>
+                <dt class="col-sm-4">Khoảng đăng ký</dt>
+                @if (leave && item.FullDay)
+                {
+                    <dd class="col-sm-8">@item.StartsAt.ToString("dd/MM/yyyy") – @item.EndsAt.AddDays(-1).ToString("dd/MM/yyyy") · Cả ngày</dd>
+                }
+                else
+                {
+                    <dd class="col-sm-8">@item.StartsAt.ToString("dd/MM/yyyy HH:mm") – @item.EndsAt.ToString("dd/MM/yyyy HH:mm")</dd>
+                }
+                @if (leave)
+                {
+                    <dt class="col-sm-4">Loại nghỉ</dt><dd class="col-sm-8">@item.LeaveTypeName · @(item.PaidLeave ? "Hưởng lương" : "Không hưởng lương")</dd>
+                    <dt class="col-sm-4">Số lượng duyệt</dt>
+                    <dd class="col-sm-8">
+                        @if (item.LeaveQuantity is decimal quantity && item.LeaveUnit is { } unit)
+                        {
+                            <span>@quantity.ToString("0.####") @LeaveManagementController.UnitName(unit).ToLowerInvariant()</span>
+                        }
+                        else
+                        {
+                            <span>@(pending ? "Chưa duyệt" : "—")</span>
+                        }
+                    </dd>
+                }
+                else
+                {
+                    <dt class="col-sm-4">Số phút đăng ký</dt><dd class="col-sm-8">@(analysis!.Minutes.ToString("0.##"))</dd>
+                    <dt class="col-sm-4">Số phút duyệt</dt><dd class="col-sm-8">@(item.ApprovedMinutes?.ToString() ?? "—")</dd>
+                    @if (item.ApprovedStart.HasValue)
+                    {
+                        <dt class="col-sm-4">Khoảng đã duyệt</dt><dd class="col-sm-8">@item.ApprovedStart.Value.ToString("dd/MM/yyyy HH:mm") – @item.ApprovedEnd?.ToString("dd/MM/yyyy HH:mm")</dd>
+                    }
+                    <dt class="col-sm-4">Số phút thực tế</dt><dd class="col-sm-8">@(item.ActualMinutes?.ToString() ?? "—")</dd>
+                    @if (item.ActualStart.HasValue)
+                    {
+                        <dt class="col-sm-4">Khoảng thực tế</dt><dd class="col-sm-8">@item.ActualStart.Value.ToString("dd/MM/yyyy HH:mm:ss") – @item.ActualEnd?.ToString("dd/MM/yyyy HH:mm:ss")</dd>
+                    }
+                    <dt class="col-sm-4">Số phút tính lương</dt><dd class="col-sm-8">@(item.PayrollMinutes?.ToString() ?? "—")</dd>
+                    @if (item.ActualMinutes is int actual && item.ApprovedMinutes is int approvedMinutes && actual != approvedMinutes)
+                    {
+                        <dt class="col-sm-4">Chênh lệch thực tế</dt><dd class="col-sm-8">@(actual - approvedMinutes) phút so với giờ duyệt</dd>
+                    }
+                    @if (item.DayType is { } type)
+                    {
+                        <dt class="col-sm-4">Phân loại</dt><dd class="col-sm-8">@(overtimeLabels![type]) · Ban đêm @item.NightMinutes phút</dd>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(item.WorkContent))
+                    {
+                        <dt class="col-sm-4">Công việc</dt><dd class="col-sm-8 text-break">@item.WorkContent</dd>
+                    }
+                }
+                <dt class="col-sm-4">Lý do</dt><dd class="col-sm-8 text-break">@item.Reason</dd>
+                @if (Model.HasEvidence) { <dt class="col-sm-4">Minh chứng</dt><dd class="col-sm-8"><a asp-action="Evidence" asp-route-id="@item.Id">Tải PDF</a></dd> }
+            </dl>
+        </section>
+        @if (analysis is not null)
+        {
+            <section class="card card-body mb-3">
+                <h2 class="h5">@(payrollSegments is null ? "Phân tích thời gian dự kiến" : "Thời gian tính lương đã xác nhận")</h2>
+                @if (payrollSegments is null && (analysis.MissingDay || analysis.OverlapsShift))
+                {
+                    <p class="text-warning-emphasis">Cần kiểm tra lịch ca hoặc loại ngày trước khi xác nhận.</p>
+                }
+                <partial name="_OvertimeSegments" model="@(payrollSegments ?? analysis.Segments)" />
+            </section>
+        }
+        <section class="card card-body mb-3">
+            <h2 class="h5">Lịch làm việc liên quan</h2>
+            @if (ViewBag.Holidays is IReadOnlyList<CompanyHoliday> holidays && holidays.Count > 0)
+            {
+                <p class="small text-body-secondary">Ngày lễ trong khoảng này: @string.Join(", ", holidays.Select(row => row.Name))</p>
+            }
+            @if (Model.Schedules.Count == 0) { <p class="text-body-secondary mb-0">Chưa có lịch đã công bố trong khoảng này.</p> }
+            @foreach (var schedule in Model.Schedules)
+            {
+                <div class="border-top pt-2 mt-2"><strong>@schedule.WorkDate.ToString("dd/MM/yyyy") · @schedule.Branch.BranchName</strong>
+                    <partial name="_WorkScheduleItem" model="schedule" />
+                </div>
+            }
+        </section>
+    </div>
+    <div class="col-lg-5">
+        @if (Model.CanReview && pending || pending && Model.IsOwner || approved && Model.CanReview && !item.PayrollMinutes.HasValue)
+        {
+            <form data-date-range asp-action="Decide" asp-route-id="@item.Id" method="post" class="card card-body mb-3">
+                <h2 class="h5">Xử lý đơn</h2>
+                @if (Model.CanReview && pending && leave && (ViewBag.LeaveHasScheduledHours is not true ||
+                    item.LeaveUnit == RequestUnit.WorkCredit || !item.FullDay && item.LeaveUnit == RequestUnit.Day))
+                {
+                    <label for="quantity" class="form-label">Số @LeaveManagementController.UnitName(item.LeaveUnit!.Value).ToLower() duyệt</label>
+                    <input id="quantity" name="quantity" type="number" min="0.0001" step="0.0001" class="form-control mb-2" />
+                    @if (ViewBag.LeaveHasScheduledHours is not true)
+                    {
+                        <p class="small text-body-secondary">Chưa có giờ làm việc theo lịch. Nhập số lượng khi duyệt đơn.</p>
+                    }
+                }
+                @if (Model.CanReview && !leave && (pending || approved))
+                {
+                    <label for="approvedStart" class="form-label">Bắt đầu được duyệt</label>
+                    <input id="approvedStart" data-date-start name="approvedStart" type="text" value="@((item.ApprovedStart ?? item.StartsAt).ToString("yyyy-MM-dd HH:mm"))" placeholder="yyyy-MM-dd HH:mm" class="form-control mb-2" />
+                    <label for="approvedEnd" class="form-label">Kết thúc được duyệt</label>
+                    <input id="approvedEnd" data-date-end name="approvedEnd" type="text" value="@((item.ApprovedEnd ?? item.EndsAt).ToString("yyyy-MM-dd HH:mm"))" placeholder="yyyy-MM-dd HH:mm" class="form-control mb-2" />
+                }
+                <label for="decisionNote" class="form-label">Ghi chú (bắt buộc khi từ chối, hủy hoặc điều chỉnh)</label>
+                <textarea id="decisionNote" name="note" maxlength="500" class="form-control mb-2"></textarea>
+                <div class="d-flex flex-wrap gap-2">
+                    @if (Model.CanReview && pending)
+                    {
+                        <button name="actionName" value="approve" asp-v2-permission="@(leave ? "Leave.Approve" : "Overtime.Approve")" class="btn btn-primary">Duyệt</button>
+                        <button name="actionName" value="reject" asp-v2-permission="@(leave ? "Leave.Reject" : "Overtime.Reject")" class="btn btn-outline-danger">Từ chối</button>
+                    }
+                    @if (Model.CanReview && approved && !leave)
+                    {
+                        <button name="actionName" value="adjust" asp-v2-permission="Overtime.Approve" class="btn btn-outline-primary">Điều chỉnh giờ duyệt</button>
+                    }
+                    @if (Model.IsOwner || Model.CanReview && ViewBag.ApprovalTimeline is not NhatTanHRM.Models.ApprovalInstance)
+                    {
+                        <button name="actionName" value="cancel" asp-v2-permission="@((Model.IsOwner ? "Personal" : "") + (leave ? "Leave.Cancel" : "Overtime.Cancel"))" class="btn btn-outline-danger">Hủy đơn</button>
+                    }
+                </div>
+            </form>
+        }
+        @if (!leave && approved && Model.CanReview && !item.PayrollMinutes.HasValue)
+        {
+            @if (Model.Punches.Count < 2)
+            {
+                <div class="alert alert-secondary">Chưa đủ lượt chấm công đã ánh xạ tại chi nhánh để đối chiếu.</div>
+            }
+            else
+            {
+                <form asp-action="ConfirmOvertime" asp-route-id="@item.Id" method="post" class="card card-body mb-3">
+                    <h2 class="h5">Đối chiếu giờ thực tế</h2>
+                    @foreach (var (field, label) in new[] { ("inPunch", "Lượt vào"), ("outPunch", "Lượt ra") })
+                    {
+                        <label for="@field" class="form-label">@label</label>
+                        <select id="@field" name="@field" class="form-select mb-2" required>
+                            <option value="">Chọn lượt chấm công</option>
+                            @foreach (var punch in Model.Punches) { <option value="@punch.Id">@AttendanceController.LocalTime(punch.OccurredAt) · #@punch.Id</option> }
+                        </select>
+                    }
+                    <label for="actualBreakMinutes" class="form-label">Số phút nghỉ</label><input id="actualBreakMinutes" name="actualBreakMinutes" type="number" min="0" class="form-control mb-2" required />
+                    <label for="actualBreakStart" class="form-label">Giờ bắt đầu nghỉ (nếu có nghỉ)</label><input id="actualBreakStart" name="actualBreakStart" type="text" placeholder="yyyy-MM-dd HH:mm" class="form-control mb-2" />
+                    <label for="actualNote" class="form-label">Căn cứ xác nhận</label><textarea id="actualNote" name="note" maxlength="500" class="form-control mb-2" required></textarea>
+                    <div><button class="btn btn-primary">Lưu thực tế</button></div>
+                </form>
+            }
+            @if (item.ActualMinutes.HasValue)
+            {
+                <form data-date-range asp-action="ConfirmOvertime" asp-route-id="@item.Id" method="post" class="card card-body mb-3">
+                    <h2 class="h5">Xác nhận thời gian tính lương</h2>
+                    <input type="hidden" name="forPayroll" value="true" />
+                    <label for="payrollStart" class="form-label">Bắt đầu tính lương</label><input id="payrollStart" data-date-start name="payrollStart" type="text" placeholder="yyyy-MM-dd HH:mm" class="form-control mb-2" required />
+                    <label for="payrollEnd" class="form-label">Kết thúc tính lương</label><input id="payrollEnd" data-date-end name="payrollEnd" type="text" placeholder="yyyy-MM-dd HH:mm" class="form-control mb-2" required />
+                    <label for="payrollNote" class="form-label">Căn cứ xác nhận</label><textarea id="payrollNote" name="note" maxlength="500" class="form-control mb-2" required></textarea>
+                    <div><button class="btn btn-primary">Xác nhận</button></div>
+                </form>
+            }
+        }
+        <section class="card card-body mb-3">
+            <h2 class="h5">Lịch sử</h2>
+            @foreach (var entry in Model.History)
+            {
+                <div class="border-top pt-2 mt-2">
+                    <strong>@entry.Action</strong> · <span class="small text-body-secondary">@AttendanceController.LocalTime(entry.At)</span>
+                    @if (actors.TryGetValue(entry.ActorId, out var actor)) { <div class="small text-body-secondary">@actor</div> }
+                    <div class="small text-break">@entry.Note</div>
+                </div>
+            }
+        </section>
+    </div>
+</div>
+<a asp-action="Index" asp-route-kind="@item.Kind" asp-route-review="@(!Model.IsOwner)" class="btn btn-outline-secondary">Quay lại</a>

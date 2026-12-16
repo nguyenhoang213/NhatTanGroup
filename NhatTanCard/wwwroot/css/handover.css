@@ -1,0 +1,33 @@
+@page { size: A4 landscape; margin: 19mm 18mm; }
+.handover { background:#f5f7fb; color:#111; font-family:"Times New Roman", "DejaVu Serif", serif; font-size:12pt; }
+.handover-page { max-width:297mm; margin:20px auto; background:white; padding:12mm 18mm; }
+.handover-page .actions { font-family:Arial, Helvetica, sans-serif; }
+.handover-heading { margin:18px 0 20px; text-align:center; }
+.handover-heading h1 { font-size:15pt; letter-spacing:0; margin:0 0 3px; }
+.handover-page p { margin:0; line-height:1.24; }
+.handover-parties { display:grid; grid-template-columns:12% minmax(0, 1fr); gap:3px 0; margin:0 0 3px; }
+.handover-parties dd { margin:0; overflow-wrap:anywhere; }
+.handover-intro { padding-bottom:6px; }
+.handover-table { table-layout:fixed; min-width:620px; font-size:inherit; }
+.handover-table td, .handover-table th { border:1px solid #111; padding:4px 6px; text-align:center; color:#111; background:white; font-size:inherit; }
+.handover-table th { white-space:pre-line; }
+.handover-table td { overflow-wrap:anywhere; vertical-align:middle; }
+.handover-table td.handover-item { text-align:left; }
+.handover-table tbody { break-inside:avoid; }
+.handover-total { font-weight:700; }
+.signatures { display:grid; grid-template-columns:12% 25% 9% 10% 16% 16% 12%; margin:18px 0 54px; text-align:center; break-inside:avoid; }
+.signatures>div:first-child { grid-column:2; }
+.signatures>div:last-child { grid-column:6; }
+@media (max-width:768px) {
+    .handover-page { margin:0; padding:16px; }
+    .handover-parties { grid-template-columns:135px minmax(0,1fr); }
+    .signatures { grid-template-columns:1fr 1fr; }
+    .signatures>div:first-child,.signatures>div:last-child { grid-column:auto; }
+}
+@media print {
+    .handover,.handover-page { background:white; }
+    .handover-page { margin:0; padding:0; max-width:none; }
+    .handover-heading { margin-top:0; }
+    .handover-page .table-wrap { overflow:visible; }
+    .handover-table { min-width:0; }
+}

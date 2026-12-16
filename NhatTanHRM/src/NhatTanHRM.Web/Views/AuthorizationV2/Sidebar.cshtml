@@ -1,0 +1,40 @@
+﻿@model NhatTanHRM.Services.AuthorizationV2.SidebarPreviewV2
+@{ ViewData["Title"] = "Xem trước Sidebar"; }
+<link rel="stylesheet" href="~/css/authorization-v2-admin.css" asp-append-version="true" />
+<div class="authv2-admin">
+    <h1 class="h4">Xem trước Sidebar</h1>
+    <p class="text-muted">Phiên bản cấu hình @Model.PolicyVersion · <a asp-action="Account" asp-route-id="@Model.UserId">Cấu hình tài khoản</a></p>
+    <div class="alert alert-info" role="status">Xem trước menu theo quyền hiệu lực của tài khoản được chọn; không thay đổi phiên đăng nhập hoặc cấp quyền.</div>
+    <div class="authv2-sidebar-preview">
+        <nav class="authv2-preview-nav" aria-label="Sidebar xem trước">
+            @foreach(var area in Model.Sections)
+            {
+                <section data-sidebar-section="@area.Key">
+                    <h2 class="h6 text-uppercase text-danger">@area.Title</h2>
+                    @foreach(var group in area.Groups)
+                    {
+                        <details open class="authv2-preview-group">
+                            <summary>@group.Title <span class="small text-muted">(@group.Items.Count)</span></summary>
+                            <ul class="list-unstyled mb-0">
+                                @foreach(var item in group.Items)
+                                {
+                                    <li data-sidebar-item="@item.Key"><span class="authv2-preview-item"><i class="bi @item.Icon" aria-hidden="true"></i><span>@item.Title</span></span></li>
+                                }
+                            </ul>
+                        </details>
+                    }
+                </section>
+            }
+            @if(Model.Sections.Count == 0){<p class="text-muted mb-0">Không có mục nào được cấp quyền.</p>}
+        </nav>
+        <div class="authv2-preview-explanation">
+            <div class="card border-0 shadow-sm mb-3"><div class="card-body"><h2 class="h6">Nguồn hiển thị menu</h2><p>Menu được tính từ quyền hiệu lực, phạm vi và điều kiện mở trang trong registry. Mục tạo mới chỉ xuất hiện khi không mở được danh sách nhưng được phép mở biểu mẫu tạo.</p><p class="small text-muted mb-0">Bản xem trước không chuyển tài khoản đăng nhập, không mở chức năng bằng quyền của tài khoản đang xem. Các dòng menu là mô phỏng; truy cập thật vẫn được backend hiện tại kiểm tra.</p></div></div>
+            <details class="card border-0 shadow-sm mb-3"><summary>Đối chiếu đường dẫn và quyền</summary><div class="card-body authv2-route-list">
+                @foreach(var item in Model.Sections.SelectMany(s => s.Groups).SelectMany(g => g.Items))
+                {
+                    <div class="border-bottom py-2"><strong>@item.Title</strong><div class="small text-muted">@item.Endpoint @if(item.Route.Kind is not null){<span> · @item.Route.Kind / review=@item.Route.Review</span>}</div><div class="small">@(item.Permissions.Count == 0 ? "Điều kiện SuperAdmin duy nhất" : string.Join(", ", item.Permissions))</div></div>
+                }
+            </div></details>
+        </div>
+    </div>
+</div>

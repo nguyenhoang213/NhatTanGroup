@@ -1,0 +1,24 @@
+@model NhatTanHRM.Models.ViewModels.CandidateProbationForm
+@{ ViewData["Title"] = "Chuyển ứng viên sang thử việc"; }
+<h1 class="h4 mb-3">@ViewData["Title"]</h1>
+<div class="alert alert-light border"><strong>@Model.Candidate?.CandidateCode · @Model.Candidate?.FullName</strong>
+    <div class="small mt-1">@Model.Candidate?.AppliedPosition · @Model.Candidate?.PhoneNumber · @Model.Candidate?.Email</div>
+    <p class="mb-0 mt-2">Thông tin cá nhân, địa chỉ, học vấn, ảnh và CV được chuyển sang hồ sơ nhân viên. Hồ sơ ứng viên được giữ để đối chiếu.</p>
+</div>
+<form asp-action="ConvertToProbation" asp-route-id="@Model.Id" method="post" class="card card-body">
+    <input asp-for="Id" type="hidden" /><input asp-for="RowVersion" type="hidden" />
+    <div asp-validation-summary="All" class="text-danger mb-3" role="alert"></div>
+    <div class="row g-3">
+        <div class="col-md-6"><label asp-for="LastName" class="form-label">Họ và tên đệm</label><input asp-for="LastName" class="form-control" /><span asp-validation-for="LastName" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="FirstName" class="form-label">Tên</label><input asp-for="FirstName" class="form-control" /><span asp-validation-for="FirstName" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="Gender" class="form-label">Giới tính</label><select asp-for="Gender" class="form-select"><option value="">Chọn giới tính</option><option value="true">Nam</option><option value="false">Nữ</option></select><span asp-validation-for="Gender" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="BranchId" class="form-label">Chi nhánh làm việc</label><select asp-for="BranchId" asp-items="Model.Branches" class="form-select"><option value="">Chọn chi nhánh</option></select><span asp-validation-for="BranchId" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="DepartmentId" class="form-label">Phòng ban</label><select asp-for="DepartmentId" asp-items="Model.Departments" class="form-select"><option value="">Chọn phòng ban</option></select><span asp-validation-for="DepartmentId" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="PositionId" class="form-label">Chức vụ</label><select asp-for="PositionId" asp-items="Model.Positions" class="form-select"><option value="">Chọn chức vụ</option></select><span asp-validation-for="PositionId" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="StartsOn" class="form-label">Bắt đầu thử việc</label><input asp-for="StartsOn" type="date" class="form-control" /><span asp-validation-for="StartsOn" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="ExpectedEnd" class="form-label">Kết thúc thử việc dự kiến</label><input asp-for="ExpectedEnd" type="date" class="form-control" /><span asp-validation-for="ExpectedEnd" class="text-danger"></span><div class="form-text">Có thể để trống. Hệ thống không tự chuyển chính thức khi đến ngày này.</div></div>
+    </div>
+    <p class="small text-muted mt-3">Tài khoản đăng nhập, hợp đồng và mức lương được thiết lập riêng sau khi chuyển.</p>
+    <div class="d-flex flex-wrap gap-2"><button class="btn btn-danger" type="submit">Xác nhận chuyển thử việc</button><a asp-action="Details" asp-route-id="@Model.Id" data-record-close class="btn btn-outline-secondary">Quay lại hồ sơ ứng viên</a></div>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

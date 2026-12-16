@@ -1,0 +1,9 @@
+@if (User.IsInRole("SuperAdmin"))
+{
+    <div class="col-12 mb-3">
+        <label for="reviewerEmployeeIds" class="form-label fw-semibold">Người duyệt đơn nghỉ phép, tăng ca</label>
+        @Html.ListBox("reviewerEmployeeIds", (MultiSelectList)ViewBag.Reviewers, new { @class = "form-select", size = 5, aria_describedby = "reviewerHelp" })
+        <div id="reviewerHelp" class="form-text">Có thể chọn nhiều nhân viên có tài khoản hoạt động.</div>
+        @Html.ValidationMessage("reviewerEmployeeIds", null, new { @class = "text-danger" })
+    </div>
+}

@@ -1,0 +1,66 @@
+@model IReadOnlyList<OvertimeRateVersion>
+@using NhatTanHRM.Services
+@using NhatTanHRM.Controllers
+@{
+    ViewData["Title"] = "Cấu hình hệ số tăng ca";
+    int page = ViewBag.Page;
+    var actors = (IReadOnlyDictionary<string, string>)ViewBag.Actors;
+    var rates = TempData["RateInput"] as string[] ?? ViewBag.Rates as string[] ?? [];
+    var date = TempData["RateDate"] as string;
+    var bands = Enum.GetValues<OvertimeBand>();
+}
+<link rel="stylesheet" href="~/css/overtime.css" asp-append-version="true" />
+<div class="d-flex flex-wrap gap-2 align-items-center justify-content-between mb-3">
+    <h1 class="h3 mb-0">@ViewData["Title"]</h1>
+    <a asp-controller="WorkRequests" asp-action="Index" asp-route-review="true" asp-route-kind="Overtime" class="btn btn-outline-secondary">Quay lại quản lý đơn</a>
+</div>
+
+
+@if (page == 1)
+{
+    <form asp-action="Save" method="post" class="card card-body mb-3">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0 overtime-rate-table">
+                <thead><tr><th scope="col">Loại tăng ca</th><th scope="col">Hệ số lương</th></tr></thead>
+                @foreach (var (heading, first, end) in new[] { ("Ban ngày", 0, 3), ("Ban đêm", 3, 7) })
+                {
+                    <tbody>
+                    <tr class="table-light"><th colspan="2" scope="rowgroup">@heading</th></tr>
+                    @for (var i = first; i < end; i++)
+                    {
+                        <tr><td><label for="rate-@i">@OvertimeRules.Label(bands[i])</label></td><td>
+                            <div class="input-group input-group-sm">
+                                <input id="rate-@i" name="rates[@i]" value="@rates.ElementAtOrDefault(i)" type="text" inputmode="decimal" required class="form-control" />
+                                <span class="input-group-text">%</span>
+                            </div>
+                        </td></tr>
+                    }
+                    </tbody>
+                }
+            </table>
+        </div>
+        <div class="row g-2 align-items-end mt-2">
+            <div class="col-sm-5 col-lg-3"><label for="effectiveFrom" class="form-label">Hiệu lực từ ngày</label><input id="effectiveFrom" name="effectiveFrom" value="@date" type="date" required class="form-control" /></div>
+        </div>
+        <div class="mt-3"><button class="btn btn-primary">Lưu cấu hình</button></div>
+    </form>
+}
+<section class="card card-body">
+    <h2 class="h5">Lịch sử cấu hình</h2>
+    @if (Model.Count == 0) { <p class="text-body-secondary mb-0">Chưa lưu cấu hình. Các giá trị trên biểu mẫu là số tham khảo.</p> }
+    @foreach (var row in Model.Take(30))
+    {
+        <details class="border-top py-2"><summary>
+            Hiệu lực @row.EffectiveFrom.ToString("dd/MM/yyyy") · @(row.ConfirmedForPayroll ? "Đã xác nhận" : "Chưa xác nhận")
+            · @actors.GetValueOrDefault(row.UpdatedBy, "Tài khoản đã xóa") · @AttendanceController.LocalTime(row.UpdatedAt)
+        </summary>
+            <ul class="mb-0 mt-2">
+                @foreach (var band in bands) { <li>@OvertimeRules.Label(band) · @row.Rate(band).ToString("0.########")%</li> }
+            </ul>
+        </details>
+    }
+    <div class="d-flex gap-2">
+        @if (page > 1) { <a asp-route-page="@(page - 1)" class="btn btn-outline-secondary">Trang trước</a> }
+        @if (Model.Count > 30 && page < 10000) { <a asp-route-page="@(page + 1)" class="btn btn-outline-secondary">Trang sau</a> }
+    </div>
+</section>

@@ -1,0 +1,7 @@
+@model PublicPageModel
+@if(Model.Module=="contact"){
+    <partial name="_ContactDefault" model="Model" />
+}else{
+    <partial name="_SignatureHeading" model="Model" />
+    <div data-nt-widget="listing"></div>
+}

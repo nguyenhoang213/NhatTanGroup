@@ -1,0 +1,140 @@
+﻿@* Tạo tài khoản *@
+
+@model NhatTanHRM.Models.CreateAccountViewModel
+
+@{
+    ViewData["Title"] = "Tạo tài khoản";
+}
+
+<div class="mb-4">
+    <h4 class="fw-bold mb-1">Tạo tài khoản</h4>
+    <p class="text-muted mb-0">
+        Tạo tài khoản đăng nhập cho nhân viên
+    </p>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body p-4">
+
+        <form asp-action="Create" method="post">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="EmployeeID"
+                       class="form-label fw-semibold">
+                    Nhân viên
+                </label>
+
+                <label for="accountEmployeeSearch" class="visually-hidden">Tìm nhân viên theo mã hoặc họ tên</label>
+                <input id="accountEmployeeSearch" type="search" class="form-control mb-2"
+                       placeholder="Tìm theo mã hoặc họ tên nhân viên…" autocomplete="off"
+                       aria-controls="EmployeeID" aria-describedby="accountEmployeeSearchStatus"
+                       data-account-employee-search />
+                <select asp-for="EmployeeID"
+                        asp-items="ViewBag.Employees"
+                        class="form-select">
+                    <option value="">-- Chọn nhân viên --</option>
+                </select>
+                <div id="accountEmployeeSearchStatus" class="form-text" role="status" aria-live="polite"></div>
+
+                <span asp-validation-for="EmployeeID"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="UserName"
+                       class="form-label fw-semibold">
+                    Tên đăng nhập
+                </label>
+
+                <input asp-for="UserName"
+                       class="form-control"
+                       placeholder="Nhập tên đăng nhập" />
+
+                <span asp-validation-for="UserName"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Email"
+                       class="form-label fw-semibold">
+                    Email
+                </label>
+
+                <input asp-for="Email"
+                       class="form-control"
+                       placeholder="example@email.com" />
+
+                <span asp-validation-for="Email"
+                      class="text-danger"></span>
+            <partial name="_AccountEmailMap" />
+</div>
+
+            <div class="mb-3">
+                <label asp-for="Password"
+                       class="form-label fw-semibold">
+                    Mật khẩu
+                </label>
+
+                <input asp-for="Password"
+                       class="form-control"
+                       placeholder="Nhập mật khẩu" />
+
+                <span asp-validation-for="Password"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="ConfirmPassword"
+                       class="form-label fw-semibold">
+                    Xác nhận mật khẩu
+                </label>
+
+                <input asp-for="ConfirmPassword"
+                       class="form-control"
+                       placeholder="Nhập lại mật khẩu" />
+
+                <span asp-validation-for="ConfirmPassword"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Role"
+                       class="form-label fw-semibold">
+                    Vai trò
+                </label>
+
+                <select asp-for="Role" class="form-select" required aria-describedby="create-role-help">
+                    <option value="">-- Chọn vai trò --</option>
+                    @foreach (var role in (IEnumerable<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem>)ViewBag.RoleOptions)
+                    { <option value="@role.Value" selected="@(Model.Role == role.Value)">@role.Text</option> }
+                </select>
+                <div id="create-role-help" class="form-text">@(ViewBag.CanAssignCreateRole is true ? "Chọn nhóm vai trò đang hoạt động. Tài khoản mới được áp dụng quyền của nhóm đã chọn." : "Bạn có thể tạo tài khoản nhân viên. Việc gán nhóm vai trò khác cần SuperAdmin.")</div>
+
+                <span asp-validation-for="Role"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-danger">
+                    <i class="bi bi-check-lg me-1"></i>
+                    Tạo tài khoản
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-outline-secondary">
+                    Quay lại
+                </a>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/account-email.js" asp-append-version="true"></script>
+    <script src="~/js/account-employee-search.js" asp-append-version="true"></script>
+}

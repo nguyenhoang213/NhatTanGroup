@@ -1,0 +1,38 @@
+﻿@using NhatTanHRM.Services
+@model NhatTanHRM.Models.ViewModels.DashboardManagement
+@{
+    var branchId = Model.BranchId;
+    var tasks = new[]
+    {
+        (Model.CanApprove ? "Yêu cầu hồ sơ chờ duyệt" : "Yêu cầu hồ sơ đang chờ xử lý",
+            Model.PendingRequests, "bi-inbox", "blue", Url.Action("Index", "EmployeeChangeRequests", new { branchId, status = "Pending" }), (string?)null),
+        ("Hợp đồng sắp hết hạn", Model.ExpiringContracts, "bi-hourglass-split", "amber",
+            Url.Action("Index", "EmployeeContract", new { branchId, expiring = true }), $"Trong {ContractExpiry.WarningDays} ngày tới"),
+        ("Hợp đồng đã hết hạn", Model.ExpiredContracts, "bi-file-earmark-excel", "red",
+            Url.Action("Index", "EmployeeContract", new { branchId, status = ContractStatus.Expired }), null),
+        ("Nhân viên chưa có lịch tuần này", Model.Unscheduled, "bi-calendar2-minus", "slate",
+            Url.Action("Index", "WorkSchedule", new { branchId }), "Nhân viên đang làm việc đã được phân chi nhánh")
+    };
+}
+<section class="dashboard-panel">
+    <div class="dashboard-panel-heading"><h2>Công việc cần xử lý</h2></div>
+    <ul class="dashboard-list">
+        @foreach (var (label, count, icon, color, url, description) in tasks)
+        {
+            <li>
+                <a href="@url" class="dashboard-task dashboard-tone-@color">
+                    <span class="dashboard-icon"><i class="bi @icon" aria-hidden="true"></i></span>
+                    <span>
+                        <strong>@label</strong>
+                        @if (description is not null)
+                        {
+                            <span class="dashboard-detail">@description</span>
+                        }
+                    </span>
+                    <strong class="dashboard-task-count">@count</strong>
+                    <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                </a>
+            </li>
+        }
+    </ul>
+</section>

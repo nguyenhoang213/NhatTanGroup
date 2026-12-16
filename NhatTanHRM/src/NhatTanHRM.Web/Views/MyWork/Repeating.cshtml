@@ -1,0 +1,27 @@
+@model NhatTanHRM.Models.ViewModels.WorkTaskRepeatingPage
+@using NhatTanHRM.Models
+@using NhatTanHRM.Services
+@{var pageTitle=Model.Section=="templates"?"Mẫu công việc":Model.Section=="schedules"?"Công việc định kỳ":"Mẫu và công việc định kỳ";ViewData["Title"]=pageTitle;}
+<div class="card wm-module"><div class="card-body"><a asp-action="Index" asp-route-workspaceId="@Model.WorkspaceId" class="btn btn-light btn-sm mb-3">← Công việc</a><h1 class="h4">@pageTitle</h1><p>Lưu mẫu từ “Sao chép và lưu mẫu” trong chi tiết công việc. Mỗi phiên bản giữ nội dung tại thời điểm lưu; quyền và thành viên vẫn được kiểm tra khi dùng.</p>
+@if(Model.Section!="schedules"){
+<h2 class="h5 mt-3">Mẫu bạn được phép xem</h2>
+@if(Model.Templates.Count==0){<p>Chưa có mẫu trong phạm vi hiện tại.</p>}
+@foreach(var template in Model.Templates){<section class="border rounded p-3 mb-2"><h3 class="h6">@template.Name · phiên bản @template.Version @(template.IsArchived?"· Đã lưu trữ":"")</h3>
+@if(!template.IsArchived){<a asp-action="TemplateVersion" asp-route-versionId="@template.VersionId" class="btn btn-outline-danger btn-sm">Tạo việc từ mẫu</a><a asp-action="Schedule" asp-route-templateVersionId="@template.VersionId" class="btn btn-outline-secondary btn-sm">Tạo lịch định kỳ</a>}
+@if(template.Owned){@if(!template.IsArchived){<a asp-action="CopyTask" asp-route-id="@template.SourceTaskId" asp-route-templateId="@template.Id" class="btn btn-light btn-sm">Lưu phiên bản mới từ nguồn</a>}
+<form asp-action="ArchiveTemplate" method="post" class="wm-repeat-form mt-2" data-confirm="@(template.IsArchived?"Khôi phục mẫu này?":"Lưu trữ mẫu? Các phiên bản và công việc đã tạo được giữ lại; mẫu không sinh việc mới.")">@Html.AntiForgeryToken()<input name="id" type="hidden" value="@template.Id"/><input name="rowVersion" type="hidden" value="@template.RowVersion"/><input name="archive" type="hidden" value="@(!template.IsArchived?"true":"false")"/><button class="btn btn-sm btn-outline-secondary">@(template.IsArchived?"Khôi phục":"Lưu trữ")</button><div class="wm-repeat-error text-danger" role="alert"></div></form>}
+@if(!template.IsArchived && template.Versions.Count>1){<details class="mt-2"><summary>Phiên bản trước</summary>@foreach(var version in template.Versions.Where(v=>v.Version!=template.Version)){<a asp-action="TemplateVersion" asp-route-versionId="@version.Id" class="d-block">Phiên bản @version.Version · @version.CreatedAtUtc.ToString("dd/MM/yyyy HH:mm") UTC</a>}</details>}
+</section>}
+}
+@if(Model.Section!="templates"){
+<h2 class="h5 mt-4">Lịch do bạn quản lý</h2>
+@if(Model.Schedules.Count==0){<p>Chưa có lịch. Chọn một phiên bản mẫu để tạo lịch định kỳ.</p>}
+@foreach(var schedule in Model.Schedules){<section class="border rounded p-3 mb-2"><h3 class="h6">@schedule.Name · @(schedule.IsArchived?"Đã lưu trữ":schedule.IsPaused?"Tạm dừng":schedule.NextRunAtUtc==null?"Đã kết thúc":"Đang hoạt động")</h3><p>@WorkRecurrencePolicy.FrequencyName(schedule.Frequency) · @(schedule.NextRunAtUtc.HasValue?TimeZoneInfo.ConvertTimeFromUtc(DateTime.SpecifyKind(schedule.NextRunAtUtc.Value,DateTimeKind.Utc),WorkRecurrencePolicy.Zone(schedule.TimeZoneId)).ToString("dd/MM/yyyy HH:mm"):"Không còn mốc tiếp theo") · @schedule.TimeZoneId</p>
+@if(schedule.LastError!=null){<p class="text-danger">@schedule.LastError</p>}
+<a asp-action="Schedule" asp-route-id="@schedule.Id" class="btn btn-outline-secondary btn-sm">Cấu hình và các lần thực hiện</a>
+@foreach(var command in schedule.IsArchived?new[]{("restore","Khôi phục")}:schedule.IsPaused?new[]{("resume","Tiếp tục"),("archive","Lưu trữ")}:new[]{("pause","Tạm dừng"),("archive","Lưu trữ")}){<form asp-action="ChangeSchedule" method="post" class="wm-repeat-form d-inline-block" data-confirm="@command.Item2 lịch này?">@Html.AntiForgeryToken()<input name="id" type="hidden" value="@schedule.Id"/><input name="rowVersion" type="hidden" value="@Convert.ToBase64String(schedule.RowVersion)"/><input name="command" type="hidden" value="@command.Item1"/><button class="btn btn-light btn-sm">@command.Item2</button><div class="wm-repeat-error text-danger" role="alert"></div></form>}
+</section>}
+}
+<small class="text-muted">Danh sách xét 100 mẫu gần nhất theo nguồn được xem, hiển thị tối đa 20 phiên bản gần nhất mỗi mẫu và 100 lịch của bạn.</small>
+</div></div>
+@section Scripts{<script src="~/js/work-task-repeating.js" asp-append-version="true"></script>}

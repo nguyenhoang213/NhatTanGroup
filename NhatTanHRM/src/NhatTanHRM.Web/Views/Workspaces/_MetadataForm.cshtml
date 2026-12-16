@@ -1,0 +1,31 @@
+@model NhatTanHRM.Models.ViewModels.WorkspaceMetadataModel
+@using NhatTanHRM.Models
+@using NhatTanHRM.Services
+<form asp-controller="Workspaces" asp-action="SaveMetadata" method="post" class="border rounded p-3 mb-2" onsubmit="if(this.querySelector('[name=IsArchived]:checked') &amp;&amp; !confirm('Lưu trữ mục này? Dữ liệu đã dùng được giữ lại.'))return false;">
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="WorkspaceId" value="@Model.WorkspaceId"/><input type="hidden" name="RowVersion" value="@Model.RowVersion"/><input type="hidden" name="Kind" value="@Model.Kind"/><input type="hidden" name="Id" value="@Model.Id"/><input type="hidden" name="FieldId" value="@Model.FieldId"/>
+    <div class="row g-2">
+        <div class="col-md-5"><label class="form-label">Tên</label><input name="Name" value="@Model.Name" required maxlength="80" class="form-control"/></div>
+        @if(Model.Kind is "status" or "priority" or "label"){<div class="col-md-2"><label class="form-label">Màu</label><input name="Color" value="@Model.Color" type="color" class="form-control form-control-color"/></div>}
+        @if(Model.Kind=="status"){<div class="col-md-5"><label class="form-label">Trạng thái chuẩn</label><select name="Status" class="form-select">@foreach(var status in Enum.GetValues<WorkTaskStatus>()){<option value="@status" selected="@(status==Model.Status)" disabled="@(Model.Id!=0 && status!=Model.Status)">@WorkTaskStatusText.Get(status)</option>}</select></div>}
+        @if(Model.Kind=="priority"){<div class="col-md-5"><label class="form-label">Mức ưu tiên chuẩn</label><select name="Priority" class="form-select">@foreach(var p in Enum.GetValues<WorkTaskPriority>()){<option value="@p" selected="@(p==Model.Priority)">@(p switch{WorkTaskPriority.Low=>"Thấp",WorkTaskPriority.Normal=>"Bình thường",WorkTaskPriority.High=>"Cao",_=>"Khẩn cấp"})</option>}</select></div>}
+        @if(Model.Kind=="field"){
+            <div class="col-md-4"><label class="form-label">Kiểu dữ liệu</label><select name="Type" class="form-select">@foreach(var type in Enum.GetValues<WorkCustomFieldType>()){<option value="@type" selected="@(type==Model.Type)" disabled="@(Model.Id!=0 && type!=Model.Type)">@WorkTaskMetadataPolicy.TypeName(type)</option>}</select></div>
+            <div class="col-12"><label class="form-label">Giá trị mặc định (chỉ cho việc tạo sau)</label>
+            @if(Model.Id==0){<p class="text-muted">Lưu trường trước để đặt giá trị mặc định theo đúng kiểu dữ liệu.</p>}
+            else if(Model.Type is WorkCustomFieldType.SingleSelect or WorkCustomFieldType.MultiSelect && ViewBag.MetadataField is WorkCustomFieldDefinition definition){
+                <input name="DefaultValue" type="hidden" value="@Model.DefaultValue"/><select data-metadata-select="DefaultValue" multiple="@(Model.Type==WorkCustomFieldType.MultiSelect)" class="form-select"><option value="">Không có</option>@foreach(var o in definition.Options.Where(o=>!o.IsArchived)){<option value="@o.Id" selected="@((Model.DefaultValue??"").Split(',').Contains(o.Id.ToString()))">@o.Name</option>}</select>
+            }else if(Model.Type==WorkCustomFieldType.Employee){
+                <select name="DefaultValue" class="form-select"><option value="">Không có</option>@if(ViewBag.MetadataPeople is IEnumerable<NhatTanHRM.Models.ViewModels.WorkEmployeeLookup> people){foreach(var p in people){<option value="@p.Id" selected="@(Model.DefaultValue==p.Id.ToString())">@p.Name · @p.Code</option>}}</select>
+            }else if(Model.Type==WorkCustomFieldType.Boolean){<select name="DefaultValue" class="form-select"><option value="">Không có</option><option value="true" selected="@(Model.DefaultValue=="true")">Có</option><option value="false" selected="@(Model.DefaultValue=="false")">Không</option></select>}
+            else if(Model.Type==WorkCustomFieldType.DateTime){<input name="DefaultValue" type="hidden" value="@Model.DefaultValue"/><input type="datetime-local" data-metadata-date="DefaultValue" value="@(DateTimeOffset.TryParse(Model.DefaultValue,out var at)?at.ToOffset(TimeSpan.FromHours(7)).ToString("yyyy-MM-ddTHH:mm"):null)" class="form-control"/><small>Giờ Việt Nam</small>}
+            else if(Model.Type==WorkCustomFieldType.LongText){<textarea name="DefaultValue" maxlength="4000" class="form-control">@Model.DefaultValue</textarea>}
+            else{<input name="DefaultValue" type="@(Model.Type==WorkCustomFieldType.Date?"date":Model.Type is WorkCustomFieldType.Number or WorkCustomFieldType.Money?"number":Model.Type==WorkCustomFieldType.Url?"url":"text")" step="@(Model.Type==WorkCustomFieldType.Money?"0.01":"0.0001")" value="@Model.DefaultValue" maxlength="@(Model.Type==WorkCustomFieldType.Text?250:4000)" class="form-control"/>}
+            </div>
+            <div class="col-12 d-flex flex-wrap gap-3"><label><input name="IsRequired" type="checkbox" value="true" checked="@Model.IsRequired"/> Bắt buộc với việc mới</label><label><input name="ShowInTable" type="checkbox" value="true" checked="@Model.ShowInTable"/> Hiện trong danh sách</label><label><input name="AllowFilter" type="checkbox" value="true" checked="@Model.AllowFilter"/> Cho phép lọc</label></div>
+        }
+        @if(Model.Kind is "status" or "field" or "option"){<div class="col-md-3"><label class="form-label">Thứ tự</label><input name="SortOrder" value="@Model.SortOrder" type="number" min="0" max="100000" class="form-control"/></div>}
+        @if(Model.Id!=0 && Model.Kind!="priority"){<div class="col-12"><label><input name="IsArchived" type="checkbox" value="true" checked="@Model.IsArchived"/> Lưu trữ</label></div>}
+        <div class="col-12"><button class="btn btn-outline-danger btn-sm">@(Model.Id==0 && Model.Kind!="priority"?"Thêm":"Lưu")</button></div>
+    </div>
+</form>

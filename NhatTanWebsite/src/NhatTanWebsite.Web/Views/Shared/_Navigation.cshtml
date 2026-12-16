@@ -1,0 +1,7 @@
+@model List<NavigationItem>
+<ul class="navigation-list">
+@foreach(var item in Model)
+{
+    <li><a href="@item.Url" aria-current="@(string.Equals(Context.Request.Path.Value,item.Url,StringComparison.OrdinalIgnoreCase)?"page":null)">@item.Label</a>@if(item.Children.Count>0){<button class="submenu-toggle" aria-label="Mở menu con" aria-expanded="false">⌄</button><partial name="_Navigation" model="item.Children" />}</li>
+}
+</ul>

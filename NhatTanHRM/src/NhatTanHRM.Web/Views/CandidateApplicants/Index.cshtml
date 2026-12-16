@@ -1,0 +1,52 @@
+@model IReadOnlyList<NhatTanHRM.Models.CandidateApplicant>
+@using NhatTanHRM.Controllers
+@using NhatTanHRM.Models
+<div data-ajax-region="CandidateApplicants-Index">
+@{
+    ViewData["Title"] = "Hồ sơ ứng viên";
+    var branches = ViewBag.Branches as IEnumerable<Branch> ?? [];
+    var selectedStatus = ViewBag.Status as CandidateStatus?;
+}
+<div class="container-fluid">
+    <p class="small"><a asp-action="Apply" target="_blank" rel="noopener">Mở biểu mẫu ứng tuyển công khai</a> <span class="text-muted">· Chia sẻ liên kết này cho ứng viên, không cần tài khoản.</span></p>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div><h1 class="h3 fw-bold mb-1">Hồ sơ ứng viên</h1><p class="text-muted mb-0">Theo dõi ứng viên và tiến độ tuyển dụng</p></div>
+        <div class="d-flex gap-2"><a asp-action="ExportToExcel" asp-route-keyword="@ViewBag.Keyword" asp-route-status="@ViewBag.Status" asp-route-branchId="@ViewBag.BranchId" class="btn btn-outline-success"><i class="bi bi-file-earmark-excel me-1"></i>Xuất Excel</a><a asp-action="Create" class="btn btn-danger"><i class="bi bi-plus-lg me-1"></i>Thêm ứng viên</a></div>
+    </div>
+
+    <form method="get" data-ajax-auto class="card card-body mb-3" data-candidate-filters>
+        <div class="row g-2 align-items-end">
+            <div class="col-md-6 col-lg-5"><label for="keyword" class="form-label">Tìm ứng viên</label><input id="keyword" name="keyword" value="@ViewBag.Keyword" maxlength="100" class="form-control" placeholder="Mã, họ tên, email, vị trí" /></div>
+            <div class="col-md-3"><label for="status" class="form-label">Trạng thái</label><select id="status" name="status" class="form-select"><option value="">Tất cả</option>@foreach (var status in Enum.GetValues<CandidateStatus>()) { <option value="@status" selected="@(selectedStatus == status)">@CandidateApplicantsController.StatusName(status)</option> }</select></div>
+            <div class="col-md-3"><label for="branchId" class="form-label">Chi nhánh</label><select id="branchId" name="branchId" class="form-select"><option value="">Tất cả</option>@foreach (var branch in branches) { <option value="@branch.BranchId" selected="@((int?)ViewBag.BranchId == branch.BranchId)">@branch.BranchName</option> }</select></div>
+        </div>
+    </form>
+    <div class="card border-0 shadow-sm"><div class="table-responsive">
+        <table data-mobile-list class="table table-hover align-middle mb-0">
+            <thead class="table-light"><tr><th>Mã hồ sơ</th><th>Họ tên</th><th>Vị trí ứng tuyển</th><th>Liên hệ</th><th>Chi nhánh</th><th>Ngày tiếp nhận</th><th>Trạng thái</th><th class="text-end">Thao tác</th></tr></thead>
+            <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td class="fw-semibold">@item.CandidateCode</td><td>@item.FullName</td><td>@item.AppliedPosition</td>
+                    <td>@item.PhoneNumber<br /><span class="small text-body-secondary">@item.Email</span></td>
+                    <td>@(item.Branches.Count == 0 ? "Chưa chọn" : string.Join(", ", item.Branches.OrderBy(link => link.Branch.SortOrder <= 0 ? int.MaxValue : link.Branch.SortOrder).ThenBy(link => link.BranchId).Select(link => link.Branch.BranchName)))</td><td>@item.AppliedOn.ToString("dd/MM/yyyy")</td>
+                    <td><span class="badge text-bg-@(item.Status is CandidateStatus.Hired ? "success" : item.Status is CandidateStatus.Rejected or CandidateStatus.Withdrawn ? "secondary" : item.Status is CandidateStatus.Interview or CandidateStatus.Offered ? "primary" : "warning")">@CandidateApplicantsController.StatusName(item.Status)</span>@if(item.ConvertedEmployeeId != null){<div class="small text-success">Đã chuyển hồ sơ nhân viên</div>}</td>
+                    <td class="text-end text-nowrap">
+                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary" aria-label="Chi tiết">Chi tiết</a>
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary" aria-label="Sửa">Sửa</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger" aria-label="Xóa">Xóa</a>
+                    </td>
+                </tr>
+            }
+            @if (Model.Count == 0) { <tr><td colspan="8" class="text-center text-body-secondary py-4">Chưa có hồ sơ ứng viên phù hợp.</td></tr> }
+            </tbody>
+        </table>
+    </div></div>
+</div>
+
+
+</div>
+@section Scripts {
+    <script src="~/js/candidate-list.js" asp-append-version="true" defer></script>
+}

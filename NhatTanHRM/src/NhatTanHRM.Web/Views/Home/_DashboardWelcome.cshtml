@@ -1,0 +1,18 @@
+﻿@model NhatTanHRM.Models.ViewModels.DashboardViewModel
+<header class="dashboard-welcome">
+    <div>
+        <time datetime="@Model.Today.ToString("yyyy-MM-dd")" class="dashboard-date">
+            <i class="bi bi-calendar3" aria-hidden="true"></i>
+            @Model.Now.ToString("dddd, dd/MM/yyyy", System.Globalization.CultureInfo.GetCultureInfo("vi-VN"))
+        </time>
+        <h1>@Model.Greeting, @Model.Name</h1>
+        @if (Model.Personal is { } personal)
+        {
+            var organization = string.Join(" · ", new[] { personal.Position, personal.Branch }.Where(value => !string.IsNullOrWhiteSpace(value)));
+            if (organization.Length > 0)
+            {
+                <p class="mb-0 text-body-secondary">@organization</p>
+            }
+        }
+    </div>
+</header>

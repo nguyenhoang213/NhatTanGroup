@@ -1,0 +1,26 @@
+@model IReadOnlyList<CompanyHoliday>
+<div data-ajax-region="CompanyHolidays-Index">
+@{ ViewData["Title"] = "Danh mục ngày lễ, Tết"; }
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h1 class="h3 mb-0">@ViewData["Title"]</h1><a asp-action="Edit" class="btn btn-primary">Thêm ngày lễ</a>
+</div>
+<form method="get" data-ajax-auto class="d-flex flex-wrap align-items-end gap-2 mb-3">
+    <div><label for="year" class="form-label">Năm áp dụng</label><input id="year" name="year" type="number" min="1900" max="9998" value="@ViewBag.Year" class="form-control" required /></div>
+    <button class="btn btn-outline-primary">Xem</button>
+</form>
+<div class="card"><div class="table-responsive">
+    <table data-mobile-list class="table mb-0"><thead><tr><th>Ngày lễ</th><th>Từ ngày</th><th>Đến ngày</th><th>Trạng thái</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var row in Model)
+        {
+            <tr><td><strong>@row.Name</strong><div class="small text-body-secondary">@row.Note</div></td>
+                <td>@row.StartsOn.ToString("dd/MM/yyyy")</td><td>@row.EndsOn.ToString("dd/MM/yyyy")</td>
+                <td>@(row.IsActive ? "Đang dùng" : "Ngừng dùng")</td>
+                <td><a asp-action="Details" asp-route-id="@row.Id" class="btn btn-sm btn-outline-secondary">Chi tiết</a> <a asp-action="Edit" asp-route-id="@row.Id" class="btn btn-sm btn-outline-primary">Sửa</a></td></tr>
+        }
+        @if (Model.Count == 0) { <tr><td colspan="5" class="text-center text-body-secondary">Chưa có ngày lễ.</td></tr> }
+        </tbody>
+    </table>
+</div></div>
+
+</div>

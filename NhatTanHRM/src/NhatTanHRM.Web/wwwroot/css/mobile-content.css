@@ -1,0 +1,132 @@
+﻿.main-wrapper, main.content, main .card, main .card-body, main form, main fieldset {
+    min-width: 0;
+}
+main .table-responsive {
+    max-width: 100%;
+    overflow-x: auto;
+}
+main table[data-mobile-compare] {
+    min-width: 42rem;
+}
+main table.mobile-cards-ready,
+main table.mobile-cards-ready > tbody {
+    display: block;
+    width: 100%;
+    min-width: 0;
+}
+.mobile-cards-ready > thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+.mobile-cards-ready > tbody > tr {
+    display: block;
+    margin: .5rem 0;
+    padding: .35rem .8rem;
+    border: 1px solid var(--bs-border-color);
+    border-radius: .75rem;
+    background: white;
+}
+.mobile-cards-ready > tbody > tr > td {
+    display: block;
+    width: auto;
+    min-width: 0;
+    padding: .45rem 0;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    text-align: start !important;
+}
+.mobile-cards-ready td[data-mobile-label]::before {
+    content: attr(data-mobile-label);
+    display: block;
+    color: var(--bs-secondary-color);
+    font-size: .8rem;
+    font-weight: 600;
+}
+.mobile-cards-ready td:last-child { border-bottom: 0; }
+.mobile-cards-ready td .btn { margin-block: .125rem; }
+.mobile-cards-ready > tbody > tr > td[data-mobile-ordinal] { display: none; }
+.mobile-cards-ready[data-mobile-compact] > tbody > tr > td[data-mobile-identity] { grid-column: 1 / -1; order: -3; font-weight: 700; font-size: 14px; }
+.mobile-cards-ready[data-mobile-compact] > tbody > tr > td[data-mobile-code] { order: -2; }
+.mobile-cards-ready[data-mobile-compact] > tbody > tr > td[data-mobile-status] { order: -1; }
+main .table-responsive:has(> .mobile-cards-ready) { overflow: visible; }
+
+/* Keep employee cards short without hiding their fields or actions. */
+.mobile-cards-ready[data-mobile-compact] > tbody > tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: .8rem;
+    padding: .35rem .7rem;
+    align-items: start;
+}
+.mobile-cards-ready[data-mobile-compact] > tbody > tr > td {
+    min-width: 0 !important;
+    max-width: none !important;
+    padding: .35rem 0;
+    font-size: 14px;
+    line-height: 1.35;
+}
+.mobile-cards-ready[data-mobile-compact] td[data-mobile-label]::before {
+    font-size: 12px;
+    margin-bottom: .15rem;
+}
+.mobile-cards-ready[data-mobile-compact] td[data-mobile-full],
+.mobile-cards-ready[data-mobile-compact] td[colspan],
+.mobile-cards-ready[data-mobile-compact] > tbody > tr > td:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+}
+main .d-flex.justify-content-between,
+main .d-flex.gap-2,
+main .pagination,
+.modal-footer {
+    flex-wrap: wrap;
+}
+main .d-flex.justify-content-between:has(> h1, > h2, > h3, > h4, > div > h1, > div > h2, > div > h3, > div > h4) {
+    align-items: flex-start !important;
+    flex-direction: column;
+}
+main :is(.form-control, .form-select), .modal-body :is(.form-control, .form-select) {
+    min-width: 0;
+    max-width: 100%;
+    font-size: 1rem;
+}
+main .nav-tabs { gap: .125rem; }
+.modal-body { overflow-wrap: break-word; }
+.modal-dialog-scrollable .modal-body { overscroll-behavior: contain; }
+
+@media (max-width: 767.98px) {
+    .mobile-navigation-loading main.content {
+        opacity: .4;
+        filter: blur(1px);
+        pointer-events: none;
+    }
+    .mobile-navigation-loader:not([hidden]) {
+        position: fixed;
+        inset: 0 0 calc(70px + env(safe-area-inset-bottom, 0px));
+        z-index: 1025;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: .65rem;
+        background: rgb(255 255 255 / 20%);
+        color: #991b1b;
+        font-family: inherit;
+        font-size: 1rem;
+        font-weight: 600;
+    }
+    .mobile-navigation-spinner {
+        width: 2.25rem;
+        height: 2.25rem;
+        border: 5px solid #fecaca;
+        border-top-color: #dc2626;
+        border-radius: 50%;
+        animation: mobile-navigation-spin .75s linear infinite;
+    }
+}
+@keyframes mobile-navigation-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+    .mobile-navigation-spinner { animation-duration: 1.5s; }
+}

@@ -1,0 +1,13 @@
+@model IReadOnlyList<string>
+@using NhatTanHRM.Models
+<fieldset class="mt-3 approval-request-types-group">
+    <legend class="fs-6">Áp dụng cho loại yêu cầu</legend>
+    <p class="small text-muted">Chọn các loại sẽ nhận cấu hình khi lưu. Khi sửa cấu hình đã lưu, các loại có cùng người duyệt ở cả hai cấp được tích sẵn.</p>
+    <label class="form-check-label d-block mb-2 fw-semibold"><input class="form-check-input approval-request-types-all" type="checkbox" checked="@(ApprovalRequestTypes.All.All(type => Model.Contains(type.Code)))" /> Chọn toàn bộ</label>
+    <div class="d-flex flex-wrap gap-3">
+    @foreach (var type in ApprovalRequestTypes.All)
+    {
+        <label class="form-check-label"><input class="form-check-input" type="checkbox" name="requestTypes" value="@type.Code" checked="@(Model.Contains(type.Code))" /> @type.Name</label>
+    }
+    </div>
+</fieldset>

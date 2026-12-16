@@ -1,0 +1,11 @@
+@model NhatTanHRM.Models.ViewModels.AttendanceClosingHistory
+@using NhatTanHRM.Services
+<div data-closing-history data-branch="@Model.BranchId"><h2 class="h6">Lịch sử chốt công tháng @Model.Month.Month/@Model.Month.Year</h2>
+@foreach (var version in Model.Versions)
+{
+    <section class="card card-body mb-3"><div class="d-flex justify-content-between gap-2"><strong>Phiên bản @version.Number · @AttendanceClosingProjection.StatusName(version.Status)</strong><button type="button" class="btn btn-outline-danger btn-sm" data-ac-version="@version.Number">Xem bảng công</button></div><small>Gửi bởi @version.SubmittedBy · @version.SubmittedAt.ToOffset(TimeSpan.FromHours(7)).ToString("dd/MM/yyyy HH:mm")</small>
+        @if (version.ClosedAt.HasValue) { <small>Chốt bởi @version.ClosedBy · @version.ClosedAt.Value.ToOffset(TimeSpan.FromHours(7)).ToString("dd/MM/yyyy HH:mm")</small> }
+        @if (Model.Workflow.FirstOrDefault(i => i.AttendanceClosingVersionId == version.Id) is { } instance) { <partial name="_ApprovalTimeline" model="instance" /> }
+    </section>
+}
+<h3 class="h6">Nhật ký thao tác</h3><ul>@foreach (var log in Model.Logs) { <li>@log.CreatedAt.ToString("dd/MM/yyyy HH:mm") · @log.UserID · @log.Action · @log.Description</li> }</ul></div>

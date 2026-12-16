@@ -1,0 +1,26 @@
+@model NhatTanHRM.Models.ViewModels.SalaryEmployeeDetail
+@using System.Text.Json
+@using NhatTanHRM.Services.Payroll
+@{var current=Model.Versions.FirstOrDefault();var vi=System.Globalization.CultureInfo.GetCultureInfo("vi-VN");var json=new JsonSerializerOptions(JsonSerializerDefaults.Web){NumberHandling=System.Text.Json.Serialization.JsonNumberHandling.WriteAsString};}
+<h6>@Model.Code — @Model.Name</h6>
+@if(Model.CanEdit && ViewData["ReadOnly"] is true){<button type="button" class="btn btn-outline-danger salary-detail" data-employee-id="@Model.EmployeeId">Sửa thiết lập lương</button>}
+@if(Model.CanEdit && ViewData["ReadOnly"] is not true){
+<form id="salary-form">@Html.AntiForgeryToken()<div class="payroll-error alert alert-danger d-none" role="alert"></div>
+<input type="hidden" name="employeeId" value="@Model.EmployeeId"/><input type="hidden" name="expectedVersionId" value="@current?.Id"/><input type="hidden" name="requestId" value="@Guid.NewGuid()"/>
+<p class="text-muted">Mỗi lần lưu tạo phiên bản mới; không ghi đè mức lương cũ. Phiên bản gần nhất bắt đầu: @(current?.EffectiveFrom.ToString("dd/MM/yyyy")??"chưa có").</p>
+<div class="row g-3"><div class="col-md-4"><label class="form-label" for="salary-amount">Tiền lương tháng</label><input id="salary-amount" class="form-control text-end" name="monthlySalary" type="text" inputmode="decimal" autocomplete="off" required value="@current?.MonthlySalary.ToString(System.Globalization.CultureInfo.InvariantCulture)"/></div>
+<div class="col-md-4"><label class="form-label" for="salary-required">Công yêu cầu/tháng</label><input id="salary-required" class="form-control text-end" name="requiredDays" type="number" min="0.0000000001" step="any" required value="@current?.RequiredDays.ToString(System.Globalization.CultureInfo.InvariantCulture)"/></div>
+<div class="col-md-4"><label class="form-label" for="salary-rate">Đơn giá công (xem trước)</label><input id="salary-rate" class="form-control text-end" readonly value="@(current is null?"":(current.MonthlySalary/current.RequiredDays).ToString("N6",vi))"/></div>
+<div class="col-md-6"><label class="form-label" for="salary-template-version">Mẫu bảng lương</label><select id="salary-template-version" class="form-select" name="templateVersionId" required><option value="">Chọn mẫu</option>@foreach(var t in Model.Templates){<option value="@t.Id" data-template-id="@t.TemplateId" selected="@(current?.TemplateVersionId==t.Id)">@t.Name — v@(t.Number) (@t.EffectiveFrom.ToString("dd/MM/yyyy"))</option>}</select></div>
+<div class="col-md-3"><label class="form-label" for="salary-from">Bắt đầu hiệu lực</label><input id="salary-from" class="form-control" name="effectiveFrom" type="date" required value="@PayrollSetupService.Today.ToString("yyyy-MM-dd")"/></div>
+<div class="col-md-3"><label class="form-label" for="salary-until">Kết thúc (nếu có)</label><input id="salary-until" class="form-control" name="effectiveUntil" type="date"/></div>
+<div class="col-12"><div class="row g-3" id="salary-personal-fields"></div></div>
+<div class="col-md-6"><label class="form-label" for="salary-note">Ghi chú</label><textarea id="salary-note" class="form-control" name="note" maxlength="1000"></textarea></div>
+<div class="col-md-6"><label class="form-label" for="salary-reason">Lý do thay đổi</label><textarea id="salary-reason" class="form-control" name="reason" required maxlength="500"></textarea></div></div>
+<div class="d-flex align-items-center gap-2 my-3"><button class="btn btn-danger" type="submit">Lưu phiên bản mới</button><span class="payroll-status" role="status"></span></div></form>
+<script type="application/json" id="salary-detail-data">@Html.Raw(JsonSerializer.Serialize(new { parameters=current?.Parameters.ToDictionary(p=>p.Code,p=>p.Value), templates=Model.Templates.Select(t=>new {t.Id,components=t.Components.Where(c=>c.Source==PayrollValueSource.Personal).Select(c=>new{c.Code,c.DisplayName,c.Unit,c.DefaultValue,c.Required})}) },json))</script>
+}
+<h6 class="mt-3">Các phiên bản được phép xem</h6><div class="table-responsive"><table class="table table-sm"><thead><tr><th>Hiệu lực</th><th class="text-end">Lương tháng</th><th class="text-end">Công yêu cầu</th><th>Mẫu</th><th>Lý do / ghi chú</th><th>Người tạo / thời điểm</th></tr></thead><tbody>
+@foreach(var v in Model.Versions){<tr><td>@v.EffectiveFrom.ToString("dd/MM/yyyy") — @(v.EffectiveUntil?.ToString("dd/MM/yyyy")??"không giới hạn")</td><td class="text-end">@v.MonthlySalary.ToString("#,##0.############",vi)</td><td class="text-end">@v.RequiredDays.ToString("0.##########",vi)</td><td>@v.TemplateVersion.Name / v@(v.TemplateVersion.Number)</td><td>@v.Reason @if(!string.IsNullOrWhiteSpace(v.Note)){<div class="text-muted">@v.Note</div>}@foreach(var p in v.Parameters){<div class="small">@p.Code: @p.Value.ToString("N2",vi)</div>}</td><td>@v.CreatedBy<div class="small text-muted">@v.CreatedAt.ToOffset(TimeSpan.FromHours(7)).ToString("dd/MM/yyyy HH:mm")</div></td></tr>}
+@if(Model.Versions.Count==0){<tr><td colspan="6" class="text-muted">Chưa có cấu hình lương.</td></tr>}
+</tbody></table></div>

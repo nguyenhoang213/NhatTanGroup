@@ -1,0 +1,5 @@
+<section data-record-fragment data-title="@ViewData["Title"]">
+    <partial name="_PageMessages" />
+    @RenderBody()
+</section>
+@await RenderSectionAsync("Scripts", required: false)

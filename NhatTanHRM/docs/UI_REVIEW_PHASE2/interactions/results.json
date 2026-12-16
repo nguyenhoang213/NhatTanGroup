@@ -1,0 +1,392 @@
+{
+  "checks": [
+    {
+      "name": "desktop: branch LookupSelect rendered",
+      "passed": true
+    },
+    {
+      "name": "desktop: lookup search filters options",
+      "passed": true
+    },
+    {
+      "name": "desktop: duplicate error stays in child modal",
+      "passed": true
+    },
+    {
+      "name": "desktop: new option selected",
+      "passed": true
+    },
+    {
+      "name": "desktop: unsaved parent value preserved",
+      "passed": true
+    },
+    {
+      "name": "desktop: one POST per save attempt",
+      "passed": true
+    },
+    {
+      "name": "desktop: parent modal retained and inert",
+      "passed": true
+    },
+    {
+      "name": "desktop: parent restored after nested save",
+      "passed": true
+    },
+    {
+      "name": "desktop: nested option selected",
+      "passed": true
+    },
+    {
+      "name": "desktop: payroll tab preserves search draft",
+      "passed": true
+    },
+    {
+      "name": "desktop: no outer overflow",
+      "passed": true
+    },
+    {
+      "name": "desktop: payroll initializes when entered from payments",
+      "passed": true
+    },
+    {
+      "name": "desktop: roles and permissions panels",
+      "passed": true
+    },
+    {
+      "name": "desktop: collapse permission modules",
+      "passed": true
+    },
+    {
+      "name": "desktop: search opens matching modules",
+      "passed": true
+    },
+    {
+      "name": "desktop: unsaved changes indicated",
+      "passed": true
+    },
+    {
+      "name": "desktop: approval progress exists",
+      "passed": true
+    },
+    {
+      "name": "desktop: closing filter works",
+      "passed": true
+    },
+    {
+      "name": "desktop: no JS errors",
+      "passed": true
+    },
+    {
+      "name": "laptop: branch LookupSelect rendered",
+      "passed": true
+    },
+    {
+      "name": "laptop: lookup search filters options",
+      "passed": true
+    },
+    {
+      "name": "laptop: duplicate error stays in child modal",
+      "passed": true
+    },
+    {
+      "name": "laptop: new option selected",
+      "passed": true
+    },
+    {
+      "name": "laptop: unsaved parent value preserved",
+      "passed": true
+    },
+    {
+      "name": "laptop: one POST per save attempt",
+      "passed": true
+    },
+    {
+      "name": "laptop: parent modal retained and inert",
+      "passed": true
+    },
+    {
+      "name": "laptop: parent restored after nested save",
+      "passed": true
+    },
+    {
+      "name": "laptop: nested option selected",
+      "passed": true
+    },
+    {
+      "name": "laptop: payroll tab preserves search draft",
+      "passed": true
+    },
+    {
+      "name": "laptop: no outer overflow",
+      "passed": true
+    },
+    {
+      "name": "laptop: payroll initializes when entered from payments",
+      "passed": true
+    },
+    {
+      "name": "laptop: roles and permissions panels",
+      "passed": true
+    },
+    {
+      "name": "laptop: collapse permission modules",
+      "passed": true
+    },
+    {
+      "name": "laptop: search opens matching modules",
+      "passed": true
+    },
+    {
+      "name": "laptop: unsaved changes indicated",
+      "passed": true
+    },
+    {
+      "name": "laptop: approval progress exists",
+      "passed": true
+    },
+    {
+      "name": "laptop: closing filter works",
+      "passed": true
+    },
+    {
+      "name": "laptop: no JS errors",
+      "passed": true
+    },
+    {
+      "name": "tablet: branch LookupSelect rendered",
+      "passed": true
+    },
+    {
+      "name": "tablet: lookup search filters options",
+      "passed": true
+    },
+    {
+      "name": "tablet: duplicate error stays in child modal",
+      "passed": true
+    },
+    {
+      "name": "tablet: new option selected",
+      "passed": true
+    },
+    {
+      "name": "tablet: unsaved parent value preserved",
+      "passed": true
+    },
+    {
+      "name": "tablet: one POST per save attempt",
+      "passed": true
+    },
+    {
+      "name": "tablet: parent modal retained and inert",
+      "passed": true
+    },
+    {
+      "name": "tablet: parent restored after nested save",
+      "passed": true
+    },
+    {
+      "name": "tablet: nested option selected",
+      "passed": true
+    },
+    {
+      "name": "tablet: payroll tab preserves search draft",
+      "passed": true
+    },
+    {
+      "name": "tablet: no outer overflow",
+      "passed": true
+    },
+    {
+      "name": "tablet: payroll initializes when entered from payments",
+      "passed": true
+    },
+    {
+      "name": "tablet: roles and permissions panels",
+      "passed": true
+    },
+    {
+      "name": "tablet: collapse permission modules",
+      "passed": true
+    },
+    {
+      "name": "tablet: search opens matching modules",
+      "passed": true
+    },
+    {
+      "name": "tablet: unsaved changes indicated",
+      "passed": true
+    },
+    {
+      "name": "tablet: approval progress exists",
+      "passed": true
+    },
+    {
+      "name": "tablet: closing filter works",
+      "passed": true
+    },
+    {
+      "name": "tablet: no JS errors",
+      "passed": true
+    },
+    {
+      "name": "mobile: branch LookupSelect rendered",
+      "passed": true
+    },
+    {
+      "name": "mobile: lookup search filters options",
+      "passed": true
+    },
+    {
+      "name": "mobile: duplicate error stays in child modal",
+      "passed": true
+    },
+    {
+      "name": "mobile: new option selected",
+      "passed": true
+    },
+    {
+      "name": "mobile: unsaved parent value preserved",
+      "passed": true
+    },
+    {
+      "name": "mobile: one POST per save attempt",
+      "passed": true
+    },
+    {
+      "name": "mobile: parent modal retained and inert",
+      "passed": true
+    },
+    {
+      "name": "mobile: parent restored after nested save",
+      "passed": true
+    },
+    {
+      "name": "mobile: nested option selected",
+      "passed": true
+    },
+    {
+      "name": "mobile: payroll tab preserves search draft",
+      "passed": true
+    },
+    {
+      "name": "mobile: no outer overflow",
+      "passed": true
+    },
+    {
+      "name": "mobile: payroll initializes when entered from payments",
+      "passed": true
+    },
+    {
+      "name": "mobile: roles and permissions panels",
+      "passed": true
+    },
+    {
+      "name": "mobile: collapse permission modules",
+      "passed": true
+    },
+    {
+      "name": "mobile: search opens matching modules",
+      "passed": true
+    },
+    {
+      "name": "mobile: unsaved changes indicated",
+      "passed": true
+    },
+    {
+      "name": "mobile: approval progress exists",
+      "passed": true
+    },
+    {
+      "name": "mobile: closing filter works",
+      "passed": true
+    },
+    {
+      "name": "mobile: no JS errors",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "browserSimulatedPosts": [
+    {
+      "viewport": "desktop",
+      "path": "/Branch/Create",
+      "simulated": true
+    },
+    {
+      "viewport": "desktop",
+      "path": "/Branch/Create",
+      "simulated": true
+    },
+    {
+      "viewport": "desktop",
+      "path": "/ContractType/Create",
+      "simulated": true
+    },
+    {
+      "viewport": "desktop",
+      "path": "/ContractType/Create",
+      "simulated": true
+    },
+    {
+      "viewport": "laptop",
+      "path": "/Branch/Create",
+      "simulated": true
+    },
+    {
+      "viewport": "laptop",
+      "path": "/Branch/Create",
+      "simulated": true
+    },
+    {
+      "viewport": "laptop",
+      "path": "/ContractType/Create",
+      "simulated": true
+    },
+    {
+      "viewport": "laptop",
+      "path": "/ContractType/Create",
+      "simulated": true
+    },
+    {
+      "viewport": "tablet",
+      "path": "/Branch/Create",
+      "simulated": true
+    },
+    {
+      "viewport": "tablet",
+      "path": "/Branch/Create",
+      "simulated": true
+    },
+    {
+      "viewport": "tablet",
+      "path": "/ContractType/Create",
+      "simulated": true
+    },
+    {
+      "viewport": "tablet",
+      "path": "/ContractType/Create",
+      "simulated": true
+    },
+    {
+      "viewport": "mobile",
+      "path": "/Branch/Create",
+      "simulated": true
+    },
+    {
+      "viewport": "mobile",
+      "path": "/Branch/Create",
+      "simulated": true
+    },
+    {
+      "viewport": "mobile",
+      "path": "/ContractType/Create",
+      "simulated": true
+    },
+    {
+      "viewport": "mobile",
+      "path": "/ContractType/Create",
+      "simulated": true
+    }
+  ],
+  "productionWrites": 0
+}

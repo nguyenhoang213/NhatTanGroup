@@ -1,0 +1,60 @@
+﻿@model NhatTanHRM.Models.ViewModels.NotificationHeader
+
+@inject Microsoft.Extensions.Configuration.IConfiguration PushConfiguration
+@inject Microsoft.AspNetCore.Hosting.IWebHostEnvironment PushEnvironment
+@{
+    var total = Model.UnreadCount;
+}
+
+<div class="dropdown" id="headerNotificationPanel"
+     data-browser-push-enabled="true"
+     data-browser-push-user-id="@User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value"
+     data-browser-push-delivery-enabled="@((!PushEnvironment.IsDevelopment() && PushConfiguration.GetValue("BackgroundJobs:Enabled", true)).ToString().ToLowerInvariant())"
+     data-browser-push-contact-configured="@((NhatTanHRM.Services.BrowserPushSender.ConfiguredSubject(PushConfiguration) is not null).ToString().ToLowerInvariant())"
+     data-list-url="@Url.Action("Header", "Notifications")"
+     data-count-url="@Url.Action("UnreadCount", "Notifications")"
+     data-key-url="@Url.Action("PublicKey", "HeaderNotifications")"
+     data-subscription-url="@Url.Action("Subscription", "HeaderNotifications")"
+     data-worker-url="@Url.Content("~/header-notifications-worker.js")">
+    <button type="button" id="headerNotifications"
+            class="btn btn-light rounded-circle border position-relative topbar-icon topbar-notification-button"
+            data-bs-toggle="dropdown" data-bs-display="static" data-bs-auto-close="outside" aria-expanded="false"
+            aria-label="Thông báo, @total chưa đọc">
+        <i class="bi bi-bell text-danger" aria-hidden="true"></i>
+        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+              id="notificationUnreadBadge" hidden="@(total == 0)" aria-hidden="true">@(total > 99 ? "99+" : total.ToString())</span>
+    </button>
+    <div class="dropdown-menu dropdown-menu-start shadow topbar-notification-menu p-0"
+         aria-labelledby="headerNotifications">
+        <div class="p-3 border-bottom d-flex align-items-center justify-content-between gap-2">
+            <h2 class="h6 fw-bold mb-0">Thông báo</h2>
+            <form asp-controller="Notifications" asp-action="ReadAll" method="post" id="notificationReadAll">
+                <button type="submit" class="btn btn-sm btn-link text-danger p-0" disabled="@(total == 0)">Đọc tất cả</button>
+            </form>
+            <button type="button" id="notificationHeaderClose" class="btn btn-light d-md-none notification-header-close" aria-label="Đóng thông báo"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+        </div>
+        <div class="d-flex gap-2 px-3 py-2 border-bottom" aria-label="Lọc thông báo">
+            <button type="button" class="btn btn-sm btn-danger" data-notification-tab="all" aria-pressed="true">Tất cả</button>
+            <button type="button" class="btn btn-sm btn-outline-danger" data-notification-tab="unread" aria-pressed="false">Chưa đọc</button>
+        </div>
+        <div id="notificationHeaderList" class="notification-header-list">
+            <partial name="~/Views/Notifications/_HeaderList.cshtml" model="Model" />
+        </div>
+        <p id="notificationHeaderStatus" class="small text-danger px-3 mb-0" role="status"></p>
+        <a asp-controller="Notifications" asp-action="Index"
+           class="dropdown-item text-center text-danger fw-semibold py-2 border-top">Xem tất cả thông báo</a>
+        <div class="border-top px-3 py-2">
+            @Html.AntiForgeryToken()
+            <p class="small text-muted mb-0 mt-1" id="browserNotificationStatus" role="status"></p>
+        </div>
+    </div>
+</div>
+
+<dialog id="browserNotificationConsent" class="border-0 rounded-4 shadow p-4" aria-labelledby="browserNotificationConsentTitle" style="max-width:min(420px,calc(100vw - 32px))">
+    <h2 id="browserNotificationConsentTitle" class="h5">Nhận thông báo từ Nhật Tân Group</h2>
+    <p>Cho phép nhận thông báo công việc và các cập nhật dành cho tài khoản đang đăng nhập trên thiết bị này.</p>
+    <div class="d-flex justify-content-end gap-2">
+        <button type="button" class="btn btn-outline-secondary" id="browserNotificationLater">Để sau</button>
+        <button type="button" class="btn btn-danger" id="browserNotificationAllow">Cho phép</button>
+    </div>
+</dialog>

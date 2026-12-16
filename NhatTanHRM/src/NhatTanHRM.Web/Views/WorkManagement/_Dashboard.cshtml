@@ -1,0 +1,41 @@
+@model NhatTanHRM.Models.ViewModels.WorkAnalyticsPage
+@using NhatTanHRM.Services
+@using NhatTanHRM.Models.ViewModels
+@{
+    Func<object,string> link=p=>WorkAnalyticsLinks.Link(Url.Action("Index","WorkManagement")!,Model.Filter,p);
+    var stats=new[]{("Tổng công việc",Model.Summary.Total,"all","bi-list-task"),("Chưa thực hiện",Model.Summary.Todo,"todo","bi-circle"),("Đang thực hiện",Model.Summary.InProgress,"inProgress","bi-arrow-repeat"),("Hoàn thành",Model.Summary.Completed,"completed","bi-check2-circle"),("Quá hạn",Model.Summary.Overdue,"overdue","bi-exclamation-circle"),("Chờ nghiệm thu",Model.Summary.PendingReview,"pendingReview","bi-clipboard-check"),("Đến hạn hôm nay",Model.Summary.DueToday,"dueToday","bi-calendar-event"),("Không có deadline",Model.Summary.NoDeadline,"noDeadline","bi-calendar-x")};
+}
+<div class="wa-dashboard-actions"><span>Chỉ số hiện tại của tập công việc trong bộ lọc; không phải trạng thái tại thời điểm quá khứ.</span><button type="button" data-wa-collapse-all>@(Model.Layout.Collapsed?"Mở thống kê":"Thu gọn thống kê")</button></div>
+<div class="wa-dashboard @(Model.Layout.Collapsed?"wa-collapsed":"")">
+@foreach(var widget in Model.Layout.Widgets.Where(w=>w.Enabled)){
+    <section class="wa-widget @(widget.Collapsed?"wa-widget-collapsed":"")" style="--wa-span:@widget.Size" data-widget="@widget.Id" draggable="true">
+    <header><h2><i class="bi bi-grip-vertical wa-widget-handle" title="Kéo để đổi vị trí"></i>@WorkAnalyticsLayout.WidgetNames[widget.Id]</h2><button type="button" data-wa-collapse="@widget.Id" aria-label="Thu gọn hoặc mở @WorkAnalyticsLayout.WidgetNames[widget.Id]"><i class="bi @(widget.Collapsed?"bi-chevron-down":"bi-chevron-up")"></i></button></header>
+    <div class="wa-widget-body" hidden="@(widget.Collapsed || Model.Layout.Collapsed)">
+    @if(widget.Id=="stats"){
+        <div class="wa-stats">@foreach(var stat in stats){<a href="@link(new{tab="all",metric=stat.Item3,page=1})" data-wa-link class="@(stat.Item3=="overdue"?"wa-danger":"")"><span><i class="bi @stat.Item4"></i>@stat.Item1</span><strong>@stat.Item2.ToString("N0")</strong><small>Xem công việc <i class="bi bi-arrow-right"></i></small></a>}
+        <a href="@link(new{tab="all",metric="completed",page=1})" data-wa-link><span>Tỷ lệ hoàn thành</span><strong>@Model.Summary.CompletionRate.ToString("0.#")%</strong><small>Số hoàn thành / Tổng công việc</small></a>
+        <div class="wa-stat-static"><span>Tiến độ trung bình</span><strong>@Model.Summary.AverageProgress.ToString("0.#")%</strong><small>Trung bình tiến độ, gồm cả cha và con theo bộ lọc</small></div></div>
+    }else if(widget.Id=="attention"){
+        @if(Model.Attention.Count==0){<p class="wa-empty">Không có công việc cần chú ý trong bộ lọc này.</p>}
+        @foreach(var t in Model.Attention){<a href="@Url.Action("Details","WorkManagement",new{id=t.Id})" class="wa-attention wm-open-detail"><span>@t.Title<small>@t.Assignee · @(t.DueAt?.ToString("dd-MM-yyyy HH:mm")??"Không hạn")</small></span><i class="bi bi-arrow-up-right"></i></a>}
+        <a href="@link(new{tab="all",metric="overdue",page=1})" data-wa-link class="wa-see-all">Xem tất cả việc quá hạn <i class="bi bi-arrow-right"></i></a>
+    }else if(widget.Id=="onTime"){
+        <div class="wa-on-time"><strong>@(Model.Summary.OnTimeRate.HasValue?Model.Summary.OnTimeRate.Value.ToString("0.#")+"%":"Không có dữ liệu")</strong><span>Tỷ lệ đúng hạn trong số việc hoàn thành có mốc hoàn thành và deadline hợp lệ</span></div>
+        <div class="wa-chart"><canvas data-chart="onTime" aria-label="Hoàn thành đúng và trễ hạn" role="img"></canvas></div>
+        <div class="wa-on-time-links"><a data-wa-link href="@link(new{tab="all",metric="onTime",page=1})">Đúng hạn: @Model.Summary.OnTime</a> · <a data-wa-link href="@link(new{tab="all",metric="late",page=1})">Trễ hạn: @Model.Summary.Late</a> · <a data-wa-link href="@link(new{tab="all",metric="noCompletedDeadline",page=1})">Không deadline: @Model.Summary.CompletedNoDeadline</a></div>
+        @if(Model.Summary.UnknownCompletion>0){<p class="text-muted small">@Model.Summary.UnknownCompletion việc thiếu mốc hoàn thành hoặc deadline tại lúc hoàn thành; không suy đoán dữ liệu.</p>}
+    }else{
+        @if(widget.Id=="timeline"){<p class="wa-chart-note">Tạo mới: ngày tạo · Hoàn thành/đúng hạn/trễ hạn: ngày hoàn thành · Đến hạn: deadline. Múi giờ Việt Nam. Nhấn chú thích để bật/tắt chuỗi.</p>}
+        @if(widget.Id=="branch"){<p class="wa-chart-note">Chi nhánh lưu theo người phụ trách tại lần giao gần nhất; không suy ra từ không gian chung. Quá hạn tách thành một phần, không cộng trùng.</p>}
+        @if(widget.Id=="employee"){<p class="wa-chart-note">Theo vai trò người phụ trách, tối đa 25 nhân viên trong biểu đồ. Xem đầy đủ trong tab Nhân viên.</p>}
+        <div class="wa-chart @(widget.Id is "branch" or "employee" or "workspace"?"wa-chart-tall":"")"><canvas data-chart="@widget.Id" aria-label="@WorkAnalyticsLayout.WidgetNames[widget.Id]" role="img"></canvas></div>
+        @if(widget.Id=="status"){
+            <ul class="wa-legend">@foreach(var s in Model.Statuses){<li><a data-wa-link href="@link(new{tab="all",statuses=new[]{int.Parse(s.Code!)},customStatusIds=new[]{s.Id??0},page=1})"><span class="wa-dot" style="background:@s.Color"></span>@s.Name <strong>@s.Total</strong><small>@(Model.Statuses.Sum(g=>g.Total)==0?"0":(100m*s.Total/Model.Statuses.Sum(g=>g.Total)).ToString("0.#"))%</small></a></li>}</ul>
+        }
+        @if(widget.Id=="overdue"){<ul class="wa-legend">@foreach(var b in Model.Overdue){<li><a data-wa-link href="@link(new{tab="all",overdueBand=b.Id,metric="overdue",page=1})">@b.Name <strong>@b.Total</strong></a></li>}</ul>}
+        @if(widget.Id=="priority"){<ul class="wa-legend">@foreach(var p in Model.Priorities){<li><a data-wa-link href="@link(new{tab="all",priorities=new[]{p.Id},workspaceIds=new[]{int.Parse(p.Code!)},page=1})"><span class="wa-dot" style="background:@p.Color"></span>@p.Name <strong>@p.Total</strong></a></li>}</ul>}
+    }
+    </div></section>
+}
+</div>
+@if(Model.Layout.Widgets.All(w=>!w.Enabled)){<div class="wa-empty">Chưa bật widget nào. Mở Tùy chỉnh để chọn các thông tin bạn cần.</div>}

@@ -1,0 +1,151 @@
+﻿@model NhatTanHRM.Models.EmployeeContract
+
+@{
+    ViewData["Title"] = "Hủy hợp đồng";
+}
+
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h3 class="fw-bold mb-1">Hủy hợp đồng</h3>
+            <p class="text-muted mb-0">
+                Xác nhận hủy hợp đồng chưa có hiệu lực
+            </p>
+        </div>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            <i class="bi bi-arrow-left me-1"></i>
+            Quay lại
+        </a>
+
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+
+            <div class="alert alert-warning">
+
+                <h5 class="fw-bold">
+                    <i class="bi bi-exclamation-triangle me-1"></i>
+                    Xác nhận hủy hợp đồng
+                </h5>
+
+                <p class="mb-0">
+                    Hợp đồng sẽ chuyển sang trạng thái đã hủy.
+                    Thông tin và tài liệu đính kèm vẫn được
+                    lưu trong hệ thống.
+                </p>
+
+            </div>
+
+            <table class="table table-bordered align-middle">
+
+                <tbody>
+
+                    <tr>
+                        <th class="table-light" style="width:30%">
+                            Mã hợp đồng
+                        </th>
+                        <td>@Model.ContractCode</td>
+                    </tr>
+
+                    <tr>
+                        <th class="table-light">Mã nhân viên</th>
+                        <td>@Model.Employee.EmployeeCode</td>
+                    </tr>
+
+                    <tr>
+                        <th class="table-light">Họ và tên</th>
+                        <td>
+                            @Model.Employee.LastName
+                            @Model.Employee.FirstName
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th class="table-light">Loại hợp đồng</th>
+                        <td>@Model.ContractType.ContractTypeName</td>
+                    </tr>
+
+                    <tr>
+                        <th class="table-light">Ngày ký</th>
+                        <td>
+                            @(Model.SignedDate?.ToString("dd/MM/yyyy")
+                                ?? "Chưa ký")
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th class="table-light">Ngày bắt đầu</th>
+                        <td>
+                            @Model.StartDate.ToString("dd/MM/yyyy")
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th class="table-light">Ngày hết hạn</th>
+                        <td>
+                            @(Model.EndDate?.ToString("dd/MM/yyyy")
+                                ?? "Không xác định thời hạn")
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th class="table-light">
+                            Trạng thái hiện tại
+                        </th>
+
+                        <td>
+                            <span class="badge bg-info text-dark">
+                                Chờ hiệu lực
+                            </span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th class="table-light">
+                            Trạng thái sau khi hủy
+                        </th>
+
+                        <td>
+                            <span class="badge bg-dark">
+                                Đã hủy
+                            </span>
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+            <form asp-action="Cancel"
+                  asp-route-id="@Model.ContractID"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <div class="d-flex justify-content-end gap-2">
+
+                    <a asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        Quay lại
+                    </a>
+
+                    <button type="submit"
+                            class="btn btn-danger">
+
+                        <i class="bi bi-x-circle me-1"></i>
+                        Xác nhận hủy
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>

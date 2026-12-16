@@ -1,0 +1,315 @@
+﻿@model NhatTanHRM.Models.EmployeeChangeRequest
+@inject NhatTanHRM.Services.AdministrativeAddressService AddressCatalog
+
+@using System.Text.Json
+
+@{
+    var changeDisplay = new NhatTanHRM.Services.EmployeeChangeDisplay(AddressCatalog);
+    ViewData["Title"] = "Chi tiết yêu cầu thay đổi hồ sơ";
+
+    string GetStatusText(string? status)
+    {
+        return status switch
+        {
+            "Pending" => "Chờ duyệt",
+            "Approved" => "Đã duyệt",
+            "Rejected" => "Từ chối",
+            _ => status ?? "Không xác định"
+        };
+    }
+
+
+}
+
+@if (ViewBag.ApprovalTimeline is NhatTanHRM.Models.ApprovalInstance timeline)
+{
+    <partial name="_ApprovalTimeline" model="timeline" />
+}
+<div class="container-fluid">
+
+    <!-- Tiêu đề -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="fw-bold mb-1">Chi tiết yêu cầu thay đổi hồ sơ</h3>
+            <p class="text-muted mb-0">
+                Xem và kiểm tra thông tin nhân viên đề xuất cập nhật
+            </p>
+        </div>
+
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i>
+            Quay lại
+        </a>
+    </div>
+
+
+
+
+    <!-- Thông tin yêu cầu -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-white py-3">
+            <h5 class="fw-bold mb-0">
+                <i class="bi bi-info-circle me-2"></i>
+                Thông tin yêu cầu
+            </h5>
+        </div>
+
+        <div class="card-body">
+            <div class="row g-3">
+
+                <div class="col-md-3">
+                    <label class="text-muted small">Mã yêu cầu</label>
+                    <div class="fw-semibold">#@Model.RequestID</div>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="text-muted small">Ngày gửi</label>
+                    <div class="fw-semibold">
+                        @Model.RequestDate.ToString("dd/MM/yyyy HH:mm")
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="text-muted small">Trạng thái</label>
+                    <div>
+                        @if (Model.Status == "Pending")
+                        {
+                            <span class="badge bg-warning text-dark">
+                                Chờ duyệt
+                            </span>
+                        }
+                        else if (Model.Status == "Approved")
+                        {
+                            <span class="badge bg-success">
+                                Đã duyệt
+                            </span>
+                        }
+                        else if (Model.Status == "Rejected")
+                        {
+                            <span class="badge bg-danger">
+                                Từ chối
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">
+                                @GetStatusText(Model.Status)
+                            </span>
+                        }
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="text-muted small">Số nội dung thay đổi</label>
+                    <div class="fw-semibold">
+                        @(Model.Details?.Count ?? 0) nội dung
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Thông tin nhân viên -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-white py-3">
+            <h5 class="fw-bold mb-0">
+                <i class="bi bi-person me-2"></i>
+                Thông tin nhân viên
+            </h5>
+        </div>
+
+        <div class="card-body">
+            <div class="row g-3">
+
+                <div class="col-md-3">
+                    <label class="text-muted small">Mã nhân viên</label>
+                    <div class="fw-semibold">
+                        @Model.Employee?.EmployeeCode
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="text-muted small">Họ và tên</label>
+                    <div class="fw-semibold">
+                        @(Model.Employee?.LastName + " " + Model.Employee?.FirstName)
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="text-muted small">Chi nhánh</label>
+                    <div class="fw-semibold">
+                        @Model.Employee?.Branch?.BranchName
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="text-muted small">Phòng ban</label>
+                    <div class="fw-semibold">
+                        @Model.Employee?.Department?.DepartmentName
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Nội dung thay đổi -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-white py-3">
+            <h5 class="fw-bold mb-0">
+                <i class="bi bi-arrow-left-right me-2"></i>
+                Nội dung đề xuất thay đổi
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            @if (Model.Details != null && Model.Details.Any())
+            {
+                <div class="table-responsive">
+                    <table data-mobile-compare class="table table-bordered align-middle">
+
+                        <thead class="table-light">
+                            <tr>
+                                <th style="width: 22%">Thông tin</th>
+                                <th style="width: 39%">Dữ liệu hiện tại</th>
+                                <th style="width: 39%">Dữ liệu đề xuất</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var detail in Model.Details)
+                            {
+                                <tr>
+                                    <td class="fw-semibold">
+                                        @changeDisplay.FieldName(detail.FieldKey)
+                                    </td>
+
+                                    <td class="text-start">
+                                        <partial name="_EmployeeChangeValue" model="new NhatTanHRM.Models.ViewModels.EmployeeChangeValue(Model, detail, false)" />
+                                    </td>
+
+                                    <td class="text-start">
+                                        <partial name="_EmployeeChangeValue" model="new NhatTanHRM.Models.ViewModels.EmployeeChangeValue(Model, detail, true)" />
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="text-center text-muted py-4">
+                    Không có nội dung thay đổi.
+                </div>
+            }
+
+        </div>
+    </div>
+
+    <!-- Thông tin xét duyệt -->
+    @if (Model.Status != "Pending")
+    {
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header bg-white py-3">
+                <h5 class="fw-bold mb-0">
+                    <i class="bi bi-clipboard-check me-2"></i>
+                    Kết quả xét duyệt
+                </h5>
+            </div>
+
+            <div class="card-body">
+                <div class="row g-3">
+
+                    <div class="col-md-4">
+                        <label class="text-muted small">Người xét duyệt</label>
+                        <div class="fw-semibold">
+                            @(Model.ReviewedByUserId ?? "Không có thông tin")
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="text-muted small">Ngày xét duyệt</label>
+                        <div class="fw-semibold">
+                            @(Model.ReviewDate?.ToString("dd/MM/yyyy HH:mm") ?? "Không có thông tin")
+                        </div>
+                    </div>
+
+                    <div class="col-md-12">
+                        <label class="text-muted small">Ghi chú</label>
+                        <div class="p-3 bg-light rounded">
+                            @(string.IsNullOrWhiteSpace(Model.ReviewNote)
+                                ? "Không có ghi chú."
+                                : Model.ReviewNote)
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    }
+    @if (Model.Status == "Pending" && (ViewBag.CanApprove == true || ViewBag.CanReject == true))
+    {
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-body">
+
+                <h5 class="fw-bold mb-3">
+                    <i class="bi bi-clipboard-check me-2"></i>
+                    Xét duyệt yêu cầu
+                </h5>
+
+                <form id="reviewForm" method="post">
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden"
+                           name="id"
+                           value="@Model.RequestID" />
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">
+                            Ghi chú xét duyệt
+                        </label>
+
+                        <textarea name="reviewNote"
+                                  id="reviewNote"
+                                  class="form-control"
+                                  rows="3"
+                                  maxlength="1000"
+                                  placeholder="Nhập ghi chú hoặc lý do từ chối (nếu có)..."></textarea>
+                    </div>
+
+                    <div class="d-flex gap-2 justify-content-end">
+
+                        @if (ViewBag.CanReject == true)
+                        {
+                        <button type="submit"
+                                formaction="@Url.Action("Reject", "EmployeeChangeRequests")"
+                                class="btn btn-danger"
+                                onclick="return confirm('Bạn có chắc chắn muốn từ chối yêu cầu này?');">
+                            <i class="bi bi-x-circle me-1"></i>
+                            Từ chối
+                        </button>
+                        }
+
+                        @if (ViewBag.CanApprove == true)
+                        {
+                        <button type="submit"
+                                formaction="@Url.Action("Approve", "EmployeeChangeRequests")"
+                                class="btn btn-success"
+                                onclick="return confirm('Bạn có chắc chắn muốn duyệt yêu cầu này?');">
+                            <i class="bi bi-check-circle me-1"></i>
+                            Duyệt yêu cầu
+                        </button>
+                        }
+
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+    }
+</div>

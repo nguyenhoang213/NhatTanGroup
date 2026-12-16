@@ -1,0 +1,65 @@
+@model NhatTanHRM.Models.ViewModels.WorkTaskListItem
+@using NhatTanHRM.Models
+@using NhatTanHRM.Models.ViewModels
+@{
+    var reportFilter=ViewData["ReportFilter"] as WorkspaceReportFilter;
+    var readOnly=reportFilter!=null;
+    var detailUrl=readOnly?NhatTanHRM.Services.WorkReportLinks.Link(reportFilter!,new{id=Model.Id},"Details"):Url.Action("Details",new{id=Model.Id});
+    var depth = ViewData["TaskTreeDepth"] is int d ? d : 0;
+    var visibleChildren = ViewData["ChildrenByTask"] is IReadOnlyDictionary<int, IReadOnlyList<WorkTaskListItem>> childTree && childTree.TryGetValue(Model.Id, out var childRows) && childRows.Count > 0;
+    var employeeId = ViewBag.CurrentEmployeeId is int value ? value : 0;
+    var mobileGroup = (ViewData["PersonalTaskGroupNames"] as IReadOnlyDictionary<int, string>)?.GetValueOrDefault(Model.Id) ?? Model.Group ?? Model.WorkspaceName ?? "Cá nhân";
+    var canCreateChild = !readOnly && ViewBag.CanCreateChildRow is true && !Model.IsSourceArchived && Model.Status is not (WorkTaskStatus.PendingReview or WorkTaskStatus.Completed or WorkTaskStatus.Cancelled);
+    var statusText=NhatTanHRM.Services.WorkTaskMetadataDisplay.Status(Model.Status,Model.AcceptanceState,Model.CustomStatusId,ViewBag.FilterStatuses as List<WorkWorkspaceStatus>);
+    var priorityText=NhatTanHRM.Services.WorkTaskMetadataDisplay.Priority(Model.Priority,Model.WorkspaceId,ViewBag.VisiblePriorities as List<WorkWorkspacePriority>);
+    var canDelete = !readOnly && ViewBag.CanArchiveTask is true && !Model.IsSourceArchived && Model.CreatedByEmployeeId == employeeId &&
+        (Model.WorkspaceId==null || ViewBag.ArchiveAllowedWorkspaceIds is IReadOnlySet<int> archiveSources && archiveSources.Contains(Model.WorkspaceId.Value));
+    var canChangeStatus = !readOnly && ViewBag.CanChangeTaskStatus is true && !Model.IsSourceArchived && Model.Status is not (WorkTaskStatus.Completed or WorkTaskStatus.Cancelled) && Model.AcceptanceState is not (WorkAcceptanceState.Pending or WorkAcceptanceState.Declined) && (Model.AssignedToEmployeeId == employeeId || Model.CreatedByEmployeeId == employeeId || Model.ReviewerEmployeeId == employeeId);
+    var canChangeDeadline = !readOnly && ViewBag.CanInlineDeadline is true && Model.CreatedByEmployeeId==employeeId && !Model.IsSourceArchived && Model.Status is not (WorkTaskStatus.PendingReview or WorkTaskStatus.Completed or WorkTaskStatus.Cancelled) &&
+        (Model.WorkspaceId==null || ViewBag.DeadlineEditableWorkspaceIds is IReadOnlySet<int> deadlineSources && deadlineSources.Contains(Model.WorkspaceId.Value));
+}
+@if (ViewData["AncestorPaths"] is IReadOnlyDictionary<int, IReadOnlyList<string>> paths && paths.TryGetValue(Model.Id, out var ancestorNames))
+{
+    <div class="wm-ancestor-context" >
+        <i class="bi bi-diagram-3" aria-hidden="true"></i> @string.Join(" / ", ancestorNames)
+    </div>
+}
+<div class="wm-task-row" draggable="@(!readOnly && (ViewBag.CanMoveShared is true || ViewBag.CanMovePersonal is true) ? "true":"false")" data-tree-depth="@depth" data-parent-id="@Model.ParentTaskId" data-task-row="@Model.Id" data-version="@Convert.ToBase64String(Model.RowVersion ?? [])">
+    <div data-column="title" class="wm-task-name" style="--wm-tree-depth:@depth">
+        @if(visibleChildren){<button type="button" class="wm-child-toggle" aria-expanded="true" aria-controls="wm-children-@Model.Id" aria-label="Thu gọn hoặc mở rộng công việc con"><i class="bi bi-chevron-down" aria-hidden="true"></i></button>}else{<span class="wm-child-placeholder" aria-hidden="true"></span>}
+        <a href="@detailUrl" class="wm-open-detail" data-task-id="@Model.Id">@Model.Title</a><span class="wm-task-indicators">@if(Model.ChildCount > 0){<span title="@Model.ChildCount việc con" aria-label="@Model.ChildCount việc con"><i class="bi bi-diagram-3" aria-hidden="true"></i> @Model.ChildCount</span>}@if(Model.CommentCount > 0){<span title="@Model.CommentCount bình luận" aria-label="@Model.CommentCount bình luận"><i class="bi bi-chat" aria-hidden="true"></i> @Model.CommentCount</span>}@if(Model.AttachmentCount > 0){<span title="@Model.AttachmentCount tài liệu" aria-label="@Model.AttachmentCount tài liệu"><i class="bi bi-paperclip" aria-hidden="true"></i> @Model.AttachmentCount</span>}</span>
+        @if (canCreateChild)
+        {
+            <a href="@Url.Action("Create","MyWork",new{parentTaskId=Model.Id,workspaceId=Model.WorkspaceId,space=Model.WorkspaceId.HasValue?"shared":"personal"})" class="wm-create-open wm-quick-child" data-create-url="@Url.Action("Create","MyWork",new{parentTaskId=Model.Id,workspaceId=Model.WorkspaceId,space=Model.WorkspaceId.HasValue?"shared":"personal"})" data-parent-id="@Model.Id" data-workspace-id="@Model.WorkspaceId" aria-label="Thêm công việc con cho @Model.Title"><i class="bi bi-plus-lg" aria-hidden="true"></i> Công việc con</a>
+        }
+        <partial name="/Views/MyWork/_MetadataSummary.cshtml" model="Model"/>
+    </div>
+    <span data-column="assignee" class="wm-person" title="Người thực hiện: @Model.Assignee" aria-label="Người thực hiện: @Model.Assignee"><span class="wm-person-avatar" aria-hidden="true">@Model.Assignee.FirstOrDefault()</span><span class="wm-person-name">@Model.Assignee</span></span>
+    <span data-column="creator" class="wm-person"><span class="wm-person-avatar">@Model.Creator.FirstOrDefault()</span><span class="wm-person-name">@Model.Creator</span></span>
+    <span data-column="due" class="@(Model.IsOverdue ? "text-danger" : "")" title="@Model.DueAt?.ToString("dd/MM/yyyy HH:mm")"><i class="bi bi-clock wm-mobile-only" aria-hidden="true"></i>@if(canChangeDeadline){<button type="button" class="wm-deadline-edit" data-task-id="@Model.Id" data-due-at="@Model.DueAt?.ToString("yyyy-MM-ddTHH:mm", System.Globalization.CultureInfo.InvariantCulture)" data-start-at="@Model.StartAt?.ToString("yyyy-MM-ddTHH:mm", System.Globalization.CultureInfo.InvariantCulture)" aria-label="Sửa hạn xử lý công việc @Model.Title" title="Bấm để sửa hạn xử lý">@(Model.DueAt?.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture) ?? "Không hạn") <i class="bi bi-pencil" aria-hidden="true"></i></button>}else{@(Model.DueAt?.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture) ?? "Không hạn")}</span>
+    <span data-column="priority"><span class="wm-priority priority-@Model.Priority.ToString().ToLowerInvariant()">@priorityText</span></span>
+    <span data-column="progress" class="wm-progress"><span class="wm-progress-bar"><span style="width:@Model.Progress.ToString(System.Globalization.CultureInfo.InvariantCulture)%"></span></span><small>@Model.Progress.ToString("0.#")%</small></span>
+    <span class="wm-mobile-status-text status-@Model.Status.ToString().ToLowerInvariant()" aria-hidden="true">@statusText</span>
+    <span data-column="status" class="wm-status status-@Model.Status.ToString().ToLowerInvariant()" title="@statusText">
+        @if (canChangeStatus)
+        {
+            <button type="button" class="wm-status-button" data-task-id="@Model.Id" data-status="@Model.Status" aria-label="@statusText · Đổi trạng thái công việc @Model.Title">@statusText <i class="bi bi-chevron-down" aria-hidden="true"></i></button>
+        }
+        else { <span class="wm-status-label" aria-label="@statusText">@statusText</span> }
+    </span>
+    <span data-column="source" class="wm-source"><span class="wm-mobile-task-group"><i class="bi bi-folder2" aria-hidden="true"></i> @mobileGroup</span><span class="wm-task-source-name">@if(Model.WorkspaceId.HasValue){@if(readOnly){<span>@Model.WorkspaceName</span>}else{<a asp-controller="MyWork" asp-action="Index" asp-route-space="shared" asp-route-workspaceId="@Model.WorkspaceId">@Model.WorkspaceName</a>}}else{<span>Cá nhân</span>}</span></span>
+    @if(!readOnly){<span data-column="actions" class="wm-row-actions">
+        <span class="dropdown"><button type="button" class="wm-row-menu-button" data-bs-toggle="dropdown" data-bs-popper-config='{"strategy":"fixed"}' aria-expanded="false" aria-label="Thao tác công việc @Model.Title"><i class="bi bi-three-dots" aria-hidden="true"></i></button><span class="dropdown-menu dropdown-menu-end wm-row-menu">
+            @if(canCreateChild){<a href="@Url.Action("Create","MyWork",new{parentTaskId=Model.Id,workspaceId=Model.WorkspaceId,space=Model.WorkspaceId.HasValue?"shared":"personal"})" class="dropdown-item wm-create-open" data-create-url="@Url.Action("Create","MyWork",new{parentTaskId=Model.Id,workspaceId=Model.WorkspaceId,space=Model.WorkspaceId.HasValue?"shared":"personal"})"><i class="bi bi-plus-lg" aria-hidden="true"></i> Thêm công việc con</a>}
+            <a asp-action="Details" asp-route-id="@Model.Id" class="dropdown-item wm-open-detail"><i class="bi bi-eye" aria-hidden="true"></i> Xem chi tiết</a>
+            @if(ViewBag.CanCreateChildRow is true && !Model.IsSourceArchived){<a asp-action="CopyTask" asp-route-id="@Model.Id" asp-route-includeChildren="false" class="dropdown-item wm-copy-open"><i class="bi bi-copy" aria-hidden="true"></i> Sao chép công việc</a>@if(Model.ChildCount > 0){<a asp-action="CopyTask" asp-route-id="@Model.Id" asp-route-includeChildren="true" class="dropdown-item wm-copy-open"><i class="bi bi-diagram-3" aria-hidden="true"></i> Sao chép cả cây</a>}@if(ViewBag.CanManageLibrary is true){<a asp-action="Library" asp-route-panel="editor" asp-route-sourceTaskId="@Model.Id" class="dropdown-item wm-tools-open" data-tools-mode="templates"><i class="bi bi-files" aria-hidden="true"></i> Lưu thành mẫu</a>}}
+            @if(canDelete){<span class="dropdown-divider"></span><button type="button" class="dropdown-item wm-delete-button text-danger" data-task-id="@Model.Id"><i aria-hidden="true" class="bi bi-trash"></i> Xóa công việc</button>}
+        </span></span>
+    </span>}
+</div>
+@if (ViewData["ChildrenByTask"] is IReadOnlyDictionary<int, IReadOnlyList<NhatTanHRM.Models.ViewModels.WorkTaskListItem>> tree && tree.TryGetValue(Model.Id, out var children))
+{
+    <div class="wm-children" id="wm-children-@Model.Id">
+        @foreach (var child in children) { <partial name="/Views/MyWork/_TaskRow.cshtml" model="child" view-data="@(new Microsoft.AspNetCore.Mvc.ViewFeatures.ViewDataDictionary(ViewData) { ["TaskTreeDepth"] = depth + 1 })" /> }
+    </div>
+}

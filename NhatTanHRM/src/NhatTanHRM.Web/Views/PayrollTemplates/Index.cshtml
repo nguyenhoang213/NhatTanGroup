@@ -1,0 +1,13 @@
+@model NhatTanHRM.Models.PayrollTemplate[]
+@inject NhatTanHRM.Services.PermissionService Permissions
+@{ViewData["Title"] = "Mẫu bảng lương"; var manage = await Permissions.AllowsAsync("PayrollTemplates.Manage");}
+<div data-module-workspace="settings"><partial name="_PayrollWorkspace" model='@("settings")' /><section data-workspace-primary>
+<div data-ajax-region="PayrollTemplates-Index">
+<div class="d-flex justify-content-between align-items-center mb-3"><h4><i class="bi bi-layout-text-window text-danger"></i> Mẫu bảng lương</h4>@if(manage){<a class="btn btn-danger" asp-action="Edit"><i class="bi bi-plus-lg"></i> Tạo mẫu</a>}</div>
+<p class="text-muted">Mỗi lần lưu tạo một phiên bản mới. Cấu hình nhân viên tiếp tục tham chiếu đúng phiên bản đã gán.</p>
+<div class="card table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Mã</th><th>Tên mẫu</th><th>Phiên bản</th><th>Ngày hiệu lực</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody>
+@foreach(var row in Model){<tr><td>@row.Code</td><td>@row.Name</td><td>@row.LatestVersion</td><td>@row.Versions.MaxBy(v=>v.Number)?.EffectiveFrom.ToString("dd/MM/yyyy")</td><td>@(row.IsActive ? "Hoạt động" : "Ngừng sử dụng")</td><td><a class="btn btn-sm btn-outline-secondary" asp-action="Details" asp-route-id="@row.Id">Chi tiết</a>@if(manage){<a class="btn btn-sm btn-outline-danger ms-1" asp-action="Edit" asp-route-id="@row.Id">Tạo phiên bản mới</a><a class="btn btn-sm btn-outline-secondary ms-1" asp-action="Edit" asp-route-id="@row.Id" asp-route-copy="true">Sao chép</a>}</td></tr>}
+@if(Model.Length==0){<tr><td colspan="6" class="text-center py-4 text-muted">Chưa có mẫu bảng lương.</td></tr>}
+</tbody></table></div>
+</div>
+</section></div>

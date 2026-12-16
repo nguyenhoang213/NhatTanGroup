@@ -1,0 +1,16 @@
+@model NhatTanHRM.Models.ViewModels.WorkLibrarySnapshot
+@using NhatTanHRM.Models
+@using NhatTanHRM.Models.ViewModels
+@using NhatTanHRM.Services
+@{var entry=(WorkLibraryTemplate)ViewBag.LibraryEntry;}
+<div class="wm-library-details"><h3 class="h5">@entry.Name</h3><p>@entry.Description</p><p class="text-muted">@entry.Category · Phiên bản @entry.CurrentVersion</p>
+@if(!entry.IsArchived){<a asp-action="Library" asp-route-panel="use" asp-route-id="@entry.Id" class="btn btn-danger btn-sm wm-tools-link mb-3">Sử dụng</a>}
+@if(Model.Blueprint!=null){<h4 class="h6">Cây công việc</h4><div class="table-responsive"><table class="table table-sm"><thead><tr><th>Công việc</th><th>Cha</th><th>Trọng số</th><th>Thời hạn tương đối</th></tr></thead><tbody>@foreach(var n in Model.Blueprint.Nodes){<tr><td>#@n.Key @n.Title</td><td>@n.ParentKey</td><td>@n.Weight</td><td>@n.DueOffsetMinutes phút</td></tr>}</tbody></table></div>}
+<h4 class="h6">Biểu mẫu báo cáo</h4><dl>@foreach(var f in Model.Fields){<dt>@f.Name <small class="text-muted">@WorkReportSourcePolicy.Code(f)</small></dt><dd>@WorkTaskReportService.TypeName(f.Type) · @f.Unit · @(f.Required?"Bắt buộc":"Tùy chọn") · @f.Help</dd>}</dl>
+@foreach(var d in (List<WorkLibraryDocument>)ViewBag.LibraryDocuments){<a asp-action="DownloadLibraryDocument" asp-route-id="@entry.Id" asp-route-version="@ViewBag.LibrarySelectedVersion" asp-route-documentId="@d.Id" class="d-block">@d.OriginalName</a>}
+@foreach(var u in ((List<WorkLibraryUsage>)ViewBag.LibraryHistory).Where(u=>u.Action=="Use")){
+    if(u.RootTaskId.HasValue){<a asp-action="Library" asp-route-panel="use" asp-route-id="@entry.Id" asp-route-targetTaskId="@u.RootTaskId" class="wm-tools-link d-block my-2">Xem trước cập nhật công việc #@u.RootTaskId từ mẫu gốc</a>}
+    if(u.ScheduleId.HasValue){<a asp-action="Library" asp-route-panel="use" asp-route-id="@entry.Id" asp-route-targetScheduleId="@u.ScheduleId" class="wm-tools-link d-block my-2">Xem trước cập nhật lịch #@u.ScheduleId từ mẫu gốc</a>}
+}
+<h4 class="h6 mt-3">Phiên bản</h4>@foreach(var v in (List<WorkTemplateVersionItem>)ViewBag.LibraryVersions){<a asp-action="Library" asp-route-id="@entry.Id" asp-route-version="@v.Version" asp-route-panel="use" class="wm-tools-link d-block">Phiên bản @v.Version · @v.CreatedAtUtc.AddHours(7).ToString("dd/MM/yyyy HH:mm")</a>}
+<h4 class="h6 mt-3">Lịch sử sử dụng và thay đổi</h4><p class="small text-muted">Chỉ hiển thị đích sử dụng của bạn; không lộ công việc riêng của người khác.</p><div class="table-responsive"><table class="table table-sm"><thead><tr><th>Thời gian</th><th>Thao tác</th><th>Phiên bản</th><th>Đích</th></tr></thead><tbody>@foreach(var u in (List<WorkLibraryUsage>)ViewBag.LibraryHistory){<tr><td>@u.CreatedAtUtc.AddHours(7).ToString("dd/MM/yyyy HH:mm")</td><td>@(u.Action switch{"Use"=>"Sử dụng","Created"=>"Tạo mẫu","Edited"=>"Sửa mẫu","archive"=>"Lưu trữ","restore"=>"Khôi phục","delete"=>"Xóa","Shared"=>"Chia s\u1ebb","UpdateFromSource"=>"C\u1eadp nh\u1eadt t\u1eeb m\u1eabu g\u1ed1c","ApplyReport"=>"Áp dụng biểu mẫu",_=>u.Action})</td><td>@u.Version</td><td>@if(u.RootTaskId.HasValue){<a asp-action="Details" asp-route-id="@u.RootTaskId">Công việc #@u.RootTaskId</a>}else if(u.ScheduleId.HasValue){<span>Lịch #@u.ScheduleId</span>}</td></tr>}</tbody></table></div></div>

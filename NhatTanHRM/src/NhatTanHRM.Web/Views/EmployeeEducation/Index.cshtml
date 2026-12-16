@@ -1,0 +1,133 @@
+@model IEnumerable<NhatTanHRM.Models.EmployeeEducation>
+
+@{
+    ViewData["Title"] = "Quản lý học vấn";
+    var employee = ViewBag.Employee as NhatTanHRM.Models.Employee;
+}
+
+<div class="container-fluid" data-ajax-region="EmployeeEducation-Index">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="fw-bold mb-1">Quá trình học vấn</h3>
+            <p class="text-muted mb-0">
+                Nhân viên: @(employee?.LastName) @(employee?.FirstName)
+                - Mã: @(employee?.EmployeeCode)
+            </p>
+        </div>
+
+        <div class="d-flex gap-2">
+            <a asp-controller="Employee"
+               asp-action="Details"
+               asp-route-id="@employee?.EmployeeID"
+               class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> Hồ sơ nhân viên
+            </a>
+
+            <a asp-action="Create"
+               asp-route-employeeId="@employee?.EmployeeID"
+               class="btn btn-danger">
+                <i class="bi bi-plus-lg"></i> Thêm học vấn
+            </a>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+
+            @if (Model.Any())
+            {
+                <div class="table-responsive">
+                    <table data-mobile-list class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>STT</th>
+                                <th>Trường học</th>
+                                <th>Chuyên ngành</th>
+                                <th>Trình độ</th>
+                                <th>Bằng cấp</th>
+                                <th>Thời gian</th>
+                                <th>Mô tả</th>
+                                <th class="text-center">Thao tác</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @{
+                                int stt = 1;
+                            }
+
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@stt</td>
+                                    <td class="fw-semibold">@item.SchoolName</td>
+                                    <td>@(item.Major ?? "-")</td>
+                                    <td>@(item.EducationLevel ?? "-")</td>
+                                    <td>@(item.Degree ?? "-")</td>
+                                    <td>
+                                        @(item.StartDate?.ToString("MM/yyyy") ?? "?")
+                                        -
+                                        @(item.EndDate?.ToString("MM/yyyy") ?? "Hiện tại")
+                                    </td>
+
+                                    <td>
+                                        @(string.IsNullOrWhiteSpace(item.Description)
+                                            ? "-"
+                                            : item.Description)
+                                    </td>
+
+                                    <td class="text-center">
+                                        <div class="d-flex justify-content-center gap-2">
+
+                                            <a asp-action="Edit"
+                                               asp-route-id="@item.EducationID"
+                                               class="btn btn-sm btn-outline-primary">
+                                                <i class="bi bi-pencil"></i>
+                                            </a>
+
+                                            <form asp-action="Delete"
+                                                  asp-route-id="@item.EducationID"
+                                                  method="post"
+                                                  onsubmit="return confirm('Bạn có chắc chắn muốn xóa thông tin học vấn này?');">
+                                                @Html.AntiForgeryToken()
+
+                                                <button type="submit"
+                                                        class="btn btn-sm btn-outline-danger">
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </form>
+
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                stt++;
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-5">
+                    <i class="bi bi-mortarboard text-secondary"
+                       style="font-size: 55px;"></i>
+
+                    <h5 class="mt-3">Chưa có thông tin học vấn</h5>
+
+                    <p class="text-muted">
+                        Hãy thêm quá trình học tập của nhân viên.
+                    </p>
+
+                    <a asp-action="Create"
+                       asp-route-employeeId="@employee?.EmployeeID"
+                       class="btn btn-danger">
+                        <i class="bi bi-plus-lg"></i> Thêm học vấn
+                    </a>
+                </div>
+            }
+
+        </div>
+    </div>
+</div>

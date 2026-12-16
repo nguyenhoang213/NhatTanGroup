@@ -1,0 +1,5 @@
+{
+  "outerOrModalOverflow": [],
+  "uncaughtExceptions": [],
+  "note": "Wide tables, calendars and Kanban may scroll inside their own region; clipped table controls are not document overflow."
+}

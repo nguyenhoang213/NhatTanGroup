@@ -1,0 +1,72 @@
+"""Focused recurring modal E2E against the authorized existing SQL test database."""
+import json, os, uuid
+from pathlib import Path
+from playwright.sync_api import sync_playwright, expect
+os.environ.setdefault('PLAYWRIGHT_NODEJS_PATH',r'C:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Microsoft\VisualStudio\NodeJs\node.exe')
+base=os.environ['WORK_ACCEPTANCE_URL'].rstrip('/')
+out=Path('artifacts/work-acceptance');data=json.loads((out/'recurring-context.json').read_text());checks=[];new_name=data['prefix']+' browser '+uuid.uuid4().hex[:6]
+def check(name,ok):
+    assert ok,name
+    checks.append(name);print('PASS:',name,flush=True)
+def confirm_child(page,title):
+    child=page.locator('dialog[open]');child.locator('[name=Title]').fill(title)
+    child.locator('[name=AssigneeId]').locator('..').locator('.wm-people-trigger').click();child.locator('[name=AssigneeId]').locator('..').locator('.wm-people-option input').nth(1).check()
+    child.locator('button[type=submit]').click()
+with sync_playwright() as p:
+    browser=p.chromium.launch(channel='msedge',headless=True)
+    page=browser.new_page(viewport={'width':1920,'height':1080});page.set_default_timeout(30000);errors=[]
+    page.on('pageerror',lambda error:errors.append(str(error)));page.on('dialog',lambda dialog:dialog.accept())
+    token=page.request.get(base+'/__fixture/token').json()
+    page.request.post(base+'/Account/Login',form={'userName':'owner','password':os.environ['WORK_ACCEPTANCE_PASSWORD']},headers={'RequestVerificationToken':token})
+    page.goto(base+'/MyWork',wait_until='networkidle');original=page.url;page.evaluate('window.__recurringDocument=1')
+    page.get_by_role('button',name='Chức năng khác',exact=True).click()
+    page.locator('.wm-tools-menu .wm-tools-open[data-tools-mode=recurring]').click()
+    modal=page.locator('#wmToolsModal');expect(modal).to_be_visible();expect(modal.locator('.wm-recurring-manager')).to_be_visible()
+    check('Recurring menu opens a dedicated modal without navigation',page.url==original and page.evaluate('window.__recurringDocument')==1)
+    check('Manager is 1200px and uses 13px text',abs(modal.locator('.modal-dialog').bounding_box()['width']-1200)<2 and modal.locator('.modal-content').evaluate('(e)=>getComputedStyle(e).fontSize')=='13px')
+    check('Manager contains four status tabs and eight table columns',modal.locator('.wm-recurring-tabs a').count()==4 and modal.locator('thead th').count()==8)
+    modal.locator('[name=keyword]').fill(data['prefix']);expect(modal.locator('tbody tr').first).to_be_visible()
+    page.screenshot(path=str(out/'recurring-manager-desktop.png'))
+    modal.get_by_role('link',name='+ Tạo mới',exact=True).click();f=modal.locator('#wmRecurringForm');expect(f).to_be_visible()
+    check('New creation uses the same modal and three tabs',page.locator('.modal.show').count()==1 and f.locator('[data-recurring-tab]').count()==3)
+    f.locator('[name=Name]').fill(new_name)
+    f.locator('[name=Description]').fill('Browser-created independent recurring definition')
+    check('Default start time is midnight',f.locator('[name=StartTime]').input_value()=='00:00')
+    modal.locator('#wmToolsSave').click();expect(f.locator('[data-recurring-pane=items]')).to_be_visible()
+    f.locator('[data-recurring-add]').click()
+    confirm_child(page,'Browser child 1')
+    for depth in range(4):
+        row=f.locator('.wm-recurring-node').nth(depth);row.locator('[data-node=Title]').fill('Browser child '+str(depth+1))
+        if depth<3:
+            row.locator('[data-recurring-child]').click();confirm_child(page,'Browser child '+str(depth+2))
+    f.locator('[name=ChecklistText]').fill('Check A\nCheck B')
+    check('Nested child rows increase indentation by 20px',all(abs(f.locator('.wm-recurring-node').nth(i).evaluate('(e)=>parseFloat(getComputedStyle(e).paddingLeft)')-20*i)<1 for i in range(4)))
+    modal.locator('#wmToolsSave').click();expect(f.locator('[data-recurring-pane=repeat]')).to_be_visible()
+    f.locator('[name=Frequency]').select_option('Weekly');expect(f.locator('[data-recurring-weekly]')).to_be_visible()
+    f.locator('[name=Weekdays][value="1"]').check();f.locator('[name=Weekdays][value="3"]').check()
+    f.locator('[name=StartTime]').fill('09:45')
+    f.locator('[name=EndMode][value=count]').check();f.locator('[name=MaxOccurrences]').fill('3')
+    page.screenshot(path=str(out/'recurring-editor-desktop.png'))
+    modal.locator('#wmToolsSave').click();expect(modal.locator('.wm-recurring-manager')).to_be_visible()
+    modal.locator('[name=keyword]').fill(new_name);expect(modal.locator('tbody tr')).to_have_count(1);expect(modal.locator('tbody')).to_contain_text(new_name)
+    check('Saving a brand new schedule returns to manager via AJAX',page.url==original and new_name in modal.locator('tbody').inner_text())
+    modal.locator('tbody [data-bs-toggle=dropdown]').click();(out/'recurring-menu.html').write_text(modal.inner_html(),encoding='utf-8');page.screenshot(path=str(out/'recurring-menu-desktop.png'));modal.get_by_role('link',name='Chỉnh sửa',exact=True).click();f=modal.locator('#wmRecurringForm');expect(f).to_be_visible()
+    expect(f.locator('[name=Name]')).to_have_value(new_name)
+    f.locator('[data-recurring-tab=repeat]').click()
+    check('Edited definition retains selected weekdays and time',f.locator('[name=Weekdays]:checked').count()==2 and f.locator('[name=StartTime]').input_value()=='09:45')
+    f.locator('[name=CreationMode][value=PreGenerate]').check()
+    check('Pre-generation hides unlimited end and requires finite count',not f.locator('[data-recurring-unlimited]').is_visible() and f.locator('[name=MaxOccurrences]').get_attribute('required') is not None)
+    f.locator('[data-recurring-preview]').click();expect(f.locator('.wm-recurring-preview')).to_contain_text('công việc')
+    page.set_viewport_size({'width':390,'height':844})
+    f.locator('[data-recurring-tab=items]').click()
+    check('Mobile modal has no page overflow',page.evaluate('document.documentElement.scrollWidth<=window.innerWidth'))
+    check('Mobile header and footer remain visible',modal.locator('.modal-header').bounding_box()['y']>=0 and modal.locator('.modal-footer').bounding_box()['y']+modal.locator('.modal-footer').bounding_box()['height']<=844)
+    page.screenshot(path=str(out/'recurring-editor-mobile.png'))
+    modal.locator('[data-tools-back]').click();expect(modal.locator('.wm-recurring-manager')).to_be_visible();page.screenshot(path=str(out/'recurring-manager-mobile.png'))
+    modal.locator('.modal-footer [data-bs-dismiss=modal]').click();expect(modal).not_to_be_visible()
+    # An old bookmarked page opens the new modal too.
+    page.goto(base+'/MyWork/Repeating?section=schedules',wait_until='networkidle');expect(modal.locator('.wm-recurring-manager')).to_be_visible()
+    check('Old schedule URL redirects back to work page and opens manager',page.url.split('?')[0].endswith('/MyWork'))
+    check('No JavaScript exceptions in recurring flows',not errors)
+    (out/'recurring-browser.json').write_text(json.dumps({'checks':checks,'count':len(checks)},ensure_ascii=False,indent=2),encoding='utf-8')
+    browser.close()

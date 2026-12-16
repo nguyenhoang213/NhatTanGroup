@@ -1,0 +1,14 @@
+{
+  "counts": {
+    "Controllers": 78,
+    "Models": 96,
+    "Services": 200,
+    "Data": 22,
+    "Views": 262,
+    "wwwroot/js": 71,
+    "wwwroot/css": 31
+  },
+  "controllers": 48,
+  "actions": 443,
+  "views": 262
+}

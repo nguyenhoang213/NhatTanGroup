@@ -1,0 +1,55 @@
+@model NhatTanHRM.Models.ViewModels.ExecutivePage
+@using NhatTanHRM.Services
+@{ ViewData["Title"]="Dashboard điều hành"; }
+<link rel="stylesheet" href="~/css/executive-dashboard.css" asp-append-version="true" />
+<div id="executiveDashboard" data-block-url="@Url.Action("Block")" data-save-url="@Url.Action("SavePreference")">
+    <header class="ed-heading"><div><div class="ed-eyebrow">NHẬT TÂN GROUP · BAN GIÁM ĐỐC</div><h1>Dashboard điều hành</h1><p>Toàn cảnh vận hành trong phạm vi dữ liệu được cấp quyền.</p></div><div class="ed-heading-actions"><span id="edUpdated" class="text-muted small"></span><button class="btn btn-outline-secondary btn-sm" id="edRefresh" type="button"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i> Làm mới</button></div></header>
+    <form asp-action="Index" method="get" id="edFilters" class="ed-filters">
+        <div><label for="edPeriod">Kỳ xem</label><select id="edPeriod" class="form-select"><option value="month">Tháng hiện tại</option><option value="last">Tháng trước</option><option value="quarter">Quý hiện tại</option><option value="year">Năm hiện tại</option><option value="custom">Tùy chọn</option></select></div>
+        <div><label for="edFrom">Từ ngày</label><input id="edFrom" class="form-control" name="from" type="date" value="@Model.Filter.From?.ToString("yyyy-MM-dd")" required /></div>
+        <div><label for="edTo">Đến ngày</label><input id="edTo" class="form-control" name="to" type="date" value="@Model.Filter.To?.ToString("yyyy-MM-dd")" required /></div>
+        <div><label for="edBranch">Chi nhánh</label><select id="edBranch" class="form-select" name="branchId" lookup-create="false"><option value="">Tất cả trong phạm vi</option>@foreach(var b in Model.Branches){<option value="@b.Id" selected="@(Model.Filter.BranchId==b.Id)">@b.Name</option>}</select></div>
+        <div><label for="edDepartment">Phòng ban</label><select id="edDepartment" class="form-select" name="departmentId" lookup-create="false"><option value="">Tất cả trong phạm vi</option>@foreach(var d in Model.Departments){<option value="@d.Id" selected="@(Model.Filter.DepartmentId==d.Id)">@d.Name</option>}</select></div>
+        <button class="btn btn-danger align-self-end" type="submit">Áp dụng</button>
+    </form>
+    <div class="ed-options-row"><p class="small text-muted mb-0"><i class="bi bi-shield-check" aria-hidden="true"></i> Nhóm không có quyền hoặc chưa có nguồn dữ liệu được hiển thị rõ, không thay bằng số liệu ước đoán.</p>
+        <details class="ed-options"><summary><i class="bi bi-sliders" aria-hidden="true"></i> Tùy chỉnh nhóm thông tin</summary><form id="edPreferences" asp-action="SavePreference" method="post">@Html.AntiForgeryToken()
+            @foreach(var group in ExecutiveDashboardService.Groups.Where(g=>Model.Groups.Contains(g.Key))){<label class="form-check"><input class="form-check-input" type="checkbox" data-ed-group="@group.Key" checked="@(!Model.Hidden.Contains(group.Key))"/>@group.Value</label>}
+            <label class="form-check"><input class="form-check-input" type="checkbox" data-ed-group="comparison" checked="@(!Model.Hidden.Contains("comparison"))"/>Bảng so sánh cơ sở</label>
+            <button type="submit" class="btn btn-danger btn-sm mt-2">Lưu bố cục</button><p class="small mt-2 mb-0" id="edPreferenceStatus" role="status"></p>
+        </form></details>
+    </div>
+    <div id="edError" class="alert alert-danger" role="alert" hidden></div>
+    <section class="ed-kpis" aria-label="Các chỉ số điều hành">
+    @foreach(var item in new[]{("employees","personnel","Nhân viên đang hoạt động","bi-people"),("present","attendance","Có mặt hôm nay","bi-person-check"),("attendance","attendance","Tỷ lệ chuyên cần","bi-calendar2-check"),("inProgress","work","Công việc đang thực hiện","bi-kanban"),("overdue","work","Công việc quá hạn","bi-exclamation-circle"),("onTime","work","Hoàn thành đúng hạn","bi-check2-circle"),("payroll","payroll","Quỹ lương dự kiến","bi-cash-stack"),("requests","requests","Đơn từ chờ duyệt","bi-inbox"),("reports","reports","Báo cáo chưa nộp","bi-file-earmark-text")})
+    {if(Model.Groups.Contains(item.Item2)){<button type="button" class="ed-kpi" data-ed-metric="@item.Item1" data-ed-owner="@item.Item2" aria-busy="true"><span class="ed-kpi-top"><span>@item.Item3</span><i class="bi @item.Item4" aria-hidden="true"></i></span><span class="ed-kpi-value ed-skeleton">—</span><span class="ed-kpi-note">Đang tải dữ liệu</span></button>}}
+    </section>
+    <div class="ed-grid">
+        @foreach(var group in new[]{"requests","alerts","comparison","personnel","attendance","payroll","work","reports"})
+        {
+            if(group!="comparison"&&!Model.Groups.Contains(group))continue;
+            <details class="ed-section ed-@group" data-ed-section="@group" hidden="@(Model.Hidden.Contains(group))" open="@(group is "requests" or "alerts" or "comparison" or "payroll")">
+                <summary><div><h2>@(group=="comparison"?"So sánh các cơ sở":ExecutiveDashboardService.Groups[group])</h2><span class="ed-section-state small text-muted" role="status">Đang tải</span></div>@if(group!="comparison"){<button type="button" data-ed-retry="@group" class="btn btn-light btn-sm" aria-label="Tải lại @ExecutiveDashboardService.Groups[group]"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i></button>}</summary>
+                @if(group=="comparison"){
+                    <p class="small text-muted">Nhấn tên cơ sở để lọc riêng. Nhấn tiêu đề cột để sắp xếp. Số cảnh báo không phải điểm xếp hạng.</p>
+                    <div class="table-responsive"><table class="table ed-comparison"><thead><tr>
+                    @foreach(var col in new[]{("name","Cơ sở",""),("employees","Nhân viên","personnel"),("attendance","Chuyên cần","attendance"),("inProgress","Đang làm","work"),("overdue","Quá hạn","work"),("onTime","Đúng hạn","work"),("reports","Nộp báo cáo","reports"),("payroll","Quỹ lương","payroll"),("alerts","Cảnh báo","alerts")}){<th data-ed-column="@col.Item3" scope="col" aria-sort="none"><button type="button" data-ed-sort="@col.Item1">@col.Item2 <i class="bi bi-arrow-down-up" aria-hidden="true"></i></button></th>}
+                    </tr></thead><tbody id="edComparisonBody"></tbody></table></div>
+                }else{
+                    @if(group=="reports"){
+                        <div class="ed-report-filters"><div><label for="edTemplate">Mẫu báo cáo</label><select id="edTemplate" class="form-select form-select-sm"><option value="">Tất cả mẫu trong nguồn</option></select></div><div><label for="edSchedule">Lịch báo cáo lặp</label><select id="edSchedule" class="form-select form-select-sm"><option value="">Tất cả lịch trong nguồn</option></select></div></div>
+                    }
+                    <div class="ed-block-content"><div class="ed-skeleton ed-skeleton-chart"></div></div>
+                }
+            </details>
+        }
+    </div>
+    @if(Model.Groups.Count==0){<div class="alert alert-info mt-3">Bạn có quyền truy cập dashboard nhưng chưa được cấp quyền xem nhóm dữ liệu. Quản trị viên có thể cấp quyền tại Authorization V2.</div>}
+    <p class="ed-footer-note small text-muted">Các khối tải độc lập theo cùng mốc thời gian. Dữ liệu phản ánh nguồn hiện có và phạm vi được phép; các trạng thái hiện tại không được coi là snapshot lịch sử.</p>
+    <script type="application/json" id="edBootstrap">@Json.Serialize(new{filter=Model.Filter,branches=Model.Branches,groups=Model.Groups,hidden=Model.Hidden,rowVersion=Model.PreferenceVersion})</script>
+</div>
+@section Scripts {
+    <script src="~/lib/chartjs/chart.umd.min.js" asp-append-version="true"></script>
+    <script src="~/js/work-charts.js" asp-append-version="true"></script>
+    <script src="~/js/executive-dashboard.js" asp-append-version="true"></script>
+}

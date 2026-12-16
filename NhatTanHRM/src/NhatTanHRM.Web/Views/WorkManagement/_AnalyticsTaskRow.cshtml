@@ -1,0 +1,46 @@
+@model NhatTanHRM.Models.ViewModels.WorkAnalyticsRow
+@using NhatTanHRM.Services
+@using NhatTanHRM.Models
+@using NhatTanHRM.Models.ViewModels
+@{
+    var page=(WorkAnalyticsPage)ViewData["AnalyticsPage"]!;
+    var depth=ViewData["AnalyticsDepth"] is int d?d:0;
+    var columns=page.Layout.Columns.Where(c=>c.Visible && (WorkAnalyticsLayout.ColumnNames.ContainsKey(c.Id)||page.FieldNames.ContainsKey(c.Id)));
+    var status=WorkTaskMetadataDisplay.Status(Model.Status,Model.Acceptance,Model.CustomStatusId,page.CustomStatuses);
+    var color=page.CustomStatuses.FirstOrDefault(s=>s.Id==Model.CustomStatusId && s.Status==Model.Status)?.Color??WorkTaskAnalyticsService.StatusColor(Model.Status);
+    var overdue=Model.DueAt<page.Filter.AsOf!.Value.AddHours(7) && Model.Status is not (WorkTaskStatus.Completed or WorkTaskStatus.Cancelled);
+}
+<tr data-wa-row="@Model.Id" data-parent="@Model.ParentId" data-depth="@depth" class="@(Model.Context?"wa-context":"")" data-version="@Model.Version">
+@foreach(var col in columns){<td data-col="@col.Id">
+@switch(col.Id){
+    case "title":<div class="wa-task-title" style="--wa-depth:@depth">@if(Model.Children.Count>0){<button type="button" data-wa-tree="@Model.Id" aria-expanded="true" aria-label="Mở rộng hoặc thu gọn"><i class="bi bi-chevron-down"></i></button>}else{<span class="wa-tree-spacer"></span>}<a class="wm-open-detail" href="@Url.Action("Details","WorkManagement",new{id=Model.Id})">@Model.Title</a>@if(Model.Context){<small>Ngữ cảnh</small>}@if(Model.Archived){<small>Lưu trữ</small>}</div>break;
+    case "assignee":<div class="wa-person">@if(Model.Avatar!=null && (Model.Avatar.StartsWith("/uploads/",StringComparison.OrdinalIgnoreCase)||Model.Avatar.StartsWith("/images/",StringComparison.OrdinalIgnoreCase))){<img src="@Model.Avatar" loading="lazy" alt=""/>}else{<span>@Model.Assignee.Trim().Split(' ',StringSplitOptions.RemoveEmptyEntries).LastOrDefault()?.FirstOrDefault()</span>}@Model.Assignee</div>break;
+    case "creator":<div class="wa-person">@if(Model.CreatorAvatar!=null && (Model.CreatorAvatar.StartsWith("/uploads/",StringComparison.OrdinalIgnoreCase)||Model.CreatorAvatar.StartsWith("/images/",StringComparison.OrdinalIgnoreCase))){<img src="@Model.CreatorAvatar" loading="lazy" alt=""/>}else{<span>@Model.Creator.Trim().Split(' ',StringSplitOptions.RemoveEmptyEntries).LastOrDefault()?.FirstOrDefault()</span>}@Model.Creator</div>break;
+    case "source":<span>@(Model.Workspace??"Cá nhân")</span><small class="wa-muted d-block">@Model.Group</small>break;
+    case "priority":<span class="wa-priority" style="color:@(page.CustomPriorities.FirstOrDefault(p=>p.WorkspaceId==Model.WorkspaceId && p.Priority==Model.Priority)?.Color??WorkTaskAnalyticsService.PriorityColor(Model.Priority))">@WorkTaskMetadataDisplay.Priority(Model.Priority,Model.WorkspaceId,page.CustomPriorities)</span>break;
+    case "due":<span class="@(overdue?"wa-overdue":"wa-muted")">@(Model.DueAt?.ToString(Model.DueAt.Value.TimeOfDay==TimeSpan.Zero?"dd-MM-yyyy":"dd-MM-yyyy HH:mm")??"Không hạn")</span>break;
+    case "progress":<div class="wa-progress"><div><span style="width:@(Model.Progress.ToString(System.Globalization.CultureInfo.InvariantCulture))%;background:@(Model.Progress==100?"#16a34a":"#dc2626")"></span></div><small>@Model.Progress.ToString("0.#")%</small></div>break;
+    case "status":<span class="wa-status" style="--wa-status:@color">@status</span>break;
+    case "actions":<details class="wa-row-menu"><summary aria-label="Thao tác công việc"><i class="bi bi-three-dots"></i></summary><div>
+        <a class="wm-open-detail" href="@Url.Action("Details","WorkManagement",new{id=Model.Id})">Xem chi tiết</a>
+        @if(Model.CanEdit){<a class="wm-edit-task" href="@Url.Action("Edit","MyWork",new{id=Model.Id})">Chỉnh sửa</a>}
+        @if(Model.CanChangeStatus){<a class="wm-open-detail" href="@Url.Action("Details","WorkManagement",new{id=Model.Id})">Đổi trạng thái</a>}
+        @if(Model.CanCopy){<a href="@Url.Action("CopyTask","MyWork",new{id=Model.Id})">Sao chép</a>}
+        @if(Model.CanArchive){<button type="button" data-wa-archive="@Model.Id" data-version="@Model.Version" data-url="@Url.Action("DeleteTask","WorkManagement")">Lưu trữ</button>}
+    </div></details>break;
+    case "branch":<span>@Model.Branch</span>break;
+    case "department":<span>@Model.Department</span>break;
+    case "created":<span>@Model.CreatedAt.AddHours(7).ToString("dd-MM-yyyy HH:mm")</span>break;
+    case "start":<span>@Model.StartAt?.ToString("dd-MM-yyyy HH:mm")</span>break;
+    case "completed":<span>@Model.CompletedAt?.AddHours(7).ToString("dd-MM-yyyy HH:mm")</span>break;
+    case "labels":<span>@Model.Labels</span>break;
+    case "checklist":<span>@Model.ChecklistDone/@Model.Checklist</span>break;
+    case "collaborators":<span>@Model.Collaborators</span>break;
+    case "followers":<span>@Model.Followers</span>break;
+    case "reviewer":<span>@Model.Reviewer</span>break;
+    case "recurring":<span>@(Model.Recurring?"Lặp lại đã khởi tạo":"—")</span>break;
+    default:<span>@Model.Fields.GetValueOrDefault(col.Id,"—")</span>break;
+}
+</td>}
+</tr>
+@foreach(var child in Model.Children){<partial name="_AnalyticsTaskRow" model="child" view-data='new Microsoft.AspNetCore.Mvc.ViewFeatures.ViewDataDictionary(ViewData){["AnalyticsDepth"]=depth+1}'/>}

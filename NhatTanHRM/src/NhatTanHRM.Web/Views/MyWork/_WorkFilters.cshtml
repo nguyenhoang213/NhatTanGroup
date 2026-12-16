@@ -1,0 +1,49 @@
+@model NhatTanHRM.Models.ViewModels.MyWorkViewModel
+@using NhatTanHRM.Models
+<div class="wm-search"><i aria-hidden="true" class="bi bi-search"></i><input form="wmTaskFilterForm" name="keyword" value="@Model.Keyword" placeholder="Tìm công việc" aria-label="Tìm công việc" /></div>
+<button type="button" class="btn btn-sm btn-outline-secondary wm-filter-open" data-work-filter-open><i aria-hidden="true" class="bi bi-sliders"></i> Bộ lọc</button>
+<dialog class="wm-filter-dialog" aria-labelledby="wmFilterTitle"><header><h2 id="wmFilterTitle">Bộ lọc công việc</h2><button type="button" class="btn btn-light btn-sm" data-work-filter-close aria-label="Đóng bộ lọc">×</button></header>
+<form method="get" id="wmTaskFilterForm" class="wm-toolbar">
+    <partial name="_MetadataFilterHidden" model="Model"/>
+    <input type="hidden" name="tab" value="@Model.Tab"/><input type="hidden" name="space" value="@Model.Space"/>
+    <input type="hidden" name="workspaceId" value="@Model.WorkspaceId"/><input type="hidden" name="view" value="@Model.ViewMode"/>
+    <input type="hidden" name="status" value="@Model.Status"/>
+    <div class="wm-filter-fields">
+        <label class="wm-filter-field">Người phụ trách<input name="assignee" value="@ViewBag.AssigneeFilter" placeholder="Nhập tên người phụ trách" aria-label="Người phụ trách"/></label>
+        <label class="wm-filter-field">Người giao<input name="creator" value="@ViewBag.CreatorFilter" placeholder="Nhập tên người giao" aria-label="Người giao"/></label>
+        <label class="wm-filter-field">Mức độ ưu tiên<select name="priority" aria-label="Ưu tiên"><option value="">Mọi ưu tiên</option>@foreach(var value in Enum.GetValues<WorkTaskPriority>()){<option value="@value" selected="@(Model.Priority==value)">@WorkTaskStatusText.Get(value)</option>}</select></label>
+        <label class="wm-filter-field">Khoảng thời gian<select name="datePreset" aria-label="Chọn nhanh khoảng ngày">@foreach(var preset in NhatTanHRM.Services.WorkTaskDateRange.Presets){<option value="@preset.Code" selected="@(Model.DatePreset==preset.Code)">@preset.Name</option>}</select></label>
+        <label class="wm-filter-field">Từ ngày<input name="fromDate" type="date" value="@Model.FromDate?.ToString("yyyy-MM-dd")" aria-label="Từ ngày"/></label>
+        <label class="wm-filter-field">Đến ngày<input name="toDate" type="date" value="@Model.ToDate?.ToString("yyyy-MM-dd")" aria-label="Đến ngày"/></label>
+        @if(Model.Space=="personal"){
+            <label class="wm-filter-field">Không gian nguồn<select name="sourceWorkspaceId" aria-label="Không gian nguồn"><option value="">Mọi không gian nguồn</option><option value="0" selected="@(Model.SourceWorkspaceId==0)">Cá nhân</option>@foreach(var w in Model.Workspaces){<option value="@w.Id" selected="@(Model.SourceWorkspaceId==w.Id)">@w.Name</option>}</select></label>
+            <label class="wm-filter-field">Nhóm cá nhân<select name="groupId" aria-label="Nhóm cá nhân"><option value="">Mọi nhóm</option>@foreach(var group in Model.Groups){<option value="@group.Id" selected="@(Model.GroupId==group.Id)">@group.Name</option>}</select></label>
+        }else{
+            <label class="wm-filter-field wm-filter-field-wide">Nhóm công việc<select name="workGroupId" aria-label="Nhóm dùng chung"><option value="">Mọi nhóm</option>@foreach(var group in Model.SharedGroups){<option value="@group.Id" selected="@(ViewBag.WorkGroupId==group.Id)">@group.Name</option>}</select></label>
+        }
+        @if(Model.ViewMode=="calendar"){
+            <label class="wm-filter-field wm-filter-field-wide">Ngày trên lịch<select name="calendarBasis" aria-label="Ngày trên lịch">@foreach(var item in new[]{("due","Hạn hoàn thành"),("start","Ngày bắt đầu"),("span","Khoảng thực hiện")}){<option value="@item.Item1" selected="@(Model.CalendarBasis==item.Item1)">@item.Item2</option>}</select></label>
+        }else if(Model.ViewMode=="kanban"){
+            <label class="wm-filter-field wm-filter-field-wide">Nhóm Kanban<select name="kanbanGroup" aria-label="Nhóm Kanban">@foreach(var item in new[]{("status","Trạng thái"),("assignee","Người phụ trách"),("group","Nhóm công việc")}){<option value="@item.Item1" selected="@(Model.KanbanGroup==item.Item1)">@item.Item2</option>}</select></label>
+        }
+        <label class="wm-filter-check"><input name="noDeadline" value="true" type="checkbox" checked="@(ViewBag.NoDeadline is true)"/> Chỉ việc không có hạn</label>
+    </div>
+    <footer><button type="button" class="btn btn-light" data-work-filter-close>Hủy</button><button class="btn btn-danger">Áp dụng bộ lọc</button></footer>
+</form>
+<partial name="_TablePreferences" model="Model" />
+
+</dialog>
+@if(Model.ViewMode == "list"){
+    <label class="wm-grouping-control">Nhóm theo
+        <select form="wmTaskFilterForm" name="groupBy" data-personal-grouping aria-label="Nhóm theo">
+            @foreach(var option in (Model.Space == "personal"
+                ? new[]{("source","Không gian nguồn"),("personal","Nhóm cá nhân"),("status","Trạng thái"),("priority","Mức độ ưu tiên"),("deadline","Thời hạn"),("none","Không phân nhóm")}
+                : new[]{("source","Nhóm công việc"),("status","Trạng thái"),("priority","Mức độ ưu tiên"),("deadline","Thời hạn"),("none","Không phân nhóm")})){
+                <option value="@option.Item1" selected="@(Model.GroupBy==option.Item1)">@option.Item2</option>
+            }
+        </select>
+    </label>
+    <span class="wm-grouping-message visually-hidden" role="status" aria-live="polite"></span>
+}else{
+    <input type="hidden" form="wmTaskFilterForm" name="groupBy" value="@Model.GroupBy"/>
+}

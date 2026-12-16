@@ -1,0 +1,55 @@
+@model NhatTanHRM.Services.Biometrics.BiometricImportPage
+@{
+    ViewData["Title"]="Đồng bộ từ máy chấm công";
+    var all = Model.CanImportAll && !Context.Request.Query.ContainsKey("employeeId");
+}
+<div data-biometric-import data-employee-id="@Model.EmployeeId" data-can-create="@Model.CanCreate.ToString().ToLowerInvariant()" data-base="@Url.Content("~/EmployeeBiometrics")">
+    @Html.AntiForgeryToken()
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div><h1 class="h3">Đồng bộ từ máy</h1><p class="text-muted mb-0">Lấy nhân viên và mẫu đã lưu trên máy lên hệ thống. Xem lại liên kết trước khi nhập.</p></div>
+        <a asp-controller="Employee" asp-action="Details" asp-route-id="@Model.EmployeeId" asp-route-tab="biometrics" class="btn btn-outline-secondary">Về hồ sơ nhân viên</a>
+    </div>
+    <div class="card card-body mb-3">
+        <div class="row g-3">
+            <div class="col-md-6"><label for="import-device" class="form-label">Máy chấm công</label>
+                <select id="import-device" class="form-select" data-import-device>
+                    <option value="">Chọn máy cần lấy dữ liệu</option>
+                    @foreach(var device in Model.Devices)
+                    {<option value="@device.Id" selected="@(Model.DeviceId==device.Id)">@device.Name · @device.DeviceId · @(device.Online?"Online":"Chờ kết nối")</option>}
+                </select>
+            </div>
+            <div class="col-md-6"><label for="import-scope" class="form-label">Phạm vi lấy dữ liệu</label>
+                <select id="import-scope" class="form-select" data-import-scope>
+                    <option value="employee" selected="@(!all)">Nhân viên đang chọn</option>
+                    @if(Model.CanImportAll){<option value="all" selected="@all">Danh sách nhân viên trên máy</option>}
+                </select>
+            </div>
+            <div class="col-12" data-import-person-row><label for="import-person" class="form-label">Nhân viên trên hệ thống</label>
+                <select id="import-person" class="form-select" data-import-person>
+                    @foreach(var person in Model.Employees){<option value="@person.Id" selected="@(person.Id==Model.EmployeeId)">@person.Code · @person.Name</option>}
+                </select>
+            </div>
+        </div>
+        <div class="d-flex flex-wrap gap-3 mt-3">
+            <label class="form-check"><input type="checkbox" class="form-check-input" data-import-fingers checked /><span class="form-check-label">Vân tay đã lưu</span></label>
+            <label class="form-check"><input type="checkbox" class="form-check-input" data-import-face checked /><span class="form-check-label">Khuôn mặt đã lưu</span></label>
+        </div>
+        <label class="form-check mt-2"><input type="checkbox" class="form-check-input" data-import-overwrite /><span class="form-check-label">Cho phép thay mẫu trung tâm nếu mẫu trên máy khác với mẫu đã lưu. Hồ sơ nhân sự và dữ liệu trên máy vẫn được giữ nguyên.</span></label>
+        <div class="mt-3"><button type="button" class="btn btn-danger" data-import-read><i class="bi bi-cloud-download me-1" aria-hidden="true"></i>Đọc từ máy</button></div>
+        <p class="small text-muted mt-2 mb-0">Không tự đẩy mẫu lấy lên sang máy khác. Với nhân viên mới, máy chỉ cung cấp ID và tên; cần hoàn thiện hồ sơ sau khi nhập.</p>
+    </div>
+    <p class="small text-danger" data-import-error role="status" aria-live="polite" hidden></p>
+    <p data-import-progress role="status" aria-live="polite"></p>
+    <div data-import-preview hidden>
+        <div class="table-responsive"><table class="table table-hover align-middle">
+            <thead><tr><th><input type="checkbox" class="form-check-input" data-import-select-all aria-label="Chọn tất cả các dòng có thể nhập" /></th><th>ID / tên trên máy</th><th>Nhân viên nhận dữ liệu</th><th>Đối chiếu / kết quả</th></tr></thead>
+            <tbody data-import-people></tbody>
+        </table></div>
+        <label class="form-check mb-3"><input type="checkbox" class="form-check-input" data-import-confirm /><span class="form-check-label">Tôi đã đối chiếu và xác nhận đúng người cho các dòng tạo mới hoặc đổi liên kết đang chọn.</span></label>
+        <button type="button" class="btn btn-danger mb-3" data-import-apply>Nhập các dòng đã chọn</button>
+    </div>
+    <div class="table-responsive" data-import-result-panel hidden><table class="table align-middle"><thead><tr><th>Vị trí / nhân viên</th><th>Kết quả lấy dữ liệu</th></tr></thead><tbody data-import-results></tbody></table></div>
+</div>
+@section Scripts {
+    <script src="~/js/biometric-import.js" asp-append-version="true"></script>
+}

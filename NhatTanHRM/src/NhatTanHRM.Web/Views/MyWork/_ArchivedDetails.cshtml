@@ -1,0 +1,8 @@
+@model NhatTanHRM.Models.WorkTask
+@using NhatTanHRM.Models
+@{var checklist=ViewBag.ArchivedChecklists as List<WorkTaskChecklist>??[];var files=ViewBag.ArchivedAttachments as List<WorkTaskAttachment>??[];}
+@if(checklist.Count+files.Count>0){<details class="my-3"><summary>Checklist và tệp đã lưu trữ</summary>
+@foreach(var item in checklist){<form asp-controller="MyWork" asp-action="RestoreTaskDetail" method="post" class="mb-2" data-confirm="Khôi phục đầu mục này?">@Html.AntiForgeryToken()<input name="taskId" type="hidden" value="@Model.Id"/><input name="itemId" type="hidden" value="@item.Id"/><input name="kind" type="hidden" value="checklist"/><input name="rowVersion" type="hidden" value="@Convert.ToBase64String(Model.RowVersion)"/><span>@item.Content</span><button class="btn btn-sm btn-outline-secondary" disabled="@(Model.Status is WorkTaskStatus.PendingReview or WorkTaskStatus.Completed or WorkTaskStatus.Cancelled)">Khôi phục checklist</button></form>}
+@if(checklist.Count>0 && Model.Status is WorkTaskStatus.PendingReview or WorkTaskStatus.Completed or WorkTaskStatus.Cancelled){<small>Trả lại hoặc mở lại công việc trước khi khôi phục checklist.</small>}
+@foreach(var item in files){<form asp-controller="MyWork" asp-action="RestoreTaskDetail" method="post" class="mb-2" data-confirm="Khôi phục tệp đã lưu trữ?">@Html.AntiForgeryToken()<input name="taskId" type="hidden" value="@Model.Id"/><input name="itemId" type="hidden" value="@item.Id"/><input name="kind" type="hidden" value="file"/><input name="rowVersion" type="hidden" value="@Convert.ToBase64String(Model.RowVersion)"/><span>@item.OriginalName</span><button class="btn btn-sm btn-outline-secondary">Khôi phục tệp</button></form>}
+</details>}

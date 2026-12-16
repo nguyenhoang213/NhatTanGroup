@@ -1,0 +1,39 @@
+﻿@model List<Product>
+@{
+    ViewData["Title"] = "Nhà mạng và mệnh giá";
+    var carriers = (List<Carrier>)ViewBag.Carriers;
+}
+<div class="pagehead"><div><h1>Nhà mạng và mệnh giá</h1></div><div class="actions">
+<button class="btn" type="button" data-open="carrier-dialog" data-record="{}">+ Nhà mạng</button>
+<button class="btn primary" type="button" data-open="product-dialog" data-record="{}" disabled="@(!carriers.Any(c => c.Active))">+ Mệnh giá</button></div></div>
+<form data-ajax-list asp-action="Products" method="get" class="filters"><label>Tìm thẻ<input type="search" name="search" value="@ViewBag.Search" placeholder="Mã thẻ hoặc nhà mạng" /></label><button type="submit" class="btn">Tìm</button></form>
+<div class="dashboard-tables">
+    <section class="panel flush"><div class="panel-head"><h2>Nhà mạng</h2></div><div class="table-wrap"><table><thead><tr><th>Tên nhà mạng</th><th class="num">Thứ tự</th><th>Trạng thái</th><th></th></tr></thead><tbody>
+    @foreach (var carrier in carriers)
+    { <tr><td>@carrier.Name</td><td class="num">@carrier.SortOrder</td><td><span class="badge @(carrier.Active ? "good" : null)">@(carrier.Active ? "Đang bật" : "Đã tắt")</span></td><td class="right"><button class="btn small" type="button" data-open="carrier-dialog" data-record="@System.Text.Json.JsonSerializer.Serialize(carrier)">Sửa</button></td></tr> }
+    </tbody></table></div></section>
+    <section class="panel flush"><div class="panel-head"><h2>Mệnh giá</h2></div><div class="table-wrap"><table><thead><tr><th>Mã thẻ</th><th>Nhà mạng</th><th class="num">Mệnh giá</th><th class="num">Ngưỡng tồn</th><th></th></tr></thead><tbody>
+    @foreach (var row in Model)
+    { <tr><td>@(row.Code ?? ProductCodes.Default(row.CarrierId, row.Face))</td><td>@row.Carrier.Name</td><td class="num">@DocumentExport.N(row.Face)</td><td class="num">@(row.LowStock == 0 ? "Mặc định" : DocumentExport.N(row.LowStock))</td>
+    <td><button class="btn small" type="button" data-open="product-dialog" data-record="@System.Text.Json.JsonSerializer.Serialize(new { row.Id, row.CarrierId, row.Face, row.LowStock, row.Code })">Sửa</button></td></tr> }
+    @if (Model.Count == 0) { <tr><td colspan="5" class="empty">Không có mệnh giá phù hợp.</td></tr> }
+    </tbody></table></div></section>
+</div>
+<dialog id="carrier-dialog"><div class="dialog-head"><h2>Nhà mạng</h2><button class="btn small" data-close type="button">Đóng</button></div>
+<form asp-action="Carrier" method="post" class="stack" data-ajax>
+    <input type="hidden" name="Id" value="0" />
+    <label>Tên nhà mạng<input name="Name" maxlength="80" required /></label>
+    <label>Thứ tự hiển thị <small>(số nhỏ lên trước)</small><input name="SortOrder" type="number" min="0" max="9999" value="100" required /></label>
+    <label>Trạng thái<select name="Active"><option value="true">Đang bật</option><option value="false">Tắt và ẩn mệnh giá</option></select></label>
+    <p class="form-error" role="alert"></p><div><button class="btn primary">Lưu nhà mạng</button></div>
+</form></dialog>
+<dialog id="product-dialog"><div class="dialog-head"><h2>Mệnh giá</h2><button class="btn small" data-close type="button">Đóng</button></div>
+<form asp-action="Product" method="post" class="stack" data-ajax>
+    <input type="hidden" name="Id" value="0" />
+    <label>Nhà mạng<select name="CarrierId" required><option value="">Chọn nhà mạng</option>@foreach (var c in carriers.Where(x => x.Active)) { <option value="@c.Id">@c.Name</option> }</select></label>
+    <label>Mệnh giá (₫)<input name="Face" type="text" inputmode="numeric" data-money-integer placeholder="100,000" required /></label>
+    <label>Mã thẻ<input name="Code" maxlength="30" placeholder="Tự tạo nếu để trống" /></label>
+    <label>Ngưỡng tồn, 0 để dùng mặc định<input name="LowStock" type="number" min="0" value="0" required /></label>
+    <p class="form-error" role="alert"></p><div><button class="btn primary">Lưu mệnh giá</button></div>
+</form></dialog>
+@section Scripts { <script src="~/js/catalog.js" asp-append-version="true"></script> }

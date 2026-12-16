@@ -1,0 +1,32 @@
+﻿@model NhatTanHRM.Models.ViewModels.WorkAnalyticsPage
+@using NhatTanHRM.Services
+@using NhatTanHRM.Models
+@{
+    var f=Model.Filter;Func<object,string> link=p=>WorkAnalyticsLinks.Link(Url.Action("Index","WorkManagement")!,f,p);
+}
+<header class="wa-heading"><div><span class="wa-eyebrow">GIÁM SÁT &amp; ĐIỀU PHỐI</span><h1>Quản lý công việc</h1></div><div class="wa-heading-actions">
+    <button class="btn btn-outline-secondary btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#waAdvanced"><i class="bi bi-funnel"></i> Bộ lọc nâng cao</button>
+    <button class="btn btn-outline-secondary btn-sm" type="button" data-bs-toggle="modal" data-bs-target="#waCustomize"><i class="bi bi-sliders"></i> Tùy chỉnh</button>
+    <button class="btn btn-outline-secondary btn-sm" type="button" data-wa-refresh><i class="bi bi-arrow-clockwise"></i><span class="visually-hidden">Làm mới</span></button>
+    @if(Model.CanExport){<a class="btn btn-danger btn-sm" href="@WorkAnalyticsLinks.Link(Url.Action("Export","WorkManagement")!,f)"><i class="bi bi-download"></i> Xuất báo cáo</a>}
+</div></header>
+@if(Model.SystemObserver){<div class="alert alert-info" role="status" data-work-management-observer>Bạn đang giám sát công việc công khai trong các không gian chung đang hoạt động. Chế độ chỉ xem, không bao gồm công việc cá nhân, riêng tư hoặc giới hạn.</div>}
+<partial name="_Filters" model="Model"/>
+<nav class="wa-tabs" aria-label="Quản lý công việc">
+    @foreach(var tab in new[]{("overview","bi-grid-1x2","Tổng quan"),("all","bi-list-task","Tất cả công việc"),("groups","bi-collection","Nhóm công việc"),("employees","bi-people","Nhân viên")}){
+        <a href="@link(new{tab=tab.Item1,page=1})" data-wa-tab="@tab.Item1" class="@(f.Tab==tab.Item1?"active":"")"><i class="bi @tab.Item2"></i>@tab.Item3</a>
+    }
+</nav>
+<div class="wa-scope-note"><i class="bi bi-shield-check"></i> Trong phạm vi được cấp quyền · @(f.Tree=="roots"?"Chỉ việc cấp gốc":f.Tree=="children"?"Chỉ việc con":f.Tree=="leaves"?"Chỉ việc cuối cây":"Mỗi công việc cha và con tính một lần") · Trạng thái hiện tại</div>
+@if(f.Tab=="overview"){<partial name="_Dashboard" model="Model"/>}
+else if(f.Tab=="all"){<partial name="_TaskList" model="Model"/>}
+else{<partial name="_Groups" model="Model"/>}
+@if(f.Tab!="overview" && Model.Total>NhatTanHRM.Models.ViewModels.WorkAnalyticsPage.PageSize){
+    var pages=(Model.Total+24)/25;<nav class="wa-pagination" aria-label="Phân trang">
+        <span>@Model.Total mục · Trang @f.Page/@pages</span>
+        @if(f.Page>1){<a href="@link(new{page=f.Page-1})" data-wa-link>Trước</a>}
+        @if(f.Page<pages){<a href="@link(new{page=f.Page+1})" data-wa-link>Sau</a>}
+    </nav>
+}
+<partial name="_Customize" model="Model"/>
+<script type="application/json" class="wa-data">@Html.Raw(System.Text.Json.JsonSerializer.Serialize(new{Defaults=new WorkAnalyticsLayout(),Model.Filter,Model.Layout,Model.PreferenceVersion,Model.Summary,Model.Statuses,Model.Branches,Model.Workspaces,Model.Employees,Model.Priorities,Model.Overdue,Model.Timeline},WorkAnalyticsLinks.Json))</script>

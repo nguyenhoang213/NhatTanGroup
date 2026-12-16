@@ -1,0 +1,2 @@
+@model PublicPageModel
+<div class="language-switch"><strong>@Model.Language.ToUpperInvariant()</strong><span>/</span>@if(Model.AlternateUrl!=null){<a href="@Model.AlternateUrl" lang="@(Model.Language=="vi"?"en":"vi")">@(Model.Language=="vi"?"EN":"VI")</a>}else{<span title="Trang chưa có bản dịch">@(Model.Language=="vi"?"EN":"VI")</span>}</div>

@@ -1,0 +1,148 @@
+{
+  "buildsAndOfflineSuites": [
+    {
+      "name": "solution-Debug",
+      "exitCode": 0,
+      "seconds": 56.75,
+      "log": "test_logs/solution-Debug.log"
+    },
+    {
+      "name": "solution-Release",
+      "exitCode": 0,
+      "seconds": 52.53,
+      "log": "test_logs/solution-Release.log"
+    },
+    {
+      "name": "AuthorizationV2",
+      "exitCode": 0,
+      "seconds": 13.1,
+      "log": "test_logs/AuthorizationV2.log"
+    },
+    {
+      "name": "Workspace",
+      "exitCode": 0,
+      "seconds": 11.5,
+      "log": "test_logs/Workspace.log"
+    },
+    {
+      "name": "Payroll",
+      "exitCode": 0,
+      "seconds": 7.6,
+      "log": "test_logs/Payroll.log"
+    },
+    {
+      "name": "F5Startup",
+      "exitCode": 0,
+      "seconds": 0.1,
+      "log": "test_logs/F5Startup.log"
+    },
+    {
+      "name": "Scheduling",
+      "exitCode": 0,
+      "seconds": 5.2,
+      "log": "test_logs/Scheduling.log"
+    },
+    {
+      "name": "Attendance",
+      "exitCode": 0,
+      "seconds": 7.1,
+      "log": "test_logs/Attendance.log"
+    },
+    {
+      "name": "WorkRequestNotification",
+      "exitCode": 0,
+      "seconds": 0.2,
+      "log": "test_logs/WorkRequestNotification.log"
+    },
+    {
+      "name": "EmployeeRelative",
+      "exitCode": 0,
+      "seconds": 0.3,
+      "log": "test_logs/EmployeeRelative.log"
+    },
+    {
+      "name": "AdministrativeAddress",
+      "exitCode": 0,
+      "seconds": 3.8,
+      "log": "test_logs/AdministrativeAddress.log"
+    },
+    {
+      "name": "Biometric",
+      "exitCode": 0,
+      "seconds": 10.9,
+      "log": "test_logs/Biometric.log"
+    },
+    {
+      "name": "IsupHistory",
+      "exitCode": 0,
+      "seconds": 0.1,
+      "log": "test_logs/IsupHistory.log"
+    }
+  ],
+  "offlineBrowserSuites": [
+    {
+      "name": "browser-collaboration",
+      "exitCode": 0,
+      "log": "test_logs/browser-collaboration.log"
+    },
+    {
+      "name": "browser-customization",
+      "exitCode": 0,
+      "log": "test_logs/browser-customization.log"
+    },
+    {
+      "name": "browser-performance",
+      "exitCode": 0,
+      "log": "test_logs/browser-performance.log"
+    },
+    {
+      "name": "browser-record-modal",
+      "exitCode": 0,
+      "log": "test_logs/browser-record-modal.log"
+    },
+    {
+      "name": "browser-reports",
+      "exitCode": 0,
+      "log": "test_logs/browser-reports.log"
+    },
+    {
+      "name": "browser-task-create",
+      "exitCode": 0,
+      "log": "test_logs/browser-task-create.log"
+    },
+    {
+      "name": "browser-task-editing",
+      "exitCode": 0,
+      "log": "test_logs/browser-task-editing.log"
+    },
+    {
+      "name": "browser-task-metadata",
+      "exitCode": 0,
+      "log": "test_logs/browser-task-metadata.log"
+    },
+    {
+      "name": "browser-task-repeating",
+      "exitCode": 0,
+      "log": "test_logs/browser-task-repeating.log"
+    },
+    {
+      "name": "browser-task-workflow",
+      "exitCode": 0,
+      "log": "test_logs/browser-task-workflow.log"
+    }
+  ],
+  "readOnlyUiChecks": 51,
+  "readOnlyUiResult": "PASS",
+  "syntax": {
+    "result": "PASS",
+    "javascriptFiles": 71,
+    "stylesheetFiles": 31
+  },
+  "skipped": [
+    "ApprovalWorkflow SQL integration: creates/migrates/mutates database.",
+    "WorkAcceptance SQL/HTTP write fixtures: require isolated database and sample records.",
+    "Legacy live browser fixtures requiring seeded accounts or business writes.",
+    "Physical time-clock connectivity/capture/enroll/sync: devices offline.",
+    "Physical Android/iOS and PWA installation."
+  ]
+}

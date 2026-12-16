@@ -1,0 +1,70 @@
+@model NhatTanHRM.Models.ViewModels.MyWorkViewModel
+@using NhatTanHRM.Models
+@using NhatTanHRM.Models.ViewModels
+@{
+    ViewData["Title"] = "Phân công công việc";
+    ViewBag.WorkListExportUrl = Url.Action("Export", new { workspaceId=Model.WorkspaceId, tab=Model.Tab, keyword=Model.Keyword,
+        status=Model.Status, priority=Model.Priority, view=Model.ViewMode, workGroupId=ViewBag.WorkGroupId,
+        archivedSpaces=ViewBag.ArchivedSpaces, date=Model.CalendarDate.ToString("yyyy-MM-dd"), calendarMode=Model.CalendarMode });
+}
+<link rel="stylesheet" href="~/css/work-management.css" asp-append-version="true"/>
+<link rel="stylesheet" href="~/css/workspace-customization.css" asp-append-version="true"/>
+<link rel="stylesheet" href="~/css/work-tools.css" asp-append-version="true"/>
+<link rel="stylesheet" href="~/css/work-task-reports.css" asp-append-version="true"/>
+<div class="wm-page wm-work-module" data-space="shared" data-workspace-version="@ViewBag.WorkspaceVersion" data-detail-url="@Url.Action("Details")" data-can-move="false" data-can-move-personal="false">
+    <form id="wmKanbanToken" hidden>@Html.AntiForgeryToken()</form>
+    <h1 class="visually-hidden">Phân công công việc</h1>
+    <div class="wm-workspace-top"><div class="ws-tabbar"><nav class="wm-tabs wm-space-tabs" aria-label="Dự án và không gian" data-save-url="@Url.Action("SaveTabs")" data-can-save="true">
+        <a asp-action="Index" class="@(Model.WorkspaceId==null?"active":"")"><i class="bi bi-folder2" aria-hidden="true"></i> Tất cả dự án</a>
+        @foreach(var w in Model.Workspaces.Where(w=>!w.IsArchived || ViewBag.ArchivedSpaces is true || w.Id==Model.WorkspaceId)){
+            <span class="ws-tab" data-workspace-id="@w.Id" data-version="@w.RowVersion" data-pinned="@(w.IsPinned?"true":"false")" draggable="true">
+                <a asp-action="Index" asp-route-workspaceId="@w.Id" draggable="false" class="@(w.Id==Model.WorkspaceId?"active":"")"><i class="bi bi-people" style="color:@w.Color" aria-hidden="true"></i> @w.Name @(w.IsArchived?"· Đã lưu trữ":"")</a>
+            </span>
+        }
+    </nav>
+    @if(ViewBag.CanCreateWorkspace is true){<button type="button" class="btn btn-sm ws-modal-open" data-url="@Url.Action("Create","Workspaces")" aria-label="Tạo không gian chung" title="Tạo không gian chung"><i class="bi bi-plus-lg" aria-hidden="true"></i></button>}
+    </div></div>
+    @if(Model.SelectedWorkspace is {} selected){<div class="ws-heading my-2"><span><span class="ws-color-dot" style="background:@selected.Color" aria-hidden="true"></span> <strong>@selected.Name</strong> · @selected.MemberCount thành viên</span>@if(ViewBag.CanUseWorkspaceFeatures is true){<button type="button" class="btn btn-light btn-sm ws-modal-open" data-url="@Url.Action("Settings","Workspaces",new{id=selected.Id})">Cài đặt</button>}</div>}
+    <div class="wm-role-toolbar"><nav class="wm-tabs wm-role-tabs" aria-label="Vai trò công việc">
+        @foreach(var role in new[]{("all","Tất cả"),("assigned","Được giao"),("created","Tôi giao"),("collaborating","Phối hợp"),("following","Theo dõi"),("reviewing","Chờ tôi nghiệm thu")}){
+            <a asp-action="Index" asp-route-workspaceId="@Model.WorkspaceId" asp-route-tab="@role.Item1" asp-route-view="@Model.ViewMode" asp-route-keyword="@Model.Keyword" asp-route-status="@Model.Status" asp-route-priority="@Model.Priority" asp-route-workGroupId="@ViewBag.WorkGroupId" asp-route-archivedSpaces="@ViewBag.ArchivedSpaces" class="@(Model.Tab==role.Item1?"active":"")">@role.Item2 <small>@Model.TabCounts.GetValueOrDefault(role.Item1)</small></a>
+        }
+    </nav><header class="wm-heading wm-compact-heading justify-content-end"><div class="wm-heading-actions">
+        @if(ViewBag.CanUseWorkspaceFeatures is true){<partial name="_WorkCreationActions" model="Model"/>}
+        else if(Model.SelectedWorkspace is { IsArchived: false }){<button class="btn btn-danger btn-sm wm-create-open" type="button" data-create-url="@Url.Action("Create",new{workspaceId=Model.WorkspaceId})"><i class="bi bi-plus-lg" aria-hidden="true"></i> Tạo và phân công</button>}
+    </div></header></div>
+    <div class="wm-filter-toolbar"><div class="wm-search"><i class="bi bi-search" aria-hidden="true"></i><input form="wmSystemFilter" name="keyword" value="@Model.Keyword" placeholder="Tìm công việc" aria-label="Tìm công việc"/></div>
+    <button type="button" class="btn btn-sm btn-outline-secondary wm-filter-open" data-work-filter-open><i class="bi bi-sliders" aria-hidden="true"></i> Bộ lọc</button><dialog class="wm-filter-dialog" aria-labelledby="wmFilterTitle"><header><h2 id="wmFilterTitle">Bộ lọc công việc</h2><button type="button" class="btn btn-light btn-sm" data-work-filter-close aria-label="Đóng bộ lọc">×</button></header>
+    <form asp-action="Index" method="get" id="wmSystemFilter" class="wm-toolbar">
+        <input type="hidden" name="workspaceId" value="@Model.WorkspaceId"/><input type="hidden" name="view" value="@Model.ViewMode"/><input type="hidden" name="tab" value="@Model.Tab"/>
+        <div class="wm-filter-fields"><select name="status" class="form-select" aria-label="Trạng thái"><option value="">Tất cả trạng thái</option>@foreach(var s in Enum.GetValues<WorkTaskStatus>()){<option value="@s" selected="@(s==Model.Status)">@WorkTaskStatusText.Get(s)</option>}</select>
+        <select name="priority" class="form-select" aria-label="Ưu tiên" style="max-width:160px"><option value="">Tất cả ưu tiên</option>@foreach(var p in Enum.GetValues<WorkTaskPriority>()){<option value="@p" selected="@(p==Model.Priority)">@WorkTaskStatusText.Get(p)</option>}</select>
+        <label class="small"><input type="checkbox" name="archivedSpaces" value="true" checked="@(ViewBag.ArchivedSpaces is true)"/> Hiện dự án lưu trữ</label>
+        @if(Model.WorkspaceId.HasValue){<select name="workGroupId" class="form-select" aria-label="Nhóm công việc"><option value="">Mọi nhóm</option>@foreach(var g in Model.SharedGroups){<option value="@g.Id" selected="@(ViewBag.WorkGroupId==g.Id)">@g.Name</option>}</select>}
+        </div><footer><button type="button" class="btn btn-light" data-work-filter-close>Hủy</button><button class="btn btn-danger" type="submit">Áp dụng bộ lọc</button></footer>
+    </form><partial name="_TablePreferences" model="Model"/></dialog>
+        <div class="wm-view-switch">@foreach(var mode in new[]{("list","Danh sách","bi-list-ul"),("kanban","Kanban","bi-kanban"),("calendar","Lịch","bi-calendar3")}){<a asp-action="Index" asp-route-workspaceId="@Model.WorkspaceId" asp-route-tab="@Model.Tab" asp-route-workGroupId="@ViewBag.WorkGroupId" asp-route-view="@mode.Item1" asp-route-keyword="@Model.Keyword" asp-route-status="@Model.Status" asp-route-priority="@Model.Priority" asp-route-archivedSpaces="@ViewBag.ArchivedSpaces" class="@(Model.ViewMode==mode.Item1?"active":"")"><i class="bi @mode.Item3" aria-hidden="true"></i> @mode.Item2</a>}</div>
+    </div>
+    <details class="ui-compact-summary"><summary>Thống kê và bộ lọc trạng thái</summary><div class="wm-summary">@foreach(var m in new[]{("Tổng",Model.Counters.Total),("Chưa làm",Model.Counters.Todo),("Đang làm",Model.Counters.InProgress),("Chờ nghiệm thu",Model.Counters.PendingReview),("Hoàn thành",Model.Counters.Completed),("Quá hạn",Model.Counters.Overdue)}){<span class="wm-metric"><strong>@m.Item2</strong><span>@m.Item1</span></span>}</div></details>
+    <div id="wmRefreshArea"><div class="wm-viewbar"><span>@Model.Total công việc</span><div class="d-flex gap-2 align-items-center"><partial name="_ExportListButton" model="Model"/>@if(ViewBag.CanCreateSharedGroup is true){<a href="#wmGroupTools" class="btn btn-outline-secondary btn-sm wm-group-open"><i class="bi bi-collection" aria-hidden="true"></i> Tạo nhóm</a>}</div></div>
+        @if(Model.ViewMode=="calendar"){<partial name="_Calendar" model="Model"/>}
+        else if(Model.ViewMode=="kanban"){<partial name="_MetadataKanban" model="Model"/>}
+        else {
+            <div class="wm-list-head"><span data-column="title">Công việc</span><span data-column="assignee">Người phụ trách</span><span data-column="creator">Người giao</span><span data-column="due">Hạn xử lý</span><span data-column="priority">Ưu tiên</span><span data-column="progress">Tiến độ</span><span data-column="status">Trạng thái</span><span data-column="source">Không gian nguồn</span><span data-column="actions" aria-label="Thao tác"></span></div>
+            @if(Model.WorkspaceId.HasValue){<partial name="_SharedTasks" model="Model" view-data='new Microsoft.AspNetCore.Mvc.ViewFeatures.ViewDataDictionary(ViewData) { ["CanCreateShared"] = ViewBag.CanQuickCreateShared is true }'/>}
+            else {
+                @foreach(var group in Model.Tasks.GroupBy(t=>(t.WorkspaceId,t.WorkspaceName,t.WorkGroupId,t.Group))){<details class="wm-group" data-source-group="@(group.Key.WorkspaceId+":"+group.Key.WorkGroupId)" open><summary><i class="bi bi-chevron-down" aria-hidden="true"></i><strong>@group.Key.WorkspaceName · @(group.Key.Group??"Chưa phân nhóm")</strong><small>@group.Count()</small></summary>@foreach(var task in group){<partial name="_TaskRow" model="task"/>}</details>}
+                @if(Model.Tasks.Count==0){<p class="wm-empty">Không có công việc phù hợp.</p>}
+            }
+        }
+        <partial name="_ServerPaging" model="@(new PageInfo(Model.Page,Model.PageSize,Model.Total))"/>
+    </div>
+</div>
+<partial name="_WorkspaceGroupTools" model="Model"/>
+<partial name="_ToolsModal"/>
+<partial name="_DeadlineDialog"/>
+<partial name="_WorkTaskDetailHost"/>
+<partial name="_WorkQuickTemplate" model="Model"/>
+<div class="modal fade" id="workspaceModal" data-created-url="@Url.Action("Index","SystemWork")" tabindex="-1" aria-labelledby="workspaceModalTitle"><div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content" id="workspaceModalBody"></div></div></div>
+<div class="modal fade" id="wmCreateModal" tabindex="-1" aria-labelledby="wmCreateModalTitle"><div class="modal-dialog modal-dialog-centered wm-create-dialog"><div class="modal-content"><div class="modal-body p-0" id="wmCreateBody"></div></div></div></div>
+@section Scripts {<partial name="_WorkModuleScripts"/>}

@@ -1,0 +1,40 @@
+﻿@using NhatTanHRM.Models.ViewModels
+@model DashboardViewModel
+@{
+    var notifications = Model.Notifications;
+}
+<section class="dashboard-panel">
+    <div class="dashboard-panel-heading">
+        <h2>Thông báo mới nhất</h2>
+        <a asp-controller="Notifications" asp-action="Index">Xem tất cả</a>
+    </div>
+    @if (notifications is null || notifications.Items.Count == 0)
+    {
+        <p class="dashboard-empty">@(notifications is null ? "Chưa tải được thông báo." : "Bạn chưa có thông báo.")</p>
+    }
+    else
+    {
+        <ul class="dashboard-list">
+            @foreach (var notification in notifications.Items.Take(4))
+            {
+                <li>
+                    <form asp-controller="Notifications" asp-action="Open" asp-route-id="@notification.Id" method="post">
+                        <button type="submit" class="dashboard-notice @(notification.ReadAtUtc is null ? "is-unread" : "")">
+                            <i class="bi @notification.Category.Icon()" aria-hidden="true"></i>
+                            <span>
+                                <strong>@notification.Title</strong>
+                                <span class="dashboard-detail">
+                                    <time datetime="@notification.SentAtUtc.ToString("s")Z">@notification.LocalTime().ToString("dd/MM/yyyy HH:mm")</time>
+                                    @if (notification.ReadAtUtc is null)
+                                    {
+                                        <span class="dashboard-unread">Chưa đọc</span>
+                                    }
+                                </span>
+                            </span>
+                        </button>
+                    </form>
+                </li>
+            }
+        </ul>
+    }
+</section>

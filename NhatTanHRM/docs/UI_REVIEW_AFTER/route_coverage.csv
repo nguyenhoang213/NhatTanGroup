@@ -1,0 +1,444 @@
+﻿Controller,Action,Methods,RouteTemplate,Coverage,Explanation
+Account,Login,GET,/Account/Login,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+Account,Login,POST,/Account/Login,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+Account,AccessDenied,GET,/Account/AccessDenied,NOT_GRANTED,Existing account lacks the required permission or employee scope. No grants changed.
+Account,Logout,POST,/Account/Logout,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+Account,ChangePassword,GET,/Account/ChangePassword,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+Account,ChangePassword,POST,/Account/ChangePassword,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+Account,ForgotPassword,GET,/Account/ForgotPassword,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+Account,ForgotPassword,POST,/Account/ForgotPassword,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+Account,VerifyPasswordOtp,GET,/Account/VerifyPasswordOtp,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+Account,VerifyPasswordOtp,POST,/Account/VerifyPasswordOtp,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+Account,RecoverPassword,GET,/Account/RecoverPassword,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+Account,RecoverPassword,POST,/Account/RecoverPassword,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+AccountManagement,Index,conventional,/AccountManagement/Index,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+AccountManagement,Create,GET,/AccountManagement/Create,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+AccountManagement,Create,POST,/AccountManagement/Create,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+AccountManagement,Edit,GET,/AccountManagement/Edit,NOT_GRANTED,Existing account lacks the required permission or employee scope. No grants changed.
+AccountManagement,Edit,POST,/AccountManagement/Edit,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+AccountManagement,Delete,POST,/AccountManagement/Delete,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+AccountManagement,ResetPassword,GET,/AccountManagement/ResetPassword,NOT_GRANTED,Existing account lacks the required permission or employee scope. No grants changed.
+AccountManagement,ResetPassword,POST,/AccountManagement/ResetPassword,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+AccountManagement,Details,GET,/AccountManagement/Details,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+Attendance,EventDetails,GET,/Attendance/EventDetails,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+Attendance,DeviceDetails,GET,/Attendance/DeviceDetails,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+Attendance,MappingDetails,GET,/Attendance/MappingDetails,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+Attendance,Index,conventional,/Attendance/Index,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+Attendance,DeviceStatuses,GET,/Attendance/DeviceStatuses,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+Attendance,Device,conventional,/Attendance/Device,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+Attendance,Device,POST,/Attendance/Device,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+Attendance,DeleteDevice,POST,/Attendance/DeleteDevice,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+Attendance,Mappings,conventional,/Attendance/Mappings,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+Attendance,Mapping,conventional,/Attendance/Mapping,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+Attendance,Mapping,POST,/Attendance/Mapping,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+Attendance,Events,conventional,/Attendance/Events,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+Attendance,Export,conventional,/Attendance/Export,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+Attendance,Resolve,conventional,/Attendance/Resolve,NOT_GRANTED,Existing account lacks the required permission or employee scope. No grants changed.
+Attendance,Resolve,POST,/Attendance/Resolve,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+Attendance,Reprocess,POST,/Attendance/Reprocess,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+LeaveManagement,TypeDetails,GET,/LeaveManagement/TypeDetails,NO_EXISTING_DATA,No existing LeaveType
+LeaveManagement,Index,GET,/LeaveManagement/Index,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+LeaveManagement,OvertimeTypes,GET,/LeaveManagement/OvertimeTypes,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+LeaveManagement,OvertimeTypes,POST,/LeaveManagement/OvertimeTypes,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+LeaveManagement,Type,GET,/LeaveManagement/Type,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+LeaveManagement,Type,POST,/LeaveManagement/Type,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+LeaveManagement,DeleteType,GET,/LeaveManagement/DeleteType,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+LeaveManagement,DeleteType,POST,/LeaveManagement/DeleteType,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+LeaveManagement,Balances,GET,/LeaveManagement/Balances,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+LeaveManagement,SetBalance,POST,/LeaveManagement/SetBalance,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+Admin,Index,conventional,/Admin/Index,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+AdministrativeAddress,Units,GET,/AdministrativeAddress/Units,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+AdministrativeAddress,Convert,GET,/AdministrativeAddress/Convert,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+ApprovalInbox,SearchReplacement,GET,/ApprovalInbox/SearchReplacement,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+ApprovalInbox,Reassign,POST,/ApprovalInbox/Reassign,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+ApprovalInbox,Index,GET,/ApprovalInbox/Index,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+AttendanceClosing,Index,GET,/AttendanceClosing/Index,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+AttendanceClosing,Branch,GET,/AttendanceClosing/Branch,COMPONENT_IN_PARENT,Partial view must be opened inside its actual parent UI; no standalone synthetic wrapper used.
+AttendanceClosing,Day,GET,/AttendanceClosing/Day,COMPONENT_IN_PARENT,Partial view must be opened inside its actual parent UI; no standalone synthetic wrapper used.
+AttendanceClosing,Changes,GET,/AttendanceClosing/Changes,COMPONENT_IN_PARENT,Partial view must be opened inside its actual parent UI; no standalone synthetic wrapper used.
+AttendanceClosing,History,GET,/AttendanceClosing/History,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+AttendanceClosing,Version,GET,/AttendanceClosing/Version,COMPONENT_IN_PARENT,Partial view must be opened inside its actual parent UI; no standalone synthetic wrapper used.
+AttendanceClosing,Refresh,POST,/AttendanceClosing/Refresh,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+AttendanceClosing,Submit,POST,/AttendanceClosing/Submit,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+AttendanceClosing,Decide,POST,/AttendanceClosing/Decide,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+AttendanceClosing,Withdraw,POST,/AttendanceClosing/Withdraw,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+AttendanceClosing,Reopen,POST,/AttendanceClosing/Reopen,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+AttendanceClosing,Confirm,POST,/AttendanceClosing/Confirm,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+AttendanceClosing,LockEditing,POST,/AttendanceClosing/LockEditing,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+AttendanceClosing,UnlockEditing,POST,/AttendanceClosing/UnlockEditing,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+AttendanceClosing,Export,GET,/AttendanceClosing/Export,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+AttendanceExplanation,Index,GET,/AttendanceExplanation/Index,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+AttendanceExplanation,Create,GET,/AttendanceExplanation/Create,COMPONENT_IN_PARENT,Partial view must be opened inside its actual parent UI; no standalone synthetic wrapper used.
+AttendanceExplanation,Create,POST,/AttendanceExplanation/Create,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+AttendanceExplanation,Review,GET,/AttendanceExplanation/Review,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+AttendanceExplanation,Export,GET,/AttendanceExplanation/Export,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+AttendanceExplanation,Details,GET,/AttendanceExplanation/Details,NO_EXISTING_DATA,No existing AttendanceExplanation
+AttendanceExplanation,Decide,POST,/AttendanceExplanation/Decide,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+AttendanceExplanation,Evidence,GET,/AttendanceExplanation/Evidence,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+AttendanceExplanation,Attachment,GET,/AttendanceExplanation/Attachment,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+Branch,Index,conventional,/Branch/Index,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+Branch,Create,GET,/Branch/Create,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+Branch,Create,POST,/Branch/Create,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+Branch,Edit,GET,/Branch/Edit,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+Branch,WorkflowPanel,GET,/Branch/WorkflowPanel,COMPONENT_IN_PARENT,Partial view must be opened inside its actual parent UI; no standalone synthetic wrapper used.
+Branch,EmployeesPanel,GET,/Branch/EmployeesPanel,COMPONENT_IN_PARENT,Partial view must be opened inside its actual parent UI; no standalone synthetic wrapper used.
+Branch,SearchWorkflowApprovers,GET,/Branch/SearchWorkflowApprovers,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+Branch,SaveWorkflow,POST,/Branch/SaveWorkflow,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+Branch,SaveWorkflowBulk,POST,/Branch/SaveWorkflowBulk,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+Branch,Edit,POST,/Branch/Edit,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+Branch,Delete,GET,/Branch/Delete,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+Branch,Delete,POST,/Branch/Delete,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+Branch,Details,GET,/Branch/Details,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+CandidateApplicants,Index,GET,/CandidateApplicants/Index,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+CandidateApplicants,Details,GET,/CandidateApplicants/Details,NO_EXISTING_DATA,No existing CandidateApplicant
+CandidateApplicants,GetWards,GET,/CandidateApplicants/GetWards,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+CandidateApplicants,ExportToExcel,GET,/CandidateApplicants/ExportToExcel,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+CandidateApplicants,Create,GET,/CandidateApplicants/Create,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+CandidateApplicants,Create,POST,/CandidateApplicants/Create,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+CandidateApplicants,Edit,GET,/CandidateApplicants/Edit,NO_EXISTING_DATA,No existing CandidateApplicant
+CandidateApplicants,Edit,POST,/CandidateApplicants/Edit,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+CandidateApplicants,Delete,GET,/CandidateApplicants/Delete,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+CandidateApplicants,Delete,POST,/CandidateApplicants/Delete,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+CandidateApplicants,Resume,GET,/CandidateApplicants/Resume,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+CandidateApplicants,Avatar,GET,/CandidateApplicants/Avatar,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+CandidateApplicants,ConvertToProbation,GET,/CandidateApplicants/ConvertToProbation,NO_EXISTING_DATA,No existing CandidateApplicant
+CandidateApplicants,ConvertToProbation,POST,/CandidateApplicants/ConvertToProbation,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+CandidateApplicants,Apply,GET,tuyen-dung,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+CandidateApplicants,Apply,POST,tuyen-dung,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+CandidateApplicants,ApplicationSubmitted,GET,tuyen-dung/da-gui,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+CandidateApplicants,ApplicationUnits,GET,tuyen-dung/dia-chi,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+CandidateApplicants,ApplicationConvert,GET,tuyen-dung/chuyen-dia-chi,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+CompanyHolidays,Index,GET,/CompanyHolidays/Index,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+CompanyHolidays,Edit,GET,/CompanyHolidays/Edit,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+CompanyHolidays,Edit,POST,/CompanyHolidays/Edit,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+CompanyHolidays,Details,GET,/CompanyHolidays/Details,NO_EXISTING_DATA,No existing CompanyHoliday
+ContractType,Index,conventional,/ContractType/Index,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+ContractType,Create,GET,/ContractType/Create,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+ContractType,Create,POST,/ContractType/Create,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+ContractType,Edit,GET,/ContractType/Edit,PARAMETER_REQUIRED,Form sửa yêu cầu id bản ghi hiện có; biến thể thiếu id không phải lỗi màn hình. Xem trạng thái existing/modal cùng module.
+ContractType,Edit,POST,/ContractType/Edit,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+ContractType,Delete,GET,/ContractType/Delete,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+ContractType,Delete,POST,/ContractType/Delete,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+ContractType,Details,GET,/ContractType/Details,NO_EXISTING_DATA,No existing ContractType
+Department,Index,conventional,/Department/Index,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+Department,Create,GET,/Department/Create,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+Department,Create,POST,/Department/Create,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+Department,Edit,GET,/Department/Edit,PARAMETER_REQUIRED,Form sửa yêu cầu id bản ghi hiện có; biến thể thiếu id không phải lỗi màn hình. Xem trạng thái existing/modal cùng module.
+Department,Edit,POST,/Department/Edit,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+Department,Delete,GET,/Department/Delete,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+Department,Delete,POST,/Department/Delete,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+Department,Details,GET,/Department/Details,NO_EXISTING_DATA,No existing Department
+EmployeeAddress,Index,GET,/EmployeeAddress/Index,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+EmployeeAddress,Confirm,POST,/EmployeeAddress/Confirm,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+EmployeeBiometrics,InspectReplacement,POST,/EmployeeBiometrics/InspectReplacement,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+EmployeeBiometrics,ReplacementPreview,GET,/EmployeeBiometrics/ReplacementPreview,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+EmployeeBiometrics,ReplaceDeviceUser,POST,/EmployeeBiometrics/ReplaceDeviceUser,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+EmployeeBiometrics,BulkSync,GET,/EmployeeBiometrics/BulkSync,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+EmployeeBiometrics,StartBulkSync,POST,/EmployeeBiometrics/StartBulkSync,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+EmployeeBiometrics,BulkSyncStatus,GET,/EmployeeBiometrics/BulkSyncStatus,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+EmployeeBiometrics,RetryBulkSync,POST,/EmployeeBiometrics/RetryBulkSync,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+EmployeeBiometrics,ConfirmBulkOverwrite,POST,/EmployeeBiometrics/ConfirmBulkOverwrite,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+EmployeeBiometrics,Cards,GET,/EmployeeBiometrics/Cards,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+EmployeeBiometrics,SaveCard,POST,/EmployeeBiometrics/SaveCard,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+EmployeeBiometrics,ReadCards,POST,/EmployeeBiometrics/ReadCards,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+EmployeeBiometrics,SyncCard,POST,/EmployeeBiometrics/SyncCard,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+EmployeeBiometrics,DeleteCard,POST,/EmployeeBiometrics/DeleteCard,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+EmployeeBiometrics,RetryDeleteCard,POST,/EmployeeBiometrics/RetryDeleteCard,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+EmployeeBiometrics,Import,GET,/EmployeeBiometrics/Import,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+EmployeeBiometrics,ReadUsers,POST,/EmployeeBiometrics/ReadUsers,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+EmployeeBiometrics,InventoryPreview,GET,/EmployeeBiometrics/InventoryPreview,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+EmployeeBiometrics,ImportUsers,POST,/EmployeeBiometrics/ImportUsers,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+EmployeeBiometrics,Pull,POST,/EmployeeBiometrics/Pull,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+EmployeeBiometrics,PullResults,GET,/EmployeeBiometrics/PullResults,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+EmployeeBiometrics,Profile,GET,/EmployeeBiometrics/Profile,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+EmployeeBiometrics,Devices,GET,/EmployeeBiometrics/Devices,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+EmployeeBiometrics,Status,GET,/EmployeeBiometrics/Status,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+EmployeeBiometrics,History,GET,/EmployeeBiometrics/History,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+EmployeeBiometrics,Probe,POST,/EmployeeBiometrics/Probe,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+EmployeeBiometrics,Capture,POST,/EmployeeBiometrics/Capture,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+EmployeeBiometrics,Save,POST,/EmployeeBiometrics/Save,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+EmployeeBiometrics,Sync,POST,/EmployeeBiometrics/Sync,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+EmployeeBiometrics,SyncUser,POST,/EmployeeBiometrics/SyncUser,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+EmployeeBiometrics,UploadFace,POST,/EmployeeBiometrics/UploadFace,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+EmployeeBiometrics,Delete,POST,/EmployeeBiometrics/Delete,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+EmployeeBiometrics,Cancel,POST,/EmployeeBiometrics/Cancel,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+EmployeeBiometrics,Discard,POST,/EmployeeBiometrics/Discard,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+EmployeeBiometrics,ConfirmStopped,POST,/EmployeeBiometrics/ConfirmStopped,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+EmployeeChangeRequests,Index,GET,/EmployeeChangeRequests/Index,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+EmployeeChangeRequests,Details,GET,/EmployeeChangeRequests/Details,NO_EXISTING_DATA,No existing EmployeeChangeRequest
+EmployeeChangeRequests,Reject,POST,/EmployeeChangeRequests/Reject,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+EmployeeChangeRequests,Approve,POST,/EmployeeChangeRequests/Approve,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+EmployeeContract,Index,conventional,/EmployeeContract/Index,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+EmployeeContract,Details,GET,/EmployeeContract/Details,NO_EXISTING_DATA,No existing EmployeeContract
+EmployeeContract,Download,GET,/EmployeeContract/Download,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+EmployeeContract,Create,GET,/EmployeeContract/Create,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+EmployeeContract,Create,POST,/EmployeeContract/Create,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+EmployeeContract,Edit,GET,/EmployeeContract/Edit,NO_EXISTING_DATA,No existing EmployeeContract
+EmployeeContract,Edit,POST,/EmployeeContract/Edit,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+EmployeeContract,Delete,GET,/EmployeeContract/Delete,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+EmployeeContract,Delete,POST,/EmployeeContract/Delete,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+EmployeeContract,Cancel,GET,/EmployeeContract/Cancel,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+EmployeeContract,Cancel,POST,/EmployeeContract/Cancel,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+EmployeeContract,Renew,GET,/EmployeeContract/Renew,NO_EXISTING_DATA,No existing EmployeeContract
+EmployeeContract,Renew,POST,/EmployeeContract/Renew,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+EmployeeContract,Terminate,GET,/EmployeeContract/Terminate,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+EmployeeContract,Terminate,POST,/EmployeeContract/Terminate,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+EmployeeContract,ExportToExcel,GET,/EmployeeContract/ExportToExcel,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+EmployeeContract,Mine,GET,/EmployeeContract/Mine,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+EmployeeContract,MineDetails,GET,/EmployeeContract/MineDetails,NO_EXISTING_DATA,No existing EmployeeContract
+EmployeeContract,MineDownload,GET,/EmployeeContract/MineDownload,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+Employee,Index,conventional,/Employee/Index,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+Employee,Create,GET,/Employee/Create,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+Employee,Create,POST,/Employee/Create,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+Employee,Edit,GET,/Employee/Edit,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+Employee,Edit,POST,/Employee/Edit,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+Employee,Delete,GET,/Employee/Delete,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+Employee,Delete,POST,/Employee/Delete,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+Employee,GetWards,GET,/Employee/GetWards,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+Employee,DeleteDocument,POST,/Employee/DeleteDocument,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+Employee,ExportToExcel,GET,/Employee/ExportToExcel,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+Employee,Probation,GET,/Employee/Probation,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+Employee,ConfirmOfficial,GET,/Employee/ConfirmOfficial,NO_ELIGIBLE_RECORD,Không có nhân viên thử việc đủ điều kiện hiện có để mở xác nhận. Không tạo hoặc đổi trạng thái nhân viên để thử.
+Employee,ConfirmOfficial,POST,/Employee/ConfirmOfficial,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+Employee,RecruitmentFile,GET,/Employee/RecruitmentFile,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+Employee,Details,GET,/Employee/Details,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+EmployeeEducation,Index,conventional,/EmployeeEducation/Index,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+EmployeeEducation,Create,GET,/EmployeeEducation/Create,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+EmployeeEducation,Create,POST,/EmployeeEducation/Create,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+EmployeeEducation,Edit,GET,/EmployeeEducation/Edit,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+EmployeeEducation,Edit,POST,/EmployeeEducation/Edit,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+EmployeeEducation,Delete,POST,/EmployeeEducation/Delete,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+ExecutiveDashboard,Index,GET,/ExecutiveDashboard/Index,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+ExecutiveDashboard,Block,GET,/ExecutiveDashboard/Block,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+ExecutiveDashboard,Details,GET,/ExecutiveDashboard/Details,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+ExecutiveDashboard,Report,GET,/ExecutiveDashboard/Report,NO_EXISTING_DATA,No existing id
+ExecutiveDashboard,SavePreference,POST,/ExecutiveDashboard/SavePreference,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+HeaderNotifications,PublicKey,GET,/HeaderNotifications/PublicKey,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+HeaderNotifications,Subscription,POST,/HeaderNotifications/Subscription,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+Home,Index,GET,/Home/Index,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+Home,Management,GET,/Home/Management,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+Home,Privacy,conventional,/Home/Privacy,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+Home,Error,conventional,/Home/Error,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+ManagedAttendance,Index,GET,/ManagedAttendance/Index,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+ManagedAttendance,Details,GET,/ManagedAttendance/Details,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+MyPayslips,Index,GET,/MyPayslips/Index,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+MyPayslips,Detail,GET,/MyPayslips/Detail,NO_EXISTING_DATA,No existing id
+MyPayslips,Pdf,GET,/MyPayslips/Pdf,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+MyPayslips,Acknowledge,POST,/MyPayslips/Acknowledge,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+MyPayslips,Inquiry,POST,/MyPayslips/Inquiry,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+MyProfile,Index,conventional,/MyProfile/Index,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+MyProfile,RequestChange,GET,/MyProfile/RequestChange,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+MyProfile,RequestChange,POST,/MyProfile/RequestChange,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+MyProfile,MyRequests,GET,/MyProfile/MyRequests,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+MyProfile,RequestDetails,GET,/MyProfile/RequestDetails,NO_EXISTING_DATA,No existing id
+MySchedule,Index,GET,/MySchedule/Index,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+MyWork,Collaboration,GET,/MyWork/Collaboration,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+MyWork,SaveWorkPreferences,POST,/MyWork/SaveWorkPreferences,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+MyWork,RestoreTask,POST,/MyWork/RestoreTask,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+MyWork,RestoreTaskDetail,POST,/MyWork/RestoreTaskDetail,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+MyWork,UploadWorkspaceDocument,POST,/MyWork/UploadWorkspaceDocument,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+MyWork,DownloadWorkspaceDocument,GET,/MyWork/DownloadWorkspaceDocument,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+MyWork,SetWorkspaceDocumentState,POST,/MyWork/SetWorkspaceDocumentState,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+MyWork,Index,GET,/MyWork/Index,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+MyWork,Create,GET,/MyWork/Create,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+MyWork,Create,POST,/MyWork/Create,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+MyWork,SearchEmployees,GET,/MyWork/SearchEmployees,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+MyWork,Details,GET,/MyWork/Details,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+MyWork,UploadAttachment,POST,/MyWork/UploadAttachment,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+MyWork,DownloadAttachment,GET,/MyWork/DownloadAttachment,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+MyWork,DeleteTask,POST,/MyWork/DeleteTask,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+MyWork,ChangeStatus,POST,/MyWork/ChangeStatus,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+MyWork,UpdateProgress,POST,/MyWork/UpdateProgress,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+MyWork,ToggleChecklist,POST,/MyWork/ToggleChecklist,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+MyWork,SubmitResult,POST,/MyWork/SubmitResult,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+MyWork,AddChecklist,POST,/MyWork/AddChecklist,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+MyWork,AddComment,POST,/MyWork/AddComment,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+MyWork,CreateSharedGroup,POST,/MyWork/CreateSharedGroup,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+MyWork,CreateGroup,POST,/MyWork/CreateGroup,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+MyWork,UpdateGroup,POST,/MyWork/UpdateGroup,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+MyWork,MoveToGroup,POST,/MyWork/MoveToGroup,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+MyWork,DeleteGroup,POST,/MyWork/DeleteGroup,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+MyWork,SavePreference,POST,/MyWork/SavePreference,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+MyWork,RestoreGroup,POST,/MyWork/RestoreGroup,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+MyWork,Edit,GET,/MyWork/Edit,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+MyWork,Edit,POST,/MyWork/Edit,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+MyWork,MoveSpace,POST,/MyWork/MoveSpace,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+MyWork,Bulk,POST,/MyWork/Bulk,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+MyWork,EditChecklist,POST,/MyWork/EditChecklist,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+MyWork,ArchiveChecklist,POST,/MyWork/ArchiveChecklist,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+MyWork,EditComment,POST,/MyWork/EditComment,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+MyWork,HideComment,POST,/MyWork/HideComment,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+MyWork,ArchiveAttachment,POST,/MyWork/ArchiveAttachment,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+MyWork,MentionPeople,GET,/MyWork/MentionPeople,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+MyWork,Export,GET,/MyWork/Export,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+MyWork,Library,GET,/MyWork/Library,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+MyWork,SaveLibrary,POST,/MyWork/SaveLibrary,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+MyWork,PreviewLibrary,POST,/MyWork/PreviewLibrary,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+MyWork,UseLibrary,POST,/MyWork/UseLibrary,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+MyWork,ShareLibrary,POST,/MyWork/ShareLibrary,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+MyWork,LibraryState,POST,/MyWork/LibraryState,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+MyWork,DownloadLibraryDocument,GET,/MyWork/DownloadLibraryDocument,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+MyWork,SaveTaskMetadata,POST,/MyWork/SaveTaskMetadata,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+MyWork,DependencyTasks,GET,/MyWork/DependencyTasks,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+MyWork,SaveDependency,POST,/MyWork/SaveDependency,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+MyWork,SaveRecurring,POST,/MyWork/SaveRecurring,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+MyWork,PreviewRecurring,POST,/MyWork/PreviewRecurring,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+MyWork,Repeating,GET,/MyWork/Repeating,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+MyWork,CopyTask,GET,/MyWork/CopyTask,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+MyWork,CopyTask,POST,/MyWork/CopyTask,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+MyWork,SaveTemplate,POST,/MyWork/SaveTemplate,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+MyWork,TemplateVersion,GET,/MyWork/TemplateVersion,NOT_GRANTED,Existing account lacks the required permission or employee scope. No grants changed.
+MyWork,ArchiveTemplate,POST,/MyWork/ArchiveTemplate,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+MyWork,Schedule,GET,/MyWork/Schedule,NOT_GRANTED,Existing account lacks the required permission or employee scope. No grants changed.
+MyWork,Schedule,POST,/MyWork/Schedule,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+MyWork,PreviewSchedule,POST,/MyWork/PreviewSchedule,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+MyWork,ChangeSchedule,POST,/MyWork/ChangeSchedule,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+MyWork,SaveReportForm,POST,/MyWork/SaveReportForm,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+MyWork,SubmitStructuredReport,POST,/MyWork/SubmitStructuredReport,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+MyWork,ExportChildReport,GET,/MyWork/ExportChildReport,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+MyWork,AcceptTask,POST,/MyWork/AcceptTask,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+MyWork,ResendAcceptance,POST,/MyWork/ResendAcceptance,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+MyWork,RequestOperation,POST,/MyWork/RequestOperation,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+MyWork,DecideOperation,POST,/MyWork/DecideOperation,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+MyWork,WithdrawOperation,POST,/MyWork/WithdrawOperation,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+MyWork,WorkflowPeople,GET,/MyWork/WorkflowPeople,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+MyWork,ReassignReviewer,POST,/MyWork/ReassignReviewer,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+News,Index,GET,/News/Index,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+News,Details,GET,/News/Details,NO_EXISTING_DATA,No existing NewsArticle
+News,Edit,GET,/News/Edit,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+News,Edit,POST,/News/Edit,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+News,Publish,POST,/News/Publish,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+News,Attachment,GET,/News/Attachment,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+Notifications,Index,GET,/Notifications/Index,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+Notifications,Header,GET,/Notifications/Header,COMPONENT_IN_PARENT,Partial view must be opened inside its actual parent UI; no standalone synthetic wrapper used.
+Notifications,UnreadCount,GET,/Notifications/UnreadCount,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+Notifications,ReadAll,POST,/Notifications/ReadAll,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+Notifications,Update,POST,/Notifications/Update,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+Notifications,Open,POST,/Notifications/Open,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+OvertimeSettings,Index,GET,/OvertimeSettings/Index,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+OvertimeSettings,Save,POST,/OvertimeSettings/Save,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+PayrollComponents,Index,GET,/PayrollComponents/Index,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+PayrollComponents,Edit,GET,/PayrollComponents/Edit,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+PayrollComponents,Details,GET,/PayrollComponents/Details,NO_EXISTING_DATA,No existing PayrollComponent
+PayrollComponents,Edit,POST,/PayrollComponents/Edit,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+PayrollComponents,Save,POST,/PayrollComponents/Save,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+Payroll,Index,GET,/Payroll/Index,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+Payroll,Detail,GET,/Payroll/Detail,NO_EXISTING_DATA,No existing PayrollBatchVersion
+Payroll,Initialize,POST,/Payroll/Initialize,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+Payroll,Calculate,POST,/Payroll/Calculate,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+Payroll,Manual,POST,/Payroll/Manual,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+Payroll,Submit,POST,/Payroll/Submit,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+Payroll,Approve,POST,/Payroll/Approve,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+Payroll,Return,POST,/Payroll/Return,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+Payroll,Withdraw,POST,/Payroll/Withdraw,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+Payroll,Reopen,POST,/Payroll/Reopen,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+Payroll,Release,POST,/Payroll/Release,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+Payroll,Inquiries,GET,/Payroll/Inquiries,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+Payroll,Respond,POST,/Payroll/Respond,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+Payroll,Export,GET,/Payroll/Export,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+Payroll,ImportPreview,POST,/Payroll/ImportPreview,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+Payroll,ImportConfirm,POST,/Payroll/ImportConfirm,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+PayrollOverview,Index,GET,/PayrollOverview/Index,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+PayrollPayments,Index,GET,/PayrollPayments/Index,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+PayrollPayments,Record,POST,/PayrollPayments/Record,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+PayrollPayments,Attach,POST,/PayrollPayments/Attach,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+PayrollPayments,Receipt,GET,/PayrollPayments/Receipt,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+PayrollPayments,Export,GET,/PayrollPayments/Export,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+PayrollReports,Index,GET,/PayrollReports/Index,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+PayrollReports,Export,GET,/PayrollReports/Export,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+PayrollTemplates,Index,GET,/PayrollTemplates/Index,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+PayrollTemplates,Edit,GET,/PayrollTemplates/Edit,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+PayrollTemplates,Details,GET,/PayrollTemplates/Details,NO_EXISTING_DATA,No existing PayrollTemplate
+PayrollTemplates,Save,POST,/PayrollTemplates/Save,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+PayrollTemplates,Preview,POST,/PayrollTemplates/Preview,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+PersonalAttendance,Index,GET,/PersonalAttendance/Index,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+Position,Index,conventional,/Position/Index,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+Position,Create,GET,/Position/Create,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+Position,Create,POST,/Position/Create,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+Position,Edit,GET,/Position/Edit,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+Position,Edit,POST,/Position/Edit,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+Position,Delete,GET,/Position/Delete,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+Position,Delete,POST,/Position/Delete,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+Position,Details,GET,/Position/Details,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+SalarySettings,Index,GET,/SalarySettings/Index,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+SalarySettings,Detail,GET,/SalarySettings/Detail,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+SalarySettings,Save,POST,/SalarySettings/Save,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+SalarySettings,Bulk,POST,/SalarySettings/Bulk,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+SalarySettings,Export,GET,/SalarySettings/Export,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+SalarySettings,ImportPreview,POST,/SalarySettings/ImportPreview,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+SalarySettings,ImportConfirm,POST,/SalarySettings/ImportConfirm,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+WorkShift,Details,GET,/WorkShift/Details,NO_EXISTING_DATA,No existing WorkShift
+WorkShift,Index,conventional,/WorkShift/Index,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+WorkShift,Edit,GET,/WorkShift/Edit,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+WorkShift,Edit,POST,/WorkShift/Edit,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+WorkShift,SaveFromSchedule,POST,/WorkShift/SaveFromSchedule,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+WorkShift,ChangeStatus,POST,/WorkShift/ChangeStatus,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+WorkShift,Delete,POST,/WorkShift/Delete,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+WorkSchedulePattern,Details,GET,/WorkSchedulePattern/Details,NO_EXISTING_DATA,No existing WorkSchedulePattern
+WorkSchedulePattern,Index,conventional,/WorkSchedulePattern/Index,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+WorkSchedulePattern,Edit,GET,/WorkSchedulePattern/Edit,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+WorkSchedulePattern,Edit,POST,/WorkSchedulePattern/Edit,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+WorkSchedulePattern,Delete,POST,/WorkSchedulePattern/Delete,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+WorkManagement,Details,GET,/WorkManagement/Details,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+WorkManagement,DeleteTask,POST,/WorkManagement/DeleteTask,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+WorkManagement,Index,GET,/WorkManagement/Index,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+WorkManagement,SaveDashboard,POST,/WorkManagement/SaveDashboard,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+WorkManagement,Export,GET,/WorkManagement/Export,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+WorkReports,Index,GET,/WorkReports/Index,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+WorkReports,SaveDashboard,POST,/WorkReports/SaveDashboard,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+WorkReports,Details,GET,/WorkReports/Details,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+WorkReports,Export,GET,/WorkReports/Export,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+WorkRequests,Index,GET,/WorkRequests/Index,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+WorkRequests,Create,GET,/WorkRequests/Create,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+WorkRequests,Create,POST,/WorkRequests/Create,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+WorkRequests,OvertimePreview,GET,/WorkRequests/OvertimePreview,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+WorkRequests,Details,GET,/WorkRequests/Details,NO_EXISTING_DATA,No existing WorkRequest
+WorkRequests,Evidence,GET,/WorkRequests/Evidence,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+WorkRequests,Decide,POST,/WorkRequests/Decide,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+WorkRequests,ConfirmOvertime,POST,/WorkRequests/ConfirmOvertime,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+WorkRequests,OvertimeReport,GET,/WorkRequests/OvertimeReport,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+WorkRequests,ExportOvertime,GET,/WorkRequests/ExportOvertime,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+WorkSchedule,Index,conventional,/WorkSchedule/Index,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+WorkSchedule,Grid,GET,/WorkSchedule/Grid,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+WorkSchedule,CopyPeople,GET,/WorkSchedule/CopyPeople,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+WorkSchedule,Plan,POST,/WorkSchedule/Plan,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+WorkSchedule,SaveBatch,POST,/WorkSchedule/SaveBatch,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+WorkSchedule,History,GET,/WorkSchedule/History,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+WorkSchedule,Reviews,GET,/WorkSchedule/Reviews,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+WorkSchedule,ReviewChanges,GET,/WorkSchedule/ReviewChanges,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+WorkSchedule,ReviewAction,POST,/WorkSchedule/ReviewAction,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+Workspaces,Create,GET,/Workspaces/Create,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+Workspaces,Create,POST,/Workspaces/Create,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+Workspaces,Settings,GET,/Workspaces/Settings,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+Workspaces,Edit,POST,/Workspaces/Edit,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+Workspaces,SearchEmployees,GET,/Workspaces/SearchEmployees,API_OR_PARENT_COMPONENT,API/file hoặc thành phần trong UI cha; không dựng trang giả để chụp.
+Workspaces,AddMembers,POST,/Workspaces/AddMembers,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+Workspaces,RemoveMember,POST,/Workspaces/RemoveMember,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+Workspaces,ChangeRole,POST,/Workspaces/ChangeRole,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+Workspaces,TransferOwnership,POST,/Workspaces/TransferOwnership,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+Workspaces,Archive,POST,/Workspaces/Archive,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+Workspaces,Restore,POST,/Workspaces/Restore,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+Workspaces,SaveTabs,POST,/Workspaces/SaveTabs,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+Workspaces,SaveGroup,POST,/Workspaces/SaveGroup,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+Workspaces,Configure,POST,/Workspaces/Configure,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+Workspaces,MoveTask,POST,/Workspaces/MoveTask,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+Workspaces,Metadata,GET,/Workspaces/Metadata,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+Workspaces,SaveMetadata,POST,/Workspaces/SaveMetadata,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+AuthorizationV2,Index,GET,/AuthorizationV2/Index,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+AuthorizationV2,Defaults,GET,/AuthorizationV2/Defaults,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+AuthorizationV2,Role,GET,/AuthorizationV2/Role,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+AuthorizationV2,Account,GET,/AuthorizationV2/Account,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+AuthorizationV2,Preview,GET,/AuthorizationV2/Preview,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+AuthorizationV2,Roles,GET,/AuthorizationV2/Roles,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+AuthorizationV2,Accounts,GET,/AuthorizationV2/Accounts,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+AuthorizationV2,Defaults,POST,/AuthorizationV2/Defaults,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+AuthorizationV2,Role,POST,/AuthorizationV2/Role,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+AuthorizationV2,Account,POST,/AuthorizationV2/Account,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+AuthorizationV2,Reset,POST,/AuthorizationV2/Reset,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+AuthorizationV2,Sidebar,GET,/AuthorizationV2/Sidebar,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+AuthorizationV2,CreateRole,GET,/AuthorizationV2/CreateRole,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+AuthorizationV2,EditRole,GET,/AuthorizationV2/EditRole,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+AuthorizationV2,RoleDetails,GET,/AuthorizationV2/RoleDetails,CAPTURED,"Xem capture_index cho từng vai trò, modal/tab và ảnh."
+AuthorizationV2,CreateRole,POST,/AuthorizationV2/CreateRole,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+AuthorizationV2,EditRole,POST,/AuthorizationV2/EditRole,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.
+AuthorizationV2,DeleteRole,POST,/AuthorizationV2/DeleteRole,NOT_INVOKED_MUTATION,Không gửi thao tác ghi/lưu/duyệt/đồng bộ vào dữ liệu thật.

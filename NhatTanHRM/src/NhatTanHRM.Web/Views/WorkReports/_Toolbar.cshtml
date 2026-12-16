@@ -1,0 +1,62 @@
+@model NhatTanHRM.Models.ViewModels.WorkspaceReportPage
+@using NhatTanHRM.Models
+@using NhatTanHRM.Models.ViewModels
+@using NhatTanHRM.Services
+@{
+    var f=Model.Filter;
+    var selects=new[]{("DepartmentId","Phòng ban","department",f.DepartmentId),("EmployeeId","Nhân viên phụ trách","employee",f.EmployeeId),("CreatorId","Người giao","creator",f.CreatorId),("WorkspaceId","Không gian nguồn","workspace",f.WorkspaceId),("GroupId","Nhóm nguồn","group",f.GroupId),("LabelId","Nhãn","label",f.LabelId)};
+    var chips=new List<(string Key,string Label,string Value)>();
+    foreach(var item in selects.Where(i=>i.Item4.HasValue))chips.Add((item.Item1,item.Item2,Model.Options.GetValueOrDefault(item.Item3)?.FirstOrDefault(o=>o.Id==item.Item4)?.Name??"Đã chọn"));
+    if(f.BranchId.HasValue)chips.Add(("BranchId","Chi nhánh",Model.Options.GetValueOrDefault("branch")?.FirstOrDefault(o=>o.Id==f.BranchId)?.Name??"Đã chọn"));
+    if(f.Status.HasValue)chips.Add(("Status","Trạng thái",WorkTaskStatusText.Get(f.Status.Value)));
+    if(f.Priority.HasValue)chips.Add(("Priority","Ưu tiên",WorkspaceReportQuery.PriorityName(f.Priority.Value)));
+    if(f.Keyword?.Length>0)chips.Add(("Keyword","Tìm kiếm",f.Keyword));
+    if(f.Tree!="all" || f.LeavesOnly)chips.Add(("Tree","Loại công việc",WorkReportDisplay.Tree(f.LeavesOnly?"leaves":f.Tree)));
+    if(f.ResultState!="all")chips.Add(("ResultState","Kết quả",f.ResultState=="with"?"Có kết quả":"Chưa có kết quả"));
+    if(f.ReviewState!="all")chips.Add(("ReviewState","Nghiệm thu",WorkReportMetrics.MetricName(f.ReviewState)));
+    if(f.RatingFrom.HasValue)chips.Add(("RatingFrom","Điểm từ",f.RatingFrom.Value.ToString()));
+    if(f.RatingTo.HasValue)chips.Add(("RatingTo","Điểm đến",f.RatingTo.Value.ToString()));
+}
+<form class="wr-filter" method="get" action="@Url.Action("Index","WorkReports")">
+<input name="Mode" type="hidden" value="@f.Mode"/><input name="Tab" type="hidden" value="@f.Tab"/>
+<input name="Sort" type="hidden" value="@f.Sort"/><input name="Descending" type="hidden" value="@f.Descending.ToString().ToLowerInvariant()"/>
+<input name="DrillDimension" type="hidden" value="@f.DrillDimension"/><input name="DrillId" type="hidden" value="@f.DrillId"/>
+<input name="DrillRating" type="hidden" value="@f.DrillRating"/><input name="DrillTo" type="hidden" value="@f.DrillTo?.ToString("yyyy-MM-dd")"/>
+<input name="EventMetric" type="hidden" value="@f.EventMetric"/><input name="EventFrom" type="hidden" value="@f.EventFrom?.ToString("yyyy-MM-dd")"/><input name="EventTo" type="hidden" value="@f.EventTo?.ToString("yyyy-MM-dd")"/>
+@if(f.Mode=="workspace"){<input name="WorkspaceId" type="hidden" value="@f.WorkspaceId"/>}
+<div class="wr-tools">
+    <label class="visually-hidden" for="wr-period">Kỳ báo cáo</label><select id="wr-period" name="DatePreset" class="form-select form-select-sm">@foreach(var item in WorkTaskDateRange.Presets){<option value="@item.Code" selected="@(f.DatePreset==item.Code)">@item.Name</option>}</select>
+    <label class="visually-hidden" for="wr-branch">Chi nhánh</label><select id="wr-branch" name="BranchId" class="form-select form-select-sm"><option value="">Tất cả chi nhánh</option>@foreach(var item in Model.Options.GetValueOrDefault("branch")??[]){<option value="@item.Id" selected="@(item.Id==f.BranchId)">@item.Name</option>}</select>
+    <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-toggle="collapse" data-bs-target="#wrAdvanced"><i class="bi bi-funnel"></i> Bộ lọc nâng cao</button>
+    <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-toggle="collapse" data-bs-target="#wrCompare"><i class="bi bi-arrow-left-right"></i> So sánh kỳ</button>
+    <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#wrCustomize"><i class="bi bi-sliders"></i> Tùy chỉnh</button>
+    @if(Model.CanExport){<button type="button" class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#wrExport"><i class="bi bi-file-earmark-excel"></i> Xuất Excel</button>}
+    <button type="button" class="btn btn-sm btn-outline-secondary" data-wr-refresh aria-label="Làm mới báo cáo"><i class="bi bi-arrow-clockwise"></i></button>
+</div>
+<div class="wr-period-caption">@(f.From?.ToString("dd/MM/yyyy")??"Không giới hạn") — @(f.To?.ToString("dd/MM/yyyy")??"Không giới hạn") · @WorkReportDisplay.DateBasis(f.DateBasis)</div>
+<div class="collapse" id="wrAdvanced"><div class="wr-advanced">
+    <label>Từ ngày<input name="From" type="date" class="form-control form-control-sm" value="@f.From?.ToString("yyyy-MM-dd")"/></label>
+    <label>Đến ngày<input name="To" type="date" class="form-control form-control-sm" value="@f.To?.ToString("yyyy-MM-dd")"/></label>
+    <label>Cơ sở ngày<select name="DateBasis" class="form-select form-select-sm">@foreach(var item in new[]{("created","Ngày tạo"),("due","Ngày đến hạn"),("completed","Ngày hoàn tất")}){<option value="@item.Item1" selected="@(f.DateBasis==item.Item1)">@item.Item2</option>}</select></label>
+    <label>Tìm công việc / nhân viên<input class="form-control form-control-sm" name="Keyword" maxlength="200" value="@f.Keyword"/></label>
+    @foreach(var item in selects.Where(i=>i.Item1!="WorkspaceId" || f.Mode!="workspace")){
+        <label>@item.Item2<select name="@item.Item1" class="form-select form-select-sm"><option value="">Tất cả</option>@foreach(var option in Model.Options.GetValueOrDefault(item.Item3)??[]){<option value="@option.Id" selected="@(option.Id==item.Item4)">@option.Name</option>}@if(item.Item4.HasValue && !(Model.Options.GetValueOrDefault(item.Item3)??[]).Any(o=>o.Id==item.Item4)){<option value="@item.Item4" selected>Giữ bộ lọc đã chọn</option>}</select></label>
+    }
+    <label>Trạng thái<select name="Status" class="form-select form-select-sm"><option value="">Tất cả</option>@foreach(var status in Enum.GetValues<WorkTaskStatus>()){<option value="@status" selected="@(f.Status==status)">@WorkTaskStatusText.Get(status)</option>}</select></label>
+    <label>Ưu tiên<select name="Priority" class="form-select form-select-sm"><option value="">Tất cả</option>@foreach(var priority in Enum.GetValues<WorkTaskPriority>()){<option value="@priority" selected="@(f.Priority==priority)">@WorkspaceReportQuery.PriorityName(priority)</option>}</select></label>
+    <label>Loại công việc<select name="Tree" class="form-select form-select-sm">@foreach(var item in new[]{("all","Tất cả công việc"),("roots","Cấp gốc"),("children","Công việc con"),("leaves","Chỉ công việc lá")}){<option value="@item.Item1" selected="@(f.Tree==item.Item1 || f.LeavesOnly && item.Item1=="leaves")">@item.Item2</option>}</select></label>
+    <label>Kết quả<select name="ResultState" class="form-select form-select-sm">@foreach(var item in new[]{("all","Tất cả"),("with","Có kết quả"),("without","Chưa có kết quả")}){<option value="@item.Item1" selected="@(f.ResultState==item.Item1)">@item.Item2</option>}</select></label>
+    <label>Danh sách chi tiết theo thời hạn<select name="Metric" class="form-select form-select-sm">@foreach(var metric in new[]{"all","overdue","dueSoon","onTime","late","unknown"}.Concat(new[]{f.Metric}).Distinct()){<option value="@metric" selected="@(f.Metric==metric)">@WorkReportMetrics.MetricName(metric)</option>}</select></label>
+    <label>Nghiệm thu<select name="ReviewState" class="form-select form-select-sm"><option value="all">Tất cả</option>@foreach(var key in new[]{"reviewed","accepted","reworked","pendingReview","rated"}){<option value="@key" selected="@(f.ReviewState==key)">@WorkReportMetrics.MetricName(key)</option>}</select></label>
+    <label>Điểm từ<input name="RatingFrom" class="form-control form-control-sm" type="number" min="1" max="5" value="@f.RatingFrom"/></label><label>Điểm đến<input name="RatingTo" class="form-control form-control-sm" type="number" min="1" max="5" value="@f.RatingTo"/></label>
+    <label>Đối tượng tổng hợp<select name="Dimension" class="form-select form-select-sm">@foreach(var item in new[]{("employee","Nhân viên"),("branch","Chi nhánh"),("department","Phòng ban"),("workspace","Không gian chung"),("group","Nhóm công việc"),("status","Trạng thái"),("priority","Ưu tiên"),("time","Khoảng thời gian")}){<option value="@item.Item1" selected="@(f.Dimension==item.Item1)">@item.Item2</option>}</select></label>
+    <label>Nhóm theo thời gian<select name="Resolution" class="form-select form-select-sm">@foreach(var item in new[]{("auto","Tự động"),("day","Ngày"),("week","Tuần"),("month","Tháng"),("quarter","Quý"),("year","Năm")}){<option value="@item.Item1" selected="@(f.Resolution==item.Item1)">@item.Item2</option>}</select></label>
+    <label class="wr-check"><input name="Percent" type="checkbox" value="true" checked="@f.Percent"/> Biểu đồ theo tỷ lệ (%)</label>
+    <div class="wr-advanced-actions"><button class="btn btn-sm btn-danger" type="submit">Áp dụng bộ lọc</button></div>
+</div></div>
+<div class="collapse @(f.Compare!="none"?"show":"")" id="wrCompare"><div class="wr-advanced wr-compare-controls">
+    <label>So sánh<select name="Compare" class="form-select form-select-sm">@foreach(var item in new[]{("none","Không so sánh"),("month","Tháng này / tháng trước"),("quarter","Quý này / quý trước"),("year","Năm này / năm trước"),("custom","Hai khoảng tùy chỉnh")}){<option value="@item.Item1" selected="@(f.Compare==item.Item1)">@item.Item2</option>}</select></label>
+    <label>Kỳ trước từ<input name="CompareFrom" type="date" class="form-control form-control-sm" value="@f.CompareFrom?.ToString("yyyy-MM-dd")"/></label><label>Kỳ trước đến<input name="CompareTo" type="date" class="form-control form-control-sm" value="@f.CompareTo?.ToString("yyyy-MM-dd")"/></label><small>Kỳ hiện tại dùng Từ ngày / Đến ngày ở Bộ lọc nâng cao.</small><button class="btn btn-sm btn-danger" type="submit">So sánh</button>
+</div></div>
+</form>
+@if(chips.Count>0){<div class="wr-chips" aria-label="Điều kiện lọc đang áp dụng">@foreach(var chip in chips){var patch=new Dictionary<string,object?>{{char.ToLowerInvariant(chip.Key[0])+chip.Key[1..],null},{"page",1},{"groupPage",1}};<a data-wr-link href="@WorkReportLinks.Link(f,patch)" class="wr-chip" aria-label="Bỏ lọc @chip.Label">@chip.Label: @chip.Value <i class="bi bi-x"></i></a>}</div>}

@@ -1,0 +1,32 @@
+@{
+    ViewData["Title"] = "Quản trị";
+}
+<div id="admin-app" class="admin-app" data-permissions="@ViewBag.Permissions" data-assign="@((bool)ViewBag.CanAssign ? "true" : "false")">
+    <header class="topbar admin-top">
+        <div class="top-brand"><button class="icon-button" id="admin-menu" data-icon="menu" aria-label="Menu quản trị" data-ui-attributes="aria-label"></button><a class="brand" href="/Admin"><span class="brand-mark" data-icon="mail"></span><span>Nhật Tân <b>Mail</b></span></a></div>
+        <span class="admin-heading" data-ui>Quản trị hệ thống</span>
+        <a href="/" class="secondary" data-icon="inbox"><span data-ui>Về hộp thư</span></a>
+    </header>
+    <aside class="sidebar" aria-label="Quản trị" data-ui-attributes="aria-label">
+        <div class="labels-title" data-ui>Quản trị hệ thống</div>
+        <nav id="admin-nav">
+            <button data-admin="dashboard" data-icon="dashboard"><span data-ui>Tổng quan</span></button>
+            <button data-admin="accounts" data-icon="users"><span data-ui>Tài khoản</span></button>
+            <button data-admin="domains" data-icon="globe"><span data-ui>Tên miền</span></button>
+            <button data-admin="addresses" data-icon="mail"><span data-ui>Địa chỉ email</span></button>
+            <button data-admin="security" data-icon="shield"><span data-ui>Bảo mật</span></button>
+        </nav>
+        @if (ViewBag.Demo) { <div class="sidebar-bottom"><div class="demo-label"><i></i><span data-ui>Chế độ Demo</span></div></div> }
+    </aside>
+    <main class="workspace admin-workspace">
+        <div class="workspace-top"><div class="breadcrumb"><span data-icon="shield"></span><span data-ui>Quản trị</span><span data-icon="chevron-right"></span><span id="admin-crumb">Tổng quan</span></div>
+            <h1 id="admin-title">Tổng quan</h1><p id="admin-description" class="muted">Theo dõi tài khoản, lưu lượng thư và trạng thái dịch vụ.</p>
+        </div>
+        <div id="admin-content"></div>
+    </main>
+    <dialog id="admin-dialog" class="dialog"><form id="admin-form"><div class="dialog-title"><h2 id="admin-dialog-title"></h2><button type="button" class="icon-button" data-close="admin-dialog" aria-label="Đóng" data-icon="x" data-ui-attributes="aria-label"></button></div><div id="admin-fields"></div><div id="admin-dialog-actions"><button class="primary" data-ui>Lưu thay đổi</button></div></form></dialog>
+    <div id="csrf" hidden>@Html.AntiForgeryToken()</div>
+</div>
+@section Scripts {
+    <script type="module" src="/js/admin.js" asp-append-version="true"></script>
+}

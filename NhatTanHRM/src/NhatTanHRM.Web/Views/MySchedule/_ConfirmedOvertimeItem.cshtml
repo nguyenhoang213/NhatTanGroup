@@ -1,0 +1,11 @@
+@model NhatTanHRM.Services.LeaveScheduleCalendar.DayEntry
+@using NhatTanHRM.Services
+<article class="personal-shift" style="--shift-color: #15803d">
+    <div class="personal-shift-header">
+        <h3 class="h6 mb-0"><a asp-controller="WorkRequests" asp-action="Details" asp-route-id="@Model.Id">Tăng ca</a></h3>
+        <span class="badge schedule-overtime-badge">Đã xác nhận</span>
+    </div>
+    <div class="personal-shift-hours">
+        @LeaveScheduleCalendar.TimeText(Model.StartMinute) – @LeaveScheduleCalendar.TimeText(Model.EndMinute)
+    </div>
+</article>

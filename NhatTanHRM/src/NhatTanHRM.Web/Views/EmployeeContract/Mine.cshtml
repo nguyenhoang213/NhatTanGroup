@@ -1,0 +1,52 @@
+@model IReadOnlyList<NhatTanHRM.Models.EmployeeContract>
+@using NhatTanHRM.Models
+
+@{
+    ViewData["Title"] = "Hợp đồng của tôi";
+}
+
+<div class="container-fluid">
+    <h3 class="fw-bold mb-4">Hợp đồng của tôi</h3>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+            @if (Model.Count == 0)
+            {
+                <p class="text-muted mb-0">Chưa có hợp đồng lao động để hiển thị.</p>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table data-mobile-list class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th scope="col">Mã hợp đồng</th>
+                                <th scope="col">Loại hợp đồng</th>
+                                <th scope="col">Ngày bắt đầu</th>
+                                <th scope="col">Ngày hết hạn</th>
+                                <th scope="col">Trạng thái</th>
+                                <th scope="col">Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var contract in Model)
+                            {
+                                <tr>
+                                    <td class="fw-semibold">@contract.ContractCode</td>
+                                    <td>@contract.ContractType.ContractTypeName</td>
+                                    <td>@contract.StartDate.ToString("dd/MM/yyyy")</td>
+                                    <td>@(contract.EndDate?.ToString("dd/MM/yyyy") ?? "Không xác định")</td>
+                                    <td>@contract.Status.GetLabel()</td>
+                                    <td>
+                                        <a asp-action="MineDetails" asp-route-id="@contract.ContractID"
+                                           class="btn btn-sm btn-outline-primary text-nowrap">Xem chi tiết</a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+</div>

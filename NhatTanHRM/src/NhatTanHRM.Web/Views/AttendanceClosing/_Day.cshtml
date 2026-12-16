@@ -1,0 +1,19 @@
+﻿@model NhatTanHRM.Models.ViewModels.AttendanceClosingDetail
+<div class="alert @(Model.Historical ? "alert-info" : "alert-light") py-2">@(Model.Historical ? "Dữ liệu snapshot của phiên bản đang xem; không tính lại từ nguồn hiện tại." : "Kết quả tạm tính đã lưu của kỳ công.")</div>
+<partial name="_AttendanceDayDetails" model="Model.Detail" />
+<div class="card card-body mt-3"><strong>Tổng công hưởng lương: @(Model.Summary.Total?.ToString("0.##") ?? "Chưa đủ căn cứ")</strong><small>Điều chỉnh: @Model.Summary.Adjustment.ToString("0.##") · Công lễ: @Model.Summary.Holiday.ToString("0.##")</small></div>
+@if (!Model.Historical && (Model.CanConfirm || Model.CanAdjust))
+{
+    <div class="mt-3" data-closing-detail data-branch="@Model.BranchId" data-year="@Model.Month.Year" data-month="@Model.Month.Month" data-row-version="@Model.RowVersion">
+        @foreach (var kind in new[] { 3, 4 }.Where(k => k == 3 ? Model.CanConfirm : Model.CanAdjust))
+        {
+            <details class="card card-body mt-2"><summary>@(kind == 3 ? "Xác nhận bất thường đã xử lý" : "Điều chỉnh công")</summary>
+                <form asp-action="Confirm" method="post" data-ac-confirm class="mt-2">
+                    <input type="hidden" name="Kind" value="@kind" /><input type="hidden" name="EmployeeIds" value="@Model.EmployeeId" /><input type="hidden" name="From" value="@Model.Detail.Day.ToString("yyyy-MM-dd")" /><input type="hidden" name="Until" value="@Model.Detail.Day.ToString("yyyy-MM-dd")" /><input type="hidden" name="Eligible" value="true" />
+                    @if (kind == 4) { <label class="form-label">Tổng công hưởng lương sau điều chỉnh<input name="Credit" type="number" step="any" min="0" required class="form-control form-control-sm" /></label> }
+                    <label class="form-label d-block">Lý do / căn cứ<input name="Reason" maxlength="500" required class="form-control form-control-sm" /></label><small class="d-block text-muted">Giữ riêng kết quả hệ thống, không sửa dữ liệu chấm gốc. Điều chỉnh phải được duyệt đủ hai cấp.</small><button type="submit" class="btn btn-danger btn-sm mt-2">Lưu</button>
+                </form>
+            </details>
+        }
+    </div>
+}

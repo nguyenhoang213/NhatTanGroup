@@ -1,0 +1,230 @@
+{
+  "checks": [
+    {
+      "name": "1920: inline edit requires effective date and reason",
+      "passed": true
+    },
+    {
+      "name": "1920: inline save refreshes salary row",
+      "passed": true
+    },
+    {
+      "name": "1920: rapid double click sends one save",
+      "passed": true
+    },
+    {
+      "name": "1920: salary values remain exact strings",
+      "passed": true
+    },
+    {
+      "name": "1920: template and personal parameters retained",
+      "passed": true
+    },
+    {
+      "name": "1920: cancel restores saved salary",
+      "passed": true
+    },
+    {
+      "name": "1920: copy fills existing business editor",
+      "passed": true
+    },
+    {
+      "name": "1920: selected employee scope explained",
+      "passed": true
+    },
+    {
+      "name": "1920: selected calculation sends explicit employee IDs",
+      "passed": true
+    },
+    {
+      "name": "1920: employee column remains sticky",
+      "passed": true
+    },
+    {
+      "name": "1920: table header remains sticky",
+      "passed": true
+    },
+    {
+      "name": "1920: salary calculation detail opens",
+      "passed": true
+    },
+    {
+      "name": "1920: no outer overflow",
+      "passed": true
+    },
+    {
+      "name": "1920: no JavaScript errors",
+      "passed": true
+    },
+    {
+      "name": "1366: inline edit requires effective date and reason",
+      "passed": true
+    },
+    {
+      "name": "1366: inline save refreshes salary row",
+      "passed": true
+    },
+    {
+      "name": "1366: rapid double click sends one save",
+      "passed": true
+    },
+    {
+      "name": "1366: salary values remain exact strings",
+      "passed": true
+    },
+    {
+      "name": "1366: template and personal parameters retained",
+      "passed": true
+    },
+    {
+      "name": "1366: cancel restores saved salary",
+      "passed": true
+    },
+    {
+      "name": "1366: copy fills existing business editor",
+      "passed": true
+    },
+    {
+      "name": "1366: selected employee scope explained",
+      "passed": true
+    },
+    {
+      "name": "1366: selected calculation sends explicit employee IDs",
+      "passed": true
+    },
+    {
+      "name": "1366: employee column remains sticky",
+      "passed": true
+    },
+    {
+      "name": "1366: table header remains sticky",
+      "passed": true
+    },
+    {
+      "name": "1366: salary calculation detail opens",
+      "passed": true
+    },
+    {
+      "name": "1366: no outer overflow",
+      "passed": true
+    },
+    {
+      "name": "1366: no JavaScript errors",
+      "passed": true
+    },
+    {
+      "name": "820: inline edit requires effective date and reason",
+      "passed": true
+    },
+    {
+      "name": "820: inline save refreshes salary row",
+      "passed": true
+    },
+    {
+      "name": "820: rapid double click sends one save",
+      "passed": true
+    },
+    {
+      "name": "820: salary values remain exact strings",
+      "passed": true
+    },
+    {
+      "name": "820: template and personal parameters retained",
+      "passed": true
+    },
+    {
+      "name": "820: cancel restores saved salary",
+      "passed": true
+    },
+    {
+      "name": "820: copy fills existing business editor",
+      "passed": true
+    },
+    {
+      "name": "820: selected employee scope explained",
+      "passed": true
+    },
+    {
+      "name": "820: selected calculation sends explicit employee IDs",
+      "passed": true
+    },
+    {
+      "name": "820: employee column remains sticky",
+      "passed": true
+    },
+    {
+      "name": "820: table header remains sticky",
+      "passed": true
+    },
+    {
+      "name": "820: salary calculation detail opens",
+      "passed": true
+    },
+    {
+      "name": "820: no outer overflow",
+      "passed": true
+    },
+    {
+      "name": "820: no JavaScript errors",
+      "passed": true
+    },
+    {
+      "name": "390: inline edit requires effective date and reason",
+      "passed": true
+    },
+    {
+      "name": "390: inline save refreshes salary row",
+      "passed": true
+    },
+    {
+      "name": "390: rapid double click sends one save",
+      "passed": true
+    },
+    {
+      "name": "390: salary values remain exact strings",
+      "passed": true
+    },
+    {
+      "name": "390: template and personal parameters retained",
+      "passed": true
+    },
+    {
+      "name": "390: cancel restores saved salary",
+      "passed": true
+    },
+    {
+      "name": "390: copy fills existing business editor",
+      "passed": true
+    },
+    {
+      "name": "390: selected employee scope explained",
+      "passed": true
+    },
+    {
+      "name": "390: selected calculation sends explicit employee IDs",
+      "passed": true
+    },
+    {
+      "name": "390: employee column remains sticky",
+      "passed": true
+    },
+    {
+      "name": "390: table header remains sticky",
+      "passed": true
+    },
+    {
+      "name": "390: salary calculation detail opens",
+      "passed": true
+    },
+    {
+      "name": "390: no outer overflow",
+      "passed": true
+    },
+    {
+      "name": "390: no JavaScript errors",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "fixture": "RAM only, production controllers not invoked"
+}

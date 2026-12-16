@@ -1,0 +1,8 @@
+@model Position
+@if (User.IsInRole("SuperAdmin"))
+{
+    <div class="form-check mb-3">
+        <input asp-for="CanApproveAllDepartments" class="form-check-input" />
+        <label asp-for="CanApproveAllDepartments" class="form-check-label">Duyệt đơn nghỉ phép, tăng ca của tất cả phòng ban</label>
+    </div>
+}

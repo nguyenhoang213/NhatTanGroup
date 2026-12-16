@@ -1,0 +1,19 @@
+{
+  "beforeScreenshots": 56,
+  "afterScreenshots": 56,
+  "interactionChecks": 76,
+  "payrollInteractionChecks": 56,
+  "existingPayrollBrowserChecks": 68,
+  "authorizationOfflineChecks": 560,
+  "workspaceOfflineChecks": 1877,
+  "javascriptFiles": 74,
+  "routeRequests": 298,
+  "unexercisedInventoryUrls": 15,
+  "productionBusinessWrites": 0,
+  "committed": false,
+  "pushed": false,
+  "deployed": false,
+  "toolbarAlignmentViewports": 5,
+  "alignmentSweepScenarios": 104,
+  "alignmentSweepRemainingFlags": 0
+}

@@ -1,0 +1,4 @@
+﻿@{
+    Layout = Context.Request.Headers["X-Record-Modal"] == "1" ? "_RecordModalLayout"
+        : Context.Request.Headers["X-List-Refresh"] == "1" ? "_ListRefreshLayout" : "_Layout";
+}

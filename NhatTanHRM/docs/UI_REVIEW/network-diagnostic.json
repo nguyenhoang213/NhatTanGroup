@@ -1,0 +1,14 @@
+[
+  {
+    "path": "/Department",
+    "errors": []
+  },
+  {
+    "path": "/EmployeeAddress",
+    "errors": []
+  },
+  {
+    "path": "/Position",
+    "errors": []
+  }
+]

@@ -1,0 +1,62 @@
+﻿@model PublicPageModel
+@{
+    var vi=Model.Language=="vi";
+    string T(string vn,string en)=>vi?vn:en;
+    var hotels=new (string Name,string Area,string Url,string Label)[]{
+        ("Nhật Tân · Vĩnh Ngọc", "Đông Anh, Hà Nội", "https://www.booking.com/hotel/vn/nhat-tan-vinh-ngoc-i.vi.html", "Booking.com"),
+        ("Nhật Tân · Đông Trù", "Đông Anh, Hà Nội", "https://nhattanhotel.com/nhat-tan-hotel", T("Thông tin cơ sở", "Property information")),
+        ("Nhật Tân · Thăng Long", "Hải Bối, Hà Nội", "https://nhattanhotel.com/nhat-tan-hotel", T("Thông tin cơ sở", "Property information")),
+        ("Nhật Tân · Lê Trọng Tấn", "An Khánh, Hà Nội", "https://nhattanhotel.com/nhat-tan-hotel", T("Thông tin cơ sở", "Property information")),
+        ("Zen Shunga Hotel", "Yên Hòa, Hà Nội", "https://www.booking.com/hotel/vn/zenshunga.vi.html", "Booking.com"),
+        ("Nhật Tân · Vĩnh Thanh", "Hà Nội", $"/{Model.Language}/contact", T("Liên hệ tư vấn", "Contact us")),
+        ("Nhật Tân · Vườn Đào", "Hà Nội", "https://nhattanhotel.com/khach-san-nhat-tan-vuon-dao", T("Thông tin cơ sở", "Property information")),
+        ("Nhật Tân · An Phú", "Hà Nội", "https://nhattanhotel.com/danh-sach-khach-san-1", T("Thông tin cơ sở", "Property information")),
+        ("Love Hotel", "", "https://www.facebook.com/nhattanlovehotel", T("Khám phá Love Hotel", "Explore Love Hotel")),
+        ("Sapa Symphony", "07 Hoàng Liên, Sa Pa", "https://www.booking.com/hotel/vn/sapa-symphony-lao-cai.html", "Booking.com"),
+        ("Nhật Tân · Red River", "Đông Anh, Hà Nội", "https://www.booking.com/budget/city/vn/dong-anh.vi.html", T("Tìm trên Booking.com", "Find on Booking.com"))
+
+    };
+    var photos=new Dictionary<string,(string Url,string Source)>{
+        ["Nhật Tân · Vĩnh Ngọc"]=("/images/properties/vinh-ngoc.jpg", "https://nhattanhotel.com/nhat-tan-hotel"),
+        ["Nhật Tân · Vĩnh Thanh"]=("/images/properties/vinh-thanh.jpg", "https://nhattanhotel.com/"),
+        ["Nhật Tân · Đông Trù"]=("/images/properties/dong-tru.jpg", "https://nhattanhotel.com/"),
+        ["Nhật Tân · Thăng Long"]=("/images/properties/thang-long.jpg", "https://nhattanhotel.com/"),
+        ["Nhật Tân · Lê Trọng Tấn"]=("/images/properties/le-trong-tan.jpg", "https://nhattanhotel.com/"),
+        ["Nhật Tân · Vườn Đào"]=("/images/properties/vuon-dao.jpg", "https://nhattanhotel.com/khach-san-nhat-tan-vuon-dao"),
+        ["Zen Shunga Hotel"]=("/images/properties/zen-shunga.jpg", "https://www.airpaz.com/vi/hotel/zen-shunga.2197873"),
+        ["Sapa Symphony"]=("/images/properties/sapa-symphony.jpg", "https://www.klook.com/hotels/detail/1087077-sapa-symphony-hotel/")
+    };
+}
+<div class="nt-about">
+    <section class="nta-hero">
+        <div class="nta-wrap nta-hero-grid">
+            <div class="nta-hero-copy">
+                <a class="nta-label" href="/@Model.Language">NHẬT TÂN GROUP / @T("VỀ CHÚNG TÔI", "ABOUT US")</a>
+                <h1>@T("Mỗi điểm đến.","Every destination.")<br /><em>@T("Một lời chào thân quen.","A familiar welcome.")</em></h1>
+                <p>@T("Từ những cơ sở Nhật Tân tại Hà Nội, không gian riêng tư của Zen Shunga đến Sapa Symphony giữa phố núi — chúng tôi đồng hành cùng những hành trình rất riêng của bạn.","From Nhật Tân properties in Hanoi and the privacy of Zen Shunga to Sapa Symphony in the mountains, discover a place for your own kind of journey.")</p>
+                <a class="nta-button" href="#he-thong">@T("Khám phá hệ thống", "Explore our properties") <span aria-hidden="true">↗</span></a>
+                <div class="nta-hero-note">HÀ NỘI <span aria-hidden="true">—</span> SA PA</div>
+            </div>
+            <figure class="nta-hero-image"><img src="@photos["Nhật Tân · Vĩnh Ngọc"].Url" alt="@T("Sảnh đón tiếp Nhật Tân Vĩnh Ngọc", "Reception at Nhật Tân Vĩnh Ngọc")" width="900" height="1000" fetchpriority="high" referrerpolicy="no-referrer" /><figcaption>Nhật Tân Vĩnh Ngọc</figcaption><span aria-hidden="true">THE ART OF A WARM WELCOME</span></figure>
+        </div>
+    </section>
+    <nav class="nta-jump nta-wrap" aria-label="@T("Nội dung giới thiệu", "About page sections")"><a href="#cau-chuyen">01 / @T("Tinh thần Nhật Tân", "Our spirit")</a><a href="#he-thong">02 / @T("Hệ thống lưu trú", "Our properties")</a><a href="#dong-hanh">03 / @T("Cùng bạn lên đường", "Plan your stay")</a></nav>
+    <div class="nta-wrap nta-counts"><p><strong>11</strong> @T("cơ sở lưu trú", "places to stay")</p><p><strong>01</strong> Café Nhật Tân</p><p><strong>01</strong> @T("Nhà hàng Nhật Tân", "Nhật Tân Restaurant")</p></div>
+    <section class="nta-section nta-wrap nta-story" id="cau-chuyen">
+        <div><p class="nta-label">@T("TINH THẦN NHẬT TÂN", "THE NHẬT TÂN SPIRIT")</p><h2>@T("Ở đâu cũng có", "Wherever you go,")<br /><em>@T("một nơi để trở về.", "feel at home.")</em></h2></div>
+        <div class="nta-story-copy"><p class="nta-lead">@T("Một chuyến công tác, một cuộc hẹn riêng tư hay vài ngày thảnh thơi trên núi. Mỗi hành trình cần một chốn dừng chân phù hợp.","A business trip, time together or a few unhurried days in the mountains. Every journey deserves a place that fits.")</p><p>@T("Nhật Tân phát triển hệ thống lưu trú tại nhiều địa điểm, với những lựa chọn khác nhau về vị trí và không gian. Các cơ sở Nhật Tân, Zen Shunga và Sapa Symphony mang những dấu ấn riêng, cùng hướng đến sự thoải mái và cách đón tiếp gần gũi.","Across multiple locations, Nhật Tân brings together different settings and ways to stay. Nhật Tân properties, Zen Shunga and Sapa Symphony each have their own character, with comfort and a warm welcome at heart.")</p></div>
+    </section>
+    <section class="nta-collection" id="he-thong"><div class="nta-wrap">
+        <div class="nta-section-top"><div><p class="nta-label">OUR HOSPITALITY COLLECTION</p><h2>@T("Nhiều điểm dừng.","Many places to stay.")<br /><em>@T("Nhiều cách tận hưởng.","Your way to unwind.")</em></h2></div><p>@T("Chọn cơ sở theo hành trình của bạn. Khám phá phòng, tiện nghi và tình trạng còn phòng tại từng điểm đến.","Find a property that fits your plans. Explore rooms, facilities and availability at each destination.")</p></div>
+        <article class="nta-brand"><div class="nta-brand-number">01</div><div><p class="nta-label">NHẬT TÂN HOSPITALITY</p><h3>@T("11 điểm dừng, cùng một lời chào.","11 places. One warm welcome.")</h3><p>@T("Nhiều cơ sở tại Đông Anh và các khu vực khác của Hà Nội, giúp bạn lựa chọn điểm lưu trú phù hợp với lịch trình công việc, sự kiện hay chuyến đi cùng gia đình.","With multiple properties in Đông Anh and other parts of Hanoi, choose a convenient base for work, events or a family trip.")</p><div class="nta-hotels">@foreach(var hotel in hotels){<article class="nta-property">@if(photos.TryGetValue(hotel.Name,out var photo)){<figure><img src="@photo.Url" alt="@hotel.Name" loading="lazy" width="640" height="420" referrerpolicy="no-referrer" /></figure>}else{<div class="nta-photo-pending"><span aria-hidden="true">NT</span><small>@T("Hình ảnh đang cập nhật", "Photography coming soon")</small></div>}<a href="@hotel.Url" target="@(hotel.Url.StartsWith("https:")?"_blank":null)" rel="@(hotel.Url.StartsWith("https:")?"noopener noreferrer":null)"><strong>@hotel.Name</strong><small>@hotel.Area</small><span>@hotel.Label <span aria-hidden="true">↗</span></span></a></article>}</div><p class="nta-footnote">@T("Một số cơ sở được giới thiệu qua website hệ thống. Danh sách tên cơ sở trên các kênh có thể khác nhau; vui lòng đối chiếu vị trí trước khi đặt phòng.","Some properties link to the group website. Property names may differ across channels; please check the location before booking.")</p></div></article>
+        <article class="nta-brand"><div class="nta-brand-number">02</div><div><p class="nta-label">YÊN HÒA, HÀ NỘI / ZEN SHUNGA</p><h3>@T("Một khoảng riêng giữa nhịp phố.","A little privacy in the city.")</h3><p>@T("Zen Shunga tại Yên Hòa mang đến lựa chọn lưu trú riêng tư với các hạng phòng đôi và Junior Suite. Hồ sơ Booking giới thiệu những tiện nghi như bồn tắm, điều hòa và Wi-Fi; ban công và bồn tắm spa tùy hạng phòng.","Zen Shunga in Yên Hòa offers double rooms and Junior Suites. Its Booking listing includes baths, air conditioning and Wi-Fi, with balconies and spa baths depending on the room selected.")</p><a class="nta-text-link" href="https://www.booking.com/hotel/vn/zenshunga.vi.html" target="_blank" rel="noopener noreferrer">@T("Khám phá Zen Shunga trên Booking.com", "Explore Zen Shunga on Booking.com") ↗</a></div></article>
+        <article class="nta-brand"><div class="nta-brand-number">03</div><div><p class="nta-label">07 HOÀNG LIÊN, SA PA / SAPA SYMPHONY HOTEL</p><h3>@T("Chậm lại, giữa lòng Sa Pa.","Slow down in the heart of Sa Pa.")</h3><p>@T("Từ địa chỉ 07 Hoàng Liên, Sapa Symphony là điểm dừng cho hành trình khám phá phố núi. Các lựa chọn phòng đôi, phòng ba và phòng gia đình cùng nhà hàng, sân hiên và dịch vụ spa được giới thiệu trên Booking giúp bạn lên kế hoạch cho kỳ nghỉ.","At 07 Hoàng Liên, Sapa Symphony is a base for exploring Sa Pa. Double or twin rooms, triple rooms and family rooms, along with a restaurant, terrace and spa facilities listed on Booking, offer options for your mountain getaway.")</p><a class="nta-text-link" href="https://www.booking.com/hotel/vn/sapa-symphony-lao-cai.html" target="_blank" rel="noopener noreferrer">@T("Khám phá Sapa Symphony trên Booking.com", "Explore Sapa Symphony on Booking.com") ↗</a></div></article>
+    </div></section>
+    <section class="nta-section nta-wrap nta-dining"><p class="nta-label">@T("HỆ SINH THÁI NHẬT TÂN", "THE NHẬT TÂN COLLECTION")</p><h2>@T("Không chỉ một chốn nghỉ.", "Beyond your stay.")</h2><div class="nta-dining-grid"><article><span class="nta-label">CAFÉ</span><h3>Café Nhật Tân</h3><p>@T("Một điểm hẹn cho những cuộc trò chuyện và phút nghỉ chân trong ngày.", "A meeting place for conversation and a moment to pause.")</p><a class="nta-text-link" href="https://www.facebook.com/cafenhattan" target="_blank" rel="noopener noreferrer">@T("Tìm hiểu Café Nhật Tân", "Discover Café Nhật Tân") ↗</a></article><article><span class="nta-label">@T("ẨM THỰC", "DINING")</span><h3>@T("Nhà hàng Nhật Tân", "Nhật Tân Restaurant")</h3><p>@T("Thêm một điểm hẹn để gặp gỡ, dùng bữa và chia sẻ thời gian bên nhau.", "A place to meet, share a meal and spend time together.")</p><a class="nta-text-link" href="https://www.facebook.com/nhahangnhattandonganh" target="_blank" rel="noopener noreferrer">@T("Liên hệ Nhà hàng Nhật Tân", "Contact Nhật Tân Restaurant") ↗</a></article></div></section>
+    <section class="nta-section nta-wrap nta-values"><div><span class="nta-label">01 / @T("THUẬN TIỆN", "CONVENIENCE")</span><h3>@T("Đúng nơi bạn cần.","The right location.")</h3><p>@T("Nhiều địa điểm để lựa chọn theo công việc, cuộc hẹn và hành trình khám phá.","Multiple locations to suit your work, your plans and your next discovery.")</p></div><div><span class="nta-label">02 / @T("THOẢI MÁI", "COMFORT")</span><h3>@T("Thảnh thơi nghỉ ngơi.","Room to relax.")</h3><p>@T("Tìm không gian và hạng phòng phù hợp cho chuyến đi một mình, cùng người thương hay gia đình.","Find a room that fits a solo trip, time as a couple or a family holiday.")</p></div><div><span class="nta-label">03 / @T("GẦN GŨI", "CONNECTION")</span><h3>@T("Bắt đầu từ lời chào.","It starts with hello.")</h3><p>@T("Kết nối với từng cơ sở để được tư vấn phòng và những yêu cầu riêng cho kỳ lưu trú.","Contact your chosen property for room advice and requests for your stay.")</p></div></section>
+    <section class="nta-connect" id="dong-hanh"><div class="nta-wrap"><p class="nta-label">YOUR NEXT STAY STARTS HERE</p><h2>@T("Điểm đến tiếp theo", "Your next destination")<br /><em>@T("của bạn là đâu?", "starts with you.")</em></h2><p>@T("Hãy để Nhật Tân cùng bạn tìm một chốn dừng chân phù hợp.","Let us help you find the right place to stay.")</p><a class="nta-button" href="/@Model.Language/contact">@T("Liên hệ tư vấn lưu trú", "Talk to us about your stay") ↗</a><p class="nta-footnote">@T("Giá, tiện nghi và chính sách áp dụng theo từng cơ sở, hạng phòng và ngày lưu trú. Xem thông tin mới nhất trên trang đặt phòng.","Rates, facilities and policies vary by property, room and travel dates. Check the booking page for current details.")</p></div></section>
+</div>
+
+
+
+

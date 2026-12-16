@@ -1,0 +1,164 @@
+@model NhatTanHRM.Models.EmployeeEducation
+
+@{
+    ViewData["Title"] = "Thêm học vấn";
+    var employee = ViewBag.Employee as NhatTanHRM.Models.Employee;
+}
+
+<div class="container-fluid">
+
+    <div class="mb-4">
+        <h3 class="fw-bold mb-1">Thêm thông tin học vấn</h3>
+        <p class="text-muted mb-0">
+            Nhân viên: @employee?.LastName @employee?.FirstName
+            - Mã: @employee?.EmployeeCode
+        </p>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+
+            <form asp-action="Create" method="post" data-date-range>
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden" asp-for="EmployeeID" />
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3"></div>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label asp-for="SchoolName" class="form-label">
+                            Trường học <span class="text-danger">*</span>
+                        </label>
+
+                        <input asp-for="SchoolName"
+                               class="form-control"
+                               placeholder="Nhập tên trường học" />
+
+                        <span asp-validation-for="SchoolName"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Major" class="form-label">
+                            Chuyên ngành
+                        </label>
+
+                        <input asp-for="Major"
+                               class="form-control"
+                               placeholder="Ví dụ: Công nghệ thông tin" />
+
+                        <span asp-validation-for="Major"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="EducationLevel" class="form-label">
+                            Trình độ
+                        </label>
+
+                        <select asp-for="EducationLevel" class="form-select">
+                            <option value="">-- Chọn trình độ --</option>
+                            <option value="Trung học cơ sở">Trung học cơ sở</option>
+                            <option value="Trung học phổ thông">Trung học phổ thông</option>
+                            <option value="Trung cấp">Trung cấp</option>
+                            <option value="Cao đẳng">Cao đẳng</option>
+                            <option value="Đại học">Đại học</option>
+                            <option value="Thạc sĩ">Thạc sĩ</option>
+                            <option value="Tiến sĩ">Tiến sĩ</option>
+                            <option value="Khác">Khác</option>
+                        </select>
+
+                        <span asp-validation-for="EducationLevel"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Degree" class="form-label">
+                            Bằng cấp
+                        </label>
+
+                        <input asp-for="Degree"
+                               class="form-control"
+                               placeholder="Ví dụ: Cử nhân, Kỹ sư..." />
+
+                        <span asp-validation-for="Degree"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="StartDate" class="form-label">
+                            Ngày bắt đầu
+                        </label>
+
+                        <input asp-for="StartDate" data-date-start
+                               type="date"
+                               class="form-control" />
+
+                        <span asp-validation-for="StartDate"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="EndDate" class="form-label">
+                            Ngày kết thúc
+                        </label>
+
+                        <input asp-for="EndDate" data-date-end
+                               type="date"
+                               class="form-control" />
+
+                        <span asp-validation-for="EndDate"
+                              class="text-danger"></span>
+
+                        <small class="text-muted">
+                            Để trống nếu vẫn đang học.
+                        </small>
+                    </div>
+
+                    <div class="col-12">
+                        <label asp-for="Description" class="form-label">
+                            Mô tả
+                        </label>
+
+                        <textarea asp-for="Description"
+                                  class="form-control"
+                                  rows="3"
+                                  placeholder="Thông tin bổ sung về quá trình học tập..."></textarea>
+
+                        <span asp-validation-for="Description"
+                              class="text-danger"></span>
+                    </div>
+
+                </div>
+
+                <hr class="my-4" />
+
+                <div class="d-flex justify-content-end gap-2">
+
+                    <a asp-action="Index"
+                       asp-route-employeeId="@Model.EmployeeID"
+                       class="btn btn-outline-secondary">
+                        Hủy
+                    </a>
+
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-save"></i> Lưu thông tin
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

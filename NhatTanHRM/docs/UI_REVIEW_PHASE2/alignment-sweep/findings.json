@@ -1,0 +1,74 @@
+{
+  "reviewedPages": 26,
+  "viewports": [
+    1537,
+    1366,
+    820,
+    390
+  ],
+  "scenarios": 104,
+  "beforeFlaggedScenarios": 12,
+  "afterFlaggedScenarios": 0,
+  "findings": [
+    {
+      "route": "WorkSchedule",
+      "width": 1537,
+      "state": "Đã sửa"
+    },
+    {
+      "route": "WorkSchedule",
+      "width": 1366,
+      "state": "Đã sửa"
+    },
+    {
+      "route": "Payroll",
+      "width": 820,
+      "state": "Đã sửa"
+    },
+    {
+      "route": "PayrollReports",
+      "width": 820,
+      "state": "Đã sửa"
+    },
+    {
+      "route": "Payroll",
+      "width": 390,
+      "state": "Đã sửa"
+    },
+    {
+      "route": "SalarySettings",
+      "width": 390,
+      "state": "Đã sửa"
+    },
+    {
+      "route": "PayrollReports",
+      "width": 390,
+      "state": "Đã sửa"
+    },
+    {
+      "route": "AttendanceClosing",
+      "width": 390,
+      "state": "Đã sửa"
+    },
+    {
+      "route": "ManagedAttendance",
+      "width": 390,
+      "state": "Đã sửa"
+    },
+    {
+      "route": "ExecutiveDashboard",
+      "width": 390,
+      "state": "Đã sửa"
+    },
+    {
+      "route": "Employee",
+      "width": 390,
+      "state": "Đã sửa"
+    },
+    {
+      "route": "EmployeeContract/Create",
+      "width": 390,
+      "state": "Đã sửa"
+    }
+  ]
+}

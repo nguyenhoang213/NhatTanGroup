@@ -1,0 +1,120 @@
+@* Chỉnh sửa tài khoản *@
+
+@model NhatTanHRM.Models.EditAccountViewModel
+
+@{
+    ViewData["Title"] = "Sửa tài khoản";
+}
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="fw-bold mb-1">Sửa tài khoản</h3>
+            <p class="text-muted mb-0">Cập nhật thông tin tài khoản</p>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2">
+            <a asp-action="ResetPassword" asp-route-id="@Model.UserId" class="btn btn-outline-danger">
+                <i class="bi bi-key" aria-hidden="true"></i> Cấp lại mật khẩu
+            </a>
+            <a asp-action="Index" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-left"></i> Quay lại
+            </a>
+        </div>
+    </div>
+
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-4">
+            <form asp-action="Edit" method="post">
+                @Html.AntiForgeryToken()
+
+                <input type="hidden" asp-for="UserId" />
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3"></div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="UserName" class="form-label">
+                            Tên đăng nhập <span class="text-danger">*</span>
+                        </label>
+                        <input asp-for="UserName" class="form-control" />
+                        <span asp-validation-for="UserName"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Nhân viên liên kết</label>
+                        <select asp-for="EmployeeID"
+                                asp-items="ViewBag.Employees"
+                                class="form-select">
+                            <option value="">-- Không liên kết nhân viên --</option>
+                        </select>
+                        <span asp-validation-for="EmployeeID"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Email" class="form-label">
+                            Email (không bắt buộc)
+                        </label>
+                        <input asp-for="Email"
+                               type="email"
+                               class="form-control"
+                               placeholder="Có thể bỏ trống" />
+                        <span asp-validation-for="Email"
+                              class="text-danger"></span>
+                    <partial name="_AccountEmailMap" />
+</div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Role" class="form-label">
+                            Vai trò <span class="text-danger">*</span>
+                        </label>
+
+                        <select asp-for="Role" class="form-select" disabled>
+                            @foreach (var role in (IEnumerable<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem>)ViewBag.RoleOptions)
+                            { <option value="@role.Value" selected="@(Model.Role == role.Value)">@role.Text</option> }
+                        </select>
+
+                        <span asp-validation-for="Role"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-12 mb-3">
+                        <div class="form-check">
+                            <input asp-for="IsActive"
+                                   class="form-check-input" />
+                            <label asp-for="IsActive"
+                                   class="form-check-label">
+                                Tài khoản đang hoạt động
+                            </label>
+                        </div>
+
+                        <span asp-validation-for="IsActive"
+                              class="text-danger"></span>
+                    </div>
+                </div>
+
+                <hr />
+
+                <div class="d-flex justify-content-end gap-2">
+                    <a asp-action="Index"
+                       class="btn btn-light border">
+                        Hủy
+                    </a>
+
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-save"></i> Lưu thay đổi
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/account-email.js" asp-append-version="true"></script>
+}

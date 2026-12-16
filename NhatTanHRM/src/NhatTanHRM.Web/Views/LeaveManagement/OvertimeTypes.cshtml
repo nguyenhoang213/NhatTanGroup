@@ -1,0 +1,21 @@
+@model IReadOnlyDictionary<OvertimeDayType, string>
+@using NhatTanHRM.Services
+@{ ViewData["Title"] = "Quản lý loại tăng ca"; }
+<h1 class="h3 mb-3">@ViewData["Title"]</h1>
+
+
+<div class="row g-3">
+    @foreach (var (type, name) in Model)
+    {
+        <div class="col-md-6 col-xl-4">
+            <form asp-action="OvertimeTypes" method="post" class="card card-body h-100">
+                <h2 class="h6">@WorkRequestRules.DefaultOvertimeLabel(type)</h2>
+                <input type="hidden" name="dayType" value="@type" />
+                <label for="label-@type" class="form-label">Tên hiển thị</label>
+                <input id="label-@type" name="name" class="form-control mb-3" value="@name" required maxlength="100" />
+                <div><button class="btn btn-primary">Lưu tên</button></div>
+            </form>
+        </div>
+    }
+</div>
+<a asp-controller="WorkRequests" asp-action="Index" asp-route-review="true" class="btn btn-outline-secondary mt-3">Quay lại quản lý đơn</a>

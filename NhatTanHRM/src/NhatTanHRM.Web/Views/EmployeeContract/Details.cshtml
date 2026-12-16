@@ -1,0 +1,493 @@
+@model NhatTanHRM.Models.EmployeeContract
+@using NhatTanHRM.Models
+
+@{
+    ViewData["Title"] = "Chi tiết hợp đồng";
+    var personal = ViewData["PersonalContract"] is true;
+}
+
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h3 class="fw-bold mb-1">Chi tiết hợp đồng</h3>
+
+            <p class="text-muted mb-0">
+                Thông tin hợp đồng lao động của nhân viên
+            </p>
+        </div>
+
+        <div class="d-flex flex-wrap align-items-center gap-2">
+
+            <!-- QUAY LẠI -->
+            <a asp-action="@(personal ? "Mine" : "Index")"
+               class="btn btn-outline-secondary">
+
+                <i class="bi bi-arrow-left me-1"></i>
+                Quay lại
+
+            </a>
+
+            <!-- CHỈNH SỬA -->
+            @if (!personal && Model.Status != ContractStatus.Terminated &&
+                 Model.Status != ContractStatus.Cancelled)
+            {
+                <a asp-action="Edit"
+                   asp-route-id="@Model.ContractID"
+                   class="btn btn-primary">
+
+                    <i class="bi bi-pencil me-1"></i>
+                    Chỉnh sửa
+
+                </a>
+            }
+
+            <!-- XÓA HỢP ĐỒNG -->
+            @if (!personal && Model.Status == ContractStatus.Draft)
+            {
+                <a asp-action="Delete"
+                   asp-route-id="@Model.ContractID"
+                   class="btn btn-outline-danger">
+
+                    <i class="bi bi-trash me-1"></i>
+                    Xóa hợp đồng
+
+                </a>
+            }
+
+            @if (!personal && Model.CanRenew(DateTime.Today))
+            {
+                <a asp-action="Renew" asp-route-id="@Model.ContractID" class="btn btn-outline-primary">
+                    <i class="bi bi-calendar-plus me-1" aria-hidden="true"></i>
+                    Gia hạn
+                </a>
+            }
+
+            @if (!personal && Model.CanTerminate(DateTime.Today))
+            {
+                <a asp-action="Terminate"
+                   asp-route-id="@Model.ContractID"
+                   class="btn btn-outline-danger">
+                    <i class="bi bi-file-earmark-x me-1"></i>
+                    Chấm dứt hợp đồng
+                </a>
+            }
+
+            <!-- HỦY HỢP ĐỒNG -->
+            @if (!personal && Model.Status == ContractStatus.Pending &&
+                 Model.StartDate.Date > DateTime.Today)
+            {
+                <a asp-action="Cancel"
+                   asp-route-id="@Model.ContractID"
+                   class="btn btn-danger">
+
+                    <i class="bi bi-x-circle me-1"></i>
+                    Hủy hợp đồng
+
+                </a>
+            }
+
+        </div>
+
+    </div>
+
+
+
+
+
+
+
+    <!-- THÔNG TIN TỔNG QUAN -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body p-4">
+
+            <div class="d-flex align-items-center gap-3">
+
+                <div class="bg-danger-subtle text-danger
+                    rounded-3 p-3">
+
+                    <i class="bi bi-file-earmark-text fs-2"></i>
+
+                </div>
+
+                <div>
+                    <h4 class="fw-bold mb-1">
+                        @Model.ContractCode
+                    </h4>
+
+                    <div class="text-muted mb-2">
+                        @Model.ContractType.ContractTypeName
+                    </div>
+
+                    @switch (Model.Status)
+                    {
+                        case ContractStatus.Draft:
+                            <span class="badge bg-secondary">
+                                Bản nháp
+                            </span>
+                            break;
+
+                        case ContractStatus.Pending:
+                            <span class="badge bg-info text-dark">
+                                Chờ hiệu lực
+                            </span>
+                            break;
+
+                        case ContractStatus.Active:
+                            <span class="badge bg-success">
+                                Đang hiệu lực
+                            </span>
+                            break;
+
+                        case ContractStatus.Expired:
+                            <span class="badge bg-warning text-dark">
+                                Đã hết hạn
+                            </span>
+                            break;
+
+                        case ContractStatus.Terminated:
+                            <span class="badge bg-danger">
+                                Đã chấm dứt
+                            </span>
+                            break;
+
+                        case ContractStatus.Cancelled:
+                            <span class="badge bg-dark">
+                                Đã hủy
+                            </span>
+                            break;
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <div class="row">
+
+        <!-- THÔNG TIN NHÂN VIÊN -->
+        <div class="col-lg-6 mb-4">
+
+            <div class="card border-0 shadow-sm h-100">
+
+                <div class="card-header bg-white py-3">
+
+                    <h5 class="fw-bold mb-0">
+                        <i class="bi bi-person-vcard me-2"></i>
+                        Thông tin nhân viên
+                    </h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <table class="table align-middle mb-0">
+                        <tbody>
+
+                            <tr>
+                                <td class="text-muted" style="width:40%">
+                                    Mã nhân viên
+                                </td>
+
+                                <td class="fw-semibold">
+                                    @Model.Employee.EmployeeCode
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="text-muted">Họ và tên</td>
+
+                                <td>
+                                    @Model.Employee.LastName
+                                    @Model.Employee.FirstName
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="text-muted">Chi nhánh</td>
+
+                                <td>
+                                    @(Model.Employee.Branch?.BranchName
+                                        ?? "Chưa phân công")
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="text-muted">Phòng ban</td>
+
+                                <td>
+                                    @(Model.Employee.Department?.DepartmentName
+                                        ?? "Chưa phân công")
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="text-muted">Chức vụ</td>
+
+                                <td>
+                                    @(Model.Employee.Position?.PositionName
+                                        ?? "Chưa phân công")
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="text-muted">Số điện thoại</td>
+
+                                <td>
+                                    @(Model.Employee.PhoneNumber ?? "—")
+                                </td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- THÔNG TIN HỢP ĐỒNG -->
+        <div class="col-lg-6 mb-4">
+
+            <div class="card border-0 shadow-sm h-100">
+
+                <div class="card-header bg-white py-3">
+
+                    <h5 class="fw-bold mb-0">
+                        <i class="bi bi-file-earmark-text me-2"></i>
+                        Thông tin hợp đồng
+                    </h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <table class="table align-middle mb-0">
+                        <tbody>
+
+                            <tr>
+                                <td class="text-muted" style="width:40%">
+                                    Loại hợp đồng
+                                </td>
+
+                                <td>
+                                    @Model.ContractType.ContractTypeName
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="text-muted">Ngày ký</td>
+
+                                <td>
+                                    @(Model.SignedDate?.ToString("dd/MM/yyyy")
+                                        ?? "Chưa ký")
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="text-muted">Ngày bắt đầu</td>
+
+                                <td>
+                                    @Model.StartDate.ToString("dd/MM/yyyy")
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="text-muted">Ngày hết hạn</td>
+
+                                <td>
+                                    @(Model.EndDate?.ToString("dd/MM/yyyy")
+                                        ?? "Không xác định thời hạn")
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="text-muted">Lương cơ bản</td>
+
+                                <td class="fw-bold text-success">
+                                    @Model.BasicSalary.ToString(
+                                        "N0",
+                                        new System.Globalization.CultureInfo("vi-VN")
+                                    ) VNĐ
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td class="text-muted">Người ký</td>
+
+                                <td>
+                                    @(Model.SignedBy ?? "—")
+                                </td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- FILE HỢP ĐỒNG -->
+    <div class="card border-0 shadow-sm mb-4">
+
+        <div class="card-header bg-white py-3">
+
+            <h5 class="fw-bold mb-0">
+                <i class="bi bi-folder2-open me-2"></i>
+                Tài liệu hợp đồng
+            </h5>
+
+        </div>
+
+        <div class="card-body">
+
+            @if (!string.IsNullOrWhiteSpace(Model.FilePath))
+            {
+                <div class="border rounded p-3
+                    d-flex justify-content-between
+                    align-items-center">
+
+                    <div class="d-flex align-items-center gap-3">
+
+                        <i class="bi bi-file-earmark-text
+                        fs-2 text-danger"></i>
+
+                        <div>
+
+                            <div class="fw-semibold">
+                                @Model.ContractCode@System.IO.Path.GetExtension(Model.FilePath)
+                            </div>
+
+                            <small class="text-muted">
+                                File hợp đồng đính kèm
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <a asp-action="@(personal ? "MineDownload" : "Download")"
+                       asp-route-id="@Model.ContractID"
+                       class="btn btn-outline-danger">
+
+                        <i class="bi bi-download me-1"></i>
+                        Tải xuống
+
+                    </a>
+
+                </div>
+            }
+            else
+            {
+                <div class="text-center text-muted py-3">
+
+                    <i class="bi bi-folder-x fs-2"></i>
+
+                    <p class="mb-0 mt-2">
+                        Chưa có file hợp đồng đính kèm.
+                    </p>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+    <!-- THÔNG TIN CHẤM DỨT -->
+    @if (Model.Status == ContractStatus.Terminated)
+    {
+        <div class="card border-0 shadow-sm mb-4">
+
+            <div class="card-header bg-white py-3">
+
+                <h5 class="fw-bold text-danger mb-0">
+                    <i class="bi bi-x-circle me-2"></i>
+                    Thông tin chấm dứt hợp đồng
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <div class="mb-3">
+                    <label class="fw-semibold">
+                        Ngày chấm dứt
+                    </label>
+
+                    <div>
+                        @(Model.TerminationDate?.ToString("dd/MM/yyyy")
+                            ?? "—")
+                    </div>
+                </div>
+
+                <div>
+                    <label class="fw-semibold">
+                        Lý do chấm dứt
+                    </label>
+
+                    <div style="white-space: pre-wrap;">@(Model.TerminationReason ?? "—")</div>
+                </div>
+
+            </div>
+
+        </div>
+    }
+
+    @if (!personal)
+    {
+        <!-- GHI CHÚ -->
+        <div class="card border-0 shadow-sm mb-4">
+
+            <div class="card-header bg-white py-3">
+
+                <h5 class="fw-bold mb-0">
+                    <i class="bi bi-journal-text me-2"></i>
+                    Ghi chú
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                @if (string.IsNullOrWhiteSpace(Model.Note))
+                {
+                    <span class="text-muted">
+                        Không có ghi chú.
+                    </span>
+                }
+                else
+                {
+                    <div style="white-space: pre-wrap;">@Model.Note</div>
+                }
+
+            </div>
+
+        </div>
+
+        <!-- THÔNG TIN HỆ THỐNG -->
+        <div class="text-muted small mb-4">
+
+            Ngày tạo:
+            @Model.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm")
+
+            @if (Model.UpdatedAt.HasValue)
+            {
+                <span class="mx-2">|</span>
+
+                <span>
+                    Cập nhật lần cuối:
+                    @Model.UpdatedAt.Value.ToLocalTime().ToString("dd/MM/yyyy HH:mm")
+                </span>
+            }
+
+        </div>
+    }
+
+</div>

@@ -1,0 +1,25 @@
+@model NhatTanHRM.Models.ViewModels.LeaveTypeForm
+@using NhatTanHRM.Controllers
+@{ ViewData["Title"] = Model.Id == 0 ? "Thêm loại nghỉ" : "Sửa loại nghỉ"; }
+<h1 class="h3 mb-3">@ViewData["Title"]</h1>
+<form asp-action="Type" method="post" class="card card-body">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <input asp-for="Id" type="hidden" /><input asp-for="Version" type="hidden" />
+    <div class="row g-3 mb-3">
+        @if (Model.Id != 0)
+        {
+            <div class="col-md-6"><label for="leaveTypeCode" class="form-label">Mã loại nghỉ</label><input id="leaveTypeCode" value="@Model.Code" class="form-control" readonly /></div>
+        }
+        <div class="col-md-6"><label asp-for="Name" class="form-label">Tên loại nghỉ</label><input asp-for="Name" maxlength="100" class="form-control" required /></div>
+        <div class="col-md-6"><label asp-for="Unit" class="form-label">Đơn vị tính</label>
+            <select asp-for="Unit" class="form-select">
+                @foreach (var unit in Enum.GetValues<RequestUnit>()) { <option value="@unit">@LeaveManagementController.UnitName(unit)</option> }
+            </select>
+        </div>
+        <div class="col-12"><input asp-for="IsPaid" class="form-check-input" /> <label asp-for="IsPaid">Hưởng lương</label></div>
+        <div class="col-12"><input asp-for="DeductAnnualLeave" class="form-check-input" /> <label asp-for="DeductAnnualLeave">Trừ số dư phép năm</label></div>
+        <div class="col-12"><input asp-for="RequiresEvidence" class="form-check-input" /> <label asp-for="RequiresEvidence">Yêu cầu minh chứng</label></div>
+        <div class="col-12"><input asp-for="IsActive" class="form-check-input" /> <label asp-for="IsActive">Đang sử dụng</label></div>
+    </div>
+    <div class="d-flex gap-2"><button class="btn btn-primary">Lưu</button><a asp-action="Index" class="btn btn-outline-secondary">Quay lại</a></div>
+</form>

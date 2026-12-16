@@ -1,0 +1,16 @@
+#recordModal .modal-dialog { max-width: min(1200px, calc(100vw - 32px)); }
+#recordModal .modal-body { padding: 20px; overflow-x: hidden; }
+#recordModal .modal-title { font-size: 16px; color: #172033; }
+#recordModal [data-record-fragment] > .container-fluid { padding: 0; }
+#recordModal [data-record-fragment] > .container-fluid > .d-flex:first-child h3,
+#recordModal [data-record-fragment] > h1:first-child { font-size: 1.2rem; }
+#recordModal .card { max-width: 100%; }
+#recordModal [data-record-shell] { border: 0 !important; box-shadow: none !important; background: transparent; }
+#recordModal [data-record-shell] > .card-body { padding: 0 !important; }
+#recordModal .table-responsive { max-width: 100%; }
+#recordModal [data-record-error] { white-space: pre-line; }
+#recordModal [data-record-actions][hidden] { display: none !important; }
+@media (max-width: 575.98px) {
+    #recordModal .modal-dialog { margin: 8px; max-width: calc(100vw - 16px); }
+    #recordModal .modal-body { padding: 12px; }
+}

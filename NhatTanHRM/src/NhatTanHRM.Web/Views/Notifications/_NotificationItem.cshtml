@@ -1,0 +1,34 @@
+@model NhatTanHRM.Models.Notification
+@using NhatTanHRM.Models.ViewModels
+@{
+    var unread = Model.ReadAtUtc is null;
+    var returnUrl = ViewData["NotificationReturnUrl"]?.ToString() ?? "";
+}
+<article class="list-group-item notification-list-item p-3 @(unread ? "notification-unread" : "")">
+    <div class="d-flex align-items-start gap-2">
+        <i class="bi @Model.Category.Icon() text-danger fs-5" aria-hidden="true"></i>
+        <div class="flex-grow-1">
+            <div class="d-flex flex-wrap align-items-center gap-2 small text-muted">
+                <span>@Model.Category.Label()</span>
+                <time datetime="@(Model.SentAtUtc.ToString("s") + "Z")"
+                      title="@Model.LocalTime().ToString("dd/MM/yyyy HH:mm")">@Model.RelativeTime()</time>
+                @if (Model.IsPinned) { <span><i class="bi bi-pin-angle-fill" aria-hidden="true"></i> Đã ghim</span> }
+                @if (unread) { <span class="text-danger">Chưa đọc</span> }
+            </div>
+            <form asp-action="Open" method="post">
+                <input type="hidden" name="id" value="@Model.Id" />
+                <button type="submit" class="btn btn-link text-dark fw-semibold text-start p-0">@Model.Title</button>
+            </form>
+            <p class="mb-2">@Model.Message</p>
+            <form asp-action="Update" method="post" class="d-flex flex-wrap gap-2" data-notification-actions data-ajax-post>
+                <input type="hidden" name="id" value="@Model.Id" />
+                <input type="hidden" name="returnUrl" value="@returnUrl" />
+                <button type="submit" class="btn btn-sm btn-outline-secondary" name="operation"
+                        value="@(unread ? "read" : "unread")">@(unread ? "Đánh dấu đã đọc" : "Đánh dấu chưa đọc")</button>
+                <button type="submit" class="btn btn-sm btn-outline-secondary" name="operation"
+                        value="@(Model.IsPinned ? "unpin" : "pin")">@(Model.IsPinned ? "Bỏ ghim" : "Ghim")</button>
+                <button type="submit" class="btn btn-sm btn-outline-danger" name="operation" value="delete">Xóa</button>
+            </form>
+        </div>
+    </div>
+</article>

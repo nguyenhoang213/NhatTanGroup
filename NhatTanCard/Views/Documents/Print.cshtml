@@ -1,0 +1,76 @@
+@model HandoverDocument
+@{ Layout = null; }
+<!doctype html>
+<html lang="vi">
+<head>
+    <link rel="icon" href="~/favicon.ico" asp-append-version="true" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@HandoverDocument.Title</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+    <link rel="stylesheet" href="~/css/handover.css" asp-append-version="true" />
+</head>
+<body class="handover">
+<main class="handover-page">
+    <div class="actions no-print">
+        <button class="btn primary" type="button" onclick="window.print()">In A4</button>
+        <a class="btn" asp-action="Export" asp-route-id="@ViewBag.DocumentId" asp-route-handover="true" asp-route-format="xlsx">Excel</a>
+        <a class="btn" asp-action="Export" asp-route-id="@ViewBag.DocumentId" asp-route-handover="true" asp-route-format="pdf">PDF</a>
+        <a class="btn" asp-action="Detail" asp-route-id="@ViewBag.DocumentId">Về phiếu xuất</a>
+    </div>
+    <header class="handover-heading">
+        <h1>@HandoverDocument.Title</h1>
+        <p>@Model.DateLine</p>
+    </header>
+    <dl class="handover-parties">
+        @foreach (var (label, value) in Model.Details)
+        {
+            <dt>@label:</dt>
+            <dd>@value</dd>
+        }
+    </dl>
+    <p class="handover-intro">@HandoverDocument.Introduction</p>
+    <div class="table-wrap">
+        <table class="handover-table">
+            <colgroup>
+                @foreach (var width in HandoverDocument.ColumnWidths) { <col style="width:@(width)%" /> }
+            </colgroup>
+            <thead><tr>
+                @for (var index = 0; index < HandoverDocument.Headings.Count; index++)
+                {
+                    if (index == 5) continue;
+                    <th colspan="@(index == 4 ? "2" : null)" scope="@(index == 4 ? "colgroup" : "col")">@HandoverDocument.Headings[index]</th>
+                }
+            </tr></thead>
+            @foreach (var group in Model.Groups)
+            {
+                <tbody>
+                @for (var index = 0; index < group.Ranges.Count; index++)
+                {
+                    var range = group.Ranges[index];
+                    var span = group.Ranges.Count;
+                    <tr>
+                        @if (index == 0)
+                        {
+                            <td rowspan="@span">@group.Number</td>
+                            <td rowspan="@span" class="handover-item">@group.Item</td>
+                            <td rowspan="@span">@HandoverDocument.Unit</td>
+                            <td rowspan="@span">@DocumentExport.N(group.Quantity)</td>
+                        }
+                        <td>@range.Start</td>
+                        <td>@range.End</td>
+                        @if (index == 0) { <td rowspan="@span">@HandoverDocument.Condition</td> }
+                    </tr>
+                }
+                </tbody>
+            }
+            <tbody class="handover-total"><tr><td colspan="3">Tổng cộng</td><td>@DocumentExport.N(Model.TotalQuantity)</td><td></td><td></td><td></td></tr></tbody>
+        </table>
+    </div>
+    <div class="signatures">
+        <div><p>Bên giao</p><p>@HandoverDocument.SignatureNote</p></div>
+        <div><p>Bên nhận</p><p>@HandoverDocument.SignatureNote</p></div>
+    </div>
+</main>
+</body>
+</html>

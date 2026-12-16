@@ -1,0 +1,27 @@
+@model NhatTanHRM.Models.ViewModels.CompanyDocumentForm
+@{ ViewData["Title"] = Model.Id==0?"Tải tài liệu lên":"Chỉnh sửa tài liệu"; }
+<link rel="stylesheet" href="~/css/documents.css" asp-append-version="true" />
+<div class="documents-editor">
+    <h1 class="h3 mb-2">@ViewData["Title"]</h1><p class="text-muted">Thông tin và tệp được lưu theo phạm vi truy cập của thư mục.</p>
+    <form asp-action="@(Model.Id==0?"Create":"Edit")" method="post" enctype="multipart/form-data" data-document-form>
+        <input asp-for="Id" type="hidden" /><input asp-for="RowVersion" type="hidden" />
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3" role="alert"></div>
+        <div class="card card-body mb-3"><div class="row g-3">
+            <div class="col-12"><label asp-for="Title" class="form-label"></label><input asp-for="Title" class="form-control" maxlength="240" required /><span asp-validation-for="Title" class="text-danger"></span></div>
+            <div class="col-md-6"><label asp-for="FolderId" class="form-label"></label><select asp-for="FolderId" asp-items="Model.Folders" class="form-select" required><option value="">Chọn thư mục</option></select><span asp-validation-for="FolderId" class="text-danger"></span></div>
+            <div class="col-md-6"><label asp-for="DocumentCode" class="form-label"></label><input asp-for="DocumentCode" class="form-control" maxlength="80" /><span asp-validation-for="DocumentCode" class="text-danger"></span></div>
+            <div class="col-md-6"><label asp-for="IssuedOn" class="form-label"></label><input asp-for="IssuedOn" type="date" class="form-control" /><span asp-validation-for="IssuedOn" class="text-danger"></span></div>
+            <div class="col-12"><label asp-for="Description" class="form-label"></label><textarea asp-for="Description" class="form-control" rows="4" maxlength="4000"></textarea><span asp-validation-for="Description" class="text-danger"></span></div>
+        </div></div>
+        <div class="card card-body mb-3"><h2 class="h6">@(Model.Id==0?"Tệp tài liệu":"Thêm phiên bản mới")</h2>
+            @if(Model.Id!=0) { <p class="small text-muted">Để trống nếu chỉ sửa thông tin. Khi tải tệp mới, các phiên bản trước vẫn được giữ lại.</p> }
+            <label asp-for="File" class="form-label"></label><input asp-for="File" type="file" class="form-control" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.csv,.png,.jpg,.jpeg,.zip" required="@(Model.Id==0)" data-document-upload />
+            <span asp-validation-for="File" class="text-danger"></span><div class="form-text">Tối đa 20 MB. Hỗ trợ PDF, Word, Excel, PowerPoint, TXT, CSV, PNG, JPG và ZIP.</div>
+            <label asp-for="VersionNote" class="form-label mt-3"></label><textarea asp-for="VersionNote" class="form-control" rows="2" maxlength="1000"></textarea><span asp-validation-for="VersionNote" class="text-danger"></span>
+        </div>
+        <div class="d-flex gap-2"><button type="submit" class="btn btn-danger"><i class="bi bi-check-lg"></i> Lưu tài liệu</button>
+            @if(Model.Id!=0) { <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-secondary">Quay lại</a> } else { <a asp-action="Index" class="btn btn-outline-secondary">Quay lại</a> }
+        </div>
+    </form>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /><script src="~/js/documents.js" asp-append-version="true"></script> }

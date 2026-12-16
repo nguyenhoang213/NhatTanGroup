@@ -1,0 +1,9 @@
+@model NhatTanHRM.Models.ViewModels.WorkTaskCreateModel
+@using NhatTanHRM.Models.ViewModels
+@{var people=((ViewBag.Employees as IEnumerable<WorkEmployeeLookup>)??[]).Concat((ViewBag.SelectedTaskPeople as IEnumerable<WorkEmployeeLookup>)??[]).DistinctBy(p=>p.Id).ToArray();}
+<div class="wm-task-people mt-3">
+    <label class="form-label">Người phối hợp và theo dõi</label><input type="search" class="form-control wm-participant-search" data-url="@Url.Action("SearchEmployees",ViewBag.SystemWorkPage is true ? "SystemWork" : "MyWork",new{workspaceId=Model.WorkspaceId})" placeholder="Tìm nhân viên trong phạm vi được giao" aria-label="Tìm người phối hợp hoặc theo dõi" />
+    <div class="row g-2 mt-1"><div class="col-sm-6"><label class="form-label">Phối hợp</label><select name="Collaborators" multiple class="form-select wm-collaborators" aria-label="Người phối hợp">@foreach(var p in people){<option value="@p.Id" selected="@Model.Collaborators.Contains(p.Id)">@p.Name (@p.Code)</option>}</select></div>
+    <div class="col-sm-6"><label class="form-label">Theo dõi</label><select name="Followers" multiple class="form-select wm-followers" aria-label="Người theo dõi">@foreach(var p in people){<option value="@p.Id" selected="@Model.Followers.Contains(p.Id)">@p.Name (@p.Code)</option>}</select></div></div>
+    <small class="text-muted">Bấm để tìm và chọn người; có thể chọn nhiều người phối hợp hoặc theo dõi. Không chọn trùng người ở hai vai trò.</small>
+</div>

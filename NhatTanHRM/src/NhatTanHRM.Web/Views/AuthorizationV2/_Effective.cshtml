@@ -1,0 +1,11 @@
+@model AuthorizationEditorV2
+<div class="card border-0 shadow-sm"><div class="card-body">
+    <h2 class="h6">Quyền hiệu lực theo cấu hình đã lưu</h2>
+    <div class="d-flex flex-wrap gap-2 mb-3"><span class="badge text-bg-success">@Model.Permissions.Count(p => p.Allowed) được cấp</span><span class="badge text-bg-secondary">@Model.Permissions.Count(p => !p.Allowed) không được cấp</span></div>
+    <div class="table-responsive"><table class="table table-hover align-middle authv2-effective"><caption class="visually-hidden">Quyền hiệu lực của @Model.TargetName</caption><thead><tr><th scope="col">Nghiệp vụ / Thao tác</th><th scope="col">Kết quả</th><th scope="col">Nguồn quyết định</th><th scope="col">Kế thừa và quyền riêng</th><th scope="col">Phạm vi / Giải thích</th></tr></thead><tbody>
+    @foreach(var row in Model.Permissions)
+    {
+        <tr data-code="@row.Code"><th scope="row">@row.ModuleName<div class="small text-muted fw-normal">@row.Action</div></th><td><span class="badge @(row.Allowed ? "text-bg-success" : "text-bg-secondary")">@(row.Allowed ? "Cho phép" : "Từ chối")</span></td><td>@row.Source</td><td><div class="authv2-sources">@if(row.FromRole){<span class="badge text-bg-light border">Vai trò</span>} @if(row.FromDefault){<span class="badge text-bg-light border">Mặc định</span>} @if(row.OverrideMode != 0){<span class="badge @(row.OverrideMode == 2 ? "text-bg-danger" : "text-bg-primary")">@(row.OverrideMode == 2 ? "Từ chối riêng" : "Cấp riêng")</span>}</div></td><td><div>@(row.Allowed ? row.Scope : row.Reason)</div>@if(row.Missing.Length > 0){<div class="small text-muted">Thiếu: @string.Join(", ", row.Missing.Select(code => NhatTanHRM.Services.AuthorizationV2.AuthorizationAdministrationDisplayV2.Module(code.Split('.')[0]) + " · " + NhatTanHRM.Services.AuthorizationV2.AuthorizationAdministrationDisplayV2.Action(code.Split('.')[1])))</div>}</td></tr>
+    }
+    </tbody></table></div>
+</div></div>

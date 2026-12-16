@@ -1,0 +1,12 @@
+@model (string Language, Guid? JobId, SubmissionModel? Form)
+@{var f=Model.Form??new();}
+<form method="post" enctype="multipart/form-data" action="@(Model.JobId.HasValue?$"/{Model.Language}/apply/{Model.JobId}":$"/{Model.Language}/contact")" class="public-form">
+    @Html.AntiForgeryToken()<partial name="_ValidationSummary" />
+    <div class="form-grid"><label>@Ui.T(Model.Language,"Họ và tên")<input name="Name" value="@f.Name" required maxlength="150" autocomplete="name" /></label><label>Email<input name="Email" value="@f.Email" type="email" required maxlength="250" autocomplete="email" /></label></div>
+    <label>@Ui.T(Model.Language,"Điện thoại")<input name="Phone" value="@f.Phone" maxlength="30" autocomplete="tel" /></label>
+    <label>@Ui.T(Model.Language,"Nội dung")<textarea name="Message" required maxlength="5000" rows="5">@f.Message</textarea></label>
+    <div class="honeypot" aria-hidden="true"><label>Website<input name="Website" tabindex="-1" autocomplete="off" /></label></div>
+    @if(Model.JobId.HasValue){<label>@Ui.T(Model.Language,"CV (PDF, tối đa 5 MB)")<input type="file" name="Cv" accept="application/pdf" required /></label>}
+    <label class="check-label"><input type="checkbox" name="Consent" value="true" required checked="@f.Consent" />@Ui.T(Model.Language,"Tôi đồng ý để Nhật Tân Group xử lý thông tin nhằm phản hồi liên hệ / ứng tuyển.")</label>
+    <button class="button primary">@Ui.T(Model.Language,Model.JobId.HasValue?"Gửi hồ sơ":"Gửi liên hệ") ↗</button>
+</form>

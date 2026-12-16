@@ -1,0 +1,114 @@
+﻿
+@model NhatTanHRM.Models.Branch
+
+@{
+    ViewData["Title"] = "Thêm chi nhánh";
+}
+
+<div class="container-fluid">
+
+    <div class="mb-4">
+        <h3 class="fw-bold mb-1">Thêm chi nhánh</h3>
+        <p class="text-muted mb-0">
+            Nhập thông tin cơ sở mới vào hệ thống
+        </p>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+
+            <form asp-action="Create" method="post">
+                <input type="hidden" name="suggestedSortOrder" value="@Model.SortOrder" />
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3"></div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3"><label asp-for="SortOrder" class="form-label fw-semibold"></label><input asp-for="SortOrder" class="form-control" min="1" step="1" /><span asp-validation-for="SortOrder" class="text-danger"></span><small class="text-muted">Tự lấy số tiếp theo. Có thể sửa; số nhỏ hơn được hiển thị trước.</small></div>
+                    <div class="col-md-6 mb-3"><label asp-for="WorkScope" class="form-label fw-semibold">Không gian công việc chung</label><select asp-for="WorkScope" class="form-select"><option value="Department">Theo phòng ban</option><option value="Branch">Theo chi nhánh</option></select><span asp-validation-for="WorkScope" class="text-danger"></span></div>
+
+                    <div class="mb-3">
+                        <label asp-for="BranchCode" class="form-label">
+                            Mã chi nhánh
+                        </label>
+
+                        <input asp-for="BranchCode"
+                               class="form-control"
+                               readonly />
+
+                        <span asp-validation-for="BranchCode"
+                              class="text-danger"></span>
+
+                        <small class="text-muted">
+                            Mã chi nhánh được hệ thống tự động tạo.
+                        </small>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="BranchName"
+                               class="form-label fw-semibold">
+                            Tên chi nhánh *
+                        </label>
+
+                        <input asp-for="BranchName"
+                               class="form-control"
+                               placeholder="Nhập tên chi nhánh" />
+
+                        <span asp-validation-for="BranchName"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="PhoneNumber"
+                               class="form-label fw-semibold">
+                            Số điện thoại
+                        </label>
+
+                        <input asp-for="PhoneNumber"
+                               class="form-control"
+                               placeholder="Nhập số điện thoại" />
+
+                        <span asp-validation-for="PhoneNumber"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Address"
+                               class="form-label fw-semibold">
+                            Địa chỉ
+                        </label>
+
+                        <input asp-for="Address"
+                               class="form-control"
+                               placeholder="Nhập địa chỉ chi nhánh" />
+
+                        <span asp-validation-for="Address"
+                              class="text-danger"></span>
+                    </div>
+
+                </div>
+
+                <hr />
+
+                <div class="d-flex justify-content-end gap-2">
+                    <a asp-action="Index"
+                       class="btn btn-light border">
+                        Hủy
+                    </a>
+
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-save me-1"></i>
+                        Lưu chi nhánh
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

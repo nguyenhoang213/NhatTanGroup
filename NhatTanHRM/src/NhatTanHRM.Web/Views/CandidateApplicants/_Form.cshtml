@@ -1,0 +1,104 @@
+@model NhatTanHRM.Models.ViewModels.CandidateApplicantForm
+@{ var publicApplication = ViewData["PublicApplication"] is true; }
+<div asp-validation-summary="All" class="text-danger mb-3"></div>
+@if (!publicApplication) { <input asp-for="Id" type="hidden" /> }
+<ul class="nav nav-tabs flex-wrap mb-3" role="tablist" data-candidate-tabs>
+    <li class="nav-item" role="presentation"><button class="nav-link active" id="candidate-general-tab" type="button" role="tab" data-bs-toggle="tab" data-bs-target="#candidate-general" aria-controls="candidate-general" aria-selected="true">Thông tin ứng tuyển</button></li>
+    <li class="nav-item" role="presentation"><button class="nav-link" id="candidate-personal-tab" type="button" role="tab" data-bs-toggle="tab" data-bs-target="#candidate-personal" aria-controls="candidate-personal" aria-selected="false">Hồ sơ cá nhân</button></li>
+    <li class="nav-item" role="presentation"><button class="nav-link" id="candidate-education-tab" type="button" role="tab" data-bs-toggle="tab" data-bs-target="#candidate-education" aria-controls="candidate-education" aria-selected="false">Học vấn</button></li>
+    <li class="nav-item" role="presentation"><button class="nav-link" id="candidate-documents-tab" type="button" role="tab" data-bs-toggle="tab" data-bs-target="#candidate-documents" aria-controls="candidate-documents" aria-selected="false">Tài liệu và ghi chú</button></li>
+</ul>
+<div class="tab-content">
+<section class="tab-pane show active" id="candidate-general" role="tabpanel" aria-labelledby="candidate-general-tab" tabindex="0">
+<div class="row g-3">
+    @if (ViewBag.CandidateCode is string code) { <div class="col-md-6"><label class="form-label">Mã hồ sơ</label><input value="@code" class="form-control" readonly /></div> }
+    <div class="col-md-6"><label asp-for="FullName" class="form-label">Họ và tên *</label><input asp-for="FullName" class="form-control" autocomplete="name" /><span asp-validation-for="FullName" class="text-danger"></span></div>
+    <div class="col-md-6"><label asp-for="AppliedPosition" class="form-label">Vị trí ứng tuyển *</label><input asp-for="AppliedPosition" class="form-control" /><span asp-validation-for="AppliedPosition" class="text-danger"></span></div>
+    @if (!publicApplication) {
+    <div class="col-md-6"><label asp-for="Source" class="form-label">Nguồn ứng viên</label><input asp-for="Source" class="form-control" placeholder="Website, giới thiệu, mạng xã hội..." /><span asp-validation-for="Source" class="text-danger"></span></div>
+    <div class="col-md-6"><label asp-for="AppliedOn" class="form-label">Ngày tiếp nhận *</label><input asp-for="AppliedOn" type="date" class="form-control" /><span asp-validation-for="AppliedOn" class="text-danger"></span></div>
+    <div class="col-md-6"><label asp-for="Status" class="form-label">Trạng thái</label><select asp-for="Status" asp-items="ViewBag.Statuses" class="form-select"></select><span asp-validation-for="Status" class="text-danger"></span></div>
+    }
+    <fieldset class="col-12">
+        <legend class="form-label fs-6">Chi nhánh mong muốn</legend>
+        <div class="border rounded p-3" style="max-height:12rem;overflow-y:auto" aria-describedby="branches-help">
+            <div class="row row-cols-1 row-cols-md-2 g-2">
+            @foreach (var branch in (IEnumerable<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem>)ViewBag.Branches)
+            {
+                if (int.TryParse(branch.Value, out var branchId))
+                {
+                    var inputId = $"candidate-branch-{branchId}";
+                    <div class="col"><div class="form-check"><input id="@inputId" class="form-check-input" type="checkbox" name="BranchIds" value="@branchId" checked="@Model.BranchIds.Contains(branchId)" /><label for="@inputId" class="form-check-label">@branch.Text</label></div></div>
+                }
+            }
+            </div>
+        </div>
+        <div id="branches-help" class="form-text">Có thể chọn một hoặc nhiều chi nhánh.</div><span asp-validation-for="BranchIds" class="text-danger"></span>
+    </fieldset>
+</div>
+</section>
+<section class="tab-pane" id="candidate-personal" role="tabpanel" aria-labelledby="candidate-personal-tab" tabindex="0">
+<div class="row g-3">
+    <div class="col-md-6"><label asp-for="PhoneNumber" class="form-label">Số điện thoại</label><input asp-for="PhoneNumber" class="form-control" inputmode="tel" /><span asp-validation-for="PhoneNumber" class="text-danger"></span></div>
+    <div class="col-md-6"><label asp-for="Email" class="form-label">Email</label><input asp-for="Email" type="email" class="form-control" autocomplete="email" /><span asp-validation-for="Email" class="text-danger"></span></div>
+    <div class="col-md-6"><label asp-for="DateOfBirth" class="form-label">Ngày sinh</label><input asp-for="DateOfBirth" type="date" class="form-control" /><span asp-validation-for="DateOfBirth" class="text-danger"></span></div>
+    <div class="col-md-6"><label asp-for="IdentityNumber" class="form-label">CCCD/CMND</label><input asp-for="IdentityNumber" class="form-control" inputmode="numeric" maxlength="12" /><span asp-validation-for="IdentityNumber" class="text-danger"></span></div>
+    <div class="col-md-6"><label asp-for="IdentityIssueDate" class="form-label">Ngày cấp CCCD</label><input asp-for="IdentityIssueDate" type="date" class="form-control" /><span asp-validation-for="IdentityIssueDate" class="text-danger"></span></div>
+    <div class="col-md-6"><label asp-for="IdentityIssuePlace" class="form-label">Nơi cấp CCCD</label><input asp-for="IdentityIssuePlace" class="form-control" /><span asp-validation-for="IdentityIssuePlace" class="text-danger"></span></div>
+    <div class="col-12"><partial name="_AdministrativeAddress" model='new NhatTanHRM.Models.ViewModels.AddressEditorModel("ProvinceCode", "WardCode", "Address", "AddressInput", Model.ProvinceCode, Model.WardCode, Model.Address, Model.AddressSnapshot, 500, Model.AddressInput)' /></div>
+</div>
+</section>
+<section class="tab-pane" id="candidate-education" role="tabpanel" aria-labelledby="candidate-education-tab" tabindex="0">
+<div class="row g-3">
+    <div class="col-md-6"><label asp-for="EducationLevel" class="form-label">Trình độ học vấn cao nhất</label><input asp-for="EducationLevel" class="form-control" /></div>
+    <div class="col-md-6"><label asp-for="SchoolName" class="form-label">Trường gần nhất</label><input asp-for="SchoolName" class="form-control" /></div>
+    <div class="col-md-6"><label asp-for="Degree" class="form-label">Bằng cấp</label><input asp-for="Degree" class="form-control" /></div>
+    <div class="col-md-6"><label asp-for="Major" class="form-label">Chuyên ngành</label><input asp-for="Major" class="form-control" /></div>
+</div>
+<section class="mt-4" data-candidate-education>
+    <div class="d-flex align-items-center justify-content-between gap-2 mb-2"><h2 class="h5 mb-0">Quá trình học vấn</h2><button type="button" class="btn btn-sm btn-outline-primary" data-education-add><i class="bi bi-plus-lg me-1"></i>Thêm học vấn</button></div>
+    <div class="d-grid gap-3" data-education-list>
+        @for (var i = 0; i < Model.Educations.Count; i++)
+        {
+            <div class="card card-body" data-education-row>
+                <div class="row g-2 align-items-end">
+                    <div class="col-md-6"><label class="form-label">Trường *</label><input name="Educations[@i].SchoolName" value="@Model.Educations[i].SchoolName" maxlength="150" class="form-control" required /></div>
+                    <div class="col-md-6"><label class="form-label">Trình độ</label><input name="Educations[@i].EducationLevel" value="@Model.Educations[i].EducationLevel" maxlength="100" class="form-control" /></div>
+                    <div class="col-md-6"><label class="form-label">Bằng cấp</label><input name="Educations[@i].Degree" value="@Model.Educations[i].Degree" maxlength="100" class="form-control" /></div>
+                    <div class="col-md-6"><label class="form-label">Chuyên ngành</label><input name="Educations[@i].Major" value="@Model.Educations[i].Major" maxlength="100" class="form-control" /></div>
+                    <div class="col-md-5"><label class="form-label">Từ ngày</label><input name="Educations[@i].StartDate" value="@Model.Educations[i].StartDate?.ToString("yyyy-MM-dd")" type="date" class="form-control" /></div>
+                    <div class="col-md-5"><label class="form-label">Đến ngày</label><input name="Educations[@i].EndDate" value="@Model.Educations[i].EndDate?.ToString("yyyy-MM-dd")" type="date" class="form-control" /></div>
+                    <div class="col-md-2"><button type="button" class="btn btn-outline-danger w-100" data-education-remove>Xóa</button></div>
+                    <div class="col-12"><label class="form-label">Mô tả</label><input name="Educations[@i].Description" value="@Model.Educations[i].Description" maxlength="500" class="form-control" /></div>
+                </div>
+            </div>
+        }
+    </div>
+    <template data-education-template>
+        <div class="card card-body" data-education-row><div class="row g-2 align-items-end">
+            <div class="col-md-6"><label class="form-label">Trường *</label><input data-field="SchoolName" maxlength="150" class="form-control" required /></div>
+            <div class="col-md-6"><label class="form-label">Trình độ</label><input data-field="EducationLevel" maxlength="100" class="form-control" /></div>
+            <div class="col-md-6"><label class="form-label">Bằng cấp</label><input data-field="Degree" maxlength="100" class="form-control" /></div>
+            <div class="col-md-6"><label class="form-label">Chuyên ngành</label><input data-field="Major" maxlength="100" class="form-control" /></div>
+            <div class="col-md-5"><label class="form-label">Từ ngày</label><input data-field="StartDate" type="date" class="form-control" /></div>
+            <div class="col-md-5"><label class="form-label">Đến ngày</label><input data-field="EndDate" type="date" class="form-control" /></div>
+            <div class="col-md-2"><button type="button" class="btn btn-outline-danger w-100" data-education-remove>Xóa</button></div>
+            <div class="col-12"><label class="form-label">Mô tả</label><input data-field="Description" maxlength="500" class="form-control" /></div>
+        </div></div>
+    </template>
+</section>
+</section>
+<section class="tab-pane" id="candidate-documents" role="tabpanel" aria-labelledby="candidate-documents-tab" tabindex="0">
+<div class="row g-3">
+    <div class="col-md-6"><label asp-for="Resume" class="form-label">CV (PDF, DOC, DOCX · tối đa 10 MB)</label><input asp-for="Resume" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" class="form-control" /><span asp-validation-for="Resume" class="text-danger"></span>
+        @if (ViewBag.ResumeFileName is string resume) { <div class="form-check mt-2"><input asp-for="RemoveResume" class="form-check-input" /><label asp-for="RemoveResume" class="form-check-label">Xóa CV hiện tại (<a asp-action="Resume" asp-route-id="@Model.Id">Tải xuống</a>)</label></div> }
+    </div>
+    <div class="col-md-6"><label asp-for="Avatar" class="form-label">Ảnh cá nhân (JPG, PNG, WEBP · tối đa 5 MB)</label><input asp-for="Avatar" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" class="form-control" /><span asp-validation-for="Avatar" class="text-danger"></span>
+        @if (ViewBag.AvatarFileName is string) { <div class="form-check mt-2"><input asp-for="RemoveAvatar" class="form-check-input" /><label asp-for="RemoveAvatar" class="form-check-label">Xóa ảnh hiện tại (<a asp-action="Avatar" asp-route-id="@Model.Id" target="_blank" rel="noopener">Xem ảnh</a>)</label></div> }
+    </div>
+</div>
+<div class="mt-3"><label asp-for="Notes" class="form-label">Ghi chú</label><textarea asp-for="Notes" rows="4" class="form-control"></textarea><span asp-validation-for="Notes" class="text-danger"></span></div>
+
+</section>
+</div>
+<div class="d-flex flex-wrap gap-2 mt-4"><button type="submit" class="btn btn-danger">@(publicApplication ? "Gửi hồ sơ ứng tuyển" : "Lưu hồ sơ")</button>@if (!publicApplication) {<a asp-action="Index" class="btn btn-outline-secondary">Quay lại</a>}</div>

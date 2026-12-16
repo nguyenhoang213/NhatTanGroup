@@ -1,0 +1,22 @@
+[Unit]
+Description=NhatTan Accounting
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=/opt/nhattan-accounting/current
+ExecStart=/usr/bin/dotnet /opt/nhattan-accounting/current/NhatTanAccounting.dll
+EnvironmentFile=/etc/nhattan-accounting/accounting.env
+User=nhattan-accounting
+Group=nhattan-accounting
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/nhattan-accounting
+
+[Install]
+WantedBy=multi-user.target

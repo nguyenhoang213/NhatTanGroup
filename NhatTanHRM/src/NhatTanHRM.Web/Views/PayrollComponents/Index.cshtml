@@ -1,0 +1,25 @@
+@model NhatTanHRM.Models.PayrollComponent[]
+@using NhatTanHRM.Services.Payroll
+@using System.Text.Json
+@inject NhatTanHRM.Services.PermissionService Permissions
+@{
+    ViewData["Title"] = "Thành phần lương";
+    var canManage = await Permissions.AllowsAsync("PayrollComponents.Manage");
+    var json = new JsonSerializerOptions(JsonSerializerDefaults.Web) { NumberHandling = System.Text.Json.Serialization.JsonNumberHandling.WriteAsString };
+}
+<div data-module-workspace="settings"><partial name="_PayrollWorkspace" model='@("settings")' /><section data-workspace-primary>
+
+<div data-ajax-region="PayrollComponents-Index">
+<div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3"><h4 class="mb-0"><i class="bi bi-list-columns text-danger"></i> Thành phần lương</h4>
+@if(canManage){<a asp-action="Edit" class="btn btn-danger" id="component-new"><i class="bi bi-plus-lg"></i> Thêm thành phần</a>}</div>
+<p class="text-muted">Mỗi khoản phụ cấp, thưởng hoặc khấu trừ dùng một mã biến. Thành phần đã sử dụng chỉ ngừng hoạt động; mẫu cũ giữ bản chụp riêng.</p>
+<div class="card"><div class="table-responsive"><table class="table table-hover align-middle mb-0"><thead><tr><th>Mã biến</th><th>Tên</th><th>Nhóm</th><th>Phương thức</th><th>Đơn vị</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody>
+@foreach(var c in Model){var system = PayrollCalculationService.SystemCodes.Contains(c.Code) || c.Code == "HE_SO_CONG_VUOT";
+<tr><td><code>@c.Code</code></td><td>@c.Name</td><td>@PayrollDisplay.Group(c.Group)</td><td>@PayrollDisplay.Source(c.Source)</td><td>@c.Unit</td><td><span class="badge @(c.IsActive ? "bg-success" : "bg-secondary")">@(c.IsActive ? "Hoạt động" : "Ngừng sử dụng")</span></td><td>
+<a asp-action="Details" asp-route-id="@c.Id" class="btn btn-sm btn-outline-secondary me-1">Chi tiết</a>
+@if(system){<span class="text-muted">Hệ thống</span>}else if(canManage){<a asp-action="Edit" asp-route-id="@c.Id" class="btn btn-sm btn-outline-danger component-edit">Chỉnh sửa</a>}</td></tr>}
+@if(Model.Length == 0){<tr><td colspan="7" class="text-center text-muted py-4">Chưa có thành phần lương.</td></tr>}
+</tbody></table></div></div>
+
+</div>
+</section></div>

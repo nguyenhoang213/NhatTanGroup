@@ -1,0 +1,25 @@
+@model NhatTanHRM.Models.ViewModels.WorkAnalyticsPage
+@using NhatTanHRM.Services
+@{
+    var employees=Model.Filter.Tab=="employees";
+    string? previousGroup=null;
+    var groups=employees?Model.Employees:Model.Workspaces;
+    Func<object,string> link=p=>WorkAnalyticsLinks.Link(Url.Action("Index","WorkManagement")!,Model.Filter,p);
+}
+<section class="wa-widget wa-group-chart"><header><h2>@(employees?"Khối lượng công việc theo nhân viên":"Tiến độ theo không gian chung")</h2><small>@groups.Count mục trên trang hiện tại / @Model.Total</small></header><div class="wa-chart wa-chart-tall"><canvas data-chart="@(employees?"employee":"workspace")" role="img" aria-label="Thống kê theo @(employees?"nhân viên":"không gian chung")"></canvas></div></section>
+<div class="wa-list-heading"><span>@(employees?"Thống kê riêng theo vai trò đang chọn, không cộng lẫn các vai trò.":"Không gian chung và nhóm bên trong là hai cấp khác nhau; không đồng nhất với chi nhánh/phòng ban.")</span>
+@if(!employees){<div><a data-wa-link href="@link(new{groupView="list"})" class="@(Model.Filter.GroupView=="list"?"active":"")">Danh sách</a><a data-wa-link href="@link(new{groupView="cards"})" class="@(Model.Filter.GroupView=="cards"?"active":"")">Dạng thẻ</a></div>}</div>
+@if(groups.Count==0){<p class="wa-empty">Chưa có dữ liệu phù hợp trong phạm vi được phép xem.</p>}
+else if(!employees && Model.Filter.GroupView=="cards"){
+    <div class="wa-workspace-cards">@foreach(var g in groups){<article><header><span class="wa-workspace-icon"><i class="bi bi-collection"></i></span><div><h2>@g.Name</h2><small>@(g.Owner??"Thông tin thành viên theo quyền")</small></div></header><div class="wa-card-numbers"><span>Tổng <strong>@g.Total</strong></span><span>Hoàn thành <strong>@g.Completed</strong></span><span>Quá hạn <strong class="wa-overdue">@g.Overdue</strong></span></div><div class="wa-progress"><div><span style="width:@(g.CompletionRate.ToString(System.Globalization.CultureInfo.InvariantCulture))%"></span></div><small>@g.CompletionRate.ToString("0.#")%</small></div><a data-wa-link href="@link(new{tab="all",workspaceIds=new[]{g.Id},page=1})">Xem công việc <i class="bi bi-arrow-right"></i></a><details><summary>Nhóm và thành viên</summary><p>Quản lý: @(g.Managers??"Theo quyền xem")</p>@foreach(var sub in Model.WorkspaceGroups.GetValueOrDefault(g.Id!.Value)??[]){<a data-wa-link href="@link(new{tab="all",workspaceIds=new[]{g.Id},groupIds=new[]{sub.Id},page=1})" class="d-block">@sub.Name</a>}<p class="small">@string.Join(", ",Model.WorkspaceMembers.GetValueOrDefault(g.Id.Value)??[])</p></details></article>}</div>
+}else{
+    <div class="wa-table-scroll"><table class="wa-group-table"><thead><tr><th>@(employees?"Nhân viên":"Không gian chung")</th>@if(employees){<th>Mã nhân viên</th><th>Chi nhánh</th><th>Phòng ban</th>}else{<th>Chủ sở hữu / Quản lý</th><th>Thành viên</th>}<th>Tổng</th><th>Chưa thực hiện</th><th>Đang thực hiện</th><th>Hoàn thành</th><th>Quá hạn</th><th>Đúng hạn</th><th>Tỷ lệ hoàn thành</th><th>Tiến độ TB</th></tr></thead><tbody>
+    @foreach(var g in employees?groups.OrderBy(g=>g.Branch).ThenBy(g=>g.Department).ToList():groups){
+        var org=(g.Branch??"Chưa có chi nhánh")+" / "+(g.Department??"Chưa có phòng ban");
+        if(employees && previousGroup!=org){previousGroup=org;<tr class="wa-employee-group"><td colspan="12"><i class="bi bi-building me-1"></i>@org</td></tr>}
+        <tr><td><a data-wa-link href="@(employees?link(new{tab="all",personId=g.Id,role=Model.Filter.Role,page=1}):link(new{tab="all",workspaceIds=new[]{g.Id},page=1}))" class="wa-person"><span>@g.Name.Trim().Split(' ',StringSplitOptions.RemoveEmptyEntries).LastOrDefault()?.FirstOrDefault()</span><strong>@g.Name</strong></a>
+        @if(!employees){<details><summary>Nhóm bên trong</summary>@foreach(var sub in Model.WorkspaceGroups.GetValueOrDefault(g.Id!.Value)??[]){<a data-wa-link href="@link(new{tab="all",workspaceIds=new[]{g.Id},groupIds=new[]{sub.Id},page=1})" class="d-block">@sub.Name</a>}<small>@string.Join(", ",Model.WorkspaceMembers.GetValueOrDefault(g.Id.Value)??[])</small></details>}</td>
+        @if(employees){<td>@g.Code</td><td>@(g.Branch??"Chưa có chi nhánh")</td><td>@(g.Department??"Chưa có phòng ban")</td>}else{<td>@g.Owner<small class="d-block wa-muted">@g.Managers</small></td><td>@(g.Members?.ToString()??"—")</td>}
+        <td>@g.Total</td><td>@g.Todo</td><td>@g.InProgress</td><td>@g.Completed</td><td class="wa-overdue">@g.Overdue</td><td>@g.OnTime</td><td>@g.CompletionRate.ToString("0.#")%</td><td>@g.AverageProgress.ToString("0.#")%</td></tr>}
+    </tbody></table></div>
+}

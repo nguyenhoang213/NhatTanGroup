@@ -1,0 +1,110 @@
+@model NhatTanHRM.Models.ViewModels.AttendanceMappingsPage
+@{
+    ViewData["Title"] = "Ánh xạ ID nhân viên trên MCC";
+}
+<div data-ajax-region="Attendance-Mappings">
+<link rel="stylesheet" href="~/css/attendance-mappings.css" asp-append-version="true" />
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h1 class="h3 mb-0">@ViewData["Title"]</h1>
+    @if (Model.CanEdit) { <a asp-action="Mapping" class="btn btn-outline-primary">Thêm ánh xạ nâng cao</a> }
+</div>
+<partial name="_Navigation" />
+
+
+<form asp-action="Mappings" method="get" data-ajax-auto class="card card-body mb-3">
+    <div class="row g-3 align-items-end">
+        <div class="col-md-5">
+            <label for="mappingKeyword" class="form-label">Tìm nhân viên theo tên hoặc mã</label>
+            <input id="mappingKeyword" name="keyword" value="@Model.Keyword" maxlength="100" class="form-control" placeholder="Nhập họ tên hoặc mã nhân viên" />
+        </div>
+        <div class="col-md-4">
+            <label for="mappingBranch" class="form-label">Chi nhánh</label>
+            <select id="mappingBranch" name="branchId" asp-items="Model.Branches" class="form-select">
+                <option value="">Tất cả chi nhánh</option>
+            </select>
+        </div>
+        <div class="col-md-3 d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Tìm kiếm</button>
+            <a asp-action="Mappings" class="btn btn-outline-secondary">Xóa lọc</a>
+        </div>
+    </div>
+</form>
+<p class="text-body-secondary">@Model.Employees.Count nhân viên. ID MCC dùng chung trên tất cả máy. Có thể chọn ID đã ghi nhận hoặc nhập ID mới.</p>
+<datalist id="unmappedMccIds">
+    @foreach (var code in Model.SuggestedCodes) { <option value="@code"></option> }
+</datalist>
+@foreach (var group in Model.Employees.GroupBy(item => new { item.BranchId, item.BranchName }))
+{
+    <section class="card mb-3" aria-label="Chi nhánh @group.Key.BranchName">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h2 class="h5 mb-0">@group.Key.BranchName</h2>
+            <span class="badge text-bg-secondary">@group.Count() nhân viên</span>
+        </div>
+        <div class="table-responsive">
+            <table data-mobile-list data-mobile-compact class="table table-hover align-middle mb-0 attendance-mappings-table">
+                <colgroup>
+                    <col class="mapping-name-column" />
+                    <col class="mapping-position-column" />
+                    <col class="mapping-branch-column" />
+                    <col class="mapping-code-column" />
+                    <col class="mapping-actions-column" />
+                </colgroup>
+                <thead><tr><th>Họ tên</th><th>Chức vụ</th><th>Chi nhánh</th><th>ID trên MCC</th><th>Thao tác</th></tr></thead>
+                <tbody>
+                @foreach (var employee in group)
+                {
+                    var formId = $"mapping-{employee.EmployeeId}";
+                    <tr data-mapping-row>
+                        <td><strong>@employee.FullName</strong><div class="small text-body-secondary">@employee.EmployeeCode</div></td>
+                        <td>@employee.PositionName</td>
+                        <td>@employee.BranchName</td>
+                        <td>
+                            @if (Model.CanEdit)
+                            {
+                                <input form="@formId" name="DeviceEmployeeCode" id="code-@employee.EmployeeId"
+                                       value="@employee.DeviceEmployeeCode" list="unmappedMccIds" maxlength="20"
+                                       inputmode="numeric" pattern="[0-9]+" title="Chỉ nhập chữ số"
+                                       class="form-control mapping-code-input" aria-label="ID trên MCC của @employee.FullName" required />
+                            }
+                            else { <span>@(employee.DeviceEmployeeCode ?? "Chưa ánh xạ")</span> }
+                        </td>
+                        <td class="mapping-actions" data-mobile-full>
+                            @if (Model.CanEdit)
+                            {
+                                <form id="@formId" asp-action="Mapping" method="post" class="d-inline" data-mapping-save>
+                                    <input type="hidden" name="Id" value="@(employee.MappingId ?? 0)" />
+                                    <input type="hidden" name="EmployeeId" value="@employee.EmployeeId" />
+                                    <input type="hidden" name="EffectiveFrom" value="@(employee.EffectiveFrom?.ToOffset(TimeSpan.FromHours(7)).ToString("yyyy-MM-ddTHH:mm") ?? "2000-01-01T00:00")" />
+                                    <input type="hidden" name="EffectiveTo" value="@employee.EffectiveTo?.ToOffset(TimeSpan.FromHours(7)).ToString("yyyy-MM-ddTHH:mm")" />
+                                    <input type="hidden" name="IsActive" value="true" />
+                                    <input type="hidden" name="Version" value="@employee.Version" />
+                                    <button type="submit" class="btn btn-sm btn-primary">Lưu</button>
+                                </form>
+                                <a asp-action="Mapping" asp-route-id="@(employee.MappingId ?? 0)" data-mapping-detail
+                                   hidden="@(employee.MappingId is null)" class="btn btn-sm btn-outline-secondary">Chi tiết</a>
+                            }
+                            @if (Model.CanReprocess)
+                            {
+                                <form asp-action="Reprocess" method="post" class="d-inline" data-mapping-reprocess>
+                                    <input type="hidden" name="id" value="@(employee.MappingId ?? 0)" />
+                                    <button type="submit" hidden="@(employee.MappingId is null)" class="btn btn-sm btn-outline-secondary">Xử lý lại</button>
+                                </form>
+                            }
+                            <div data-mapping-status class="small mt-1" role="status" aria-live="polite"></div>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </section>
+}
+@if (Model.Employees.Count == 0)
+{
+    <div class="card card-body text-center text-body-secondary">Không tìm thấy nhân viên phù hợp.</div>
+}
+
+</div>
+@section Scripts {
+    <script src="~/js/attendance-mappings.js" asp-append-version="true"></script>
+}

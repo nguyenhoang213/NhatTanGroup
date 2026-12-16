@@ -1,0 +1,223 @@
+@{
+    ViewData["Title"] = "Quản lý lịch làm việc";
+}
+<link rel="stylesheet" href="~/css/work-schedule.css" asp-append-version="true" />
+<div id="scheduleBoard" data-review-changes="@Url.Action("ReviewChanges")" data-reviews="@Url.Action("Reviews")" data-review-action="@Url.Action("ReviewAction")" data-grid="@Url.Action("Grid")" data-plan="@Url.Action("Plan")" data-batch="@Url.Action("SaveBatch")" data-copy-people="@Url.Action("CopyPeople")" data-shift-save="@Url.Action("SaveFromSchedule", "WorkShift")" data-assets="@Url.Content("~/")">
+    <div hidden>@Html.AntiForgeryToken()</div>
+    <header class="schedule-page-heading d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+        <div class="d-flex align-items-center gap-3">
+            <span class="schedule-heading-icon"><i class="bi bi-calendar-week" aria-hidden="true"></i></span>
+            <div>
+                <h1 class="h3 mb-1">@ViewData["Title"]</h1>
+                <p class="mb-0 text-body-secondary">Xem và sắp xếp ca theo nhân viên, chi nhánh và thời gian.</p>
+            </div>
+        </div>
+        <a asp-controller="WorkShift" asp-action="Index" class="btn btn-outline-secondary">
+            <i class="bi bi-clock me-1" aria-hidden="true"></i>Quản lý ca làm việc
+        </a>
+    </header>
+    <div id="scheduleStatus" class="mb-2" role="status" aria-live="polite"></div>
+    <p id="schedulePastEditHint" class="small text-muted" hidden>Người duyệt lịch cấp 2 có thể chỉnh lịch trong quá khứ tại chi nhánh được phân công. Thay đổi được lưu nháp và đi qua luồng xác nhận, công khai hiện có.</p>
+    <form id="scheduleFilters" data-date-range class="schedule-filters mb-3">
+        <div class="row g-3 align-items-end">
+            <label class="col-12 col-md-6 col-xl">Chi nhánh
+                <select name="branchId" class="form-select">
+                    <option value="">Tất cả chi nhánh</option>
+                    @foreach (Branch branch in ViewBag.Branches)
+                    {
+                        <option value="@branch.BranchId" selected="@(ViewBag.BranchId == branch.BranchId)">@branch.BranchName</option>
+                    }
+                </select>
+            </label>
+            <div class="col-12 col-md-6 col-xl">
+                <label for="scheduleKeyword" class="form-label">Tìm nhân viên</label>
+                <div class="input-group schedule-search">
+                    <span class="input-group-text"><i class="bi bi-search" aria-hidden="true"></i></span>
+                    <input id="scheduleKeyword" name="keyword" type="search" class="form-control" placeholder="Họ tên hoặc mã nhân viên" />
+                </div>
+            </div>
+            <div class="col-12 col-xl-auto">
+                <div class="schedule-view-switch" role="group" aria-label="Chế độ xem">
+                    <input class="btn-check" type="radio" name="view" id="scheduleViewDay" value="day" checked />
+                    <label class="btn btn-outline-primary" for="scheduleViewDay">Ngày</label>
+                    <input class="btn-check" type="radio" name="view" id="scheduleViewWeek" value="week" />
+                    <label class="btn btn-outline-primary" for="scheduleViewWeek">Tuần</label>
+                    <input class="btn-check" type="radio" name="view" id="scheduleViewMonth" value="month" />
+                    <label class="btn btn-outline-primary" for="scheduleViewMonth">Tháng</label>
+                </div>
+            </div>
+        </div>
+        <div class="d-flex flex-wrap align-items-end gap-2 mt-3 schedule-period">
+            <div class="btn-group" role="group" aria-label="Điều hướng lịch">
+                <button type="button" class="btn btn-outline-secondary" data-offset="-1" aria-label="Kỳ trước"><i class="bi bi-chevron-left"></i></button>
+                <button type="button" class="btn btn-outline-secondary" id="scheduleToday">Hôm nay</button>
+                <button type="button" class="btn btn-outline-secondary" data-offset="1" aria-label="Kỳ sau"><i class="bi bi-chevron-right"></i></button>
+            </div>
+            <label>Từ ngày <input name="start" type="date" data-date-start class="form-control" required /></label>
+            <label>Đến ngày <input name="end" type="date" data-date-end class="form-control" required /></label>
+            <button class="btn btn-outline-primary">Xem lịch</button>
+            <button type="button" id="scheduleExportExcel" data-url="@Url.Action("ExportExcel")" class="btn btn-outline-success" disabled>
+                <i class="bi bi-file-earmark-excel me-1" aria-hidden="true"></i>Xuất Excel
+            </button>
+        </div>
+    </form>
+    <section class="card card-body mb-3 schedule-review-section" aria-labelledby="scheduleReviewHeading">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+            <h2 id="scheduleReviewHeading" class="h6 mb-0">Gửi và xác nhận lịch <span id="scheduleReviewSummary" class="small text-muted fw-normal"></span></h2>
+            <details class="schedule-review-help">
+                <summary class="small text-muted">Hướng dẫn</summary>
+        <ol class="schedule-review-steps"><li>Xếp lịch nháp</li><li>Duyệt cấp 1</li><li>Duyệt cấp 2</li><li>Công khai và tự gửi thông báo</li></ol>
+        <p class="small text-muted">Bảng dưới hiển thị cả bản nháp. Nhân viên chỉ thấy lịch đã công khai trong Lịch của tôi. Gửi lịch áp dụng cho toàn bộ bản nháp của chi nhánh, không phụ thuộc từ khóa đang lọc.</p>
+            </details>
+        </div>
+        <div id="scheduleReviews" aria-live="polite"></div>
+    </section>
+    <div class="schedule-legend mb-2">
+        <span class="d-inline-flex align-items-center gap-1"><span class="schedule-legend-dot"></span> Thay đổi chưa lưu</span>
+        <span class="badge text-bg-warning ms-2">Bản nháp / chờ công khai</span>
+        <span class="badge schedule-leave-badge ms-2">Nghỉ phép đã duyệt</span>
+        <span class="badge schedule-overtime-badge ms-2">Tăng ca đã duyệt</span>
+    </div>
+    <h2 class="h5 mt-3">Lịch nhân viên</h2>
+    <div class="schedule-grid" tabindex="0" role="region" aria-label="Bảng xếp lịch nhân viên">
+        <table class="table align-middle mb-0">
+            <thead></thead><tbody></tbody>
+        </table>
+    </div>
+    <div id="probationScheduleSection" class="mt-4" aria-labelledby="probationScheduleHeading">
+        <h2 id="probationScheduleHeading" class="h5">Lịch thử việc <span id="probationScheduleCount" class="badge text-bg-light"></span></h2>
+        <p class="small text-muted">Cùng khoảng ngày và bộ lọc ở trên. Xếp ca, lưu nháp, gửi duyệt và công khai theo luồng lịch hiện có.</p>
+        <div id="probationScheduleGrid" class="schedule-grid" tabindex="0" role="region" aria-label="Bảng xếp lịch thử việc">
+            <table class="table align-middle mb-0"><thead></thead><tbody></tbody></table>
+        </div>
+    </div>
+    <div class="schedule-batch mt-2">
+        <div id="scheduleStats" class="schedule-stats" aria-live="polite"></div>
+        <div class="d-flex flex-wrap gap-2">
+            <div class="dropup">
+                <button type="button" class="btn btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown"
+                        aria-expanded="false">Thao tác khác</button>
+                <div class="dropdown-menu">
+                    <button type="button" data-operation="copy" asp-v2-permission="Schedules.Plan" class="dropdown-item">Sao chép lịch</button>
+                    <button type="button" data-operation="delete" asp-v2-permission="Schedules.Plan" class="dropdown-item text-danger">Xóa lịch</button>
+                </div>
+            </div>
+            <button type="button" class="btn btn-outline-secondary" id="scheduleCancelDraft" disabled>Hủy thay đổi</button>
+            <button type="button" class="btn btn-primary" id="scheduleSaveDraft" asp-v2-permission="Schedules.Save" disabled>Lưu lịch nháp</button>
+        </div>
+        <div id="scheduleBatchStatus" class="w-100" role="status"></div>
+    </div>
+
+    <div class="modal fade" id="scheduleModal" tabindex="-1" aria-labelledby="scheduleModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-fullscreen-sm-down modal-dialog-scrollable">
+            <form class="modal-content" id="scheduleForm">
+                <div class="modal-header">
+                    <h2 class="modal-title h5" id="scheduleModalTitle">Phân ca</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                </div>
+                <div class="modal-body">
+                    <p id="scheduleSelection" class="fw-semibold mb-2"></p>
+                    <p id="scheduleImpact" class="small text-muted mb-2" aria-live="polite"></p>
+                    <div id="scheduleModalStatus" role="status"></div>
+                    <label data-panel="dispatch" class="mb-3">Cơ sở hỗ trợ
+                        <select name="supportBranchId" class="form-select" required>
+                            <option value="">Chọn cơ sở hỗ trợ</option>
+                            @foreach (Branch branch in ViewBag.Branches)
+                            {
+                                if (branch.isActive)
+                                {
+                                    <option value="@branch.BranchId">@branch.BranchName</option>
+                                }
+                            }
+                        </select>
+                    </label>
+                    <div data-panel="assignment">
+                        <div class="d-flex flex-wrap align-items-end gap-2 mb-3" data-panel="shiftTemplates">
+                            <label>Ca mẫu <select name="shiftId" class="form-select"><option value="">Tự thiết lập ca</option></select></label>
+                            <button type="button" class="btn btn-outline-secondary" id="scheduleReset">Khôi phục theo ca mẫu</button>
+                            <button type="button" class="btn btn-outline-secondary" id="scheduleSaveShift" asp-v2-permission="Shifts.Create" asp-v2-company="true">Lưu thành ca mẫu mới</button>
+                        </div>
+                        <div data-shift-editor></div>
+                    </div>
+                    <div data-panel="repeat" class="border rounded p-3 mt-3 schedule-fields">
+                        <label>Lặp lại
+                            <select name="repeat" class="form-select">
+                                <option value="none">Không lặp lại</option><option value="daily">Hằng ngày hoặc mỗi N ngày</option>
+                                <option value="weekly">Hằng tuần hoặc mỗi N tuần</option><option value="days">Theo các thứ được chọn</option>
+                            </select>
+                        </label>
+                        <label>Khoảng cách lặp lại <input name="interval" type="number" min="1" max="366" value="1" class="form-control" /></label>
+                        <div class="d-flex flex-wrap gap-2 mt-2" data-panel="weekdays">
+                            @foreach (var day in new[] { 1, 2, 3, 4, 5, 6, 0 })
+                            {
+                                <input type="checkbox" name="days" value="@day" class="btn-check" id="scheduleRepeatDay-@day" />
+                                <label class="btn btn-sm btn-outline-secondary" for="scheduleRepeatDay-@day">@(day == 0 ? "Chủ nhật" : $"Thứ {day + 1}")</label>
+                            }
+                        </div>
+                    </div>
+                    <div data-panel="copy" data-date-range class="mt-3">
+                        <div class="schedule-fields">
+                            <label>Sao chép từ ngày <input name="sourceStart" type="date" data-date-start class="form-control" required /></label>
+                            <label>Đến ngày <input name="sourceEnd" type="date" data-date-end class="form-control" required /></label>
+                            <button type="button" id="schedulePreviousWeek" class="btn btn-outline-secondary">Lấy lịch tuần trước</button>
+                        </div>
+                        <div class="schedule-fields mt-3">
+                            <label>Lịch nguồn
+                                <select name="sourceEmployeeId" class="form-select" data-work-person></select>
+                            </label>
+                            <label>Người nhận lịch
+                                <select name="copyTarget" class="form-select" required>
+                                    <option value="">Chọn phạm vi</option>
+                                    <option value="person">Theo nhân viên</option>
+                                    <option value="branch">Theo cơ sở</option>
+                                    <option value="all">Tất cả nhân viên</option>
+                                </select>
+                            </label>
+                            <label id="copyTargetEmployee">Nhân viên nhận
+                                <select name="targetEmployeeId" class="form-select" required data-work-person></select>
+                            </label>
+                            <label id="copyTargetBranch">Cơ sở nhận
+                                <select name="copyBranchId" class="form-select" required>
+                                    <option value="">Chọn cơ sở</option>
+                                    @foreach (Branch branch in ViewBag.Branches)
+                                    {
+                                        <option value="@branch.BranchId">@branch.BranchName</option>
+                                    }
+                                </select>
+                            </label>
+                        </div>
+                    </div>
+                    <div data-panel="range" data-date-range class="mt-3 schedule-fields">
+                        <label><span id="scheduleRangeStart">Từ ngày</span> <input name="start" type="date" data-date-start class="form-control" /></label>
+                        <label><span id="scheduleRangeEnd">Đến ngày</span> <input name="end" type="date" data-date-end class="form-control" /></label>
+                    </div>
+                    <label data-panel="scope" class="mt-3">Phạm vi chuỗi
+                        <select name="scope" class="form-select">
+                            <option value="one">Chỉ ngày này</option><option value="future">Ngày này và các ngày sau</option><option value="series">Toàn bộ chuỗi lịch</option>
+                        </select>
+                    </label>
+                    <label data-panel="policy" class="mt-3">Khi đã có lịch
+                        <select name="policy" class="form-select">
+                            <option value="skip">Bỏ qua ngày đã có lịch</option><option value="replace">Thay thế lịch hiện có</option>
+                            <option value="append">Thêm ca nếu không trùng giờ</option>
+                        </select>
+                    </label>
+                    <label class="d-block mt-3">Ghi chú hoặc lý do <textarea name="note" maxlength="500" class="form-control" rows="2"></textarea></label>
+                    <div id="scheduleWarnings" class="mt-3" aria-live="polite"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" id="scheduleCopyItem" asp-v2-permission="Schedules.Plan" class="btn btn-outline-secondary">Sao chép ca</button>
+                    <button type="button" id="scheduleDeleteItem" asp-v2-permission="Schedules.Plan" class="btn btn-outline-danger">Xóa ca</button>
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-primary" id="scheduleSave">Lưu</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script src="~/js/work-people-picker.js" asp-append-version="true"></script>
+    <script src="~/js/schedule-reviews.js" asp-append-version="true"></script>
+    <script src="~/js/work-shift.js" asp-append-version="true" defer></script>
+    <script src="~/js/work-schedule.js" asp-append-version="true" defer></script>
+}

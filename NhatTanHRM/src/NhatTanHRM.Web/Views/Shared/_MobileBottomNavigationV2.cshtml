@@ -1,0 +1,21 @@
+@model NhatTanHRM.Services.AuthorizationV2.SidebarPreviewV2
+@{
+    var links = Model.Sections.SelectMany(s => s.Groups).SelectMany(g => g.Items).ToArray();
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var slots = new[] {
+        (Title:"Trang chủ",Icon:"bi-house-door",Keys:new[]{"home","management-home"},Controllers:new[]{"Home"}),
+        (Title:"Công việc",Icon:"bi-check2-square",Keys:new[]{"my-work","work-management","work-reports"},Controllers:new[]{"MyWork","Workspaces","WorkManagement","WorkReports"}),
+        (Title:"Lịch",Icon:"bi-calendar-week",Keys:new[]{"my-schedule","schedules"},Controllers:new[]{"MySchedule","WorkSchedule","WorkSchedulePattern"}),
+        (Title:"Chấm công",Icon:"bi-calendar2-check",Keys:new[]{"my-attendance","attendance"},Controllers:new[]{"PersonalAttendance","ManagedAttendance"})
+    };
+    var shortcutActive = slots.Any(slot => slot.Keys.Any(key => links.Any(i => i.Key == key)) && slot.Controllers.Contains(controller,StringComparer.OrdinalIgnoreCase));
+}
+<nav class="mobile-bottom-nav d-md-none" aria-label="Điều hướng nhanh" data-authorization-bundle="V2">
+    @foreach(var slot in slots){
+        var item=slot.Keys.Select(key=>links.FirstOrDefault(i=>i.Key==key)).FirstOrDefault(i=>i!=null);
+        var active=item!=null && slot.Controllers.Contains(controller,StringComparer.OrdinalIgnoreCase);
+        @if(item!=null){<a asp-controller="@item.Route.Controller" asp-action="@item.Route.Action" asp-route-kind="@item.Route.Kind" asp-route-review="@item.Route.Review" class="@(active?"active":null)" aria-current="@(active?"page":null)"><i class="bi @slot.Icon" aria-hidden="true"></i><span>@slot.Title</span></a>}
+        else{<button type="button" disabled aria-label="@(slot.Title+": chưa có quyền truy cập")"><i class="bi @slot.Icon" aria-hidden="true"></i><span>@slot.Title</span></button>}
+    }
+    <button type="button" class="@(!shortcutActive?"active":null)" data-mobile-functions data-bs-toggle="offcanvas" data-bs-target="#sidebar" disabled="@(links.Length==0)" aria-controls="sidebar" aria-expanded="false" aria-label="Mở danh sách chức năng"><i class="bi bi-grid" aria-hidden="true"></i><span>Chức năng</span></button>
+</nav>

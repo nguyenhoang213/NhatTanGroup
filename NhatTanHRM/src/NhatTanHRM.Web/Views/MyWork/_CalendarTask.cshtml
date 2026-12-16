@@ -1,0 +1,23 @@
+@model NhatTanHRM.Models.ViewModels.WorkTaskListItem
+@using NhatTanHRM.Models
+@using NhatTanHRM.Services
+@{var status=WorkTaskMetadataDisplay.Status(Model.Status,Model.AcceptanceState,Model.CustomStatusId,ViewBag.FilterStatuses as List<WorkWorkspaceStatus>);}
+<article class="wm-calendar-task" data-calendar-task="@Model.Id">
+    <div class="wm-calendar-task-heading">
+        <a asp-controller="MyWork" asp-action="Details" asp-route-id="@Model.Id" class="wm-open-detail" data-task-id="@Model.Id">@Model.Title</a>
+        <span class="badge @(Model.Status==WorkTaskStatus.Completed?"text-bg-success":Model.Status==WorkTaskStatus.Blocked?"text-bg-warning":"text-bg-light")">@status</span>
+    </div>
+    <div class="wm-calendar-task-meta"><span>@Model.Assignee</span></div>
+    @if (ViewBag.PersonalCalendarDetails == true)
+    {
+        <div class="wm-calendar-task-meta">@WorkTaskStatusText.Get(Model.Priority)</div>
+        @if (!string.IsNullOrWhiteSpace(Model.WorkspaceName)) { <div class="wm-calendar-task-meta">@Model.WorkspaceName</div> }
+    }
+    <div class="wm-calendar-task-progress"><div class="progress" role="progressbar" aria-label="Tiến độ @Model.Title" aria-valuenow="@Model.Progress.ToString(System.Globalization.CultureInfo.InvariantCulture)" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar bg-danger" style="width:@Model.Progress.ToString("0.##",System.Globalization.CultureInfo.InvariantCulture)%"></div></div><span>@Model.Progress.ToString("0.##")%</span></div>
+    <div class="wm-calendar-task-meta">
+        @if(Model.Status==WorkTaskStatus.Completed && Model.CompletedAt.HasValue){<span>Hoàn thành: @Model.CompletedAt.Value.AddHours(7).ToString("dd/MM HH:mm")</span>}
+        else if(Model.DueAt.HasValue){<span class="@(Model.IsOverdue?"text-danger":"")">Hạn: @Model.DueAt.Value.ToString("dd/MM HH:mm")</span>}
+        else if(Model.StartAt.HasValue){<span>Bắt đầu: @Model.StartAt.Value.ToString("dd/MM HH:mm") · Chưa có hạn</span>}
+        else{<span>Chưa có ngày bắt đầu và hạn</span>}
+    </div>
+</article>

@@ -1,0 +1,4 @@
+@model PublicPageModel
+@if(Model.Settings.Address.Length>0&&!Model.Settings.Address.StartsWith("[")){<p><span>@(Model.Language=="vi"?"Địa chỉ":"Address")</span>@Model.Settings.Address</p>}
+@if(Model.Settings.Phone.Length>0){<p><span>@(Model.Language=="vi"?"Điện thoại":"Telephone")</span><a href="tel:@Model.Settings.Phone">@Model.Settings.Phone</a></p>}
+@if(Model.Settings.Email.Length>0){<p><span>Email</span><a href="mailto:@Model.Settings.Email">@Model.Settings.Email</a></p>}

@@ -1,0 +1,25 @@
+@model NhatTanHRM.Models.ViewModels.WorkLibraryPage
+@using NhatTanHRM.Models
+<div class="wm-library-manager">
+<nav class="nav nav-tabs mb-3" aria-label="Loại mẫu">
+@foreach(var k in Enum.GetValues<WorkLibraryKind>()){<a asp-action="Library" asp-route-kind="@k" asp-route-targetTaskId="@Model.TargetTaskId" class="nav-link wm-tools-link @(Model.Kind==k?"active":"")">@(k==WorkLibraryKind.Task?"Mẫu công việc":"Biểu mẫu báo cáo")</a>}
+</nav>
+<div class="wm-tools-toolbar"><form asp-action="Library" method="get" data-tools-filter class="wm-library-filters"><input name="kind" value="@Model.Kind" type="hidden"/><input name="targetTaskId" value="@Model.TargetTaskId" type="hidden"/><input name="keyword" class="form-control" value="@Model.Keyword" placeholder="Tìm tên mẫu…" aria-label="Tìm mẫu"/>
+<select name="scope" class="form-select" aria-label="Phạm vi sử dụng"><option value="">Mọi phạm vi</option>@foreach(var s in Enum.GetValues<WorkLibraryScope>()){<option value="@s" selected="@(Model.Scope==s)">@(s==WorkLibraryScope.Personal?"Cá nhân":s==WorkLibraryScope.Workspace?"Không gian làm việc":"Toàn hệ thống")</option>}</select>
+<select name="category" class="form-select" aria-label="Phân loại"><option value="">Mọi phân loại</option>@foreach(var c in Model.Categories){<option value="@c" selected="@(Model.Category==c)">@c</option>}</select>
+<select name="state" class="form-select" aria-label="Trạng thái"><option value="active" selected="@(Model.State=="active")">Đang sử dụng</option><option value="archived" selected="@(Model.State=="archived")">Đã lưu trữ</option><option value="all" selected="@(Model.State=="all")">Tất cả</option></select></form>
+@if(Model.CanCreate){<a asp-action="Library" asp-route-panel="editor" asp-route-kind="@Model.Kind" class="btn btn-danger btn-sm wm-tools-link">+ Tạo mới</a>}</div>
+<div class="table-responsive"><table class="table wm-tools-table align-middle"><thead><tr><th>Tên mẫu</th><th>Phân loại</th><th>Phạm vi</th><th>Phiên bản</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody>
+@foreach(var row in Model.Rows){var t=row.Template;<tr><td><strong>@t.Name</strong><div class="text-muted small">@t.Description</div></td><td>@(t.Category??"—")</td><td>@(t.Scope==WorkLibraryScope.Personal?"Cá nhân":t.Scope==WorkLibraryScope.Workspace?"Không gian làm việc":"Toàn hệ thống")</td><td>@t.CurrentVersion</td><td><span class="badge @(t.IsArchived?"text-bg-secondary":"text-bg-success")">@(t.IsArchived?"Đã lưu trữ":"Đang sử dụng")</span></td><td><div class="dropdown"><button type="button" class="btn btn-light btn-sm" data-bs-toggle="dropdown" aria-label="Thao tác mẫu @t.Name"><i class="bi bi-three-dots" aria-hidden="true"></i></button><div class="dropdown-menu dropdown-menu-end">
+@if(row.CanUse){<a asp-action="Library" asp-route-panel="details" asp-route-id="@t.Id" class="dropdown-item wm-tools-link">Xem chi tiết</a><a asp-action="Library" asp-route-panel="history" asp-route-id="@t.Id" class="dropdown-item wm-tools-link">Lịch sử sử dụng</a>}
+@if(row.CanUse && !t.IsArchived){<a asp-action="Library" asp-route-panel="use" asp-route-id="@t.Id" asp-route-targetTaskId="@Model.TargetTaskId" class="dropdown-item wm-tools-link">Sử dụng</a>}
+@if(row.CanEdit && !t.IsArchived){<a asp-action="Library" asp-route-panel="editor" asp-route-id="@t.Id" class="dropdown-item wm-tools-link">Chỉnh sửa</a>}
+@if(row.CanShare && !t.IsArchived){<a asp-action="Library" asp-route-panel="share" asp-route-id="@t.Id" class="dropdown-item wm-tools-link">Chia sẻ</a>}
+@if(Model.CanCreate && row.CanUse){<a asp-action="Library" asp-route-panel="editor" asp-route-id="@t.Id" asp-route-duplicate="true" class="dropdown-item wm-tools-link">Nhân bản</a>}
+@if(!t.IsArchived && row.CanArchive || t.IsArchived && row.CanRestore){<form asp-action="LibraryState" method="post" class="wm-library-ajax" data-confirm="@(t.IsArchived?"Khôi phục mẫu này?":"Lưu trữ mẫu? Các bản đã sử dụng được giữ nguyên.")">@Html.AntiForgeryToken()<input name="id" value="@t.Id" type="hidden"/><input name="rowVersion" value="@Convert.ToBase64String(t.RowVersion)" type="hidden"/><input name="command" value="@(t.IsArchived?"restore":"archive")" type="hidden"/><button type="submit" class="dropdown-item">@(t.IsArchived?"Khôi phục":"Lưu trữ")</button></form>}
+@if(t.IsArchived && row.CanDelete){<form asp-action="LibraryState" method="post" class="wm-library-ajax" data-confirm="Xóa mẫu khỏi thư viện? Công việc, báo cáo và tệp đã sử dụng được giữ nguyên.">@Html.AntiForgeryToken()<input name="id" value="@t.Id" type="hidden"/><input name="rowVersion" value="@Convert.ToBase64String(t.RowVersion)" type="hidden"/><input name="command" value="delete" type="hidden"/><button type="submit" class="dropdown-item text-danger">Xóa</button></form>}
+</div></div></td></tr>}
+@if(Model.Rows.Count==0){<tr><td colspan="6" class="wm-tools-empty">Chưa có mẫu phù hợp trong phạm vi của bạn.</td></tr>}</tbody></table></div>
+<small class="text-muted">Tối đa 100 mẫu phù hợp. Sửa mẫu gốc không tự cập nhật các bản đã sử dụng.</small>
+<a asp-action="Repeating" asp-route-section="templates" class="wm-tools-link d-block mt-2">Mẫu đã lưu từ phiên bản trước</a>
+</div>

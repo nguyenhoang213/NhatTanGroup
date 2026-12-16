@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "NhatTanRevenue": {
+      "commandName": "Project",
+      "launchBrowser": false,
+      "applicationUrl": "http://localhost:5217",
+      "environmentVariables": { "ASPNETCORE_ENVIRONMENT": "Development" }
+    }
+  }
+}

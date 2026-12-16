@@ -1,0 +1,61 @@
+{
+  "version": "vn-2025-conversion-current-2026-09-25.2",
+  "updatedAt": "2026-12-06",
+  "effectiveDate": "2025-07-01",
+  "currentAsOf": "2026-09-25",
+  "baselineEffectiveDate": "2025-07-01",
+  "sources": [
+    {
+      "name": "Cục Thống kê: bảng chuyển đổi 2025",
+      "url": "https://danhmuchanhchinh.nso.gov.vn/TAPTIN/BangChuyendoi%C4%90VHCmoi_cu_final.xlsx",
+      "license": "Nguồn hành chính công bố công khai; trang nguồn không cung cấp tệp giấy phép phần mềm riêng; giữ nguyên ghi nguồn"
+    },
+    {
+      "name": "vietnam-address-kit, commit f584592cbd8233647affad82e005caece4f6d485",
+      "url": "https://github.com/zindont/vietnam-address-kit",
+      "license": "MIT; LICENSE-address-kit.txt"
+    },
+    {
+      "name": "ThangLeQuoc v2.4.1, fc33b7411ec4e3697817fab8118718a8d39ef090; đối chiếu toàn bộ mã/quan hệ cũ",
+      "url": "https://github.com/ThangLeQuoc/vietnamese-provinces-database/tree/v2.4.1",
+      "license": "MIT; LICENSE-thang-legacy.txt"
+    },
+    {
+      "name": "Cục Thống kê đối chiếu loại hình hiện tại",
+      "url": "https://danhmuchanhchinh.nso.gov.vn/Doi_Chieu_Moi.aspx",
+      "license": "Dữ liệu công khai"
+    },
+    {
+      "name": "Bộ TN&MT: 454/QĐ-BTNMT; huyện 794/900 và xã 01615/01651/02482/02485",
+      "url": "https://ceid.gov.vn/wp-content/uploads/2023/05/454-qd-btnmt_Signed.pdf",
+      "license": "Văn bản công bố công khai"
+    },
+    {
+      "name": "Cục Thống kê: mã 00553 Xã Cổ Bi, huyện 018, tỉnh 01",
+      "url": "https://portal.thongke.gov.vn/khontnn/DanhMucHC.aspx?H=018&T=01",
+      "license": "Dữ liệu công bố công khai"
+    },
+    {
+      "name": "Cục Thống kê: huyện Cồn Cỏ 471 thuộc tỉnh cũ Quảng Trị 45",
+      "url": "https://portal.thongke.gov.vn/khontnn/DanhMucHC.aspx?H=471&T=45",
+      "license": "Dữ liệu công bố công khai"
+    }
+  ],
+  "counts": {
+    "old-provinces": 63,
+    "old-districts": 696,
+    "old-wards": 10035,
+    "new-provinces": 34,
+    "new-wards": 3321,
+    "address-mapping": 10565
+  },
+  "completenessNote": "Danh mục 10035 xã cũ; 10033 mã có cạnh từ bảng chuyển đổi 2025. Hai mã 01651 Mỹ Hưng và 02482 Phú Thịnh bổ sung theo danh mục chính thức, chưa có cạnh an toàn nên chọn đích mới thủ công. 6 dòng không mã xã cũ không dựng mã giả. Hai dòng 27691/30781 sai tỉnh và 8 cạnh 00553/01615/02485 có tên mâu thuẫn đều Incomplete. Không chữa mã ánh xạ theo suy đoán. Ngoài mốc cũ và mọi chia tách/một phần phải xác minh.",
+  "mappingTypes": {
+    "FullMerger": 9459,
+    "Split": 965,
+    "Incomplete": 10,
+    "PartialMerger": 1,
+    "Unchanged": 126,
+    "Renamed": 4
+  }
+}

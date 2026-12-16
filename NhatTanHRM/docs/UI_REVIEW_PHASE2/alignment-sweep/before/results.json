@@ -1,0 +1,2686 @@
+[
+  {
+    "overflow": false,
+    "groups": [
+      {
+        "root": "wm-filter-toolbar",
+        "pairs": [
+          [
+            {
+              "key": "assignee",
+              "tag": "INPUT",
+              "x": 914.1875,
+              "y": 249.6875,
+              "w": 90.78125,
+              "h": 36
+            },
+            {
+              "key": "sourceWorkspaceId",
+              "tag": "SELECT",
+              "x": 1269.875,
+              "y": 245.6875,
+              "w": 176,
+              "h": 34
+            }
+          ],
+          [
+            {
+              "key": "creator",
+              "tag": "INPUT",
+              "x": 914.1875,
+              "y": 293.6875,
+              "w": 90.78125,
+              "h": 36
+            },
+            {
+              "key": "groupId",
+              "tag": "SELECT",
+              "x": 1269.875,
+              "y": 285.6875,
+              "w": 105,
+              "h": 34
+            }
+          ],
+          [
+            {
+              "key": "INPUT",
+              "tag": "INPUT",
+              "x": 1339,
+              "y": 751.3125,
+              "w": 84,
+              "h": 36
+            },
+            {
+              "key": "kanbanGroup",
+              "tag": "SELECT",
+              "x": 1269.875,
+              "y": 756.40625,
+              "w": 51.53125,
+              "h": 36
+            }
+          ]
+        ]
+      }
+    ],
+    "width": 1537,
+    "route": "MyWork",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1537-MyWork.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "WorkManagement",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1537-WorkManagement.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "Payroll",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1537-Payroll.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "SalarySettings",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1537-SalarySettings.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "PayrollPayments",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1537-PayrollPayments.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "PayrollReports",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1537-PayrollReports.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "PayrollOverview",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1537-PayrollOverview.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "PayrollTemplates",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1537-PayrollTemplates.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "PayrollComponents",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1537-PayrollComponents.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "AttendanceClosing",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1537-AttendanceClosing.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "Attendance",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1537-Attendance.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "ManagedAttendance",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1537-ManagedAttendance.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "WorkSchedule",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1537-WorkSchedule.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "ExecutiveDashboard",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1537-ExecutiveDashboard.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "Employee",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1537-Employee.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "Employee/Create",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1537-Employee-Create.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "EmployeeContract",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1537-EmployeeContract.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "EmployeeContract/Create",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1537-EmployeeContract-Create.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "AccountManagement",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1537-AccountManagement.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "Branch",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1537-Branch.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "Department",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1537-Department.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "Position",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1537-Position.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "ContractType",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1537-ContractType.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "WorkShift",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1537-WorkShift.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "WorkShift/Edit",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1537-WorkShift-Edit.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "AuthorizationV2/Roles",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1537-AuthorizationV2-Roles.png"
+  },
+  {
+    "overflow": false,
+    "groups": [
+      {
+        "root": "wm-filter-toolbar",
+        "pairs": [
+          [
+            {
+              "key": "assignee",
+              "tag": "INPUT",
+              "x": 743.1875,
+              "y": 249.6875,
+              "w": 90.78125,
+              "h": 36
+            },
+            {
+              "key": "sourceWorkspaceId",
+              "tag": "SELECT",
+              "x": 1098.875,
+              "y": 245.6875,
+              "w": 176,
+              "h": 34
+            }
+          ],
+          [
+            {
+              "key": "creator",
+              "tag": "INPUT",
+              "x": 743.1875,
+              "y": 293.6875,
+              "w": 90.78125,
+              "h": 36
+            },
+            {
+              "key": "groupId",
+              "tag": "SELECT",
+              "x": 1098.875,
+              "y": 285.6875,
+              "w": 105,
+              "h": 34
+            }
+          ],
+          [
+            {
+              "key": "INPUT",
+              "tag": "INPUT",
+              "x": 1168,
+              "y": 751.3125,
+              "w": 84,
+              "h": 36
+            },
+            {
+              "key": "kanbanGroup",
+              "tag": "SELECT",
+              "x": 1098.875,
+              "y": 756.40625,
+              "w": 51.53125,
+              "h": 36
+            }
+          ]
+        ]
+      }
+    ],
+    "width": 1366,
+    "route": "MyWork",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1366-MyWork.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "WorkManagement",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1366-WorkManagement.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "Payroll",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1366-Payroll.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "SalarySettings",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1366-SalarySettings.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "PayrollPayments",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1366-PayrollPayments.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "PayrollReports",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1366-PayrollReports.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "PayrollOverview",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1366-PayrollOverview.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "PayrollTemplates",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1366-PayrollTemplates.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "PayrollComponents",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1366-PayrollComponents.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "AttendanceClosing",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1366-AttendanceClosing.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "Attendance",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1366-Attendance.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "ManagedAttendance",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1366-ManagedAttendance.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "WorkSchedule",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1366-WorkSchedule.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "ExecutiveDashboard",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1366-ExecutiveDashboard.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "Employee",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1366-Employee.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "Employee/Create",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1366-Employee-Create.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "EmployeeContract",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1366-EmployeeContract.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "EmployeeContract/Create",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1366-EmployeeContract-Create.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "AccountManagement",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1366-AccountManagement.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "Branch",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1366-Branch.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "Department",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1366-Department.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "Position",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1366-Position.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "ContractType",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1366-ContractType.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "WorkShift",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1366-WorkShift.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "WorkShift/Edit",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1366-WorkShift-Edit.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "AuthorizationV2/Roles",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1366-AuthorizationV2-Roles.png"
+  },
+  {
+    "overflow": false,
+    "groups": [
+      {
+        "root": "wm-filter-toolbar",
+        "pairs": [
+          [
+            {
+              "key": "fromDate",
+              "tag": "INPUT",
+              "x": 723.234375,
+              "y": 381.6875,
+              "w": 59.765625,
+              "h": 36
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 541.90625,
+              "y": 375.6875,
+              "w": 159.671875,
+              "h": 36
+            }
+          ],
+          [
+            {
+              "key": "INPUT",
+              "tag": "INPUT",
+              "x": 611.03125,
+              "y": 801.3125,
+              "w": 84,
+              "h": 36
+            },
+            {
+              "key": "kanbanGroup",
+              "tag": "SELECT",
+              "x": 541.90625,
+              "y": 806.40625,
+              "w": 51.53125,
+              "h": 36
+            }
+          ]
+        ]
+      }
+    ],
+    "width": 820,
+    "route": "MyWork",
+    "http": 200,
+    "jsErrors": [],
+    "image": "820-MyWork.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "WorkManagement",
+    "http": 200,
+    "jsErrors": [],
+    "image": "820-WorkManagement.png"
+  },
+  {
+    "overflow": false,
+    "groups": [
+      {
+        "root": "payroll-filter",
+        "pairs": [
+          [
+            {
+              "key": "payroll-month",
+              "tag": "SELECT",
+              "x": 287,
+              "y": 274.796875,
+              "w": 76,
+              "h": 36
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 623,
+              "y": 257.609375,
+              "w": 76,
+              "h": 53.1875
+            }
+          ],
+          [
+            {
+              "key": "payroll-year",
+              "tag": "INPUT",
+              "x": 371,
+              "y": 274.796875,
+              "w": 76,
+              "h": 36
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 623,
+              "y": 257.609375,
+              "w": 76,
+              "h": 53.1875
+            }
+          ],
+          [
+            {
+              "key": "payroll-branch",
+              "tag": "SELECT",
+              "x": 455,
+              "y": 274.796875,
+              "w": 56,
+              "h": 36
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 623,
+              "y": 257.609375,
+              "w": 76,
+              "h": 53.1875
+            }
+          ],
+          [
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 515,
+              "y": 274.796875,
+              "w": 32,
+              "h": 36
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 623,
+              "y": 257.609375,
+              "w": 76,
+              "h": 53.1875
+            }
+          ],
+          [
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 549,
+              "y": 274.796875,
+              "w": 32,
+              "h": 36
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 623,
+              "y": 257.609375,
+              "w": 76,
+              "h": 53.1875
+            }
+          ],
+          [
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 583,
+              "y": 274.796875,
+              "w": 32,
+              "h": 36
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 623,
+              "y": 257.609375,
+              "w": 76,
+              "h": 53.1875
+            }
+          ]
+        ]
+      }
+    ],
+    "width": 820,
+    "route": "Payroll",
+    "http": 200,
+    "jsErrors": [],
+    "image": "820-Payroll.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "SalarySettings",
+    "http": 200,
+    "jsErrors": [],
+    "image": "820-SalarySettings.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "PayrollPayments",
+    "http": 200,
+    "jsErrors": [],
+    "image": "820-PayrollPayments.png"
+  },
+  {
+    "overflow": false,
+    "groups": [
+      {
+        "root": "card p-3 mb-3",
+        "pairs": [
+          [
+            {
+              "key": "report-component",
+              "tag": "INPUT",
+              "x": 287,
+              "y": 420.796875,
+              "w": 160,
+              "h": 36
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 623,
+              "y": 403.609375,
+              "w": 79.265625,
+              "h": 53.1875
+            }
+          ],
+          [
+            {
+              "key": "report-payment",
+              "tag": "SELECT",
+              "x": 455,
+              "y": 420.796875,
+              "w": 160,
+              "h": 36
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 623,
+              "y": 403.609375,
+              "w": 79.265625,
+              "h": 53.1875
+            }
+          ]
+        ]
+      }
+    ],
+    "width": 820,
+    "route": "PayrollReports",
+    "http": 200,
+    "jsErrors": [],
+    "image": "820-PayrollReports.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "PayrollOverview",
+    "http": 200,
+    "jsErrors": [],
+    "image": "820-PayrollOverview.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "PayrollTemplates",
+    "http": 200,
+    "jsErrors": [],
+    "image": "820-PayrollTemplates.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "PayrollComponents",
+    "http": 200,
+    "jsErrors": [],
+    "image": "820-PayrollComponents.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "AttendanceClosing",
+    "http": 200,
+    "jsErrors": [],
+    "image": "820-AttendanceClosing.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "Attendance",
+    "http": 200,
+    "jsErrors": [],
+    "image": "820-Attendance.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "ManagedAttendance",
+    "http": 200,
+    "jsErrors": [],
+    "image": "820-ManagedAttendance.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "WorkSchedule",
+    "http": 200,
+    "jsErrors": [],
+    "image": "820-WorkSchedule.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "ExecutiveDashboard",
+    "http": 200,
+    "jsErrors": [],
+    "image": "820-ExecutiveDashboard.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "Employee",
+    "http": 200,
+    "jsErrors": [],
+    "image": "820-Employee.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "Employee/Create",
+    "http": 200,
+    "jsErrors": [],
+    "image": "820-Employee-Create.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "EmployeeContract",
+    "http": 200,
+    "jsErrors": [],
+    "image": "820-EmployeeContract.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "EmployeeContract/Create",
+    "http": 200,
+    "jsErrors": [],
+    "image": "820-EmployeeContract-Create.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "AccountManagement",
+    "http": 200,
+    "jsErrors": [],
+    "image": "820-AccountManagement.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "Branch",
+    "http": 200,
+    "jsErrors": [],
+    "image": "820-Branch.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "Department",
+    "http": 200,
+    "jsErrors": [],
+    "image": "820-Department.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "Position",
+    "http": 200,
+    "jsErrors": [],
+    "image": "820-Position.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "ContractType",
+    "http": 200,
+    "jsErrors": [],
+    "image": "820-ContractType.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "WorkShift",
+    "http": 200,
+    "jsErrors": [],
+    "image": "820-WorkShift.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "WorkShift/Edit",
+    "http": 200,
+    "jsErrors": [],
+    "image": "820-WorkShift-Edit.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "AuthorizationV2/Roles",
+    "http": 200,
+    "jsErrors": [],
+    "image": "820-AuthorizationV2-Roles.png"
+  },
+  {
+    "overflow": false,
+    "groups": [
+      {
+        "root": "wm-filter-toolbar",
+        "pairs": [
+          [
+            {
+              "key": "priority",
+              "tag": "SELECT",
+              "x": 279.21875,
+              "y": 403.390625,
+              "w": 90.78125,
+              "h": 44
+            },
+            {
+              "key": "sourceWorkspaceId",
+              "tag": "SELECT",
+              "x": 20,
+              "y": 403.390625,
+              "w": 176,
+              "h": 34
+            }
+          ],
+          [
+            {
+              "key": "INPUT",
+              "tag": "INPUT",
+              "x": 223,
+              "y": 673.46875,
+              "w": 70,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 300,
+              "y": 686.578125,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "INPUT",
+              "tag": "INPUT",
+              "x": 223,
+              "y": 673.46875,
+              "w": 70,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 336,
+              "y": 686.578125,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "customStatusId",
+              "tag": "SELECT",
+              "x": 20,
+              "y": 686.578125,
+              "w": 276,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 300,
+              "y": 686.578125,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "customStatusId",
+              "tag": "SELECT",
+              "x": 20,
+              "y": 686.578125,
+              "w": 276,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 336,
+              "y": 686.578125,
+              "w": 34,
+              "h": 40
+            }
+          ]
+        ]
+      },
+      {
+        "root": "row g-2 mt-1 wm-metadata-filters",
+        "pairs": [
+          [
+            {
+              "key": "customStatusId",
+              "tag": "SELECT",
+              "x": 20,
+              "y": 686.578125,
+              "w": 276,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 300,
+              "y": 686.578125,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "customStatusId",
+              "tag": "SELECT",
+              "x": 20,
+              "y": 686.578125,
+              "w": 276,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 336,
+              "y": 686.578125,
+              "w": 34,
+              "h": 40
+            }
+          ]
+        ]
+      },
+      {
+        "root": "wm-inline-form",
+        "pairs": [
+          [
+            {
+              "key": "Name",
+              "tag": "INPUT",
+              "x": 20,
+              "y": 1335.734375,
+              "w": 188,
+              "h": 34
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 260,
+              "y": 1330.734375,
+              "w": 92.703125,
+              "h": 44
+            }
+          ]
+        ]
+      }
+    ],
+    "width": 390,
+    "route": "MyWork",
+    "http": 200,
+    "jsErrors": [],
+    "image": "390-MyWork.png"
+  },
+  {
+    "overflow": false,
+    "groups": [
+      {
+        "root": "wa-filters",
+        "pairs": [
+          [
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": -43.484375,
+              "y": 576.6875,
+              "w": 70.171875,
+              "h": 44
+            },
+            {
+              "key": "resolution",
+              "tag": "SELECT",
+              "x": 112.390625,
+              "y": 570.6875,
+              "w": 88,
+              "h": 34
+            }
+          ]
+        ]
+      }
+    ],
+    "width": 390,
+    "route": "WorkManagement",
+    "http": 200,
+    "jsErrors": [],
+    "image": "390-WorkManagement.png"
+  },
+  {
+    "overflow": false,
+    "groups": [
+      {
+        "root": "payroll-filter",
+        "pairs": [
+          [
+            {
+              "key": "payroll-branch",
+              "tag": "SELECT",
+              "x": 29,
+              "y": 437.796875,
+              "w": 222,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 255,
+              "y": 437.796875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "payroll-branch",
+              "tag": "SELECT",
+              "x": 29,
+              "y": 437.796875,
+              "w": 222,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 291,
+              "y": 437.796875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "payroll-branch",
+              "tag": "SELECT",
+              "x": 29,
+              "y": 437.796875,
+              "w": 222,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 327,
+              "y": 437.796875,
+              "w": 34,
+              "h": 40
+            }
+          ]
+        ]
+      }
+    ],
+    "width": 390,
+    "route": "Payroll",
+    "http": 200,
+    "jsErrors": [],
+    "image": "390-Payroll.png"
+  },
+  {
+    "overflow": false,
+    "groups": [
+      {
+        "root": "card p-3 my-3",
+        "pairs": [
+          [
+            {
+              "key": "salary-branch",
+              "tag": "SELECT",
+              "x": 29,
+              "y": 306.796875,
+              "w": 222,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 255,
+              "y": 306.796875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "salary-branch",
+              "tag": "SELECT",
+              "x": 29,
+              "y": 306.796875,
+              "w": 222,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 291,
+              "y": 306.796875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "salary-branch",
+              "tag": "SELECT",
+              "x": 29,
+              "y": 306.796875,
+              "w": 222,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 327,
+              "y": 306.796875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "salary-dept",
+              "tag": "SELECT",
+              "x": 29,
+              "y": 672.796875,
+              "w": 222,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 255,
+              "y": 672.796875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "salary-dept",
+              "tag": "SELECT",
+              "x": 29,
+              "y": 672.796875,
+              "w": 222,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 291,
+              "y": 672.796875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "salary-dept",
+              "tag": "SELECT",
+              "x": 29,
+              "y": 672.796875,
+              "w": 222,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 327,
+              "y": 672.796875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "salary-position",
+              "tag": "SELECT",
+              "x": 29,
+              "y": 753.796875,
+              "w": 222,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 255,
+              "y": 753.796875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "salary-position",
+              "tag": "SELECT",
+              "x": 29,
+              "y": 753.796875,
+              "w": 222,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 291,
+              "y": 753.796875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "salary-position",
+              "tag": "SELECT",
+              "x": 29,
+              "y": 753.796875,
+              "w": 222,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 327,
+              "y": 753.796875,
+              "w": 34,
+              "h": 40
+            }
+          ]
+        ]
+      }
+    ],
+    "width": 390,
+    "route": "SalarySettings",
+    "http": 200,
+    "jsErrors": [],
+    "image": "390-SalarySettings.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "PayrollPayments",
+    "http": 200,
+    "jsErrors": [],
+    "image": "390-PayrollPayments.png"
+  },
+  {
+    "overflow": false,
+    "groups": [
+      {
+        "root": "card p-3 mb-3",
+        "pairs": [
+          [
+            {
+              "key": "report-branch",
+              "tag": "SELECT",
+              "x": 29,
+              "y": 599.796875,
+              "w": 222,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 255,
+              "y": 599.796875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "report-branch",
+              "tag": "SELECT",
+              "x": 29,
+              "y": 599.796875,
+              "w": 222,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 291,
+              "y": 599.796875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "report-branch",
+              "tag": "SELECT",
+              "x": 29,
+              "y": 599.796875,
+              "w": 222,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 327,
+              "y": 599.796875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "report-dept",
+              "tag": "SELECT",
+              "x": 29,
+              "y": 680.796875,
+              "w": 222,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 255,
+              "y": 680.796875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "report-dept",
+              "tag": "SELECT",
+              "x": 29,
+              "y": 680.796875,
+              "w": 222,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 291,
+              "y": 680.796875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "report-dept",
+              "tag": "SELECT",
+              "x": 29,
+              "y": 680.796875,
+              "w": 222,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 327,
+              "y": 680.796875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "report-position",
+              "tag": "SELECT",
+              "x": 29,
+              "y": 761.796875,
+              "w": 222,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 255,
+              "y": 761.796875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "report-position",
+              "tag": "SELECT",
+              "x": 29,
+              "y": 761.796875,
+              "w": 222,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 291,
+              "y": 761.796875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "report-position",
+              "tag": "SELECT",
+              "x": 29,
+              "y": 761.796875,
+              "w": 222,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 327,
+              "y": 761.796875,
+              "w": 34,
+              "h": 40
+            }
+          ]
+        ]
+      }
+    ],
+    "width": 390,
+    "route": "PayrollReports",
+    "http": 200,
+    "jsErrors": [],
+    "image": "390-PayrollReports.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "PayrollOverview",
+    "http": 200,
+    "jsErrors": [],
+    "image": "390-PayrollOverview.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "PayrollTemplates",
+    "http": 200,
+    "jsErrors": [],
+    "image": "390-PayrollTemplates.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "PayrollComponents",
+    "http": 200,
+    "jsErrors": [],
+    "image": "390-PayrollComponents.png"
+  },
+  {
+    "overflow": false,
+    "groups": [
+      {
+        "root": "",
+        "pairs": [
+          [
+            {
+              "key": "branchId",
+              "tag": "SELECT",
+              "x": 25,
+              "y": 537.6875,
+              "w": 55,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 84,
+              "y": 537.6875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "branchId",
+              "tag": "SELECT",
+              "x": 25,
+              "y": 537.6875,
+              "w": 55,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 120,
+              "y": 537.6875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "branchId",
+              "tag": "SELECT",
+              "x": 25,
+              "y": 537.6875,
+              "w": 55,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 156,
+              "y": 537.6875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 84,
+              "y": 537.6875,
+              "w": 34,
+              "h": 40
+            },
+            {
+              "key": "status",
+              "tag": "SELECT",
+              "x": 200,
+              "y": 537.6875,
+              "w": 165,
+              "h": 44
+            }
+          ],
+          [
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 120,
+              "y": 537.6875,
+              "w": 34,
+              "h": 40
+            },
+            {
+              "key": "status",
+              "tag": "SELECT",
+              "x": 200,
+              "y": 537.6875,
+              "w": 165,
+              "h": 44
+            }
+          ],
+          [
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 156,
+              "y": 537.6875,
+              "w": 34,
+              "h": 40
+            },
+            {
+              "key": "status",
+              "tag": "SELECT",
+              "x": 200,
+              "y": 537.6875,
+              "w": 165,
+              "h": 44
+            }
+          ],
+          [
+            {
+              "key": "departmentId",
+              "tag": "SELECT",
+              "x": 25,
+              "y": 793.6875,
+              "w": 55,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 84,
+              "y": 793.6875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "departmentId",
+              "tag": "SELECT",
+              "x": 25,
+              "y": 793.6875,
+              "w": 55,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 120,
+              "y": 793.6875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "departmentId",
+              "tag": "SELECT",
+              "x": 25,
+              "y": 793.6875,
+              "w": 55,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 156,
+              "y": 793.6875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 84,
+              "y": 793.6875,
+              "w": 34,
+              "h": 40
+            },
+            {
+              "key": "anomaly",
+              "tag": "SELECT",
+              "x": 200,
+              "y": 793.6875,
+              "w": 165,
+              "h": 44
+            }
+          ],
+          [
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 120,
+              "y": 793.6875,
+              "w": 34,
+              "h": 40
+            },
+            {
+              "key": "anomaly",
+              "tag": "SELECT",
+              "x": 200,
+              "y": 793.6875,
+              "w": 165,
+              "h": 44
+            }
+          ],
+          [
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 156,
+              "y": 793.6875,
+              "w": 34,
+              "h": 40
+            },
+            {
+              "key": "anomaly",
+              "tag": "SELECT",
+              "x": 200,
+              "y": 793.6875,
+              "w": 165,
+              "h": 44
+            }
+          ]
+        ]
+      },
+      {
+        "root": "ac-toolbar ac-period-filters",
+        "pairs": [
+          [
+            {
+              "key": "branchId",
+              "tag": "SELECT",
+              "x": 25,
+              "y": 537.6875,
+              "w": 55,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 84,
+              "y": 537.6875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "branchId",
+              "tag": "SELECT",
+              "x": 25,
+              "y": 537.6875,
+              "w": 55,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 120,
+              "y": 537.6875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "branchId",
+              "tag": "SELECT",
+              "x": 25,
+              "y": 537.6875,
+              "w": 55,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 156,
+              "y": 537.6875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 84,
+              "y": 537.6875,
+              "w": 34,
+              "h": 40
+            },
+            {
+              "key": "status",
+              "tag": "SELECT",
+              "x": 200,
+              "y": 537.6875,
+              "w": 165,
+              "h": 44
+            }
+          ],
+          [
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 120,
+              "y": 537.6875,
+              "w": 34,
+              "h": 40
+            },
+            {
+              "key": "status",
+              "tag": "SELECT",
+              "x": 200,
+              "y": 537.6875,
+              "w": 165,
+              "h": 44
+            }
+          ],
+          [
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 156,
+              "y": 537.6875,
+              "w": 34,
+              "h": 40
+            },
+            {
+              "key": "status",
+              "tag": "SELECT",
+              "x": 200,
+              "y": 537.6875,
+              "w": 165,
+              "h": 44
+            }
+          ]
+        ]
+      },
+      {
+        "root": "ac-toolbar ac-people-filters",
+        "pairs": [
+          [
+            {
+              "key": "departmentId",
+              "tag": "SELECT",
+              "x": 25,
+              "y": 793.6875,
+              "w": 55,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 84,
+              "y": 793.6875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "departmentId",
+              "tag": "SELECT",
+              "x": 25,
+              "y": 793.6875,
+              "w": 55,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 120,
+              "y": 793.6875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "departmentId",
+              "tag": "SELECT",
+              "x": 25,
+              "y": 793.6875,
+              "w": 55,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 156,
+              "y": 793.6875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 84,
+              "y": 793.6875,
+              "w": 34,
+              "h": 40
+            },
+            {
+              "key": "anomaly",
+              "tag": "SELECT",
+              "x": 200,
+              "y": 793.6875,
+              "w": 165,
+              "h": 44
+            }
+          ],
+          [
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 120,
+              "y": 793.6875,
+              "w": 34,
+              "h": 40
+            },
+            {
+              "key": "anomaly",
+              "tag": "SELECT",
+              "x": 200,
+              "y": 793.6875,
+              "w": 165,
+              "h": 44
+            }
+          ],
+          [
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 156,
+              "y": 793.6875,
+              "w": 34,
+              "h": 40
+            },
+            {
+              "key": "anomaly",
+              "tag": "SELECT",
+              "x": 200,
+              "y": 793.6875,
+              "w": 165,
+              "h": 44
+            }
+          ]
+        ]
+      }
+    ],
+    "width": 390,
+    "route": "AttendanceClosing",
+    "http": 200,
+    "jsErrors": [],
+    "image": "390-AttendanceClosing.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "Attendance",
+    "http": 200,
+    "jsErrors": [],
+    "image": "390-Attendance.png"
+  },
+  {
+    "overflow": false,
+    "groups": [
+      {
+        "root": "card card-body mb-3",
+        "pairs": [
+          [
+            {
+              "key": "branchId",
+              "tag": "SELECT",
+              "x": 29,
+              "y": 296.796875,
+              "w": 222,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 255,
+              "y": 296.796875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "branchId",
+              "tag": "SELECT",
+              "x": 29,
+              "y": 296.796875,
+              "w": 222,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 291,
+              "y": 296.796875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "branchId",
+              "tag": "SELECT",
+              "x": 29,
+              "y": 296.796875,
+              "w": 222,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 327,
+              "y": 296.796875,
+              "w": 34,
+              "h": 40
+            }
+          ]
+        ]
+      }
+    ],
+    "width": 390,
+    "route": "ManagedAttendance",
+    "http": 200,
+    "jsErrors": [],
+    "image": "390-ManagedAttendance.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "WorkSchedule",
+    "http": 200,
+    "jsErrors": [],
+    "image": "390-WorkSchedule.png"
+  },
+  {
+    "overflow": false,
+    "groups": [
+      {
+        "root": "edFilters",
+        "pairs": [
+          [
+            {
+              "key": "edTo",
+              "tag": "INPUT",
+              "x": 25,
+              "y": 349.1875,
+              "w": 164,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 259,
+              "y": 349.1875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "edTo",
+              "tag": "INPUT",
+              "x": 25,
+              "y": 349.1875,
+              "w": 164,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 295,
+              "y": 349.1875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "edTo",
+              "tag": "INPUT",
+              "x": 25,
+              "y": 349.1875,
+              "w": 164,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 331,
+              "y": 349.1875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "edBranch",
+              "tag": "SELECT",
+              "x": 201,
+              "y": 349.1875,
+              "w": 54,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 259,
+              "y": 349.1875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "edBranch",
+              "tag": "SELECT",
+              "x": 201,
+              "y": 349.1875,
+              "w": 54,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 295,
+              "y": 349.1875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "edBranch",
+              "tag": "SELECT",
+              "x": 201,
+              "y": 349.1875,
+              "w": 54,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 331,
+              "y": 349.1875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "edDepartment",
+              "tag": "SELECT",
+              "x": 25,
+              "y": 428.1875,
+              "w": 54,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 83,
+              "y": 428.1875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "edDepartment",
+              "tag": "SELECT",
+              "x": 25,
+              "y": 428.1875,
+              "w": 54,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 119,
+              "y": 428.1875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "edDepartment",
+              "tag": "SELECT",
+              "x": 25,
+              "y": 428.1875,
+              "w": 54,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 155,
+              "y": 428.1875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 83,
+              "y": 428.1875,
+              "w": 34,
+              "h": 40
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 201,
+              "y": 428.1875,
+              "w": 164,
+              "h": 44
+            }
+          ],
+          [
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 119,
+              "y": 428.1875,
+              "w": 34,
+              "h": 40
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 201,
+              "y": 428.1875,
+              "w": 164,
+              "h": 44
+            }
+          ],
+          [
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 155,
+              "y": 428.1875,
+              "w": 34,
+              "h": 40
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 201,
+              "y": 428.1875,
+              "w": 164,
+              "h": 44
+            }
+          ]
+        ]
+      }
+    ],
+    "width": 390,
+    "route": "ExecutiveDashboard",
+    "http": 200,
+    "jsErrors": [],
+    "image": "390-ExecutiveDashboard.png"
+  },
+  {
+    "overflow": false,
+    "groups": [
+      {
+        "root": "row mb-3 g-2",
+        "pairs": [
+          [
+            {
+              "key": "filterBranch",
+              "tag": "SELECT",
+              "x": 40,
+              "y": 353.796875,
+              "w": 200,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 244,
+              "y": 353.796875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "filterBranch",
+              "tag": "SELECT",
+              "x": 40,
+              "y": 353.796875,
+              "w": 200,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 280,
+              "y": 353.796875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "filterBranch",
+              "tag": "SELECT",
+              "x": 40,
+              "y": 353.796875,
+              "w": 200,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 316,
+              "y": 353.796875,
+              "w": 34,
+              "h": 40
+            }
+          ]
+        ]
+      }
+    ],
+    "width": 390,
+    "route": "Employee",
+    "http": 200,
+    "jsErrors": [],
+    "image": "390-Employee.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "Employee/Create",
+    "http": 200,
+    "jsErrors": [],
+    "image": "390-Employee-Create.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "EmployeeContract",
+    "http": 200,
+    "jsErrors": [],
+    "image": "390-EmployeeContract.png"
+  },
+  {
+    "overflow": false,
+    "groups": [
+      {
+        "root": "",
+        "pairs": [
+          [
+            {
+              "key": "Contract_ContractTypeID",
+              "tag": "SELECT",
+              "x": 48,
+              "y": 503.1875,
+              "w": 184,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 236,
+              "y": 503.1875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "Contract_ContractTypeID",
+              "tag": "SELECT",
+              "x": 48,
+              "y": 503.1875,
+              "w": 184,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 272,
+              "y": 503.1875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "Contract_ContractTypeID",
+              "tag": "SELECT",
+              "x": 48,
+              "y": 503.1875,
+              "w": 184,
+              "h": 44
+            },
+            {
+              "key": "BUTTON",
+              "tag": "BUTTON",
+              "x": 308,
+              "y": 503.1875,
+              "w": 34,
+              "h": 40
+            }
+          ]
+        ]
+      }
+    ],
+    "width": 390,
+    "route": "EmployeeContract/Create",
+    "http": 200,
+    "jsErrors": [],
+    "image": "390-EmployeeContract-Create.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "AccountManagement",
+    "http": 200,
+    "jsErrors": [],
+    "image": "390-AccountManagement.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "Branch",
+    "http": 200,
+    "jsErrors": [],
+    "image": "390-Branch.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "Department",
+    "http": 200,
+    "jsErrors": [],
+    "image": "390-Department.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "Position",
+    "http": 200,
+    "jsErrors": [],
+    "image": "390-Position.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "ContractType",
+    "http": 200,
+    "jsErrors": [],
+    "image": "390-ContractType.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "WorkShift",
+    "http": 200,
+    "jsErrors": [],
+    "image": "390-WorkShift.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "WorkShift/Edit",
+    "http": 200,
+    "jsErrors": [],
+    "image": "390-WorkShift-Edit.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "AuthorizationV2/Roles",
+    "http": 200,
+    "jsErrors": [],
+    "image": "390-AuthorizationV2-Roles.png"
+  }
+]

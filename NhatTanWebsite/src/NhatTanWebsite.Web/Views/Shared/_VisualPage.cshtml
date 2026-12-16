@@ -1,0 +1,10 @@
+@model (PublicContent Content, PublicPageModel Page)
+@inject VisualPageRenderer VisualRenderer
+@if(Model.Content.Document.VisualPage is {} design)
+{
+    var cssUrl = Model.Page.DraftVisualIds.Contains(Model.Content.Item.Id)
+        ? $"/admin/designer/{Model.Content.Item.Id}/css?version={Model.Content.Item.Version}"
+        : $"/design/pages/{Model.Content.Item.Id}.css?v={VisualPageRenderer.Fingerprint(design)}";
+    <link rel="stylesheet" href="@cssUrl" />
+    <div class="nt-page @(Model.Content.Item.Module=="menus"&&Model.Content.Item.Slug=="header"?"nt-shared-header":"")" data-nt-page="@Model.Content.Item.Id.ToString("N")">@Html.Raw(await VisualRenderer.Render(ViewContext,design,Model.Page))</div>
+}

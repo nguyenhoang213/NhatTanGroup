@@ -1,0 +1,46 @@
+[
+  {
+    "actor": "actor-01",
+    "roles": [
+      "SuperAdmin"
+    ],
+    "route": "/WorkManagement/Details?id={id}",
+    "status": 302,
+    "redirectToAccessDenied": true,
+    "detailRendered": false,
+    "missingPartial": false
+  },
+  {
+    "actor": "actor-01",
+    "roles": [
+      "SuperAdmin"
+    ],
+    "route": "/WorkReports/Details?id={id}",
+    "status": 302,
+    "redirectToAccessDenied": true,
+    "detailRendered": false,
+    "missingPartial": false
+  },
+  {
+    "actor": "actor-02",
+    "roles": [
+      "IT"
+    ],
+    "route": "/WorkManagement/Details?id={id}",
+    "status": 200,
+    "redirectToAccessDenied": false,
+    "detailRendered": true,
+    "missingPartial": false
+  },
+  {
+    "actor": "actor-02",
+    "roles": [
+      "IT"
+    ],
+    "route": "/WorkReports/Details?id={id}",
+    "status": 200,
+    "redirectToAccessDenied": false,
+    "detailRendered": true,
+    "missingPartial": false
+  }
+]

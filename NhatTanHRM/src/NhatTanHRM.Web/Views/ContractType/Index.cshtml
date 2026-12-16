@@ -1,0 +1,150 @@
+@model IEnumerable<NhatTanHRM.Models.ContractType>
+
+@{
+    ViewData["Title"] = "Quản lý loại hợp đồng";
+}
+
+<div class="container-fluid" data-ajax-region="ContractType-Index">
+
+
+
+
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="fw-bold mb-1">Quản lý loại hợp đồng</h3>
+            <p class="text-muted mb-0">
+                Quản lý các loại hợp đồng trong hệ thống
+            </p>
+        </div>
+
+        <div class="d-flex gap-2">
+
+            <a asp-controller="EmployeeContract"
+               asp-action="Index"
+               class="btn btn-outline-secondary">
+
+                <i class="bi bi-arrow-left me-1"></i>
+                Quay lại
+            </a>
+
+            <a asp-action="Create" class="btn btn-danger">
+                <i class="bi bi-plus-lg me-1"></i>
+                Thêm loại hợp đồng
+            </a>
+
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+
+            <form method="get" asp-action="Index" data-ajax-auto class="row mb-3">
+                <div class="col-md-4">
+                    <input type="text"
+                           id="searchContractType" name="keyword" maxlength="100" value="@ViewBag.Keyword" aria-label="Tìm loại hợp đồng"
+                           class="form-control"
+                           placeholder="Tìm mã hoặc tên loại hợp đồng..." />
+                </div>
+            </form>
+
+            <div class="table-responsive">
+                <table data-mobile-list class="table table-hover align-middle">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>STT</th>
+                            <th>Mã loại hợp đồng</th>
+                            <th>Tên loại hợp đồng</th>
+                            <th>Mô tả</th>
+                            <th>Trạng thái</th>
+                            <th class="text-center">Thao tác</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="contractTypeTable">
+
+                        @{
+                            var stt = 1;
+                        }
+
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@stt</td>
+
+                                <td class="fw-semibold">
+                                    @item.ContractTypeCode
+                                </td>
+
+                                <td>@item.ContractTypeName</td>
+
+                                <td>@item.Description</td>
+
+                                <td>
+                                    @if (item.isActive)
+                                    {
+                                        <span class="badge bg-success">
+                                            Hoạt động
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">
+                                            Ngừng hoạt động
+                                        </span>
+                                    }
+                                </td>
+
+                                <td class="text-center">
+
+                                    <a asp-action="Details" asp-route-id="@item.ContractTypeID" class="btn btn-sm btn-outline-secondary me-1" title="Xem chi ti?t" aria-label="Xem chi ti?t"><i class="bi bi-eye" aria-hidden="true"></i></a>
+                                    <a asp-action="Edit"
+                                       asp-route-id="@item.ContractTypeID"
+                                       class="btn btn-sm btn-outline-primary me-1"
+                                       title="Chỉnh sửa">
+
+                                        <i class="bi bi-pencil"></i>
+
+                                    </a>
+
+                                    <a asp-action="Delete"
+                                       asp-route-id="@item.ContractTypeID"
+                                       class="btn btn-sm btn-outline-danger"
+                                       title="Xóa">
+
+                                        <i class="bi bi-trash"></i>
+
+                                    </a>
+
+                                </td>
+                            </tr>
+
+                            stt++;
+                        }
+
+                        @if (!Model.Any())
+                        {
+                            <tr>
+                                <td colspan="6"
+                                    class="text-center text-muted py-4">
+
+                                    Chưa có dữ liệu loại hợp đồng
+
+                                </td>
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+            </div>
+
+            <div class="text-muted small">
+                Tổng số loại hợp đồng: @Model.Count()
+            </div>
+
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,18 @@
+﻿@model PublicPageModel
+@if(Model.Module=="home")
+{
+    <partial name="_HospitalityHome" model="Model" />
+}
+else if(Model.Module=="pages" && Model.Content?.Item.Slug=="gioi-thieu")
+{
+    <partial name="_HospitalityIntroduction" model="Model" />
+}
+else
+{
+<partial name="_DetailHeading" model="Model" />
+@if(Model.Module!="home")
+{<section class="section"><div class="container-reading rich-copy">@Html.Raw(Model.Content?.Document.Body)</div></section>}
+<partial name="_Sections" model="Model" />
+@if(Model.Module is "sectors" or "brands" or "news" or "jobs"){<div data-nt-widget="detail-extras"></div>}
+}
+

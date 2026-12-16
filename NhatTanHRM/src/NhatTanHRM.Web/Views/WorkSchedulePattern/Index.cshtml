@@ -1,0 +1,40 @@
+@model List<WorkSchedulePattern>
+@{
+    ViewData["Title"] = "Mẫu lịch làm việc";
+}
+<div data-ajax-region="WorkSchedulePattern-Index">
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">@ViewData["Title"]</h1>
+    <a asp-action="Edit" class="btn btn-danger"><i class="bi bi-plus-lg"></i> Thêm mẫu lịch</a>
+</div>
+
+<div class="card shadow-sm"><div class="table-responsive">
+    <table data-mobile-list class="table align-middle mb-0">
+        <thead><tr><th>Tên mẫu lịch</th><th>Chu kỳ</th><th>Thao tác</th></tr></thead>
+        <tbody>
+        @foreach (var pattern in Model)
+        {
+            <tr>
+                <td>@pattern.Name</td><td>@pattern.CycleDays ngày</td>
+                <td>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a asp-action="Details" asp-route-id="@pattern.Id" class="btn btn-outline-secondary btn-sm">Chi tiết</a>
+                        <a asp-action="Edit" asp-route-id="@pattern.Id" class="btn btn-outline-primary btn-sm">Chỉnh sửa</a>
+                        <form asp-action="Delete" asp-route-id="@pattern.Id" method="post" data-confirm-delete="Bạn có chắc muốn xóa mẫu lịch này?">
+                            <button class="btn btn-outline-danger btn-sm">Xóa</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+        }
+        @if (Model.Count == 0)
+        {
+            <tr><td colspan="3" class="text-center text-muted">Chưa có mẫu lịch.</td></tr>
+        }
+        </tbody>
+    </table>
+</div></div>
+</div>
+@section Scripts {
+    <script src="~/js/work-shift.js" asp-append-version="true" defer></script>
+}

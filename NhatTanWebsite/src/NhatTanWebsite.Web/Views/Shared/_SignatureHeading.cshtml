@@ -1,0 +1,19 @@
+@model PublicPageModel
+@{
+    var vi=Model.Language=="vi";
+    var headings=new Dictionary<string,(string Vi,string ViEm,string En,string EnEm,string Label,string CopyVi,string CopyEn,string Photo,string Place)>{
+        ["brands"]=("Những nơi","chào đón bạn.","Places to","feel welcome.","OUR COLLECTION","Từ Hà Nội đến Sa Pa, tìm một điểm lưu trú, một quán café hay một cuộc hẹn bên bàn ăn phù hợp với bạn.","From Hanoi to Sa Pa, find a place to stay, a coffee stop or a table to gather around.","le-trong-tan","NHẬT TÂN · LÊ TRỌNG TẤN"),
+        ["sectors"]=("Lưu trú, café","và những cuộc hẹn.","A stay. A coffee.","A shared moment.","OUR HOSPITALITY","Khám phá những trải nghiệm lưu trú, gặp gỡ và dùng bữa trong hệ thống Nhật Tân.","Explore accommodation, coffee and dining across the Nhật Tân collection.","dong-tru","NHẬT TÂN · ĐÔNG TRÙ"),
+        ["news"]=("Chuyện từ","Nhật Tân.","Stories from","Nhật Tân.","THE JOURNAL","Những thông tin mới, câu chuyện và cảm hứng cho hành trình tiếp theo của bạn.","News, stories and inspiration for your next journey.","sapa-symphony","NHẬT TÂN · SAPA SYMPHONY"),
+        ["jobs"]=("Cùng Nhật Tân","đón chào mỗi ngày.","A warm welcome","starts with you.","JOIN OUR TEAM","Tìm cơ hội đồng hành trong lĩnh vực lưu trú, café và nhà hàng tại Nhật Tân.","Explore opportunities in accommodation, coffee and dining with Nhật Tân.","vinh-ngoc","NHẬT TÂN · VĨNH NGỌC"),
+        ["contact"]=("Một lời nhắn.","Một kết nối mới.","Say hello.","Start a connection.","LET’S TALK","Bạn cần tư vấn cơ sở lưu trú, tìm hiểu dịch vụ hay trao đổi hợp tác? Nhật Tân sẵn sàng lắng nghe.","Planning a stay, asking about our services or exploring a collaboration? We are here to listen.","vinh-ngoc","NHẬT TÂN · VĨNH NGỌC")
+    };
+    var heading=headings[Model.Module];
+}
+<section class="page-heading signature-heading hospitality-heading">
+    <div class="signature-heading-copy container-wide">
+        <div class="signature-breadcrumb"><a href="/@Model.Language">@(vi?"Trang chủ":"Home")</a><span aria-hidden="true">/</span><span>@Ui.T(Model.Language,Catalog.Modules.GetValueOrDefault(Model.Module,"Liên hệ"))</span></div>
+        <span class="eyebrow">@heading.Label</span><h1>@(vi?heading.Vi:heading.En)<br /><em>@(vi?heading.ViEm:heading.EnEm)</em></h1><p>@(vi?heading.CopyVi:heading.CopyEn)</p>
+    </div>
+    <div class="signature-heading-photo"><img src="/images/properties/@(heading.Photo).jpg" alt="@heading.Place" fetchpriority="high" width="1000" height="750" /><span>@heading.Place</span></div>
+</section>

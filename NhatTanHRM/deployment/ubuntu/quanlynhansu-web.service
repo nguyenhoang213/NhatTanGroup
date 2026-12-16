@@ -1,0 +1,26 @@
+[Unit]
+Description=NhatTanHRM Website
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=quanlynhansu
+Group=quanlynhansu
+WorkingDirectory=/opt/quanlynhansu/web
+EnvironmentFile=/etc/quanlynhansu/common.env
+EnvironmentFile=/etc/quanlynhansu/web.env
+ExecStart=/usr/bin/dotnet /opt/quanlynhansu/web/NhatTanHRM.dll
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=75
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=true
+# Named pipes must share a filesystem namespace and TMPDIR between both units.
+PrivateTmp=false
+SyslogIdentifier=quanlynhansu-web
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,3 @@
+namespace NhatTanHRM.Models.ViewModels;
+public sealed record WorkReportRow(int EmployeeId, string EmployeeCode, string EmployeeName, int Total, int Todo, int InProgress, int Blocked, int PendingReview, int Completed, int Overdue, decimal AverageProgress);
+public sealed class WorkReportViewModel { public DateTime? From { get; init; } public DateTime? To { get; init; } public string Tab { get; init; } = "employee"; public IReadOnlyList<WorkReportRow> Rows { get; init; } = []; public IReadOnlyList<WorkSummaryItem> Summaries { get; init; } = []; public int Total => Tab == "employee" ? Rows.Sum(x => x.Total) : Summaries.Sum(x => x.Total); public int Completed => Tab == "employee" ? Rows.Sum(x => x.Completed) : Summaries.Sum(x => x.Completed); }

@@ -1,0 +1,15 @@
+@model NhatTanHRM.Models.ViewModels.AttendancePunchEditModel
+<form asp-controller="ManagedAttendance" asp-action="EditPunch" method="post" data-attendance-edit-form>
+    @Html.AntiForgeryToken()
+    <input name="Id" type="hidden" value="@Model.Id" />
+    <input name="EmployeeId" type="hidden" value="@Model.EmployeeId" />
+    <input name="OriginalTime" type="hidden" value="@Model.OriginalTime?.ToString("O")" />
+    <label for="receivedPunchTime" class="form-label">Thời điểm chấm công</label>
+    <input id="receivedPunchTime" name="LocalTime" type="datetime-local" step="1" required
+           value="@Model.LocalTime?.ToString("yyyy-MM-ddTHH:mm:ss")" class="form-control" />
+    <div class="alert alert-danger mt-3" role="alert" data-attendance-edit-error hidden></div>
+    <div class="d-flex justify-content-end gap-2 mt-3">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Hủy</button>
+        <button type="submit" class="btn btn-danger">Lưu giờ chấm công</button>
+    </div>
+</form>

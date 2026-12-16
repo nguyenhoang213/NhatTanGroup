@@ -1,0 +1,29 @@
+﻿@model PublicPageModel
+@{
+    var vi=Model.Language=="vi";
+    var categories=Model.Collections[Model.Module].Select(x=>x.Document.Category).Where(x=>x.Length>0).Distinct().ToList();
+    var locations=Model.Collections[Model.Module].Select(x=>x.Document.Location).Where(x=>x.Length>0).Distinct().ToList();
+    var departments=Model.Collections["jobs"].Select(x=>x.Document.Department).Where(x=>x.Length>0).Distinct().ToList();
+    var filtered=Model.Search.Length>0||Model.Category.Length>0||Model.Location.Length>0||Model.Department.Length>0||Model.Sector.HasValue||Model.Brand.HasValue;
+}
+
+<section class="section hp-listing"><div class="container-wide">
+    <div class="hp-collection-heading"><div><span class="eyebrow">@(Model.Module=="jobs"?"YOUR NEXT CHAPTER":Model.Module=="news"?"LATEST STORIES":"EXPLORE NHẬT TÂN")</span><h2>@Ui.T(Model.Language,Catalog.Modules[Model.Module])</h2></div><p>@Model.TotalItems @(vi?"kết quả":"results")</p></div>
+    <form method="get" class="filter-bar hp-filter" role="search"><label>@Ui.T(Model.Language,"Tìm kiếm")<input name="q" value="@Model.Search" placeholder="@(vi?"Bạn đang tìm gì?":"What are you looking for?")" /></label>
+        @if(categories.Count>0){<label>@Ui.T(Model.Language,"Danh mục")<select name="category"><option value="">@Ui.T(Model.Language,"Tất cả")</option>@foreach(var value in categories){<option selected="@(value==Model.Category)">@value</option>}</select></label>}
+        @if(locations.Count>0){<label>@Ui.T(Model.Language,"Địa điểm")<select name="location"><option value="">@Ui.T(Model.Language,"Tất cả")</option>@foreach(var value in locations){<option selected="@(value==Model.Location)">@value</option>}</select></label>}
+        @if(Model.Module=="brands"&&Model.Collections["sectors"].Count>0){<label>@Ui.T(Model.Language,"Lĩnh vực")<select name="sector"><option value="">@Ui.T(Model.Language,"Tất cả")</option>@foreach(var value in Model.Collections["sectors"]){<option value="@value.Item.Id" selected="@(value.Item.Id==Model.Sector)">@value.Document.Title</option>}</select></label>}
+        @if(Model.Module=="jobs"){
+            @if(departments.Count>0){<label>@Ui.T(Model.Language,"Bộ phận")<select name="department"><option value="">@Ui.T(Model.Language,"Tất cả")</option>@foreach(var value in departments){<option selected="@(value==Model.Department)">@value</option>}</select></label>}
+            @if(Model.Collections["brands"].Count>0){<label>@Ui.T(Model.Language,"Thương hiệu")<select name="brand"><option value="">@Ui.T(Model.Language,"Tất cả")</option>@foreach(var value in Model.Collections["brands"]){<option value="@value.Item.Id" selected="@(value.Item.Id==Model.Brand)">@value.Document.Title</option>}</select></label>}
+        }
+        <button class="button primary">@Ui.T(Model.Language,"Tìm kiếm") <span aria-hidden="true">↗</span></button>
+        @if(filtered){<a class="hp-reset" href="/@Model.Language/@Model.Module">@(vi?"Xóa bộ lọc":"Clear filters")</a>}
+    </form>
+    @if(Model.Items.Count==0){<div class="empty-state hp-empty"><span class="hp-empty-mark" aria-hidden="true">NT</span><h3>@(filtered?(vi?"Chưa tìm thấy kết quả phù hợp.":"No matching results yet."):(vi?"Hẹn bạn ở những cập nhật tiếp theo.":"More updates to come."))</h3><p>@(filtered?(vi?"Thử từ khóa khác hoặc xóa bớt bộ lọc để tiếp tục khám phá.":"Try another keyword or clear your filters to keep exploring."):Model.Module=="jobs"?(vi?"Các cơ hội đồng hành sẽ được cập nhật tại đây khi có vị trí tuyển dụng.":"New opportunities will appear here when positions become available."):(vi?"Nội dung mới sẽ được chia sẻ tại đây. Bạn có thể liên hệ Nhật Tân nếu cần thêm thông tin.":"New content will be shared here. Contact Nhật Tân if you need more information."))</p><a class="text-link" href="@(filtered?$"/{Model.Language}/{Model.Module}":$"/{Model.Language}/contact")">@(filtered?(vi?"Xem tất cả":"View all"):(vi?"Kết nối với Nhật Tân":"Contact Nhật Tân")) ↗</a></div>}
+    else if(Model.Module=="jobs"){
+        <div class="hp-job-list">@foreach(var item in Model.Items){var d=item.Document;<article class="hp-job-row"><div><span class="eyebrow">@d.Department</span><h3><a href="/@Model.Language/jobs/@item.Item.Slug">@d.Title</a></h3><p>@d.Location @if(d.ClosingAt.HasValue){<span>· @(vi?"Hạn ứng tuyển":"Apply by") @d.ClosingAt.Value.ToString("dd/MM/yyyy")</span>}</p><p>@d.Summary</p></div><a class="button" href="/@Model.Language/jobs/@item.Item.Slug">@(vi?"Xem vị trí":"View position") ↗</a></article>}</div>
+    }else{<partial name="_Cards" model="@((Model.Items,Model))" />}
+    @if(Model.TotalPages>1){<nav class="pagination-links" aria-label="@(vi?"Phân trang":"Pagination")">@for(var i=1;i<=Model.TotalPages;i++){<a class="@(i==Model.Page?"current":"")" href="?q=@Uri.EscapeDataString(Model.Search)&amp;category=@Uri.EscapeDataString(Model.Category)&amp;location=@Uri.EscapeDataString(Model.Location)&amp;department=@Uri.EscapeDataString(Model.Department)&amp;sector=@Model.Sector&amp;brand=@Model.Brand&amp;page=@i" aria-current="@(i==Model.Page?"page":null)">@i</a>}</nav>}
+</div></section>
+

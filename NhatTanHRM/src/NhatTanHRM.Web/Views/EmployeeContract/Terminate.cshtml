@@ -1,0 +1,59 @@
+@model NhatTanHRM.Models.ViewModels.TerminateContractViewModel
+
+@{
+    ViewData["Title"] = "Chấm dứt hợp đồng";
+    var contract = Model.Contract!;
+}
+
+<div class="container-fluid">
+    <h3 class="fw-bold mb-3">Chấm dứt hợp đồng</h3>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+            <div class="alert alert-warning">
+                <i class="bi bi-exclamation-triangle me-1"></i>
+                Sau khi xác nhận, hợp đồng sẽ chuyển sang trạng thái Đã chấm dứt.
+                Hồ sơ và tệp đính kèm vẫn được lưu.
+            </div>
+
+            <dl class="row mb-3">
+                <dt class="col-sm-3">Mã hợp đồng</dt>
+                <dd class="col-sm-9">@contract.ContractCode</dd>
+                <dt class="col-sm-3">Nhân viên</dt>
+                <dd class="col-sm-9">@contract.Employee.LastName @contract.Employee.FirstName</dd>
+                <dt class="col-sm-3">Loại hợp đồng</dt>
+                <dd class="col-sm-9">@contract.ContractType.ContractTypeName</dd>
+                <dt class="col-sm-3">Ngày bắt đầu</dt>
+                <dd class="col-sm-9">@contract.StartDate.ToString("dd/MM/yyyy")</dd>
+            </dl>
+
+            <form asp-action="Terminate" asp-route-id="@contract.ContractID" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div class="mb-3">
+                    <label asp-for="TerminationDate" class="form-label">Ngày chấm dứt</label>
+                    <input asp-for="TerminationDate" class="form-control"
+                           min="@contract.StartDate.ToString("yyyy-MM-dd")"
+                           max="@DateTime.Today.ToString("yyyy-MM-dd")" required />
+                    <span asp-validation-for="TerminationDate" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="TerminationReason" class="form-label">Lý do chấm dứt</label>
+                    <textarea asp-for="TerminationReason" class="form-control"
+                              rows="4" maxlength="1000" required></textarea>
+                    <span asp-validation-for="TerminationReason" class="text-danger"></span>
+                </div>
+
+                <div class="d-flex flex-wrap justify-content-end gap-2">
+                    <a asp-action="Details" asp-route-id="@contract.ContractID"
+                       class="btn btn-outline-secondary">Quay lại</a>
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-file-earmark-x me-1"></i>
+                        Xác nhận chấm dứt
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

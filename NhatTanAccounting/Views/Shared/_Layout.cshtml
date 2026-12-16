@@ -1,0 +1,53 @@
+@inject AccessService Access
+@inject NhatTanAccounting.Data.AccountingDbContext Db
+@inject IConfiguration Configuration
+@using Microsoft.EntityFrameworkCore
+@{
+    var companies=await Access.Companies();
+    var companyId=ViewData["CompanyId"] is int ci?ci:companies.FirstOrDefault()?.Id??0;
+    var branchId=ViewData["BranchId"] is int bi?bi:(int?)null;
+    var company=companies.FirstOrDefault(x=>x.Id==companyId);
+    var module=ViewBag.Module as string??"Reports";
+    var branches=await Access.Branches(companyId,module);
+    var selectedBranch=branchId??branches.FirstOrDefault()?.Id??0;
+    var periods=await Db.Periods.AsNoTracking().Where(x=>x.CompanyId==companyId).OrderByDescending(x=>x.Start).ToListAsync();
+    var from=Context.Request.Query["From"].ToString();if(string.IsNullOrEmpty(from))from=$"{DateTime.Today.Year}-01-01";
+    var to=Context.Request.Query["To"].ToString();if(string.IsNullOrEmpty(to))to=DateTime.Today.ToString("yyyy-MM-dd");
+}
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#dc2626"/><title>@ViewData["Title"] · NhatTan Accounting</title><link rel="manifest" href="~/manifest.webmanifest"/><link rel="icon" href="~/icon.svg"/><link rel="apple-touch-icon" href="~/icons/icon-180.png"/><link rel="stylesheet" href="~/css/app.css" asp-append-version="true"/></head>
+<body>
+<aside class="sidebar" id="sidebar"><a class="brand" href="/"><span class="brand-mark">NT</span><span class="brand-text">NHẬT TÂN<small>ACCOUNTING</small></span></a>
+<div class="sidebar-label">KHÔNG GIAN KẾ TOÁN</div>
+<nav aria-label="Điều hướng chính"><a class="nav-item" asp-controller="Home" asp-action="Index" asp-route-companyId="@companyId" asp-route-branchId="@branchId"><span>◫</span><b>Tổng quan</b></a>
+@foreach(var m in Modules.All)
+{
+    if(!await Access.Can(companyId,branchId??selectedBranch,m.Key,"View")){continue;}
+    <details class="nav-group" open="@(ViewBag.Module as string==m.Key)"><summary><span>@m.Icon</span><b>@m.Name</b><i>⌄</i></summary><div class="submenu">
+    <a asp-controller="Documents" asp-action="Index" asp-route-companyId="@companyId" asp-route-branchId="@branchId" asp-route-module="@m.Key">Danh sách chứng từ</a>
+    @foreach(var op in m.Operations){if(await Access.Can(companyId,selectedBranch,m.Key,"Create")){<a asp-controller="Documents" asp-action="Create" asp-route-companyId="@companyId" asp-route-branchId="@selectedBranch" asp-route-module="@m.Key" asp-route-operation="@op.Key">@op.Name</a>}}
+    @if(m.Key=="Bank"){<a asp-controller="Management" asp-action="Bank" asp-route-companyId="@companyId" asp-route-branchId="@selectedBranch">Sao kê & đối soát</a>}
+    @if(m.Key=="Assets"||m.Key=="Tools"){<a asp-controller="Management" asp-action="Assets" asp-route-companyId="@companyId" asp-route-branchId="@branchId" asp-route-tools="@(m.Key=="Tools")">Theo dõi & phân bổ</a>}
+    </div></details>
+}
+@if(await Access.Can(companyId,branchId,"Budget","View")){<a class="nav-item" asp-controller="Management" asp-action="Budget" asp-route-companyId="@companyId" asp-route-branchId="@branchId"><span>◎</span><b>Ngân sách</b></a>}
+@if(await Access.Can(companyId,branchId,"Reports","View")){<a class="nav-item" asp-controller="Reports" asp-action="Index" asp-route-companyId="@companyId" asp-route-branchId="@branchId"><span>▥</span><b>Báo cáo</b></a>}
+@if(await Access.Can(companyId,branchId,"Catalog","View")){<a class="nav-item" asp-controller="Catalog" asp-action="Index" asp-route-companyId="@companyId" asp-route-branchId="@branchId"><span>▧</span><b>Danh mục</b></a>}
+@if(await Access.Can(companyId,null,"Settings","View")){<a class="nav-item" asp-controller="Settings" asp-action="Index" asp-route-companyId="@companyId"><span>⚙</span><b>Thiết lập</b></a>}
+@if(await Access.Can(companyId,null,"Integrations","View")){<a class="nav-item" asp-controller="Integrations" asp-action="Index" asp-route-companyId="@companyId"><span>⇌</span><b>Tích hợp</b></a>}
+@if(Access.Admin){<a class="nav-item" asp-controller="Settings" asp-action="Security"><span>♙</span><b>Phân quyền</b></a>}
+</nav><div class="sidebar-footer"><span class="status-dot"></span><span class="brand-text">Kế toán nội bộ · Nhật Tân Group</span></div></aside>
+<div class="workspace"><header class="topbar"><button type="button" class="icon-button" id="toggle-sidebar" aria-label="Thu gọn hoặc mở menu" aria-expanded="true">☰</button>
+<form asp-controller="Home" asp-action="Index" method="get" class="scope-form">
+<label>Công ty<select name="CompanyId" id="scope-company">@foreach(var c in companies){<option value="@c.Id" selected="@(c.Id==companyId)">@c.Name</option>}</select></label>
+<label>Cơ sở<select name="BranchId"><option value="">Toàn công ty</option>@foreach(var b in branches){<option value="@b.Id" selected="@(b.Id==branchId)">@b.Name</option>}</select></label>
+<label>Kỳ kế toán<select id="scope-period"><option value="">Tùy chọn ngày</option>@foreach(var p in periods){<option value="@p.Start.ToString("yyyy-MM-dd")" data-end="@p.End.ToString("yyyy-MM-dd")">@p.Start.ToString("MM/yyyy") @(p.Locked?"· Đã khóa":"")</option>}</select></label>
+<input type="hidden" name="From" id="scope-from" value="@from"/><input type="hidden" name="To" id="scope-to" value="@to"/><button class="btn small" type="submit">Áp dụng</button></form>
+<div class="user-menu"><span class="avatar">@User.Identity?.Name?[..1].ToUpper()</span><span>@User.Identity?.Name</span><form asp-controller="Account" asp-action="Logout" method="post"><button class="link-button" type="submit">Đăng xuất</button></form></div></header>
+<main id="main-content">
+@if(Configuration.GetValue<bool>("DemoMode")){<div class="notice">CHẾ ĐỘ DEMO · Dữ liệu mẫu, mất khi khởi động lại. Không dùng cho vận hành kế toán.</div>}
+@if(TempData["Success"] is string success){<div class="notice success" role="status">@success</div>}
+@if(TempData["Error"] is string error){<div class="notice error" role="alert">@error</div>}
+@RenderBody()
+</main><footer class="page-footer">NhatTan Accounting <span>Hệ thống kế toán & quản trị tài chính</span></footer></div>
+<script src="~/js/app.js" asp-append-version="true" defer></script>@await RenderSectionAsync("Scripts",false)
+</body></html>

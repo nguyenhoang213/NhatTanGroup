@@ -1,0 +1,2 @@
+@using NhatTanHRM.Services.AuthorizationV2
+<partial name="_MobileBottomNavigationV2" model="@(new SidebarPreviewV2(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value??string.Empty,0,Array.Empty<SidebarSectionV2>()))"/>

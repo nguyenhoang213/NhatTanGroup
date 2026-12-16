@@ -1,0 +1,25 @@
+name: quanlynhansu
+services:
+  sql:
+    image: mcr.microsoft.com/mssql/server:2025-latest
+    platform: linux/amd64
+    restart: unless-stopped
+    env_file:
+      - /etc/quanlynhansu/sql.env
+    environment:
+      ACCEPT_EULA: 'Y'
+      MSSQL_PID: Express
+      MSSQL_COLLATION: SQL_Latin1_General_CP1_CI_AS
+    ports:
+      - '127.0.0.1:1433:1433'
+    volumes:
+      - sql-data:/var/opt/mssql
+    stop_grace_period: 60s
+    logging:
+      driver: json-file
+      options:
+        max-size: '10m'
+        max-file: '3'
+volumes:
+  sql-data:
+    name: quanlynhansu_sql_data

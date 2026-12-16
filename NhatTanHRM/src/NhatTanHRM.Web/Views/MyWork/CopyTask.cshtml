@@ -1,0 +1,12 @@
+@model NhatTanHRM.Models.ViewModels.WorkTaskSpawnModel
+@using NhatTanHRM.Models
+@using NhatTanHRM.Services
+@{ViewData["Title"]=Model.TemplateVersionId.HasValue?"Tạo công việc từ mẫu":"Sao chép và lưu mẫu";var blueprint=ViewBag.Blueprint as WorkTaskBlueprint??new();var template=ViewBag.TemplateForUpdate as WorkTaskTemplate;var root=blueprint.Nodes.SingleOrDefault(n=>n.ParentKey==null);}
+<div class="card wm-module"><div class="card-body">
+<a asp-action="Repeating" class="btn btn-light btn-sm mb-3">← Mẫu và định kỳ</a><h1 class="h4">@ViewData["Title"]</h1>
+@if(Model.TemplateVersionId.HasValue){<p>@ViewBag.TemplateName · phiên bản @ViewBag.TemplateNumber</p>}
+<form asp-action="CopyTask" method="post" class="wm-repeat-form">@Html.AntiForgeryToken()<label class="form-label" for="copy-title">T&#234;n c&#244;ng vi&#7879;c</label><input id="copy-title" name="Title" value="@(Model.Title??root?.Title)" maxlength="250" required class="form-control mb-3"/><input name="IncludeChildren" value="@(Model.IncludeChildren?"true":"false")" type="hidden"/><partial name="_RepeatFields" model="Model"/><div class="wm-repeat-error text-danger mt-2" role="alert"></div><button class="btn btn-danger mt-3">Tạo bản mới</button></form>
+@if(Model.SourceTaskId.HasValue){<hr/><h2 class="h5" id="save-template">@(template==null?"Lưu nguồn thành mẫu":"Lưu phiên bản mẫu mới")</h2><p>Phiên bản đã lưu không thay đổi khi sửa nguồn. Lịch định kỳ đang dùng phiên bản cũ tiếp tục giữ phiên bản đó.</p>
+<form asp-action="SaveTemplate" method="post" class="wm-repeat-form">@Html.AntiForgeryToken()<input name="IncludeChildren" value="@(Model.IncludeChildren?"true":"false")" type="hidden"/><input name="SourceTaskId" type="hidden" value="@Model.SourceTaskId"/><input name="SourceHash" type="hidden" value="@Model.SourceHash"/><input name="RequestId" type="hidden" value="@Guid.NewGuid()"/><input name="TemplateId" type="hidden" value="@template?.Id"/><input name="RowVersion" type="hidden" value="@(template==null?"":Convert.ToBase64String(template.RowVersion))"/><label class="form-label">Tên mẫu</label><input name="Name" value="@(template?.Name??(root?.Title is string title && title.Length>120?title[..120]:root?.Title))" required maxlength="120" class="form-control"/><div class="wm-repeat-error text-danger mt-2" role="alert"></div><button class="btn btn-outline-danger mt-2">@(template==null?"Lưu mẫu":"Lưu phiên bản mới")</button></form>}
+</div></div>
+@section Scripts{<script src="~/js/work-task-repeating.js" asp-append-version="true"></script>}

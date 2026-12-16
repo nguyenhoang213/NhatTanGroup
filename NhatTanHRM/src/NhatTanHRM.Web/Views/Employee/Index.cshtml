@@ -1,0 +1,203 @@
+@model IEnumerable<NhatTanHRM.Models.Employee>
+@inject NhatTanHRM.Services.PermissionService Permissions
+
+@{
+    ViewData["Title"] = "Quản lý nhân viên";
+
+    var branches = ViewBag.Branches
+        as IEnumerable<NhatTanHRM.Models.Branch>
+        ?? Enumerable.Empty<NhatTanHRM.Models.Branch>();
+}
+
+<div data-ajax-region="Employee-Index">
+<div class="container-fluid">
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <h3 class="ui-page-title fw-bold mb-1">Quản lý nhân viên</h3>
+            <p class="text-muted mb-0">Danh sách nhân viên trong hệ thống · Tổng số nhân viên: <strong id="employeeCount" data-server-total>@ViewBag.TotalEmployeeCount</strong></p>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2">
+            @if (await Permissions.AllowsAsync("Employees.Edit"))
+            {
+                <a asp-controller="EmployeeAddress" asp-action="Index" class="btn btn-outline-danger"><i class="bi bi-geo-alt me-1"></i>Chuẩn hóa địa chỉ</a>
+            }
+            <a asp-controller="EmployeeChangeRequests"
+               asp-action="Index"
+               class="btn btn-outline-primary">
+                <i class="bi bi-clipboard-check me-1"></i>
+                Duyệt chỉnh sửa
+            </a>
+
+            <button type="button"
+                    id="exportEmployees"
+                    data-url="@Url.Action("ExportToExcel", "Employee", new { active = (bool?)ViewBag.ActiveFilter })"
+                    class="btn btn-success">
+
+                <i class="bi bi-file-earmark-excel me-1"></i>
+                Xuất Excel
+
+            </button>
+
+            <a asp-action="Create" class="btn btn-danger">
+                <i class="bi bi-plus-lg me-1"></i>
+                Thêm nhân viên
+            </a>
+        </div>
+    </div>
+
+
+
+
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+
+            <form asp-action="Index" method="get" data-ajax-auto class="row mb-3 g-2">
+                <input type="hidden" name="pageSize" value="@(((NhatTanHRM.Models.ViewModels.PageInfo)ViewBag.Pagination).PageSize)" />
+
+                <!-- Tìm kiếm -->
+                <div class="col-md-4">
+                    <input type="text"
+                           id="searchEmployee" name="keyword" value="@ViewBag.Keyword" aria-label="Tìm nhân viên"
+                           class="form-control"
+                           placeholder="Tìm mã, họ tên, phòng ban..." />
+                </div>
+
+                <!-- Lọc chi nhánh -->
+                <div class="col-md-3">
+
+                    <select id="filterBranch" name="branchId" aria-label="Lọc theo chi nhánh" class="form-select">
+
+                        <option value="">Tất cả chi nhánh</option>
+
+                        @foreach (var branch in branches)
+                        {
+                            <option value="@branch.BranchId" selected="@((int?)ViewBag.SelectedBranchId == branch.BranchId)">
+                                @branch.BranchName
+                            </option>
+                        }
+
+                        <option value="unassigned" selected="@((string?)ViewBag.SelectedBranchFilter == "unassigned")">
+                            Chưa phân chi nhánh
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-3">
+                    <select id="filterEmployeeStatus" name="active" aria-label="Lọc theo trạng thái làm việc" class="form-select">
+                        <option value="true" selected="@((bool?)ViewBag.ActiveFilter == true)">Đang làm việc</option>
+                        <option value="false" selected="@((bool?)ViewBag.ActiveFilter == false)">Đã nghỉ việc</option>
+                        <option value="" selected="@((bool?)ViewBag.ActiveFilter == null)">Tất cả</option>
+                    </select>
+                </div>
+
+            </form>
+
+            <div class="table-responsive">
+                <table data-mobile-list data-mobile-compact class="table table-hover align-middle">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>STT</th>
+                            <th>Mã nhân viên</th>
+                            <th>Họ và tên</th>
+                            <th>Giới tính</th>
+                            <th>Số điện thoại</th>
+                            <th>Chi nhánh</th>
+                            <th>Phòng ban</th>
+                            <th>Chức vụ</th>
+                            <th>Trạng thái</th>
+                            <th class="text-center">Thao tác</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="employeeTable">
+                        @{
+                            int stt = ((NhatTanHRM.Models.ViewModels.PageInfo)ViewBag.Pagination).Offset + 1;
+                        }
+
+                        @foreach (var item in Model)
+                        {
+                            <tr data-branch="@(item.BranchID?.ToString() ?? "unassigned")">
+                                <td>@stt</td>
+
+                                <td class="fw-semibold">
+                                    @item.EmployeeCode
+                                </td>
+
+                                <td>
+                                    @item.LastName @item.FirstName
+                                </td>
+
+                                <td>
+                                    @(item.Gender ? "Nam" : "Nữ")
+                                </td>
+
+                                <td>@item.PhoneNumber</td>
+
+                                <td>@item.Branch?.BranchName</td>
+
+                                <td>@item.Department?.DepartmentName</td>
+
+                                <td>@item.Position?.PositionName</td>
+
+                                <td>
+                                    @if (item.isActive)
+                                    {
+                                        <span class="badge bg-success">
+                                            Đang làm việc
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">
+                                            Đã nghỉ việc
+                                        </span>
+                                    }
+                                </td>
+
+                                <td class="text-center">
+                                    <div class="dropdown">
+                                        <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Thao t&#225;c nh&#226;n vi&#234;n"><i class="bi bi-three-dots" aria-hidden="true"></i></button>
+                                        <ul class="dropdown-menu dropdown-menu-end">
+                                            <li><a asp-action="Details" asp-route-id="@item.EmployeeID" class="dropdown-item"><i class="bi bi-eye me-2" aria-hidden="true"></i>Xem chi ti&#7871;t</a></li>
+                                            <li><a asp-action="Edit" asp-route-id="@item.EmployeeID" class="dropdown-item"><i class="bi bi-pencil me-2" aria-hidden="true"></i>S&#7917;a</a></li>
+                                            @if (item.isActive) { <li><a asp-action="Resign" asp-route-id="@item.EmployeeID" class="dropdown-item text-danger"><i class="bi bi-person-dash me-2" aria-hidden="true"></i>Nghỉ việc</a></li> }
+                                            else { <li><a asp-action="ReturnToWork" asp-route-id="@item.EmployeeID" class="dropdown-item text-success"><i class="bi bi-person-check me-2" aria-hidden="true"></i>Quay lại làm việc</a></li> }
+                                            <li><a asp-action="Delete" asp-route-id="@item.EmployeeID" class="dropdown-item text-danger"><i class="bi bi-trash me-2" aria-hidden="true"></i>X&#243;a</a></li>
+                                        </ul>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            stt++;
+                        }
+
+                        @if (!Model.Any())
+                        {
+                            <tr>
+                                <td colspan="10"
+                                    class="text-center text-muted py-4">
+                                    Chưa có nhân viên nào.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<partial name="_ServerPaging" model="(NhatTanHRM.Models.ViewModels.PageInfo)ViewBag.Pagination" />
+
+</div>
+@section Scripts {
+    <script src="~/js/employee-list.js"
+            asp-append-version="true"></script>
+}

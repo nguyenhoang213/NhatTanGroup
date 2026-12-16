@@ -1,0 +1,74 @@
+[
+  {
+    "id": "UI-01",
+    "priority": "P1",
+    "status": "Đã sửa",
+    "description": "WorkManagement/Details và WorkReports/Details: dùng đường dẫn tuyệt đối cho chuỗi partial MyWork. Form ghi trỏ đúng MyWork; liên kết việc con giữ controller/phạm vi màn đang xem. IT mở được cả hai chi tiết; SuperAdmin không liên kết nhân viên vẫn bị từ chối theo scope."
+  },
+  {
+    "id": "UI-02",
+    "priority": "P2",
+    "status": "Đã xử lý",
+    "description": "Công việc: bộ lọc phụ thu gọn, thống kê cuộn riêng, mobile List thành thẻ giữ các trường; List/Kanban/Lịch và cây nhiều cấp giữ nguyên."
+  },
+  {
+    "id": "UI-03",
+    "priority": "P2",
+    "status": "Đã xử lý",
+    "description": "Lương: tìm kiếm và chi nhánh ở vùng chính; ngày hiệu lực, mẫu, phòng ban, chức vụ và thiếu cấu hình nằm trong bộ lọc nâng cao cùng form GET."
+  },
+  {
+    "id": "UI-04",
+    "priority": "P2",
+    "status": "Đã xử lý",
+    "description": "Mobile có Danh sách ngày/Lưới lịch cho chấm công/lịch cá nhân; tăng chữ phụ và giữ cửa sổ chi tiết ngày."
+  },
+  {
+    "id": "UI-05",
+    "priority": "P2",
+    "status": "Đã xử lý",
+    "description": "Chuẩn hóa vùng bấm/đóng modal, nút trạng thái, màu không gian, nút phân tích; input desktop 36px, mobile 44px."
+  },
+  {
+    "id": "UI-06",
+    "priority": "P3",
+    "status": "Đã xử lý",
+    "description": "Thẻ tài khoản và nhân viên gọn hai cột, ẩn STT trên mobile, ưu tiên tên/mã/trạng thái. Thao tác nhân viên vào menu ba chấm."
+  },
+  {
+    "id": "UI-07",
+    "priority": "P3",
+    "status": "Giới hạn môi trường",
+    "description": "Ô time native vẫn phụ thuộc hệ điều hành/locale trình duyệt. Không đổi cách lưu giờ. Chưa kiểm Android/iOS thật; không kết luận AM/PM là lỗi tính giờ."
+  },
+  {
+    "id": "UI-08",
+    "priority": "P2",
+    "status": "Đã sửa",
+    "description": "Tạo công việc: sửa ô từng bị server validation từ chối sẽ xóa custom validity, cho phép gửi lại; kiểm bằng mock fetch trong RAM, không tạo công việc thật."
+  },
+  {
+    "id": "UI-09",
+    "priority": "P2",
+    "status": "Đã sửa",
+    "description": "Bảng sinh trắc học: đặt containing block cho nhãn trợ năng, khắc phục tràn document 13px trên mobile; bảng vẫn có vùng cuộn riêng."
+  },
+  {
+    "id": "UI-10",
+    "priority": "P3",
+    "status": "Đã sửa",
+    "description": "Tìm công việc tiền nhiệm hiển thị cả tên và mã bằng Option/text, giữ an toàn HTML và không đổi giá trị id."
+  },
+  {
+    "id": "UI-11",
+    "priority": "P2",
+    "status": "Đã sửa",
+    "description": "Menu/modal từng không mở khi Bootstrap CDN tải lỗi. Phục vụ Bootstrap 5.3.3 và Icons 1.11.3 từ wwwroot/lib, giữ phiên bản/giấy phép; đã kiểm với mạng ngoài bị chặn."
+  },
+  {
+    "id": "UI-12",
+    "priority": "P2",
+    "status": "Đã sửa",
+    "description": "Bỏ xung đột giữa margin modal chuẩn và width 100vw của fullscreen-sm-down; cửa sổ ngày chấm công vừa viewport mobile. Footer form độc lập cố định, kích hoạt điều khiển gốc để giữ validation/CSRF/submitter."
+  }
+]

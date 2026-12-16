@@ -1,0 +1,490 @@
+.pa-page{min-width:0}.pa-toolbar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:16px 0}.pa-toolbar strong{font-size:.95rem}.pa-note{font-size:.75rem;color:#64748b}.pa-summary{display:flex;gap:16px;flex-wrap:wrap;margin:0 0 12px;font-size:.78rem;color:#475569}.pa-summary strong{color:#dc2626}.pa-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid #e5e7eb;border-left:1px solid #e5e7eb}.pa-weekday{text-align:center;background:#f8fafc;color:#64748b;font-size:.78rem;font-weight:600;padding:8px;border-right:1px solid #e5e7eb;border-bottom:1px solid #e5e7eb}.pa-cell{min-width:0;min-height:142px;padding:8px;border-right:1px solid #e5e7eb;border-bottom:1px solid #e5e7eb;overflow:hidden}.pa-outside{background:#f8fafc}.pa-today{background:#fff7f7}.pa-day{font-size:.82rem;font-weight:700;margin-bottom:6px}.pa-today .pa-day time{background:#dc2626;color:#fff;border-radius:50%;padding:3px 7px}.pa-label{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.72rem;border-radius:4px;padding:2px 5px;margin:3px 0}.pa-shift{background:#eff6ff;color:#1d4ed8}.pa-off{background:#f1f5f9;color:#64748b}.pa-leave{background:#fff1f2;color:#be123c}.pa-overtime{background:#fef3c7;color:#92400e}.pa-time,.pa-credit,.pa-extra{display:block;font-size:.7rem;color:#64748b}.pa-punch{display:flex;flex-wrap:wrap;gap:3px 9px;margin-top:5px;font-size:.72rem;color:#334155}.pa-punch b{color:#047857}@media(max-width:767.98px){.pa-page{padding:12px}.pa-grid{grid-template-columns:repeat(7,minmax(0,1fr))}.pa-cell{min-height:85px;padding:4px}.pa-weekday{padding:6px 1px}.pa-day{font-size:.72rem}.pa-label{font-size:.6rem;padding:1px 2px}.pa-time,.pa-credit,.pa-extra,.pa-punch{font-size:.59rem}.pa-punch{display:block}.pa-punch span{display:block}}
+
+.pa-deviation{display:block;font-size:.7rem;color:#b91c1c;font-weight:600}@media(max-width:767.98px){.pa-deviation{font-size:.59rem}}
+.pa-punch-time{display:block;font-size:.72rem;color:#334155;padding:1px 0}@media(max-width:767.98px){.pa-punch-time{font-size:.6rem}}
+
+.pa-required-time {
+    display: block;
+    padding: 4px 6px;
+    margin: 3px 0;
+    border-radius: 4px;
+    background: #ecfdf5;
+    color: #047857;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+/* Thông tin ca làm */
+.pa-shift-card {
+    background: #eff6ff;
+    background: color-mix(in srgb, var(--pa-shift-color, #2563eb) 9%, white);
+    border-radius: 5px;
+    padding: 6px 8px;
+    margin: 4px 0;
+    color: var(--pa-shift-color, #2563eb);
+}
+
+.pa-shift-name {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.pa-shift-hours {
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.pa-adjusted {
+    color: #047857;
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+/* Giờ đến và giờ về */
+.pa-time-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 6px 2px;
+}
+
+.pa-time-grid strong.pa-explained-time,
+.pa-detail-stat strong.pa-explained-time,
+.pa-explained-line .pa-explained-time,
+.pa-detail-shift .pa-explained-time,
+td.pa-explained-time {
+    color: #dc2626;
+}
+.pa-explained-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .35rem;
+    font-size: .82rem;
+}
+.pa-explained-reason{margin-top:.2rem;font-size:.82rem;white-space:pre-wrap;overflow-wrap:anywhere;color:#334155}
+.pa-explained-reason span{font-weight:700;color:#991b1b}
+.pa-explanation-status{display:block;font-size:.75rem;color:#64748b}
+
+    .pa-time-grid > div {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+    }
+
+    .pa-time-grid span {
+        font-size: 11px;
+        color: #64748b;
+    }
+
+    .pa-time-grid strong {
+        font-size: 14px;
+        font-weight: 600;
+        color: #1e293b;
+        overflow-wrap: anywhere;
+    }
+
+/* Cảnh báo đi muộn, về sớm */
+.pa-warning-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    color: #dc2626;
+    font-size: 11px;
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+/* Công thực tế */
+.pa-credit-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 5px;
+    border-top: 1px solid #e5e7eb;
+    padding: 6px 2px;
+    font-size: 12px;
+}
+
+    .pa-credit-line > span {
+        color: #64748b;
+    }
+
+    .pa-credit-line strong {
+        color: #1e293b;
+        font-weight: 600;
+    }
+
+    .pa-credit-line small {
+        color: #94a3b8;
+        font-size: 11px;
+    }
+
+/* Đơn nghỉ đã duyệt */
+.pa-label.pa-leave {
+    background: #ecfdf5;
+    color: #047857;
+}
+
+/* Đơn tăng ca */
+.pa-label.pa-overtime {
+    background: #fff7ed;
+    color: #c2410c;
+}
+
+/* Xin đến muộn, xin về sớm */
+.pa-label.pa-partial-leave {
+    background: #f3e8ff;
+    color: #7e22ce;
+}
+
+/* Nghỉ phép */
+.pa-label.pa-leave {
+    background: #ecfdf5;
+    color: #047857;
+}
+
+/* Tăng ca */
+.pa-label.pa-overtime {
+    background: #fff7ed;
+    color: #c2410c;
+}
+/* Tách các ô ngày thành card riêng */
+.pa-grid {
+    gap: 8px;
+    padding: 8px;
+    background: #f1f5f9;
+    border: none;
+    border-radius: 10px;
+}
+
+/* Card ngày */
+.pa-cell {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 10px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .03);
+    transition: border-color .15s, box-shadow .15s;
+}
+
+    /* Khi di chuột vào ngày */
+    .pa-cell.pa-clickable:hover {
+        background: #ffffff;
+        border-color: #94a3b8;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, .08);
+    }
+
+    /* Ngày hiện tại */
+    .pa-cell.pa-today {
+        background: #fffafa;
+        border: 1px solid #fca5a5;
+    }
+
+    /* Các ô ngoài tháng */
+    .pa-cell.pa-outside {
+        background: transparent;
+        border: none;
+        box-shadow: none;
+    }
+
+/* Tiêu đề thứ trong tuần */
+.pa-weekday {
+    background: transparent;
+    border: none;
+    padding: 8px;
+    font-weight: 600;
+    color: #64748b;
+}
+
+/* Điện thoại */
+@media (max-width: 767.98px) {
+    .pa-grid {
+        gap: 5px;
+        padding: 5px;
+    }
+
+    .pa-cell {
+        padding: 6px;
+        border-radius: 6px;
+    }
+}
+
+/* Chiều cao mặc định của ô ngày */
+.pa-cell {
+    min-height: 200px;
+    padding: 12px;
+}
+
+/* Điện thoại */
+@media (max-width: 767.98px) {
+    .pa-cell {
+        min-height: 160px;
+        padding: 8px;
+    }
+}
+
+/* Ô ngày có thể mở chi tiết */
+
+.pa-clickable {
+    cursor: pointer;
+    transition: background-color .15s ease, box-shadow .15s ease;
+}
+
+    .pa-clickable:hover {
+        background-color: #f8fafc;
+        box-shadow: inset 0 0 0 1px #cbd5e1;
+    }
+
+    .pa-clickable:focus-visible {
+        outline: 2px solid #dc2626;
+        outline-offset: -2px;
+    }
+
+/* Modal chi tiết */
+
+.pa-detail-modal {
+    border: 0;
+    border-radius: 14px;
+}
+
+    .pa-detail-modal .modal-header {
+        padding: 18px 22px;
+    }
+
+    .pa-detail-modal .modal-body {
+        padding: 20px 22px;
+    }
+
+.pa-detail-date {
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 16px;
+}
+
+.pa-detail-shift {
+    padding: 14px;
+    border-radius: 9px;
+    background: #eff6ff;
+    background: color-mix(in srgb, var(--pa-shift-color, #2563eb) 9%, white);
+    margin-bottom: 12px;
+    color: var(--pa-shift-color, #2563eb);
+}
+
+.pa-detail-heading {
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.pa-detail-row {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 13px;
+    padding: 4px 0;
+}
+
+.pa-detail-adjusted {
+    color: #047857;
+}
+
+/* Thống kê */
+
+.pa-detail-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.pa-detail-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+}
+
+    .pa-detail-stat span {
+        color: #64748b;
+        font-size: 12px;
+    }
+
+    .pa-detail-stat strong {
+        font-size: 19px;
+        font-weight: 600;
+        color: #1e293b;
+    }
+
+.pa-detail-deviations {
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.pa-detail-title {
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 22px;
+    margin-bottom: 12px;
+}
+
+.pa-detail-empty {
+    color: #94a3b8;
+    font-size: 13px;
+    padding: 12px;
+    background: #f8fafc;
+    border-radius: 7px;
+}
+
+/* Đơn liên quan */
+
+.pa-detail-request {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 12px;
+    margin-bottom: 7px;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+    .pa-detail-request small {
+        font-size: 11px;
+        color: #047857;
+    }
+
+.pa-request-partial {
+    background: #f3e8ff;
+    color: #7e22ce;
+}
+
+.pa-request-leave {
+    background: #ecfdf5;
+    color: #047857;
+}
+
+.pa-request-overtime {
+    background: #fff7ed;
+    color: #c2410c;
+}
+
+/* Điện thoại */
+
+@media (max-width: 575.98px) {
+
+    .pa-detail-modal {
+        border-radius: 0;
+    }
+
+        .pa-detail-modal .modal-body {
+            padding: 16px;
+        }
+
+    .pa-detail-stat {
+        padding: 12px;
+    }
+
+        .pa-detail-stat strong {
+            font-size: 16px;
+        }
+
+    .pa-detail-modal .modal-footer {
+        padding-bottom: max( 12px, env(safe-area-inset-bottom) );
+    }
+}
+
+/* Giờ đến */
+.pa-detail-stat.pa-stat-in {
+    background: #ecfdf5;
+    border-color: #bbf7d0;
+}
+
+.pa-stat-in span,
+.pa-stat-in strong {
+    color: #047857;
+}
+
+/* Giờ về */
+.pa-detail-stat.pa-stat-out {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+}
+
+.pa-stat-out span,
+.pa-stat-out strong {
+    color: #1d4ed8;
+}
+
+/* Keep seven readable day columns inside a local horizontal scroll region. */
+.pa-calendar-scroll {
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    border-radius: 10px;
+    -webkit-overflow-scrolling: touch;
+}
+.pa-calendar-scroll:focus-visible {
+    outline: 2px solid #dc2626;
+    outline-offset: 2px;
+}
+.pa-calendar-scroll > .pa-grid {
+    min-width: 1120px;
+}
+.pa-calendar-hint {
+    margin-bottom: .5rem;
+}
+.pa-punch-time {
+    white-space: nowrap;
+    font-size: .75rem;
+    line-height: 1.6;
+}
+.pa-punch-more {
+    display: block;
+    margin-top: .35rem;
+    color: #b91c1c;
+    font-size: .75rem;
+    line-height: 1.5;
+}
+.pa-time-grid strong {
+    overflow-wrap: normal;
+}
+@media (max-width: 767.98px) {
+    .pa-page {
+        padding-bottom: calc(1rem + var(--mobile-nav-height, 0px) + var(--mobile-nav-safe-area, 0px));
+    }
+    .pa-page .wm-heading {
+        flex-wrap: wrap;
+    }
+    .pa-time-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .pa-summary {
+        gap: .5rem 1rem;
+        font-size: .82rem;
+    }
+}
+.pa-list-date { display: none; }
+@media (max-width: 767.98px) {
+    .pa-page[data-calendar-layout=month] .pa-calendar-scroll {
+        touch-action: pan-x pan-y;
+    }
+    .pa-page[data-calendar-layout=month] .pa-calendar-scroll > .pa-grid {
+        width: 1120px;
+        zoom: var(--pa-calendar-zoom, 1);
+    }
+    .pa-page[data-calendar-layout=list] .pa-calendar-scroll { overflow: visible; }
+    .pa-page[data-calendar-layout=list] .pa-grid { min-width: 0; display: grid; grid-template-columns: minmax(0,1fr); gap: 12px; padding: 0; background: transparent; }
+    .pa-page[data-calendar-layout=list] :is(.pa-weekday,.pa-outside,.pa-calendar-hint) { display: none; }
+    .pa-page[data-calendar-layout=list] .pa-cell { min-height: 80px; padding: 12px; border: 1px solid #e2e8f0; border-radius: 10px; }
+    .pa-page[data-calendar-layout=list] .pa-day > time { display: none; }
+    .pa-page[data-calendar-layout=list] .pa-list-date { display: inline; font-size: 14px; font-weight: 700; }
+    .pa-page :is(.pa-label,.pa-credit,.pa-extra,.pa-punch-time,.pa-punch-more) { font-size: 12px; line-height: 1.5; }
+    .pa-page[data-calendar-layout=list] :is(.pa-shift-name,.pa-shift-hours) { font-size: 14px; }
+}

@@ -1,0 +1,8 @@
+@model NhatTanHRM.Models.ViewModels.PayrollMyPayslips
+@{ViewData["Title"]="Phiếu lương của tôi";var vi=System.Globalization.CultureInfo.GetCultureInfo("vi-VN");}
+<div data-ajax-region="MyPayslips-Index">
+<h4><i class="bi bi-receipt text-danger"></i> Phiếu lương của tôi</h4><p class="text-muted">Chỉ hiển thị phiếu lương đã được HCNS phát hành. Các phiên bản lịch sử được giữ nguyên.</p>
+<form method="get" data-ajax-auto class="d-flex gap-2 align-items-center my-3"><label for="payslip-year">Năm</label><input id="payslip-year" type="number" min="1901" max="9997" name="year" value="@Model.Year" class="form-control" style="max-width:130px"/><button type="submit" class="btn btn-danger">Xem</button></form>
+<div class="card table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Tháng</th><th>Chi nhánh</th><th>Phiên bản</th><th class="text-end">Thực lĩnh</th><th>Phát hành</th><th>Trạng thái</th><th></th></tr></thead><tbody>@foreach(var p in Model.Payslips){<tr><td>@p.Result.BatchVersion.Batch.Month.ToString("MM/yyyy")</td><td>@p.Result.BatchVersion.Batch.Branch.BranchName</td><td>@p.Result.BatchVersion.Number</td><td class="text-end">@p.Result.Net.ToString("#,##0.############",vi)</td><td>@p.ReleasedAt.ToOffset(TimeSpan.FromHours(7)).ToString("dd/MM/yyyy HH:mm")</td><td>@(p.IsSuperseded?"Đã có bản thay thế":p.AcknowledgedAt is not null?"Đã xác nhận nhận phiếu":"Đã phát hành")</td><td><a class="btn btn-sm btn-outline-danger" asp-action="Detail" asp-route-id="@p.Id">Xem phiếu</a></td></tr>}@if(Model.Payslips.Count==0){<tr><td colspan="7" class="text-center text-muted py-4">Chưa có phiếu lương được phát hành trong năm này.</td></tr>}</tbody></table></div>
+
+</div>

@@ -1,0 +1,133 @@
+﻿@inject Access Access
+@inject NhatTanCard.Data.CardDb Db
+@using Microsoft.EntityFrameworkCore
+@{
+    var pageTitle = ViewData["Title"]?.ToString() ?? "NhatTanCard";
+    var company = int.TryParse(Context.Request.Query["company"], out var id) ? id : 0;
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+    var currentKind = Context.Request.Query["kind"].ToString();
+    var ids = await Access.Companies();
+    var companies = await Db.Companies.AsNoTracking().Where(x => ids.Contains(x.Id)).OrderBy(x => x.Name).ToListAsync();
+    var menu = new (string Group, string Text, string Icon, string Controller, string Action, string? Kind, string? Permission)[]
+    {
+        ("", "Tổng quan", "grid", "Reports", "Index", null, null),
+        ("QUẢN LÝ KHO", "Nhập thẻ", "in", "Documents", "Index", "Receipt", "receipt.view"),
+        ("QUẢN LÝ KHO", "Xuất thẻ", "out", "Documents", "Index", "Sale", "sale.view"),
+        ("QUẢN LÝ KHO", "Tồn kho", "box", "Inventory", "Index", null, "stock"),
+        ("QUẢN LÝ KHO", "Chuyển công ty", "switch", "Documents", "Index", "TransferOut", "transfer"),
+        ("QUẢN LÝ KHO", "Tra cứu sêri", "search", "Inventory", "Serial", null, "serial"),
+        ("QUẢN LÝ KHO", "Trả hàng và điều chỉnh", "undo", "Documents", "Index", "CustomerReturn", "adjust"),
+        ("BÁO CÁO", "Doanh số", "chart", "Reports", "Sales", null, "report"),
+        ("BÁO CÁO", "Báo cáo chiết khấu", "percent", "Reports", "Discounts", null, "report"),
+        ("DANH MỤC", "Đối tác", "people", "Catalog", "Partners", null, "catalog"),
+        ("DANH MỤC", "Nhà mạng và mệnh giá", "card", "Catalog", "Products", null, "catalog"),
+        ("DANH MỤC", "Chiết khấu", "percent", "Catalog", "Discounts", null, "discount.view"),
+        ("HỆ THỐNG", "Công ty", "company", "Catalog", "Companies", null, "company"),
+        ("HỆ THỐNG", "Tài khoản và phân quyền", "shield", "Catalog", "Accounts", null, "accounts"),
+        ("HỆ THỐNG", "Nhật ký hoạt động", "list", "Catalog", "Audit", null, "audit"),
+        ("HỆ THỐNG", "Cài đặt", "settings", "Catalog", "Settings", null, "settings")
+    };
+    var allowed = new List<(string Group, string Text, string Icon, string Controller, string Action, string? Kind, string? Permission)>();
+    foreach (var item in menu)
+        if (item.Permission == null || await Access.Any(item.Permission)) allowed.Add(item);
+    var alerts = 0;
+    if (await Access.Any("stock"))
+    {
+        var stockIds = await Access.Companies("stock");
+        var alertScope = company > 0 ? stockIds.Where(x => x == company).ToArray() : stockIds;
+        if (alertScope.Length > 0)
+        {
+            var threshold = company > 0 ? await Db.Settings.Where(x => x.CompanyId == company)
+                .Select(x => (long?)x.DefaultLowStock).SingleOrDefaultAsync() ?? 20 : 20;
+            alerts = await Db.Products.CountAsync(p => p.Carrier.Active && Db.Ranges.Where(r => r.ProductId == p.Id &&
+                r.OwnerId.HasValue && alertScope.Contains(r.OwnerId.Value)).Sum(r => r.Quantity) <= (p.LowStock == 0 ? threshold : p.LowStock));
+        }
+    }
+}
+<!doctype html>
+<html lang="vi">
+<head>
+    <link rel="icon" href="~/favicon.ico" asp-append-version="true" />
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@pageTitle · NhatTanCard</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+        <symbol id="i-in" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 14v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/></symbol>
+        <symbol id="i-out" viewBox="0 0 24 24"><path d="M12 15V3m-4 4 4-4 4 4M4 14v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/></symbol>
+        <symbol id="i-box" viewBox="0 0 24 24"><path d="m3 7 9-4 9 4v10l-9 4-9-4V7Zm0 0 9 4 9-4m-9 4v10M7.5 5l9 4"/></symbol>
+        <symbol id="i-switch" viewBox="0 0 24 24"><path d="M3 7h17l-4-4m4 4-4 4m5 6H4l4-4m-4 4 4 4"/></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></symbol>
+        <symbol id="i-undo" viewBox="0 0 24 24"><path d="M3 10h12a5 5 0 0 1 0 10h-4M3 10l5-5m-5 5 5 5"/></symbol>
+        <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 3v17h16M8 15l4-5 4 2 5-6"/></symbol>
+        <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><path d="M3 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2m1-16a3 3 0 0 1 0 6m2 4a5 5 0 0 1 3 5v1"/></symbol>
+        <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></symbol>
+        <symbol id="i-percent" viewBox="0 0 24 24"><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/><path d="M5 19 19 5"/></symbol>
+        <symbol id="i-company" viewBox="0 0 24 24"><path d="M4 21h16M6 21V3h12v18m-8-14h4m-4 4h4m-4 4h4m-2 3v3"/></symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22c5-3 8-7 8-11V5l-8-3-8 3v6c0 4 3 8 8 11Zm-3-10 2 2 4-4"/></symbol>
+        <symbol id="i-list" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8m-8 4h8m-8 4h5"/></symbol>
+        <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M10 3h4l1 3 3 1 3 3v4l-3 3-3 1-1 3h-4l-1-3-3-1-3-3v-4l3-3 3-1Z"/></symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+        <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 6-3 7-3 8h18c0-1-3-2-3-8m-8 12h4"/></symbol>
+        <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    </svg>
+    <aside class="sidebar" id="sidebar">
+        <a class="brand" asp-controller="Reports" asp-action="Index"><img src="~/assets/logo.png" alt="" /><span>NhatTan<span class="brand-red">Card</span><small>Quản lý kho thẻ</small></span></a>
+        <nav aria-label="Điều hướng chính">
+        @foreach (var group in allowed.GroupBy(x => x.Group))
+        {
+            @if (group.Key.Length > 0) { <div class="nav-label">@group.Key</div> }
+            @foreach (var item in group)
+            {
+                var active = currentController == item.Controller && currentAction == item.Action &&
+                    (item.Kind == null || item.Kind == currentKind || item.Kind == "Receipt" && currentKind == "");
+                <a class="nav-link @(active ? "active" : "")" asp-controller="@item.Controller" asp-action="@item.Action"
+                   asp-route-company="@(company > 0 && (item.Permission == null || await Access.Has(item.Permission, company)) ? (int?)company : null)"
+                   asp-route-kind="@item.Kind" title="@item.Text" aria-current="@(active ? "page" : null)">
+                    <svg class="icon"><use href="#i-@item.Icon"></use></svg><span>@item.Text</span>
+                </a>
+            }
+        }
+        </nav>
+        <div class="sidebar-footer">NhatTanCard</div>
+    </aside>
+    <div class="shell">
+        <header class="topbar">
+            <button class="icon-button" id="toggle-menu" type="button" aria-controls="sidebar" aria-label="Thu gọn hoặc mở menu"><svg class="icon"><use href="#i-menu"></use></svg></button>
+            <span class="breadcrumb"><span>Trang chủ</span><span>/</span><strong>@pageTitle</strong></span>
+            <div class="header-actions">
+                @if (companies.Count > 0)
+                {
+                    <label class="company-switch"><svg class="icon"><use href="#i-company"></use></svg><span class="sr-only">Công ty</span>
+                    <select id="global-company" aria-label="Chọn công ty">
+                        <option value="0">Tất cả công ty</option>
+                        @foreach (var c in companies) { <option value="@c.Id" selected="@(c.Id == company)">@c.Name</option> }
+                    </select></label>
+                }
+                <details class="header-pop"><summary class="icon-button" aria-label="Thông báo"><svg class="icon"><use href="#i-bell"></use></svg>@if (alerts > 0) { <span class="dot"></span> }</summary>
+                    <div class="pop-content"><b>Thông báo</b><p>@(alerts == 0 ? "Không có cảnh báo mới." : $"{alerts} mặt hàng ở mức tồn thấp.")</p>@if (alerts > 0) { <a asp-controller="Inventory" asp-action="Index" asp-route-low="true" asp-route-company="@company">Xem tồn kho</a> }</div>
+                </details>
+                <details class="header-pop user"><summary><span class="avatar">@((User.Identity?.Name ?? "U")[0..1].ToUpperInvariant())</span><span class="user-name">@User.Identity?.Name</span><svg class="icon"><use href="#i-chevron"></use></svg></summary>
+                    <div class="pop-content"><a asp-controller="Account" asp-action="Password">Đổi mật khẩu</a><form asp-controller="Account" asp-action="Logout" method="post"><button type="submit" class="plain">Đăng xuất</button></form></div>
+                </details>
+            </div>
+        </header>
+        <main class="content">
+            @if (TempData["Info"] is string info) { <div class="notice" role="status">@info</div> }
+            @if (TempData["Success"] is string success) { <div class="notice success" role="status">@success</div> }
+            @if (TempData["Error"] is string error) { <div class="notice error" role="alert">@error</div> }
+            @RenderBody()
+        </main>
+    </div>
+    <div id="toast" role="status" hidden></div>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/search-select.js" asp-append-version="true"></script>
+    <script src="~/js/ajax-lists.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
+

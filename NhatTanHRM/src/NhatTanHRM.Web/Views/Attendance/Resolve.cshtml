@@ -1,0 +1,12 @@
+@model long
+@{ ViewData["Title"] = "Ánh xạ sự kiện chấm công"; }
+<h1 class="h3 mb-3">@ViewData["Title"]</h1>
+<partial name="_Navigation" />
+<form asp-action="Resolve" asp-route-id="@Model" method="post" class="card card-body">
+    <p>Sự kiện #@Model</p>
+    <label for="employeeId" class="form-label">Nhân viên</label>
+    @Html.DropDownList("employeeId", (SelectList)ViewBag.Employees, "Chọn nhân viên", new { @class = "form-select mb-3", required = "required" })
+    <label for="reason" class="form-label">Lý do ánh xạ</label>
+    <textarea id="reason" name="reason" required maxlength="500" class="form-control mb-3"></textarea>
+    <div class="d-flex gap-2"><button class="btn btn-primary">Lưu ánh xạ</button><a asp-action="Events" class="btn btn-outline-secondary">Quay lại</a></div>
+</form>

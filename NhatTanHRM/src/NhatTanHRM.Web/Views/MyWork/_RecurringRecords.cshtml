@@ -1,0 +1,10 @@
+@model NhatTanHRM.Models.WorkRecurringSchedule
+@using NhatTanHRM.Models
+@using NhatTanHRM.Services
+<h3 class="h6">@Model.Name</h3><p>@WorkRecurrencePolicy.FrequencyName(Model.Frequency) · @(Model.IncludeChildren?"Toàn bộ cây công việc":"Chỉ công việc chính") · Giờ Việt Nam (UTC+7)</p>
+@if(Model.LastError!=null){<p class="text-danger">@Model.LastError</p>}
+<h4 class="h6 mt-4" id="recurring-generated">Công việc đã sinh và các kỳ đã xử lý</h4><div class="table-responsive"><table class="table wm-tools-table"><thead><tr><th>Thời điểm dự kiến</th><th>Thời điểm thực tế</th><th>Kết quả</th><th>Công việc</th></tr></thead><tbody>
+@foreach(var item in (List<WorkRecurringOccurrence>)ViewBag.RecordTasks){<tr><td>@TimeZoneInfo.ConvertTimeFromUtc(DateTime.SpecifyKind(item.ScheduledAtUtc,DateTimeKind.Utc),WorkRecurrencePolicy.Zone(Model.TimeZoneId)).ToString("dd/MM/yyyy HH:mm")</td><td>@TimeZoneInfo.ConvertTimeFromUtc(DateTime.SpecifyKind(item.ProcessedAtUtc,DateTimeKind.Utc),WorkRecurrencePolicy.Zone(Model.TimeZoneId)).ToString("dd/MM/yyyy HH:mm")</td><td>@(item.Status==WorkOccurrenceStatus.Created?"Đã tạo":"Bỏ qua")</td><td>@if(item.RootTaskId.HasValue){<a asp-action="Details" asp-route-id="@item.RootTaskId">Mở công việc #@item.RootTaskId</a>}</td></tr>}
+</tbody></table></div><h4 class="h6 mt-4" id="recurring-history">Lịch sử cấu hình và khởi tạo</h4>
+@foreach(var item in (List<WorkTaskRepeatAudit>)ViewBag.RecordHistory){<div class="border-bottom py-2">@TimeZoneInfo.ConvertTimeFromUtc(DateTime.SpecifyKind(item.CreatedAtUtc,DateTimeKind.Utc),WorkRecurrencePolicy.Zone(Model.TimeZoneId)).ToString("dd/MM/yyyy HH:mm") · @(item.Action=="ScheduleSaved"?"Lưu cấu hình":item.Action=="OccurrenceProcessed"?"Xử lý kỳ":item.Action=="SchedulePausedByGuard"?"Tạm dừng do không đủ điều kiện":item.Action.StartsWith("Schedule:")?"Thay đổi trạng thái lịch":"Cập nhật lịch")</div>}
+<small class="text-muted">Tối đa 50 kỳ và 50 thao tác gần nhất trong phạm vi được phép xem.</small>

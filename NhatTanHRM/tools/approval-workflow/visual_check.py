@@ -1,0 +1,157 @@
+"""Browser QA against the isolated WorkflowAcceptance fixture only."""
+import json
+import sys
+from pathlib import Path
+from urllib.parse import urlparse
+
+sys.path.insert(0, str(Path('artifacts/authorization-v2-phase9/python-deps').resolve()))
+from playwright.sync_api import sync_playwright, Error
+
+output = Path('artifacts/approval-workflow')
+host = json.loads((output / 'preview.json').read_text(encoding='utf-8'))
+assert urlparse(host['Url']).hostname == '127.0.0.1'
+assert host['Database'].startswith('HRM_AuthorizationV2Test_')
+checks = []
+def check(name, valid):
+    assert valid, name
+    checks.append(name)
+    print('PASS:', name, flush=True)
+
+with sync_playwright() as p:
+    browser = p.chromium.launch(headless=True, channel='msedge')
+    context = browser.new_context(viewport={'width': 1440, 'height': 1000}, extra_http_headers={'X-Fixture-User': 'manager'})
+    context.route('**/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css', lambda route: route.fulfill(path='artifacts/authorization-v2-phase9/browser-assets/bootstrap-icons.min.css', content_type='text/css'))
+    context.route('**/bootstrap-icons@1.11.3/font/fonts/bootstrap-icons.woff2*', lambda route: route.fulfill(path='artifacts/authorization-v2-phase9/browser-assets/bootstrap-icons.woff2', content_type='font/woff2'))
+    page = context.new_page()
+    errors = []
+    workflow_posts = []
+    page.on('request', lambda request: workflow_posts.append(request.url) if request.method == 'POST' and '/Branch/SaveWorkflow' in request.url else None)
+    page.on('pageerror', lambda error: errors.append(str(error)))
+    page.on('dialog', lambda dialog: dialog.accept())
+    page.goto(host['Url'] + f"Branch/Edit/{host['BranchId']}?tab=workflow", wait_until='networkidle')
+    page.locator('#approval-workflow-panel table').wait_for()
+    check('Workflow tab activates from URL', page.locator('#branch-workflow').is_visible())
+    check('Three branch tabs present', page.locator('#branch-tabs button').count() == 3)
+    check('Department config renders', page.get_by_role('heading', name='Cấu hình theo phòng ban tại cơ sở').is_visible())
+    check('Desktop has no document overflow', page.evaluate('document.documentElement.scrollWidth <= innerWidth'))
+    page.screenshot(path=str(output / 'branch-workflow-desktop.png'), full_page=True)
+    panel = page.locator('#approval-workflow-panel')
+    first_search = panel.locator('.approval-search').first
+    first_search.fill('second')
+    page.wait_for_function("document.querySelector('#default-level1').textContent.includes('second')")
+    check('Approver lookup returns employee names', 'second' in page.locator('#default-level1').inner_text())
+    panel.locator('[data-filter=text]').fill('owner')
+    check('Employee filter shows one selected requester', panel.locator('[data-employee-search]:visible').count() == 1)
+    requester_name = panel.locator('.approval-edit:visible').get_attribute('data-name')
+    panel.locator('.approval-edit:visible').click()
+    page.locator('#approval-employee-modal').wait_for(state='visible')
+    check('Individual config modal shows named requester', requester_name in page.locator('#approval-modal-title').inner_text())
+    check('Individual config offers optional level two', page.locator('#employee-level2').is_visible())
+    posts_before_search = len(workflow_posts)
+    page.locator('#approval-employee-modal .approval-search').first.fill('first')
+    page.locator('#approval-employee-modal .approval-search').first.press('Enter')
+    page.wait_for_timeout(500)
+    check('Enter in approver lookup never submits or resets the employee configuration', len(workflow_posts) == posts_before_search and page.locator('#approval-employee-modal').is_visible())
+    check('Employee form defaults to saving rather than resetting', page.locator('#approval-employee-modal button[type=submit]').first.get_attribute('name') != 'reset')
+    page.locator('#approval-employee-modal .btn-close').click()
+    page.locator('#approval-employee-modal').wait_for(state='hidden')
+    # Submit the actual browser form, then reload its persisted server state.
+    default_form = page.locator('.approval-config-form').first
+    second_value = default_form.locator('#default-level1 option').filter(has_text='second').first.get_attribute('value')
+    default_form.locator('#default-level1').select_option(second_value)
+    default_form.locator('#default-level2').select_option([])
+    with page.expect_response(lambda response: '/Branch/SaveWorkflow' in response.url and response.request.method == 'POST') as saved:
+        default_form.get_by_role('button', name='Lưu cấu hình mặc định').click()
+    check('Browser configuration POST succeeds with antiforgery', saved.value.status in (200, 302))
+    page.reload(wait_until='networkidle')
+    page.locator('#default-level1').wait_for()
+    check('Browser saved configuration persists after reload', 'second' in page.locator('#default-level1 option:checked').inner_text() and page.locator('#default-level2 option:checked').count() == 0)
+    panel = page.locator('#approval-workflow-panel')
+    panel.locator('[data-filter=text]').fill('owner')
+    page.set_viewport_size({'width': 390, 'height': 844})
+    check('Mobile branch page has no document overflow', page.evaluate('document.documentElement.scrollWidth <= innerWidth'))
+    panel.locator('.approval-edit:visible').click()
+    page.locator('#approval-employee-modal').wait_for(state='visible')
+    check('Mobile modal stays inside viewport', page.locator('#approval-employee-modal .modal-content').bounding_box()['width'] <= 390)
+    page.screenshot(path=str(output / 'branch-workflow-mobile.png'), full_page=True)
+    page.locator('#approval-employee-modal .btn-close').click()
+    page.locator('#approval-employee-modal').wait_for(state='hidden')
+    page.goto(host['Url'] + f"WorkRequests/Details/{host['PendingId']}", wait_until='networkidle')
+    check('Mobile request renders timeline', page.get_by_role('region', name='Tiến độ duyệt').count() == 1 or page.locator('section[aria-label="Tiến độ duyệt"]').count() == 1)
+    check('Mobile request has no document overflow', page.evaluate('document.documentElement.scrollWidth <= innerWidth'))
+    page.screenshot(path=str(output / 'timeline-mobile.png'), full_page=True)
+    page.goto(host['Url'] + 'ApprovalInbox/Index?queue=processed', wait_until='networkidle')
+    check('Processed inbox and rejected tab render', page.get_by_role('link', name='Đã từ chối', exact=True).count() == 1)
+    check('Mobile inbox has no document overflow', page.evaluate('document.documentElement.scrollWidth <= innerWidth'))
+    page.screenshot(path=str(output / 'inbox-mobile.png'), full_page=True)
+    page.locator('#inbox-keyword').fill('P4-owner')
+    page.locator('#inbox-type').select_option('LEAVE')
+    page.get_by_role('button', name='Tìm kiếm', exact=True).click()
+    page.wait_for_load_state('networkidle')
+    check('Browser inbox filters survive form submission', page.locator('#inbox-keyword').input_value() == 'P4-owner' and page.locator('#inbox-type').input_value() == 'LEAVE')
+    limited = browser.new_context(viewport={'width': 390, 'height': 844}, extra_http_headers={'X-Fixture-User': 'owner'})
+    limited_page = limited.new_page()
+    limited_page.on('pageerror', lambda error: errors.append(str(error)))
+    forbidden_url = host['Url'] + f"Branch/Edit/{host['BranchId']}?tab=workflow"
+    denied_responses = []
+    limited_page.on('response', lambda response: denied_responses.append(response.status) if response.url == forbidden_url else None)
+    try:
+        limited_page.goto(forbidden_url, wait_until='networkidle')
+    except Error as error:
+        # Chromium renders its own error document for an empty HTTP 403 body.
+        if 'ERR_HTTP_RESPONSE_CODE_FAILURE' not in str(error):
+            raise
+    check('Restricted account cannot open configuration UI', 403 in denied_responses and limited_page.locator('form.approval-config-form').count() == 0)
+    limited_page.close()
+    limited_page = limited.new_page()
+    limited_page.on('pageerror', lambda error: errors.append(str(error)))
+    limited_page.goto(host['Url'] + f"WorkRequests/Details/{host['PendingId']}", wait_until='networkidle')
+    check('Restricted requester sees timeline without approval or reassignment controls', limited_page.locator('section[aria-label="Tiến độ duyệt"]').count() == 1 and limited_page.locator('.approval-reassign-form, form[action*="Decide"] button[value="approve"], form[action*="Decide"] button[value="reject"]').count() == 0)
+    limited_page.screenshot(path=str(output / 'inbox-restricted-mobile.png'), full_page=True)
+    limited.close()
+    manifest = context.request.get(host['Url'] + 'manifest.json').json()
+    check('PWA manifest keeps standalone mode and application scope', manifest['display'] == 'standalone' and manifest['scope'] == '/')
+    check('PWA metadata present on workflow pages', page.locator('link[rel=manifest]').count() == 1 and page.locator('meta[name=viewport]').count() == 1)
+    (output / 'browser-errors.json').write_text(json.dumps(errors, ensure_ascii=False), encoding='utf-8')
+    check('Workflow pages have no JavaScript errors', not errors)
+    # Reproduce editing a reviewer that is absent from the branch default selects.
+    page.set_viewport_size({'width': 1440, 'height': 1000})
+    page.goto(host['Url'] + f"Branch/Edit/{host['BranchId']}?tab=workflow", wait_until='networkidle')
+    page.locator('#default-level1').wait_for()
+    page.locator('[data-filter=text]').fill('owner')
+    page.locator('.approval-edit:visible').click()
+    modal = page.locator('#approval-employee-modal')
+    modal.wait_for(state='visible')
+    modal.locator('.approval-search').first.fill('first')
+    page.wait_for_function("Array.from(document.querySelectorAll('#employee-level1 option')).some(o=>o.textContent.includes('first'))")
+    reviewer = modal.locator('#employee-level1 option').filter(has_text='first').first.get_attribute('value')
+    modal.locator('#employee-level1').select_option(reviewer)
+    modal.locator('#employee-level2').select_option([])
+    for checkbox in modal.locator('[name=requestTypes]').all():
+        checkbox.set_checked(checkbox.get_attribute('value') in ['LEAVE', 'OVERTIME'])
+    with page.expect_response(lambda response: '/Branch/SaveWorkflow' in response.url and response.request.method == 'POST') as saved_individual:
+        modal.get_by_role('button', name='Lưu cấu hình riêng', exact=True).click()
+    check('Individual multi-type configuration saves successfully', saved_individual.value.status == 302)
+    page.wait_for_load_state('networkidle')
+    page.locator('#default-level1').wait_for()
+    page.locator('[data-filter=text]').fill('owner')
+    page.locator('.approval-edit:visible').click()
+    modal.wait_for(state='visible')
+    check('Saved reviewer reopens with actual name instead of numeric fallback', 'first' in modal.locator('#employee-level1 option:checked').inner_text() and '#' not in modal.locator('#employee-level1 option:checked').inner_text())
+    selected_types = modal.locator('[name=requestTypes]:checked').evaluate_all('(els)=>els.map(e=>e.value)')
+    check('Reopening restores every saved type sharing this reviewer configuration', set(selected_types) == {'LEAVE', 'OVERTIME'})
+    check('A type using different reviewers remains unselected', not modal.locator('[name=requestTypes][value=PROFILE_CHANGE]').is_checked())
+    modal.locator('[name=requestTypes][value=PROFILE_CHANGE]').check()
+    modal.locator('.btn-close').click()
+    modal.wait_for(state='hidden')
+    page.locator('.approval-edit:visible').click()
+    modal.wait_for(state='visible')
+    check('Unsaved checkbox changes do not leak into the next edit', not modal.locator('[name=requestTypes][value=PROFILE_CHANGE]').is_checked())
+    page.set_viewport_size({'width': 390, 'height': 844})
+    page.screenshot(path=str(output / 'modal-saved-reviewer-mobile.png'), full_page=False, animations='disabled')
+    modal.locator('.btn-close').click()
+    modal.wait_for(state='hidden')
+    context.close()
+    browser.close()
+(output / 'visual-results.json').write_text(json.dumps({'Passed': len(checks), 'Checks': checks, 'Database': host['Database'], 'ActualInstalledPwaTested': False}, ensure_ascii=False, indent=2), encoding='utf-8')
+print('WORKFLOW_VISUAL_PASS=' + str(len(checks)))

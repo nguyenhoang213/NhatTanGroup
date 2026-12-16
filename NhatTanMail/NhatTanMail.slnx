@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/NhatTanMail.Web/NhatTanMail.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/NhatTanMail.Tests/NhatTanMail.Tests.csproj" />
+  </Folder>
+</Solution>

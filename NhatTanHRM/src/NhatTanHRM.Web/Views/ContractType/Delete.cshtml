@@ -1,0 +1,138 @@
+﻿@model NhatTanHRM.Models.ContractType
+
+@{
+    ViewData["Title"] = "Xóa loại hợp đồng";
+}
+
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="fw-bold mb-1">Xóa loại hợp đồng</h3>
+            <p class="text-muted mb-0">
+                Xác nhận xóa loại hợp đồng khỏi hệ thống
+            </p>
+        </div>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Quay lại
+        </a>
+    </div>
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-body p-4">
+
+            <div class="alert alert-warning">
+
+                <h5 class="alert-heading">
+                    <i class="bi bi-exclamation-triangle"></i>
+                    Xác nhận xóa
+                </h5>
+
+                <p class="mb-0">
+                    Bạn có chắc chắn muốn xóa loại hợp đồng này không?
+                    Thao tác này không thể hoàn tác.
+                </p>
+
+            </div>
+
+            <h5 class="fw-semibold mb-3">
+                Thông tin loại hợp đồng
+            </h5>
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered align-middle">
+
+                    <tbody>
+
+                        <tr>
+                            <th class="table-light" style="width:220px;">
+                                Mã loại hợp đồng
+                            </th>
+                            <td>@Model.ContractTypeCode</td>
+                        </tr>
+
+                        <tr>
+                            <th class="table-light">
+                                Tên loại hợp đồng
+                            </th>
+                            <td>@Model.ContractTypeName</td>
+                        </tr>
+
+                        <tr>
+                            <th class="table-light">
+                                Mô tả
+                            </th>
+                            <td>
+                                @(string.IsNullOrWhiteSpace(Model.Description)
+                                    ? "Không có mô tả"
+                                    : Model.Description)
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th class="table-light">
+                                Trạng thái
+                            </th>
+
+                            <td>
+                                @if (Model.isActive)
+                                {
+                                    <span class="badge bg-success">
+                                        Hoạt động
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">
+                                        Ngừng hoạt động
+                                    </span>
+                                }
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="alert alert-info mb-0">
+                <i class="bi bi-info-circle"></i>
+
+                Nếu loại hợp đồng đã được sử dụng, hệ thống
+                sẽ không cho phép xóa. Bạn có thể chuyển sang
+                trạng thái ngừng hoạt động.
+            </div>
+
+            <hr />
+
+            <form asp-action="Delete"
+                  asp-route-id="@Model.ContractTypeID"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <div class="d-flex justify-content-end gap-2">
+
+                    <a asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        Hủy bỏ
+                    </a>
+
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash"></i>
+                        Xác nhận xóa
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

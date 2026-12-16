@@ -1,0 +1,8 @@
+@model NhatTanHRM.Models.ViewModels.WorkAnalyticsPage
+@using NhatTanHRM.Services
+@{var columns=Model.Layout.Columns.Where(c=>c.Visible && (WorkAnalyticsLayout.ColumnNames.ContainsKey(c.Id) || Model.FieldNames.ContainsKey(c.Id))).ToList();ViewData["AnalyticsPage"]=Model;}
+<div class="wa-list-heading"><span><strong>@Model.Total</strong> công việc phù hợp · Dòng “Ngữ cảnh” không cộng vào tổng</span><div><button type="button" data-wa-expand-all>Mở rộng tất cả</button><button type="button" data-wa-fold-all>Thu gọn tất cả</button></div></div>
+<div class="wa-table-scroll"><table class="wa-task-table"><colgroup>@foreach(var col in columns){<col style="width:@(col.Width)px" data-col="@col.Id"/>}</colgroup><thead><tr>@foreach(var col in columns){<th data-col="@col.Id" draggable="true"><span>@(WorkAnalyticsLayout.ColumnNames.GetValueOrDefault(col.Id)??Model.FieldNames.GetValueOrDefault(col.Id))</span><span class="wa-resize" role="separator" aria-label="Đổi độ rộng cột" tabindex="0"></span></th>}</tr></thead><tbody>
+@if(Model.Rows.Count==0){<tr><td colspan="@columns.Count" class="wa-empty">Không có công việc phù hợp trong quyền xem.</td></tr>}
+@foreach(var row in Model.Rows){<partial name="_AnalyticsTaskRow" model="row"/>}
+</tbody></table></div>

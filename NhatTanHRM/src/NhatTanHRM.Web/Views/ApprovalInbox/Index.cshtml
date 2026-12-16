@@ -1,0 +1,79 @@
+@model IReadOnlyList<NhatTanHRM.Controllers.ApprovalInboxRow>
+@using NhatTanHRM.Models
+<div data-ajax-region="ApprovalInbox-Index">
+@{
+    var managed = ViewBag.ManagedInstances as HashSet<long> ?? [];
+    var approvers = ViewBag.CurrentApprovers as List<NhatTanHRM.Controllers.ApprovalInboxApprover> ?? [];
+}
+<h1 class="h3 mb-3">@ViewData["Title"]</h1>
+
+
+<nav class="d-flex flex-wrap gap-2 mb-3" aria-label="Hộp thư duyệt">
+    <a asp-action="Index" asp-route-queue="waiting" class="btn @(ViewBag.Queue == "waiting" ? "btn-danger" : "btn-outline-danger")">Chờ tôi duyệt</a>
+    <a asp-action="Index" asp-route-queue="processed" class="btn @(ViewBag.Queue == "processed" ? "btn-danger" : "btn-outline-danger")">Tôi đã xử lý</a>
+    <a asp-action="Index" asp-route-queue="approved" class="btn @(ViewBag.Queue == "approved" ? "btn-danger" : "btn-outline-danger")">Đã duyệt</a>
+    <a asp-action="Index" asp-route-queue="rejected" class="btn @(ViewBag.Queue == "rejected" ? "btn-danger" : "btn-outline-danger")">Đã từ chối</a>
+</nav>
+<form method="get" data-ajax-auto class="card card-body mb-3">
+    <input type="hidden" name="queue" value="@ViewBag.Queue" />
+    <div class="row g-2">
+        <div class="col-md-3"><label for="inbox-keyword" class="form-label">Tên hoặc mã nhân viên</label><input id="inbox-keyword" name="keyword" value="@ViewBag.Keyword" maxlength="100" class="form-control" /></div>
+        <div class="col-md-3"><label for="inbox-type" class="form-label">Loại đơn</label><select id="inbox-type" name="requestType" class="form-select"><option value="">Tất cả</option>
+            @foreach (var type in ApprovalRequestTypes.All) { <option value="@type.Code" selected="@(ViewBag.RequestType == type.Code)">@type.Name</option> }
+        </select></div>
+        <div class="col-md-2"><label for="inbox-branch" class="form-label">Chi nhánh</label><select id="inbox-branch" name="branchId" class="form-select"><option value="">Tất cả</option>
+            @foreach (var branch in ViewBag.Branches) { <option value="@branch.Id" selected="@(ViewBag.BranchId == branch.Id)">@branch.Name</option> }
+        </select></div>
+        <div class="col-md-2"><label for="inbox-from" class="form-label">Từ ngày</label><input id="inbox-from" type="date" name="from" value="@ViewBag.From" class="form-control" /></div>
+        <div class="col-md-2"><label for="inbox-to" class="form-label">Đến ngày</label><input id="inbox-to" type="date" name="to" value="@ViewBag.To" class="form-control" /></div>
+    </div><button class="btn btn-danger mt-2 align-self-start" type="submit">Tìm kiếm</button>
+</form>
+<p role="status">Tổng @ViewBag.Total đơn · Trang @ViewBag.Page / @ViewBag.Pages</p>
+<div class="card"><div class="table-responsive"><table class="table table-hover mb-0" data-mobile-list>
+    <thead><tr><th>Loại đơn</th><th>Người gửi</th><th>Cấp duyệt</th><th>Trạng thái</th><th>Ngày gửi</th><th>Thao tác</th></tr></thead>
+    <tbody>
+    @foreach (var row in Model)
+    {
+        var type = ApprovalRequestTypes.Find(row.TypeCode);
+        var controller = row.TypeCode switch
+        {
+            ApprovalRequestTypes.AttendanceExplanation => "AttendanceExplanation",
+            ApprovalRequestTypes.ProfileChange => "EmployeeChangeRequests",
+            _ => "WorkRequests"
+        };
+        var id = row.EmployeeChangeRequestId ?? row.WorkRequestId;
+        <tr><td>@(type?.Name ?? row.TypeCode)</td><td>@row.RequesterName</td><td>@row.CurrentStep</td>
+            <td>@(row.Status switch { ApprovalInstanceStatus.Approved => "Đã duyệt", ApprovalInstanceStatus.Rejected => "Đã từ chối", ApprovalInstanceStatus.Cancelled => "Đã hủy", _ => "Chờ duyệt" })</td><td>@row.CreatedAt.ToOffset(TimeSpan.FromHours(7)).ToString("dd/MM/yyyy HH:mm")</td>
+            <td>@if (row.PayrollMonth is { } payrollMonth) { <a asp-controller="Payroll" asp-action="Index" asp-route-branchId="@row.BranchId" asp-route-year="@payrollMonth.Year" asp-route-month="@payrollMonth.Month" class="btn btn-sm btn-outline-danger">B?ng l??ng</a> }
+                else if (row.ClosingMonth is { } closingMonth) { <a asp-controller="AttendanceClosing" asp-action="Index" asp-route-branchId="@row.BranchId" asp-route-year="@closingMonth.Year" asp-route-month="@closingMonth.Month" class="btn btn-sm btn-outline-danger">Bảng công</a> }
+                else if (row.TypeCode == ApprovalRequestTypes.WorkSchedule) { <a asp-controller="WorkSchedule" asp-action="Index" asp-route-branchId="@row.BranchId" class="btn btn-sm btn-outline-danger">Xác nhận lịch</a> }
+                else { <a asp-controller="@controller" asp-action="Details" asp-route-id="@id" class="btn btn-sm btn-outline-danger">Chi tiết</a> }
+            @if (ViewBag.Queue == "waiting" && managed.Contains(row.Id) && approvers.Any(person => person.InstanceId == row.Id))
+            {
+                <details class="mt-2"><summary>Chuyển người duyệt</summary>
+                    <form asp-action="Reassign" method="post" class="approval-reassign-form mt-2" data-search-url="@Url.Action("SearchReplacement")" data-instance-id="@row.Id">
+                        <input type="hidden" name="instanceId" value="@row.Id" />
+                        <label class="form-label">Người duyệt cũ<select name="oldEmployeeId" class="form-select" required>
+                            @foreach (var person in approvers.Where(person => person.InstanceId == row.Id))
+                            { <option value="@person.EmployeeId">@person.Name</option> }
+                        </select></label>
+                        <label class="form-label">Tìm người duyệt mới<input type="search" class="form-control approval-reassign-search" placeholder="Tên hoặc mã nhân viên" /></label>
+                        <label class="form-label">Người duyệt mới<select name="newEmployeeId" class="form-select approval-reassign-result" required></select></label>
+                        <label class="form-label">Lý do<textarea name="reason" maxlength="300" class="form-control" required></textarea></label>
+                        <button type="submit" class="btn btn-sm btn-danger">Chuyển người duyệt</button>
+                    </form>
+                </details>
+            }
+            </td></tr>
+    }
+    @if (Model.Count == 0) { <tr><td colspan="6" class="text-center text-muted py-4">Chưa có đơn phù hợp.</td></tr> }
+    </tbody>
+</table></div></div>
+<nav class="d-flex justify-content-between mt-3" aria-label="Phân trang hộp thư">
+    @if (ViewBag.Page > 1) { <a class="btn btn-outline-danger" asp-action="Index" asp-route-queue="@ViewBag.Queue" asp-route-page="@(ViewBag.Page - 1)" asp-route-keyword="@ViewBag.Keyword" asp-route-requestType="@ViewBag.RequestType" asp-route-branchId="@ViewBag.BranchId" asp-route-from="@ViewBag.From" asp-route-to="@ViewBag.To">Trang trước</a> }
+    @if (ViewBag.Page < ViewBag.Pages) { <a class="btn btn-outline-danger" asp-action="Index" asp-route-queue="@ViewBag.Queue" asp-route-page="@(ViewBag.Page + 1)" asp-route-keyword="@ViewBag.Keyword" asp-route-requestType="@ViewBag.RequestType" asp-route-branchId="@ViewBag.BranchId" asp-route-from="@ViewBag.From" asp-route-to="@ViewBag.To">Trang sau</a> }
+</nav>
+
+
+</div>
+@section Scripts { <script src="~/js/approval-inbox.js" asp-append-version="true" defer></script> }

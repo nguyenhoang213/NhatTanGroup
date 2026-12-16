@@ -1,0 +1,16 @@
+﻿@model PublicPageModel
+@{var item=Model.Content!;var d=item.Document;}
+@if(Model.Module=="pages" && item.Item.Slug=="gioi-thieu" && d.VisualPage==null)
+{
+    <partial name="_HospitalityIntroduction" model="Model" />
+}
+else
+{
+<partial name="_DetailHeading" model="Model" />
+@if(d.VisualPage!=null){<partial name="_VisualPage" model="@((item,Model))" />}else{
+<section class="section"><div class="container-reading rich-copy">@Html.Raw(d.Body)</div></section>
+<partial name="_Sections" model="Model" />
+}
+@if(d.VisualPage?.Html.Contains("detail-extras",StringComparison.Ordinal)!=true){<partial name="_DetailAfterContent" model="Model" />}
+}
+

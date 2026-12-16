@@ -1,0 +1,134 @@
+﻿@model NhatTanHRM.Models.ContractType
+
+@{
+    ViewData["Title"] = "Chỉnh sửa loại hợp đồng";
+}
+
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="fw-bold mb-1">Chỉnh sửa loại hợp đồng</h3>
+            <p class="text-muted mb-0">
+                Cập nhật thông tin loại hợp đồng
+            </p>
+        </div>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Quay lại
+        </a>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-4">
+
+            <form asp-action="Edit"
+                  asp-route-id="@Model.ContractTypeID"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden" asp-for="ContractTypeID" />
+
+                <div asp-validation-summary="All"
+                     class="text-danger mb-3"></div>
+
+                <div class="row">
+
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="ContractTypeCode"
+                               class="form-label fw-semibold">
+                            Mã loại hợp đồng
+                        </label>
+
+                        <input asp-for="ContractTypeCode"
+                               class="form-control bg-light"
+                               readonly />
+
+                        <small class="text-muted">
+                            Không thể thay đổi mã loại hợp đồng.
+                        </small>
+                    </div>
+
+                    <div class="col-md-8 mb-3">
+                        <label asp-for="ContractTypeName"
+                               class="form-label fw-semibold">
+                            Tên loại hợp đồng
+                            <span class="text-danger">*</span>
+                        </label>
+
+                        <input asp-for="ContractTypeName"
+                               class="form-control" />
+
+                        <span asp-validation-for="ContractTypeName"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-12 mb-3">
+                        <label asp-for="Description"
+                               class="form-label fw-semibold">
+                            Mô tả
+                        </label>
+
+                        <textarea asp-for="Description"
+                                  class="form-control"
+                                  rows="4"></textarea>
+
+                        <span asp-validation-for="Description"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-12 mb-3">
+
+                        <label class="form-label fw-semibold">
+                            Trạng thái
+                        </label>
+
+                        <div class="form-check form-switch">
+
+                            <input asp-for="isActive"
+                                   class="form-check-input"
+                                   role="switch" />
+
+                            <label asp-for="isActive"
+                                   class="form-check-label">
+                                Đang hoạt động
+                            </label>
+
+                        </div>
+
+                        <small class="text-muted">
+                            Loại hợp đồng ngừng hoạt động sẽ không
+                            được lựa chọn khi tạo hợp đồng mới.
+                        </small>
+
+                    </div>
+
+                </div>
+
+                <hr />
+
+                <div class="d-flex justify-content-end gap-2">
+
+                    <a asp-action="Index"
+                       class="btn btn-outline-secondary">
+                        Hủy bỏ
+                    </a>
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-floppy"></i>
+                        Lưu thay đổi
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "actor": "actor-01",
+    "roles": [
+      "SuperAdmin"
+    ],
+    "route": "/WorkReports/Details?id={id}",
+    "status": 302,
+    "redirect": "/Account/AccessDenied?ReturnUrl={protected-route}",
+    "partialMissing": false
+  },
+  {
+    "actor": "actor-02",
+    "roles": [
+      "IT"
+    ],
+    "route": "/WorkReports/Details?id={id}",
+    "status": 500,
+    "redirect": "",
+    "partialMissing": true
+  }
+]

@@ -1,0 +1,16 @@
+@model NhatTanHRM.Models.WorkReportField
+@using NhatTanHRM.Models
+@using NhatTanHRM.Services
+@{var prefix=ViewData["ReportFieldPrefix"] as string;string? FieldName(string key)=>prefix==null?null:prefix+"."+key;}
+<details class="wm-report-card" data-report-field open>
+<summary data-report-title>@(string.IsNullOrWhiteSpace(Model.Name)?"Trường báo cáo mới":Model.Name)</summary>
+<input name="@FieldName("Key")" data-report-name="Key" type="hidden" value="@Model.Key"/><input name="@FieldName("Order")" data-report-name="Order" type="hidden" value="@Model.Order"/>
+<div class="wm-report-grid wm-report-basics">
+<label>Tên trường *<input name="@FieldName("Name")" data-report-name="Name" class="form-control" value="@Model.Name" required maxlength="120" placeholder="Ví dụ: Doanh thu thực tế"/></label>
+<label>Kiểu dữ liệu<select name="@FieldName("Type")" data-report-name="Type" class="form-select">@foreach(var type in Enum.GetValues<WorkReportFieldType>()){<option value="@type" selected="@(Model.Type==type)">@WorkTaskReportService.TypeName(type)</option>}</select></label>
+<label data-report-show="numeric">Đơn vị tính<input name="@FieldName("Unit")" data-report-name="Unit" class="form-control" maxlength="30" value="@Model.Unit" placeholder="Ví dụ: VNĐ, kg, giờ"/></label>
+<label class="wm-report-wide" data-report-show="choices">Danh sách lựa chọn<textarea name="@FieldName("Options")" data-report-name="Options" class="form-control" rows="3" maxlength="8000" placeholder="Mỗi dòng một lựa chọn">@Model.Options</textarea></label>
+</div>
+<partial name="~/Views/MyWork/_ReportFieldOptions.cshtml" model="Model"/>
+<div class="wm-report-card-footer"><label class="wm-report-check"><input name="@FieldName("Required")" data-report-name="Required" type="checkbox" value="true" checked="@Model.Required"/> Bắt buộc nhập</label><input name="@FieldName("Required")" data-report-name="Required" type="hidden" value="false"/><div class="wm-report-card-actions"><button type="button" data-report-duplicate class="btn btn-light btn-sm">Nhân bản</button><button type="button" data-report-up class="btn btn-light btn-sm" aria-label="Đưa trường lên">↑</button><button type="button" data-report-down class="btn btn-light btn-sm" aria-label="Đưa trường xuống">↓</button><button type="button" data-report-remove class="btn btn-outline-danger btn-sm">Xóa</button></div></div>
+</details>

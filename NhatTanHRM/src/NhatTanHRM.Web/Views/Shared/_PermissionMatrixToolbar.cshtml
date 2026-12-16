@@ -1,0 +1,38 @@
+@{
+    var accountMatrix = ViewData["AccountMatrix"] is true;
+}
+<div class="permission-stats mb-3" aria-live="polite">
+    <span>Chức năng <strong data-stat-modules>0</strong></span>
+    <span>Quyền theo vai trò <strong data-count-inherited>0</strong></span>
+    @if (accountMatrix)
+    {
+        <span>Quyền quản lý <strong data-stat-total>0</strong></span>
+        <span>Cấp riêng <strong data-count-granted>0</strong></span>
+        <span>Thu hồi <strong data-count-denied>0</strong></span>
+    }
+    else
+    {
+        <span>Tổng quyền quản lý <strong data-stat-total>0</strong></span>
+    }
+    <span>Chưa lưu <strong data-stat-dirty>0</strong></span>
+</div>
+<div class="card card-body mb-3 permission-toolbar">
+    <div class="d-flex flex-wrap gap-2">
+        <input type="search" class="form-control permission-search" placeholder="Tìm chức năng hoặc quyền" data-permission-search aria-label="Tìm chức năng hoặc quyền" />
+        <select class="form-select permission-filter" data-group-filter aria-label="Lọc nhóm"><option value="">Tất cả nhóm</option></select>
+        <select class="form-select permission-filter" data-state-filter aria-label="Lọc trạng thái">
+            <option value="">Mọi trạng thái</option><option value="effective">Đang cấp</option><option value="none">Chưa cấp</option>
+            @if (accountMatrix)
+            {
+                <option value="inherited">Kế thừa</option><option value="granted">Cấp riêng</option><option value="denied">Thu hồi</option>
+            }
+        </select>
+        <button type="button" class="btn btn-outline-secondary" data-expand-all>Mở tất cả</button>
+        <button type="button" class="btn btn-outline-secondary" data-collapse-all>Thu gọn</button>
+        @if (accountMatrix)
+        {
+            <button type="button" class="btn btn-outline-secondary" data-reset-overrides>Khôi phục kế thừa</button>
+        }
+    </div>
+    <p class="small text-muted mb-0 mt-2" data-search-results></p>
+</div>

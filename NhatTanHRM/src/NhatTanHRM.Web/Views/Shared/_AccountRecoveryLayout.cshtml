@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>@ViewData["Title"] - Nhật Tân Group</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/account-recovery.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/design-system.css" asp-append-version="true" />
+</head>
+<body class="hrms-ui auth-page">
+    <main class="container content recovery-shell">
+        <section class="card border-0 shadow-sm recovery-card">
+            <partial name="_PageMessages" />
+            <div class="text-center mb-4"><img src="~/assets/images/logo.png" width="80" height="80" alt="Nhật Tân Group" /></div>
+            @RenderBody()
+            <footer class="text-center text-muted small mt-4"><partial name="_Copyright" /></footer>
+        </section>
+    </main>
+    <script src="~/js/page-messages.js" asp-append-version="true"></script>
+    <script src="~/js/ui-lifecycle.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

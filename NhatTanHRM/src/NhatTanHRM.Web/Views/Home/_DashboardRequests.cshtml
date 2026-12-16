@@ -1,0 +1,30 @@
+﻿@using NhatTanHRM.Models.ViewModels
+@model IReadOnlyList<DashboardRequest>
+<section class="dashboard-panel">
+    <div class="dashboard-panel-heading">
+        <h2>Yêu cầu của tôi</h2>
+        <span class="dashboard-pill dashboard-tone-amber">@Model.Count chờ duyệt</span>
+    </div>
+    @if (Model.Count == 0)
+    {
+        <p class="dashboard-empty">Bạn không có yêu cầu nào đang chờ duyệt.</p>
+    }
+    <ul class="dashboard-list dashboard-pending-requests">
+        @foreach (var request in Model)
+        {
+            var (text, tone) = request.Status switch
+            {
+                "Pending" => ("Chờ duyệt", "amber"),
+                "Approved" => ("Đã duyệt", "green"),
+                "Rejected" => ("Từ chối", "red"),
+                _ => ("Không xác định", "slate")
+            };
+            <li>
+                <a href="@Url.Action(request.Action,request.Controller,new{id=request.Action=="Index"?(long?)null:request.Id,branchId=request.BranchId,year=request.Year,month=request.Month})" class="dashboard-request">
+                    <span>@request.Title <small class="d-block text-muted">@request.SentAt.ToString("dd/MM/yyyy HH:mm")</small></span>
+                    <span class="dashboard-pill dashboard-tone-@tone">@text</span>
+                </a>
+            </li>
+        }
+    </ul>
+</section>

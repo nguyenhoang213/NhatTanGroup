@@ -1,0 +1,19 @@
+@model NhatTanHRM.Models.WorkTask
+@using NhatTanHRM.Models
+@{
+    ViewData["Title"] = "Chi tiết công việc";
+}
+<div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+    <div><h1 class="h3 mb-0">@Model.Title</h1></div>
+    <a asp-action="Index" class="btn btn-outline-secondary">Quay lại</a>
+</div>
+<div class="card card-body mb-3">
+    <dl class="row mb-0">
+        <dt class="col-sm-3">Người phụ trách</dt><dd class="col-sm-9">@Model.AssignedToEmployee.LastName @Model.AssignedToEmployee.FirstName</dd>
+        <dt class="col-sm-3">Người tạo</dt><dd class="col-sm-9">@(Model.CreatedByEmployee == null ? "Hệ thống" : Model.CreatedByEmployee.LastName + " " + Model.CreatedByEmployee.FirstName)</dd>
+        <dt class="col-sm-3">Trạng thái</dt><dd class="col-sm-9">@WorkTaskStatusText.Get(Model.Status)</dd>
+        <dt class="col-sm-3">Tiến độ</dt><dd class="col-sm-9">@Model.Progress.ToString("0.#")%</dd>
+        <dt class="col-sm-3">Hạn hoàn thành</dt><dd class="col-sm-9">@(Model.DueAt?.ToString("dd/MM/yyyy HH:mm") ?? "Không hạn")</dd>
+    </dl>
+</div>
+<div class="card card-body"><h2 class="h5">Mô tả</h2><p class="mb-0" style="white-space:pre-wrap">@(Model.Description ?? "Chưa có mô tả.")</p></div>

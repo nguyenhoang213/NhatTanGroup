@@ -1,0 +1,444 @@
+﻿Controller,Action,Methods,RouteTemplate,Coverage,Reason
+Account,Login,GET,/Account/Login,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+Account,Login,POST,/Account/Login,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+Account,AccessDenied,GET,/Account/AccessDenied,NOT_GRANTED,Existing account lacks the required permission or employee scope. No grants changed.
+Account,Logout,POST,/Account/Logout,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+Account,ChangePassword,GET,/Account/ChangePassword,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+Account,ChangePassword,POST,/Account/ChangePassword,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+Account,ForgotPassword,GET,/Account/ForgotPassword,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+Account,ForgotPassword,POST,/Account/ForgotPassword,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+Account,VerifyPasswordOtp,GET,/Account/VerifyPasswordOtp,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+Account,VerifyPasswordOtp,POST,/Account/VerifyPasswordOtp,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+Account,RecoverPassword,GET,/Account/RecoverPassword,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+Account,RecoverPassword,POST,/Account/RecoverPassword,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+AccountManagement,Index,conventional,/AccountManagement/Index,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+AccountManagement,Create,GET,/AccountManagement/Create,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+AccountManagement,Create,POST,/AccountManagement/Create,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+AccountManagement,Edit,GET,/AccountManagement/Edit,NOT_GRANTED,Existing account lacks the required permission or employee scope. No grants changed.
+AccountManagement,Edit,POST,/AccountManagement/Edit,NOT_GRANTED,Existing account lacks the required permission or employee scope. No grants changed.
+AccountManagement,Delete,POST,/AccountManagement/Delete,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+AccountManagement,ResetPassword,GET,/AccountManagement/ResetPassword,NOT_GRANTED,Existing account lacks the required permission or employee scope. No grants changed.
+AccountManagement,ResetPassword,POST,/AccountManagement/ResetPassword,NOT_GRANTED,Existing account lacks the required permission or employee scope. No grants changed.
+AccountManagement,Details,GET,/AccountManagement/Details,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+Attendance,EventDetails,GET,/Attendance/EventDetails,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+Attendance,DeviceDetails,GET,/Attendance/DeviceDetails,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+Attendance,MappingDetails,GET,/Attendance/MappingDetails,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+Attendance,Index,conventional,/Attendance/Index,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+Attendance,DeviceStatuses,GET,/Attendance/DeviceStatuses,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+Attendance,Device,conventional,/Attendance/Device,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+Attendance,Device,POST,/Attendance/Device,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+Attendance,DeleteDevice,POST,/Attendance/DeleteDevice,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+Attendance,Mappings,conventional,/Attendance/Mappings,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+Attendance,Mapping,conventional,/Attendance/Mapping,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+Attendance,Mapping,POST,/Attendance/Mapping,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+Attendance,Events,conventional,/Attendance/Events,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+Attendance,Export,conventional,/Attendance/Export,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+Attendance,Resolve,conventional,/Attendance/Resolve,NOT_GRANTED,Existing account lacks the required permission or employee scope. No grants changed.
+Attendance,Resolve,POST,/Attendance/Resolve,NOT_GRANTED,Existing account lacks the required permission or employee scope. No grants changed.
+Attendance,Reprocess,POST,/Attendance/Reprocess,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+LeaveManagement,TypeDetails,GET,/LeaveManagement/TypeDetails,NO_EXISTING_DATA,No existing LeaveType
+LeaveManagement,Index,GET,/LeaveManagement/Index,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+LeaveManagement,OvertimeTypes,GET,/LeaveManagement/OvertimeTypes,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+LeaveManagement,OvertimeTypes,POST,/LeaveManagement/OvertimeTypes,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+LeaveManagement,Type,GET,/LeaveManagement/Type,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+LeaveManagement,Type,POST,/LeaveManagement/Type,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+LeaveManagement,DeleteType,GET,/LeaveManagement/DeleteType,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+LeaveManagement,DeleteType,POST,/LeaveManagement/DeleteType,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+LeaveManagement,Balances,GET,/LeaveManagement/Balances,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+LeaveManagement,SetBalance,POST,/LeaveManagement/SetBalance,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+Admin,Index,conventional,/Admin/Index,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+AdministrativeAddress,Units,GET,/AdministrativeAddress/Units,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+AdministrativeAddress,Convert,GET,/AdministrativeAddress/Convert,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+ApprovalInbox,SearchReplacement,GET,/ApprovalInbox/SearchReplacement,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+ApprovalInbox,Reassign,POST,/ApprovalInbox/Reassign,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+ApprovalInbox,Index,GET,/ApprovalInbox/Index,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+AttendanceClosing,Index,GET,/AttendanceClosing/Index,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+AttendanceClosing,Branch,GET,/AttendanceClosing/Branch,COMPONENT_IN_PARENT,Partial view must be opened inside its actual parent UI; no standalone synthetic wrapper used.
+AttendanceClosing,Day,GET,/AttendanceClosing/Day,COMPONENT_IN_PARENT,Partial view must be opened inside its actual parent UI; no standalone synthetic wrapper used.
+AttendanceClosing,Changes,GET,/AttendanceClosing/Changes,COMPONENT_IN_PARENT,Partial view must be opened inside its actual parent UI; no standalone synthetic wrapper used.
+AttendanceClosing,History,GET,/AttendanceClosing/History,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+AttendanceClosing,Version,GET,/AttendanceClosing/Version,COMPONENT_IN_PARENT,Partial view must be opened inside its actual parent UI; no standalone synthetic wrapper used.
+AttendanceClosing,Refresh,POST,/AttendanceClosing/Refresh,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+AttendanceClosing,Submit,POST,/AttendanceClosing/Submit,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+AttendanceClosing,Decide,POST,/AttendanceClosing/Decide,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+AttendanceClosing,Withdraw,POST,/AttendanceClosing/Withdraw,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+AttendanceClosing,Reopen,POST,/AttendanceClosing/Reopen,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+AttendanceClosing,Confirm,POST,/AttendanceClosing/Confirm,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+AttendanceClosing,LockEditing,POST,/AttendanceClosing/LockEditing,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+AttendanceClosing,UnlockEditing,POST,/AttendanceClosing/UnlockEditing,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+AttendanceClosing,Export,GET,/AttendanceClosing/Export,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+AttendanceExplanation,Index,GET,/AttendanceExplanation/Index,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+AttendanceExplanation,Create,GET,/AttendanceExplanation/Create,COMPONENT_IN_PARENT,Partial view must be opened inside its actual parent UI; no standalone synthetic wrapper used.
+AttendanceExplanation,Create,POST,/AttendanceExplanation/Create,COMPONENT_IN_PARENT,Partial view must be opened inside its actual parent UI; no standalone synthetic wrapper used.
+AttendanceExplanation,Review,GET,/AttendanceExplanation/Review,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+AttendanceExplanation,Export,GET,/AttendanceExplanation/Export,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+AttendanceExplanation,Details,GET,/AttendanceExplanation/Details,NO_EXISTING_DATA,No existing AttendanceExplanation
+AttendanceExplanation,Decide,POST,/AttendanceExplanation/Decide,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+AttendanceExplanation,Evidence,GET,/AttendanceExplanation/Evidence,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+AttendanceExplanation,Attachment,GET,/AttendanceExplanation/Attachment,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+Branch,Index,conventional,/Branch/Index,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+Branch,Create,GET,/Branch/Create,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+Branch,Create,POST,/Branch/Create,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+Branch,Edit,GET,/Branch/Edit,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+Branch,WorkflowPanel,GET,/Branch/WorkflowPanel,COMPONENT_IN_PARENT,Partial view must be opened inside its actual parent UI; no standalone synthetic wrapper used.
+Branch,EmployeesPanel,GET,/Branch/EmployeesPanel,COMPONENT_IN_PARENT,Partial view must be opened inside its actual parent UI; no standalone synthetic wrapper used.
+Branch,SearchWorkflowApprovers,GET,/Branch/SearchWorkflowApprovers,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+Branch,SaveWorkflow,POST,/Branch/SaveWorkflow,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+Branch,SaveWorkflowBulk,POST,/Branch/SaveWorkflowBulk,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+Branch,Edit,POST,/Branch/Edit,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+Branch,Delete,GET,/Branch/Delete,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+Branch,Delete,POST,/Branch/Delete,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+Branch,Details,GET,/Branch/Details,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+CandidateApplicants,Index,GET,/CandidateApplicants/Index,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+CandidateApplicants,Details,GET,/CandidateApplicants/Details,NO_EXISTING_DATA,No existing CandidateApplicant
+CandidateApplicants,GetWards,GET,/CandidateApplicants/GetWards,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+CandidateApplicants,ExportToExcel,GET,/CandidateApplicants/ExportToExcel,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+CandidateApplicants,Create,GET,/CandidateApplicants/Create,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+CandidateApplicants,Create,POST,/CandidateApplicants/Create,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+CandidateApplicants,Edit,GET,/CandidateApplicants/Edit,NO_EXISTING_DATA,No existing CandidateApplicant
+CandidateApplicants,Edit,POST,/CandidateApplicants/Edit,NO_EXISTING_DATA,No existing CandidateApplicant
+CandidateApplicants,Delete,GET,/CandidateApplicants/Delete,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+CandidateApplicants,Delete,POST,/CandidateApplicants/Delete,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+CandidateApplicants,Resume,GET,/CandidateApplicants/Resume,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+CandidateApplicants,Avatar,GET,/CandidateApplicants/Avatar,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+CandidateApplicants,ConvertToProbation,GET,/CandidateApplicants/ConvertToProbation,NO_EXISTING_DATA,No existing CandidateApplicant
+CandidateApplicants,ConvertToProbation,POST,/CandidateApplicants/ConvertToProbation,NO_EXISTING_DATA,No existing CandidateApplicant
+CandidateApplicants,Apply,GET,tuyen-dung,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+CandidateApplicants,Apply,POST,tuyen-dung,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+CandidateApplicants,ApplicationSubmitted,GET,tuyen-dung/da-gui,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+CandidateApplicants,ApplicationUnits,GET,tuyen-dung/dia-chi,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+CandidateApplicants,ApplicationConvert,GET,tuyen-dung/chuyen-dia-chi,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+CompanyHolidays,Index,GET,/CompanyHolidays/Index,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+CompanyHolidays,Edit,GET,/CompanyHolidays/Edit,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+CompanyHolidays,Edit,POST,/CompanyHolidays/Edit,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+CompanyHolidays,Details,GET,/CompanyHolidays/Details,NO_EXISTING_DATA,No existing CompanyHoliday
+ContractType,Index,conventional,/ContractType/Index,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+ContractType,Create,GET,/ContractType/Create,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+ContractType,Create,POST,/ContractType/Create,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+ContractType,Edit,GET,/ContractType/Edit,NO_EXISTING_DATA,Edit requires an existing record id; no existing department/contract-type record is available. Create form captured separately.
+ContractType,Edit,POST,/ContractType/Edit,NO_EXISTING_DATA,Edit requires an existing record id; no existing department/contract-type record is available. Create form captured separately.
+ContractType,Delete,GET,/ContractType/Delete,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+ContractType,Delete,POST,/ContractType/Delete,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+ContractType,Details,GET,/ContractType/Details,NO_EXISTING_DATA,No existing ContractType
+Department,Index,conventional,/Department/Index,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+Department,Create,GET,/Department/Create,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+Department,Create,POST,/Department/Create,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+Department,Edit,GET,/Department/Edit,NO_EXISTING_DATA,Edit requires an existing record id; no existing department/contract-type record is available. Create form captured separately.
+Department,Edit,POST,/Department/Edit,NO_EXISTING_DATA,Edit requires an existing record id; no existing department/contract-type record is available. Create form captured separately.
+Department,Delete,GET,/Department/Delete,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+Department,Delete,POST,/Department/Delete,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+Department,Details,GET,/Department/Details,NO_EXISTING_DATA,No existing Department
+EmployeeAddress,Index,GET,/EmployeeAddress/Index,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+EmployeeAddress,Confirm,POST,/EmployeeAddress/Confirm,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+EmployeeBiometrics,InspectReplacement,POST,/EmployeeBiometrics/InspectReplacement,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+EmployeeBiometrics,ReplacementPreview,GET,/EmployeeBiometrics/ReplacementPreview,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+EmployeeBiometrics,ReplaceDeviceUser,POST,/EmployeeBiometrics/ReplaceDeviceUser,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+EmployeeBiometrics,BulkSync,GET,/EmployeeBiometrics/BulkSync,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+EmployeeBiometrics,StartBulkSync,POST,/EmployeeBiometrics/StartBulkSync,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+EmployeeBiometrics,BulkSyncStatus,GET,/EmployeeBiometrics/BulkSyncStatus,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+EmployeeBiometrics,RetryBulkSync,POST,/EmployeeBiometrics/RetryBulkSync,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+EmployeeBiometrics,ConfirmBulkOverwrite,POST,/EmployeeBiometrics/ConfirmBulkOverwrite,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+EmployeeBiometrics,Cards,GET,/EmployeeBiometrics/Cards,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+EmployeeBiometrics,SaveCard,POST,/EmployeeBiometrics/SaveCard,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+EmployeeBiometrics,ReadCards,POST,/EmployeeBiometrics/ReadCards,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+EmployeeBiometrics,SyncCard,POST,/EmployeeBiometrics/SyncCard,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+EmployeeBiometrics,DeleteCard,POST,/EmployeeBiometrics/DeleteCard,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+EmployeeBiometrics,RetryDeleteCard,POST,/EmployeeBiometrics/RetryDeleteCard,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+EmployeeBiometrics,Import,GET,/EmployeeBiometrics/Import,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+EmployeeBiometrics,ReadUsers,POST,/EmployeeBiometrics/ReadUsers,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+EmployeeBiometrics,InventoryPreview,GET,/EmployeeBiometrics/InventoryPreview,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+EmployeeBiometrics,ImportUsers,POST,/EmployeeBiometrics/ImportUsers,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+EmployeeBiometrics,Pull,POST,/EmployeeBiometrics/Pull,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+EmployeeBiometrics,PullResults,GET,/EmployeeBiometrics/PullResults,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+EmployeeBiometrics,Profile,GET,/EmployeeBiometrics/Profile,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+EmployeeBiometrics,Devices,GET,/EmployeeBiometrics/Devices,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+EmployeeBiometrics,Status,GET,/EmployeeBiometrics/Status,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+EmployeeBiometrics,History,GET,/EmployeeBiometrics/History,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+EmployeeBiometrics,Probe,POST,/EmployeeBiometrics/Probe,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+EmployeeBiometrics,Capture,POST,/EmployeeBiometrics/Capture,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+EmployeeBiometrics,Save,POST,/EmployeeBiometrics/Save,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+EmployeeBiometrics,Sync,POST,/EmployeeBiometrics/Sync,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+EmployeeBiometrics,SyncUser,POST,/EmployeeBiometrics/SyncUser,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+EmployeeBiometrics,UploadFace,POST,/EmployeeBiometrics/UploadFace,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+EmployeeBiometrics,Delete,POST,/EmployeeBiometrics/Delete,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+EmployeeBiometrics,Cancel,POST,/EmployeeBiometrics/Cancel,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+EmployeeBiometrics,Discard,POST,/EmployeeBiometrics/Discard,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+EmployeeBiometrics,ConfirmStopped,POST,/EmployeeBiometrics/ConfirmStopped,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+EmployeeChangeRequests,Index,GET,/EmployeeChangeRequests/Index,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+EmployeeChangeRequests,Details,GET,/EmployeeChangeRequests/Details,NO_EXISTING_DATA,No existing EmployeeChangeRequest
+EmployeeChangeRequests,Reject,POST,/EmployeeChangeRequests/Reject,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+EmployeeChangeRequests,Approve,POST,/EmployeeChangeRequests/Approve,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+EmployeeContract,Index,conventional,/EmployeeContract/Index,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+EmployeeContract,Details,GET,/EmployeeContract/Details,NO_EXISTING_DATA,No existing EmployeeContract
+EmployeeContract,Download,GET,/EmployeeContract/Download,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+EmployeeContract,Create,GET,/EmployeeContract/Create,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+EmployeeContract,Create,POST,/EmployeeContract/Create,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+EmployeeContract,Edit,GET,/EmployeeContract/Edit,NO_EXISTING_DATA,No existing EmployeeContract
+EmployeeContract,Edit,POST,/EmployeeContract/Edit,NO_EXISTING_DATA,No existing EmployeeContract
+EmployeeContract,Delete,GET,/EmployeeContract/Delete,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+EmployeeContract,Delete,POST,/EmployeeContract/Delete,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+EmployeeContract,Cancel,GET,/EmployeeContract/Cancel,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+EmployeeContract,Cancel,POST,/EmployeeContract/Cancel,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+EmployeeContract,Renew,GET,/EmployeeContract/Renew,NO_EXISTING_DATA,No existing EmployeeContract
+EmployeeContract,Renew,POST,/EmployeeContract/Renew,NO_EXISTING_DATA,No existing EmployeeContract
+EmployeeContract,Terminate,GET,/EmployeeContract/Terminate,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+EmployeeContract,Terminate,POST,/EmployeeContract/Terminate,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+EmployeeContract,ExportToExcel,GET,/EmployeeContract/ExportToExcel,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+EmployeeContract,Mine,GET,/EmployeeContract/Mine,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+EmployeeContract,MineDetails,GET,/EmployeeContract/MineDetails,NO_EXISTING_DATA,No existing EmployeeContract
+EmployeeContract,MineDownload,GET,/EmployeeContract/MineDownload,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+Employee,Index,conventional,/Employee/Index,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+Employee,Create,GET,/Employee/Create,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+Employee,Create,POST,/Employee/Create,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+Employee,Edit,GET,/Employee/Edit,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+Employee,Edit,POST,/Employee/Edit,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+Employee,Delete,GET,/Employee/Delete,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+Employee,Delete,POST,/Employee/Delete,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+Employee,GetWards,GET,/Employee/GetWards,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+Employee,DeleteDocument,POST,/Employee/DeleteDocument,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+Employee,ExportToExcel,GET,/Employee/ExportToExcel,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+Employee,Probation,GET,/Employee/Probation,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+Employee,ConfirmOfficial,GET,/Employee/ConfirmOfficial,NO_ELIGIBLE_RECORD,No active probation employee in current data; existing employees cannot be confirmed again. No trial record was created.
+Employee,ConfirmOfficial,POST,/Employee/ConfirmOfficial,NO_ELIGIBLE_RECORD,No active probation employee in current data; existing employees cannot be confirmed again. No trial record was created.
+Employee,RecruitmentFile,GET,/Employee/RecruitmentFile,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+Employee,Details,GET,/Employee/Details,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+EmployeeEducation,Index,conventional,/EmployeeEducation/Index,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+EmployeeEducation,Create,GET,/EmployeeEducation/Create,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+EmployeeEducation,Create,POST,/EmployeeEducation/Create,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+EmployeeEducation,Edit,GET,/EmployeeEducation/Edit,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+EmployeeEducation,Edit,POST,/EmployeeEducation/Edit,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+EmployeeEducation,Delete,POST,/EmployeeEducation/Delete,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+ExecutiveDashboard,Index,GET,/ExecutiveDashboard/Index,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+ExecutiveDashboard,Block,GET,/ExecutiveDashboard/Block,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+ExecutiveDashboard,Details,GET,/ExecutiveDashboard/Details,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+ExecutiveDashboard,Report,GET,/ExecutiveDashboard/Report,NO_EXISTING_DATA,No existing id
+ExecutiveDashboard,SavePreference,POST,/ExecutiveDashboard/SavePreference,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+HeaderNotifications,PublicKey,GET,/HeaderNotifications/PublicKey,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+HeaderNotifications,Subscription,POST,/HeaderNotifications/Subscription,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+Home,Index,GET,/Home/Index,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+Home,Management,GET,/Home/Management,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+Home,Privacy,conventional,/Home/Privacy,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+Home,Error,conventional,/Home/Error,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+ManagedAttendance,Index,GET,/ManagedAttendance/Index,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+ManagedAttendance,Details,GET,/ManagedAttendance/Details,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+MyPayslips,Index,GET,/MyPayslips/Index,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+MyPayslips,Detail,GET,/MyPayslips/Detail,NO_EXISTING_DATA,No existing id
+MyPayslips,Pdf,GET,/MyPayslips/Pdf,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+MyPayslips,Acknowledge,POST,/MyPayslips/Acknowledge,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+MyPayslips,Inquiry,POST,/MyPayslips/Inquiry,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+MyProfile,Index,conventional,/MyProfile/Index,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+MyProfile,RequestChange,GET,/MyProfile/RequestChange,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+MyProfile,RequestChange,POST,/MyProfile/RequestChange,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+MyProfile,MyRequests,GET,/MyProfile/MyRequests,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+MyProfile,RequestDetails,GET,/MyProfile/RequestDetails,NO_EXISTING_DATA,No existing id
+MySchedule,Index,GET,/MySchedule/Index,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+MyWork,Collaboration,GET,/MyWork/Collaboration,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+MyWork,SaveWorkPreferences,POST,/MyWork/SaveWorkPreferences,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+MyWork,RestoreTask,POST,/MyWork/RestoreTask,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+MyWork,RestoreTaskDetail,POST,/MyWork/RestoreTaskDetail,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+MyWork,UploadWorkspaceDocument,POST,/MyWork/UploadWorkspaceDocument,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+MyWork,DownloadWorkspaceDocument,GET,/MyWork/DownloadWorkspaceDocument,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+MyWork,SetWorkspaceDocumentState,POST,/MyWork/SetWorkspaceDocumentState,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+MyWork,Index,GET,/MyWork/Index,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+MyWork,Create,GET,/MyWork/Create,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+MyWork,Create,POST,/MyWork/Create,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+MyWork,SearchEmployees,GET,/MyWork/SearchEmployees,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+MyWork,Details,GET,/MyWork/Details,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+MyWork,UploadAttachment,POST,/MyWork/UploadAttachment,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+MyWork,DownloadAttachment,GET,/MyWork/DownloadAttachment,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+MyWork,DeleteTask,POST,/MyWork/DeleteTask,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+MyWork,ChangeStatus,POST,/MyWork/ChangeStatus,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+MyWork,UpdateProgress,POST,/MyWork/UpdateProgress,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+MyWork,ToggleChecklist,POST,/MyWork/ToggleChecklist,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+MyWork,SubmitResult,POST,/MyWork/SubmitResult,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+MyWork,AddChecklist,POST,/MyWork/AddChecklist,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+MyWork,AddComment,POST,/MyWork/AddComment,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+MyWork,CreateSharedGroup,POST,/MyWork/CreateSharedGroup,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+MyWork,CreateGroup,POST,/MyWork/CreateGroup,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+MyWork,UpdateGroup,POST,/MyWork/UpdateGroup,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+MyWork,MoveToGroup,POST,/MyWork/MoveToGroup,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+MyWork,DeleteGroup,POST,/MyWork/DeleteGroup,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+MyWork,SavePreference,POST,/MyWork/SavePreference,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+MyWork,RestoreGroup,POST,/MyWork/RestoreGroup,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+MyWork,Edit,GET,/MyWork/Edit,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+MyWork,Edit,POST,/MyWork/Edit,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+MyWork,MoveSpace,POST,/MyWork/MoveSpace,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+MyWork,Bulk,POST,/MyWork/Bulk,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+MyWork,EditChecklist,POST,/MyWork/EditChecklist,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+MyWork,ArchiveChecklist,POST,/MyWork/ArchiveChecklist,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+MyWork,EditComment,POST,/MyWork/EditComment,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+MyWork,HideComment,POST,/MyWork/HideComment,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+MyWork,ArchiveAttachment,POST,/MyWork/ArchiveAttachment,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+MyWork,MentionPeople,GET,/MyWork/MentionPeople,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+MyWork,Export,GET,/MyWork/Export,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+MyWork,Library,GET,/MyWork/Library,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+MyWork,SaveLibrary,POST,/MyWork/SaveLibrary,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+MyWork,PreviewLibrary,POST,/MyWork/PreviewLibrary,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+MyWork,UseLibrary,POST,/MyWork/UseLibrary,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+MyWork,ShareLibrary,POST,/MyWork/ShareLibrary,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+MyWork,LibraryState,POST,/MyWork/LibraryState,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+MyWork,DownloadLibraryDocument,GET,/MyWork/DownloadLibraryDocument,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+MyWork,SaveTaskMetadata,POST,/MyWork/SaveTaskMetadata,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+MyWork,DependencyTasks,GET,/MyWork/DependencyTasks,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+MyWork,SaveDependency,POST,/MyWork/SaveDependency,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+MyWork,SaveRecurring,POST,/MyWork/SaveRecurring,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+MyWork,PreviewRecurring,POST,/MyWork/PreviewRecurring,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+MyWork,Repeating,GET,/MyWork/Repeating,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+MyWork,CopyTask,GET,/MyWork/CopyTask,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+MyWork,CopyTask,POST,/MyWork/CopyTask,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+MyWork,SaveTemplate,POST,/MyWork/SaveTemplate,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+MyWork,TemplateVersion,GET,/MyWork/TemplateVersion,NOT_GRANTED,Existing account lacks the required permission or employee scope. No grants changed.
+MyWork,ArchiveTemplate,POST,/MyWork/ArchiveTemplate,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+MyWork,Schedule,GET,/MyWork/Schedule,NOT_GRANTED,Existing account lacks the required permission or employee scope. No grants changed.
+MyWork,Schedule,POST,/MyWork/Schedule,NOT_GRANTED,Existing account lacks the required permission or employee scope. No grants changed.
+MyWork,PreviewSchedule,POST,/MyWork/PreviewSchedule,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+MyWork,ChangeSchedule,POST,/MyWork/ChangeSchedule,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+MyWork,SaveReportForm,POST,/MyWork/SaveReportForm,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+MyWork,SubmitStructuredReport,POST,/MyWork/SubmitStructuredReport,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+MyWork,ExportChildReport,GET,/MyWork/ExportChildReport,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+MyWork,AcceptTask,POST,/MyWork/AcceptTask,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+MyWork,ResendAcceptance,POST,/MyWork/ResendAcceptance,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+MyWork,RequestOperation,POST,/MyWork/RequestOperation,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+MyWork,DecideOperation,POST,/MyWork/DecideOperation,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+MyWork,WithdrawOperation,POST,/MyWork/WithdrawOperation,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+MyWork,WorkflowPeople,GET,/MyWork/WorkflowPeople,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+MyWork,ReassignReviewer,POST,/MyWork/ReassignReviewer,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+News,Index,GET,/News/Index,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+News,Details,GET,/News/Details,NO_EXISTING_DATA,No existing NewsArticle
+News,Edit,GET,/News/Edit,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+News,Edit,POST,/News/Edit,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+News,Publish,POST,/News/Publish,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+News,Attachment,GET,/News/Attachment,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+Notifications,Index,GET,/Notifications/Index,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+Notifications,Header,GET,/Notifications/Header,COMPONENT_IN_PARENT,Partial view must be opened inside its actual parent UI; no standalone synthetic wrapper used.
+Notifications,UnreadCount,GET,/Notifications/UnreadCount,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+Notifications,ReadAll,POST,/Notifications/ReadAll,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+Notifications,Update,POST,/Notifications/Update,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+Notifications,Open,POST,/Notifications/Open,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+OvertimeSettings,Index,GET,/OvertimeSettings/Index,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+OvertimeSettings,Save,POST,/OvertimeSettings/Save,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+PayrollComponents,Index,GET,/PayrollComponents/Index,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+PayrollComponents,Edit,GET,/PayrollComponents/Edit,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+PayrollComponents,Details,GET,/PayrollComponents/Details,NO_EXISTING_DATA,No existing PayrollComponent
+PayrollComponents,Edit,POST,/PayrollComponents/Edit,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+PayrollComponents,Save,POST,/PayrollComponents/Save,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+Payroll,Index,GET,/Payroll/Index,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+Payroll,Detail,GET,/Payroll/Detail,NO_EXISTING_DATA,No existing PayrollBatchVersion
+Payroll,Initialize,POST,/Payroll/Initialize,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+Payroll,Calculate,POST,/Payroll/Calculate,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+Payroll,Manual,POST,/Payroll/Manual,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+Payroll,Submit,POST,/Payroll/Submit,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+Payroll,Approve,POST,/Payroll/Approve,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+Payroll,Return,POST,/Payroll/Return,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+Payroll,Withdraw,POST,/Payroll/Withdraw,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+Payroll,Reopen,POST,/Payroll/Reopen,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+Payroll,Release,POST,/Payroll/Release,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+Payroll,Inquiries,GET,/Payroll/Inquiries,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+Payroll,Respond,POST,/Payroll/Respond,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+Payroll,Export,GET,/Payroll/Export,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+Payroll,ImportPreview,POST,/Payroll/ImportPreview,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+Payroll,ImportConfirm,POST,/Payroll/ImportConfirm,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+PayrollOverview,Index,GET,/PayrollOverview/Index,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+PayrollPayments,Index,GET,/PayrollPayments/Index,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+PayrollPayments,Record,POST,/PayrollPayments/Record,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+PayrollPayments,Attach,POST,/PayrollPayments/Attach,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+PayrollPayments,Receipt,GET,/PayrollPayments/Receipt,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+PayrollPayments,Export,GET,/PayrollPayments/Export,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+PayrollReports,Index,GET,/PayrollReports/Index,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+PayrollReports,Export,GET,/PayrollReports/Export,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+PayrollTemplates,Index,GET,/PayrollTemplates/Index,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+PayrollTemplates,Edit,GET,/PayrollTemplates/Edit,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+PayrollTemplates,Details,GET,/PayrollTemplates/Details,NO_EXISTING_DATA,No existing PayrollTemplate
+PayrollTemplates,Save,POST,/PayrollTemplates/Save,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+PayrollTemplates,Preview,POST,/PayrollTemplates/Preview,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+PersonalAttendance,Index,GET,/PersonalAttendance/Index,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+Position,Index,conventional,/Position/Index,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+Position,Create,GET,/Position/Create,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+Position,Create,POST,/Position/Create,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+Position,Edit,GET,/Position/Edit,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+Position,Edit,POST,/Position/Edit,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+Position,Delete,GET,/Position/Delete,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+Position,Delete,POST,/Position/Delete,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+Position,Details,GET,/Position/Details,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+SalarySettings,Index,GET,/SalarySettings/Index,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+SalarySettings,Detail,GET,/SalarySettings/Detail,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+SalarySettings,Save,POST,/SalarySettings/Save,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+SalarySettings,Bulk,POST,/SalarySettings/Bulk,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+SalarySettings,Export,GET,/SalarySettings/Export,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+SalarySettings,ImportPreview,POST,/SalarySettings/ImportPreview,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+SalarySettings,ImportConfirm,POST,/SalarySettings/ImportConfirm,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+WorkShift,Details,GET,/WorkShift/Details,NO_EXISTING_DATA,No existing WorkShift
+WorkShift,Index,conventional,/WorkShift/Index,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+WorkShift,Edit,GET,/WorkShift/Edit,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+WorkShift,Edit,POST,/WorkShift/Edit,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+WorkShift,SaveFromSchedule,POST,/WorkShift/SaveFromSchedule,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+WorkShift,ChangeStatus,POST,/WorkShift/ChangeStatus,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+WorkShift,Delete,POST,/WorkShift/Delete,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+WorkSchedulePattern,Details,GET,/WorkSchedulePattern/Details,NO_EXISTING_DATA,No existing WorkSchedulePattern
+WorkSchedulePattern,Index,conventional,/WorkSchedulePattern/Index,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+WorkSchedulePattern,Edit,GET,/WorkSchedulePattern/Edit,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+WorkSchedulePattern,Edit,POST,/WorkSchedulePattern/Edit,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+WorkSchedulePattern,Delete,POST,/WorkSchedulePattern/Delete,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+WorkManagement,Details,GET,/WorkManagement/Details,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+WorkManagement,DeleteTask,POST,/WorkManagement/DeleteTask,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+WorkManagement,Index,GET,/WorkManagement/Index,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+WorkManagement,SaveDashboard,POST,/WorkManagement/SaveDashboard,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+WorkManagement,Export,GET,/WorkManagement/Export,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+WorkReports,Index,GET,/WorkReports/Index,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+WorkReports,SaveDashboard,POST,/WorkReports/SaveDashboard,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+WorkReports,Details,GET,/WorkReports/Details,HTTP_ERROR / NOT_GRANTED,Existing account lacks the required permission or employee scope. No grants changed.; Re-tested with a valid task id: account without employee link is redirected to access denied; IT account receives HTTP 500 (missing _TaskManagement partial).
+WorkReports,Export,GET,/WorkReports/Export,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+WorkRequests,Index,GET,/WorkRequests/Index,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+WorkRequests,Create,GET,/WorkRequests/Create,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+WorkRequests,Create,POST,/WorkRequests/Create,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+WorkRequests,OvertimePreview,GET,/WorkRequests/OvertimePreview,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+WorkRequests,Details,GET,/WorkRequests/Details,NO_EXISTING_DATA,No existing WorkRequest
+WorkRequests,Evidence,GET,/WorkRequests/Evidence,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+WorkRequests,Decide,POST,/WorkRequests/Decide,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+WorkRequests,ConfirmOvertime,POST,/WorkRequests/ConfirmOvertime,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+WorkRequests,OvertimeReport,GET,/WorkRequests/OvertimeReport,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+WorkRequests,ExportOvertime,GET,/WorkRequests/ExportOvertime,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+WorkSchedule,Index,conventional,/WorkSchedule/Index,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+WorkSchedule,Grid,GET,/WorkSchedule/Grid,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+WorkSchedule,CopyPeople,GET,/WorkSchedule/CopyPeople,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+WorkSchedule,Plan,POST,/WorkSchedule/Plan,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+WorkSchedule,SaveBatch,POST,/WorkSchedule/SaveBatch,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+WorkSchedule,History,GET,/WorkSchedule/History,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+WorkSchedule,Reviews,GET,/WorkSchedule/Reviews,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+WorkSchedule,ReviewChanges,GET,/WorkSchedule/ReviewChanges,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+WorkSchedule,ReviewAction,POST,/WorkSchedule/ReviewAction,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+Workspaces,Create,GET,/Workspaces/Create,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+Workspaces,Create,POST,/Workspaces/Create,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+Workspaces,Settings,GET,/Workspaces/Settings,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+Workspaces,Edit,POST,/Workspaces/Edit,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+Workspaces,SearchEmployees,GET,/Workspaces/SearchEmployees,API_OR_EMBEDDED_COMPONENT,"No standalone Razor page, or state requires a parent UI/existing data. See view coverage and captured parent screens."
+Workspaces,AddMembers,POST,/Workspaces/AddMembers,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+Workspaces,RemoveMember,POST,/Workspaces/RemoveMember,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+Workspaces,ChangeRole,POST,/Workspaces/ChangeRole,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+Workspaces,TransferOwnership,POST,/Workspaces/TransferOwnership,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+Workspaces,Archive,POST,/Workspaces/Archive,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+Workspaces,Restore,POST,/Workspaces/Restore,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+Workspaces,SaveTabs,POST,/Workspaces/SaveTabs,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+Workspaces,SaveGroup,POST,/Workspaces/SaveGroup,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+Workspaces,Configure,POST,/Workspaces/Configure,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+Workspaces,MoveTask,POST,/Workspaces/MoveTask,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+Workspaces,Metadata,GET,/Workspaces/Metadata,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+Workspaces,SaveMetadata,POST,/Workspaces/SaveMetadata,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+AuthorizationV2,Index,GET,/AuthorizationV2/Index,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+AuthorizationV2,Defaults,GET,/AuthorizationV2/Defaults,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+AuthorizationV2,Role,GET,/AuthorizationV2/Role,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+AuthorizationV2,Account,GET,/AuthorizationV2/Account,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+AuthorizationV2,Preview,GET,/AuthorizationV2/Preview,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+AuthorizationV2,Roles,GET,/AuthorizationV2/Roles,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+AuthorizationV2,Accounts,GET,/AuthorizationV2/Accounts,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+AuthorizationV2,Defaults,POST,/AuthorizationV2/Defaults,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+AuthorizationV2,Role,POST,/AuthorizationV2/Role,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+AuthorizationV2,Account,POST,/AuthorizationV2/Account,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+AuthorizationV2,Reset,POST,/AuthorizationV2/Reset,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.
+AuthorizationV2,Sidebar,GET,/AuthorizationV2/Sidebar,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+AuthorizationV2,CreateRole,GET,/AuthorizationV2/CreateRole,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+AuthorizationV2,EditRole,GET,/AuthorizationV2/EditRole,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+AuthorizationV2,RoleDetails,GET,/AuthorizationV2/RoleDetails,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+AuthorizationV2,CreateRole,POST,/AuthorizationV2/CreateRole,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+AuthorizationV2,EditRole,POST,/AuthorizationV2/EditRole,CAPTURED,"See capture_index.csv for roles, UI states and image paths."
+AuthorizationV2,DeleteRole,POST,/AuthorizationV2/DeleteRole,NOT_INVOKED_MUTATION,No create/update/delete/approve/sync operation was submitted.

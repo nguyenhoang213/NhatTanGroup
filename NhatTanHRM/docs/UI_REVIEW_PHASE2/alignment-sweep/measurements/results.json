@@ -1,0 +1,2135 @@
+[
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "MyWork",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "WorkManagement",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "Payroll",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "SalarySettings",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "PayrollPayments",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "PayrollReports",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "PayrollOverview",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "PayrollTemplates",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "PayrollComponents",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "AttendanceClosing",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "Attendance",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "ManagedAttendance",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [
+      {
+        "root": "scheduleFilters",
+        "pairs": [
+          [
+            {
+              "key": "branchId",
+              "tag": "SELECT",
+              "x": 283,
+              "y": 175.703125,
+              "w": 407.21875,
+              "h": 36
+            },
+            {
+              "key": "schedule-view-switch",
+              "tag": "DIV",
+              "x": 1337.453125,
+              "y": 169.328125,
+              "w": 166.546875,
+              "h": 44.375
+            }
+          ],
+          [
+            {
+              "key": "btn btn-light",
+              "tag": "BUTTON",
+              "x": 694.21875,
+              "y": 175.703125,
+              "w": 32,
+              "h": 38
+            },
+            {
+              "key": "schedule-view-switch",
+              "tag": "DIV",
+              "x": 1337.453125,
+              "y": 169.328125,
+              "w": 166.546875,
+              "h": 44.375
+            }
+          ],
+          [
+            {
+              "key": "btn btn-light",
+              "tag": "BUTTON",
+              "x": 728.21875,
+              "y": 175.703125,
+              "w": 32,
+              "h": 38
+            },
+            {
+              "key": "schedule-view-switch",
+              "tag": "DIV",
+              "x": 1337.453125,
+              "y": 169.328125,
+              "w": 166.546875,
+              "h": 44.375
+            }
+          ],
+          [
+            {
+              "key": "btn btn-outline-danger",
+              "tag": "BUTTON",
+              "x": 762.21875,
+              "y": 175.703125,
+              "w": 32,
+              "h": 38
+            },
+            {
+              "key": "schedule-view-switch",
+              "tag": "DIV",
+              "x": 1337.453125,
+              "y": 169.328125,
+              "w": 166.546875,
+              "h": 44.375
+            }
+          ],
+          [
+            {
+              "key": "scheduleKeyword",
+              "tag": "INPUT",
+              "x": 851.21875,
+              "y": 175.703125,
+              "w": 470.234375,
+              "h": 38
+            },
+            {
+              "key": "schedule-view-switch",
+              "tag": "DIV",
+              "x": 1337.453125,
+              "y": 169.328125,
+              "w": 166.546875,
+              "h": 44.375
+            }
+          ]
+        ]
+      }
+    ],
+    "width": 1537,
+    "route": "WorkSchedule",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "ExecutiveDashboard",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "Employee",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "Employee/Create",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "EmployeeContract",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "EmployeeContract/Create",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "AccountManagement",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "Branch",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "Department",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "Position",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "ContractType",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "WorkShift",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "WorkShift/Edit",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "AuthorizationV2/Roles",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "MyWork",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "WorkManagement",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "Payroll",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "SalarySettings",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "PayrollPayments",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "PayrollReports",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "PayrollOverview",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "PayrollTemplates",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "PayrollComponents",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "AttendanceClosing",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "Attendance",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "ManagedAttendance",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [
+      {
+        "root": "scheduleFilters",
+        "pairs": [
+          [
+            {
+              "key": "branchId",
+              "tag": "SELECT",
+              "x": 241,
+              "y": 175.703125,
+              "w": 342.71875,
+              "h": 36
+            },
+            {
+              "key": "schedule-view-switch",
+              "tag": "DIV",
+              "x": 1166.453125,
+              "y": 169.328125,
+              "w": 166.546875,
+              "h": 44.375
+            }
+          ],
+          [
+            {
+              "key": "btn btn-light",
+              "tag": "BUTTON",
+              "x": 587.71875,
+              "y": 175.703125,
+              "w": 32,
+              "h": 38
+            },
+            {
+              "key": "schedule-view-switch",
+              "tag": "DIV",
+              "x": 1166.453125,
+              "y": 169.328125,
+              "w": 166.546875,
+              "h": 44.375
+            }
+          ],
+          [
+            {
+              "key": "btn btn-light",
+              "tag": "BUTTON",
+              "x": 621.71875,
+              "y": 175.703125,
+              "w": 32,
+              "h": 38
+            },
+            {
+              "key": "schedule-view-switch",
+              "tag": "DIV",
+              "x": 1166.453125,
+              "y": 169.328125,
+              "w": 166.546875,
+              "h": 44.375
+            }
+          ],
+          [
+            {
+              "key": "btn btn-outline-danger",
+              "tag": "BUTTON",
+              "x": 655.71875,
+              "y": 175.703125,
+              "w": 32,
+              "h": 38
+            },
+            {
+              "key": "schedule-view-switch",
+              "tag": "DIV",
+              "x": 1166.453125,
+              "y": 169.328125,
+              "w": 166.546875,
+              "h": 44.375
+            }
+          ],
+          [
+            {
+              "key": "scheduleKeyword",
+              "tag": "INPUT",
+              "x": 744.71875,
+              "y": 175.703125,
+              "w": 405.734375,
+              "h": 38
+            },
+            {
+              "key": "schedule-view-switch",
+              "tag": "DIV",
+              "x": 1166.453125,
+              "y": 169.328125,
+              "w": 166.546875,
+              "h": 44.375
+            }
+          ]
+        ]
+      }
+    ],
+    "width": 1366,
+    "route": "WorkSchedule",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "ExecutiveDashboard",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "Employee",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "Employee/Create",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "EmployeeContract",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "EmployeeContract/Create",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "AccountManagement",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "Branch",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "Department",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "Position",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "ContractType",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "WorkShift",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "WorkShift/Edit",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "AuthorizationV2/Roles",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "MyWork",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "WorkManagement",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [
+      {
+        "root": "payroll-filter",
+        "pairs": [
+          [
+            {
+              "key": "payroll-month",
+              "tag": "SELECT",
+              "x": 287,
+              "y": 274.796875,
+              "w": 76,
+              "h": 36
+            },
+            {
+              "key": "btn btn-danger",
+              "tag": "BUTTON",
+              "x": 623,
+              "y": 257.609375,
+              "w": 76,
+              "h": 53.1875
+            }
+          ],
+          [
+            {
+              "key": "payroll-year",
+              "tag": "INPUT",
+              "x": 371,
+              "y": 274.796875,
+              "w": 76,
+              "h": 36
+            },
+            {
+              "key": "btn btn-danger",
+              "tag": "BUTTON",
+              "x": 623,
+              "y": 257.609375,
+              "w": 76,
+              "h": 53.1875
+            }
+          ],
+          [
+            {
+              "key": "payroll-branch",
+              "tag": "SELECT",
+              "x": 455,
+              "y": 274.796875,
+              "w": 56,
+              "h": 36
+            },
+            {
+              "key": "btn btn-danger",
+              "tag": "BUTTON",
+              "x": 623,
+              "y": 257.609375,
+              "w": 76,
+              "h": 53.1875
+            }
+          ],
+          [
+            {
+              "key": "btn btn-light",
+              "tag": "BUTTON",
+              "x": 515,
+              "y": 274.796875,
+              "w": 32,
+              "h": 36
+            },
+            {
+              "key": "btn btn-danger",
+              "tag": "BUTTON",
+              "x": 623,
+              "y": 257.609375,
+              "w": 76,
+              "h": 53.1875
+            }
+          ],
+          [
+            {
+              "key": "btn btn-light",
+              "tag": "BUTTON",
+              "x": 549,
+              "y": 274.796875,
+              "w": 32,
+              "h": 36
+            },
+            {
+              "key": "btn btn-danger",
+              "tag": "BUTTON",
+              "x": 623,
+              "y": 257.609375,
+              "w": 76,
+              "h": 53.1875
+            }
+          ],
+          [
+            {
+              "key": "btn btn-outline-danger",
+              "tag": "BUTTON",
+              "x": 583,
+              "y": 274.796875,
+              "w": 32,
+              "h": 36
+            },
+            {
+              "key": "btn btn-danger",
+              "tag": "BUTTON",
+              "x": 623,
+              "y": 257.609375,
+              "w": 76,
+              "h": 53.1875
+            }
+          ]
+        ]
+      }
+    ],
+    "width": 820,
+    "route": "Payroll",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "SalarySettings",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "PayrollPayments",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [
+      {
+        "root": "card p-3 mb-3",
+        "pairs": [
+          [
+            {
+              "key": "report-component",
+              "tag": "INPUT",
+              "x": 287,
+              "y": 420.796875,
+              "w": 160,
+              "h": 36
+            },
+            {
+              "key": "btn btn-danger",
+              "tag": "BUTTON",
+              "x": 623,
+              "y": 403.609375,
+              "w": 79.265625,
+              "h": 53.1875
+            }
+          ],
+          [
+            {
+              "key": "report-component",
+              "tag": "INPUT",
+              "x": 287,
+              "y": 420.796875,
+              "w": 160,
+              "h": 36
+            },
+            {
+              "key": "btn btn-outline-success",
+              "tag": "A",
+              "x": 710.265625,
+              "y": 403.609375,
+              "w": 72.734375,
+              "h": 53.1875
+            }
+          ],
+          [
+            {
+              "key": "report-payment",
+              "tag": "SELECT",
+              "x": 455,
+              "y": 420.796875,
+              "w": 160,
+              "h": 36
+            },
+            {
+              "key": "btn btn-danger",
+              "tag": "BUTTON",
+              "x": 623,
+              "y": 403.609375,
+              "w": 79.265625,
+              "h": 53.1875
+            }
+          ],
+          [
+            {
+              "key": "report-payment",
+              "tag": "SELECT",
+              "x": 455,
+              "y": 420.796875,
+              "w": 160,
+              "h": 36
+            },
+            {
+              "key": "btn btn-outline-success",
+              "tag": "A",
+              "x": 710.265625,
+              "y": 403.609375,
+              "w": 72.734375,
+              "h": 53.1875
+            }
+          ]
+        ]
+      }
+    ],
+    "width": 820,
+    "route": "PayrollReports",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "PayrollOverview",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "PayrollTemplates",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "PayrollComponents",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "AttendanceClosing",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "Attendance",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "ManagedAttendance",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "WorkSchedule",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "ExecutiveDashboard",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "Employee",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "Employee/Create",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "EmployeeContract",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "EmployeeContract/Create",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "AccountManagement",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "Branch",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "Department",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "Position",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "ContractType",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "WorkShift",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "WorkShift/Edit",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "AuthorizationV2/Roles",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "MyWork",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "WorkManagement",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [
+      {
+        "root": "payroll-filter",
+        "pairs": [
+          [
+            {
+              "key": "payroll-branch",
+              "tag": "SELECT",
+              "x": 29,
+              "y": 437.796875,
+              "w": 222,
+              "h": 44
+            },
+            {
+              "key": "btn btn-light",
+              "tag": "BUTTON",
+              "x": 255,
+              "y": 437.796875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "payroll-branch",
+              "tag": "SELECT",
+              "x": 29,
+              "y": 437.796875,
+              "w": 222,
+              "h": 44
+            },
+            {
+              "key": "btn btn-light",
+              "tag": "BUTTON",
+              "x": 291,
+              "y": 437.796875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "payroll-branch",
+              "tag": "SELECT",
+              "x": 29,
+              "y": 437.796875,
+              "w": 222,
+              "h": 44
+            },
+            {
+              "key": "btn btn-outline-danger",
+              "tag": "BUTTON",
+              "x": 327,
+              "y": 437.796875,
+              "w": 34,
+              "h": 40
+            }
+          ]
+        ]
+      }
+    ],
+    "width": 390,
+    "route": "Payroll",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [
+      {
+        "root": "card p-3 my-3",
+        "pairs": [
+          [
+            {
+              "key": "salary-branch",
+              "tag": "SELECT",
+              "x": 29,
+              "y": 306.796875,
+              "w": 222,
+              "h": 44
+            },
+            {
+              "key": "btn btn-light",
+              "tag": "BUTTON",
+              "x": 255,
+              "y": 306.796875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "salary-branch",
+              "tag": "SELECT",
+              "x": 29,
+              "y": 306.796875,
+              "w": 222,
+              "h": 44
+            },
+            {
+              "key": "btn btn-light",
+              "tag": "BUTTON",
+              "x": 291,
+              "y": 306.796875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "salary-branch",
+              "tag": "SELECT",
+              "x": 29,
+              "y": 306.796875,
+              "w": 222,
+              "h": 44
+            },
+            {
+              "key": "btn btn-outline-danger",
+              "tag": "BUTTON",
+              "x": 327,
+              "y": 306.796875,
+              "w": 34,
+              "h": 40
+            }
+          ]
+        ]
+      }
+    ],
+    "width": 390,
+    "route": "SalarySettings",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "PayrollPayments",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [
+      {
+        "root": "card p-3 mb-3",
+        "pairs": [
+          [
+            {
+              "key": "report-branch",
+              "tag": "SELECT",
+              "x": 29,
+              "y": 599.796875,
+              "w": 222,
+              "h": 44
+            },
+            {
+              "key": "btn btn-light",
+              "tag": "BUTTON",
+              "x": 255,
+              "y": 599.796875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "report-branch",
+              "tag": "SELECT",
+              "x": 29,
+              "y": 599.796875,
+              "w": 222,
+              "h": 44
+            },
+            {
+              "key": "btn btn-light",
+              "tag": "BUTTON",
+              "x": 291,
+              "y": 599.796875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "report-branch",
+              "tag": "SELECT",
+              "x": 29,
+              "y": 599.796875,
+              "w": 222,
+              "h": 44
+            },
+            {
+              "key": "btn btn-outline-danger",
+              "tag": "BUTTON",
+              "x": 327,
+              "y": 599.796875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "report-dept",
+              "tag": "SELECT",
+              "x": 29,
+              "y": 680.796875,
+              "w": 222,
+              "h": 44
+            },
+            {
+              "key": "btn btn-light",
+              "tag": "BUTTON",
+              "x": 255,
+              "y": 680.796875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "report-dept",
+              "tag": "SELECT",
+              "x": 29,
+              "y": 680.796875,
+              "w": 222,
+              "h": 44
+            },
+            {
+              "key": "btn btn-light",
+              "tag": "BUTTON",
+              "x": 291,
+              "y": 680.796875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "report-dept",
+              "tag": "SELECT",
+              "x": 29,
+              "y": 680.796875,
+              "w": 222,
+              "h": 44
+            },
+            {
+              "key": "btn btn-outline-danger",
+              "tag": "BUTTON",
+              "x": 327,
+              "y": 680.796875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "report-position",
+              "tag": "SELECT",
+              "x": 29,
+              "y": 761.796875,
+              "w": 222,
+              "h": 44
+            },
+            {
+              "key": "btn btn-light",
+              "tag": "BUTTON",
+              "x": 255,
+              "y": 761.796875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "report-position",
+              "tag": "SELECT",
+              "x": 29,
+              "y": 761.796875,
+              "w": 222,
+              "h": 44
+            },
+            {
+              "key": "btn btn-light",
+              "tag": "BUTTON",
+              "x": 291,
+              "y": 761.796875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "report-position",
+              "tag": "SELECT",
+              "x": 29,
+              "y": 761.796875,
+              "w": 222,
+              "h": 44
+            },
+            {
+              "key": "btn btn-outline-danger",
+              "tag": "BUTTON",
+              "x": 327,
+              "y": 761.796875,
+              "w": 34,
+              "h": 40
+            }
+          ]
+        ]
+      }
+    ],
+    "width": 390,
+    "route": "PayrollReports",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "PayrollOverview",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "PayrollTemplates",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "PayrollComponents",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [
+      {
+        "root": "",
+        "pairs": [
+          [
+            {
+              "key": "branchId",
+              "tag": "SELECT",
+              "x": 25,
+              "y": 537.6875,
+              "w": 55,
+              "h": 44
+            },
+            {
+              "key": "btn btn-light",
+              "tag": "BUTTON",
+              "x": 84,
+              "y": 537.6875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "branchId",
+              "tag": "SELECT",
+              "x": 25,
+              "y": 537.6875,
+              "w": 55,
+              "h": 44
+            },
+            {
+              "key": "btn btn-light",
+              "tag": "BUTTON",
+              "x": 120,
+              "y": 537.6875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "branchId",
+              "tag": "SELECT",
+              "x": 25,
+              "y": 537.6875,
+              "w": 55,
+              "h": 44
+            },
+            {
+              "key": "btn btn-outline-danger",
+              "tag": "BUTTON",
+              "x": 156,
+              "y": 537.6875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "btn btn-light",
+              "tag": "BUTTON",
+              "x": 84,
+              "y": 537.6875,
+              "w": 34,
+              "h": 40
+            },
+            {
+              "key": "status",
+              "tag": "SELECT",
+              "x": 200,
+              "y": 537.6875,
+              "w": 165,
+              "h": 44
+            }
+          ],
+          [
+            {
+              "key": "btn btn-light",
+              "tag": "BUTTON",
+              "x": 120,
+              "y": 537.6875,
+              "w": 34,
+              "h": 40
+            },
+            {
+              "key": "status",
+              "tag": "SELECT",
+              "x": 200,
+              "y": 537.6875,
+              "w": 165,
+              "h": 44
+            }
+          ],
+          [
+            {
+              "key": "btn btn-outline-danger",
+              "tag": "BUTTON",
+              "x": 156,
+              "y": 537.6875,
+              "w": 34,
+              "h": 40
+            },
+            {
+              "key": "status",
+              "tag": "SELECT",
+              "x": 200,
+              "y": 537.6875,
+              "w": 165,
+              "h": 44
+            }
+          ]
+        ]
+      },
+      {
+        "root": "ac-toolbar ac-period-filters",
+        "pairs": [
+          [
+            {
+              "key": "branchId",
+              "tag": "SELECT",
+              "x": 25,
+              "y": 537.6875,
+              "w": 55,
+              "h": 44
+            },
+            {
+              "key": "btn btn-light",
+              "tag": "BUTTON",
+              "x": 84,
+              "y": 537.6875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "branchId",
+              "tag": "SELECT",
+              "x": 25,
+              "y": 537.6875,
+              "w": 55,
+              "h": 44
+            },
+            {
+              "key": "btn btn-light",
+              "tag": "BUTTON",
+              "x": 120,
+              "y": 537.6875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "branchId",
+              "tag": "SELECT",
+              "x": 25,
+              "y": 537.6875,
+              "w": 55,
+              "h": 44
+            },
+            {
+              "key": "btn btn-outline-danger",
+              "tag": "BUTTON",
+              "x": 156,
+              "y": 537.6875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "btn btn-light",
+              "tag": "BUTTON",
+              "x": 84,
+              "y": 537.6875,
+              "w": 34,
+              "h": 40
+            },
+            {
+              "key": "status",
+              "tag": "SELECT",
+              "x": 200,
+              "y": 537.6875,
+              "w": 165,
+              "h": 44
+            }
+          ],
+          [
+            {
+              "key": "btn btn-light",
+              "tag": "BUTTON",
+              "x": 120,
+              "y": 537.6875,
+              "w": 34,
+              "h": 40
+            },
+            {
+              "key": "status",
+              "tag": "SELECT",
+              "x": 200,
+              "y": 537.6875,
+              "w": 165,
+              "h": 44
+            }
+          ],
+          [
+            {
+              "key": "btn btn-outline-danger",
+              "tag": "BUTTON",
+              "x": 156,
+              "y": 537.6875,
+              "w": 34,
+              "h": 40
+            },
+            {
+              "key": "status",
+              "tag": "SELECT",
+              "x": 200,
+              "y": 537.6875,
+              "w": 165,
+              "h": 44
+            }
+          ]
+        ]
+      }
+    ],
+    "width": 390,
+    "route": "AttendanceClosing",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "Attendance",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [
+      {
+        "root": "card card-body mb-3",
+        "pairs": [
+          [
+            {
+              "key": "branchId",
+              "tag": "SELECT",
+              "x": 29,
+              "y": 296.796875,
+              "w": 222,
+              "h": 44
+            },
+            {
+              "key": "btn btn-light",
+              "tag": "BUTTON",
+              "x": 255,
+              "y": 296.796875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "branchId",
+              "tag": "SELECT",
+              "x": 29,
+              "y": 296.796875,
+              "w": 222,
+              "h": 44
+            },
+            {
+              "key": "btn btn-light",
+              "tag": "BUTTON",
+              "x": 291,
+              "y": 296.796875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "branchId",
+              "tag": "SELECT",
+              "x": 29,
+              "y": 296.796875,
+              "w": 222,
+              "h": 44
+            },
+            {
+              "key": "btn btn-outline-danger",
+              "tag": "BUTTON",
+              "x": 327,
+              "y": 296.796875,
+              "w": 34,
+              "h": 40
+            }
+          ]
+        ]
+      }
+    ],
+    "width": 390,
+    "route": "ManagedAttendance",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "WorkSchedule",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [
+      {
+        "root": "edFilters",
+        "pairs": [
+          [
+            {
+              "key": "edTo",
+              "tag": "INPUT",
+              "x": 25,
+              "y": 349.1875,
+              "w": 164,
+              "h": 44
+            },
+            {
+              "key": "btn btn-light",
+              "tag": "BUTTON",
+              "x": 259,
+              "y": 349.1875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "edTo",
+              "tag": "INPUT",
+              "x": 25,
+              "y": 349.1875,
+              "w": 164,
+              "h": 44
+            },
+            {
+              "key": "btn btn-light",
+              "tag": "BUTTON",
+              "x": 295,
+              "y": 349.1875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "edTo",
+              "tag": "INPUT",
+              "x": 25,
+              "y": 349.1875,
+              "w": 164,
+              "h": 44
+            },
+            {
+              "key": "btn btn-outline-danger",
+              "tag": "BUTTON",
+              "x": 331,
+              "y": 349.1875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "edBranch",
+              "tag": "SELECT",
+              "x": 201,
+              "y": 349.1875,
+              "w": 54,
+              "h": 44
+            },
+            {
+              "key": "btn btn-light",
+              "tag": "BUTTON",
+              "x": 259,
+              "y": 349.1875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "edBranch",
+              "tag": "SELECT",
+              "x": 201,
+              "y": 349.1875,
+              "w": 54,
+              "h": 44
+            },
+            {
+              "key": "btn btn-light",
+              "tag": "BUTTON",
+              "x": 295,
+              "y": 349.1875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "edBranch",
+              "tag": "SELECT",
+              "x": 201,
+              "y": 349.1875,
+              "w": 54,
+              "h": 44
+            },
+            {
+              "key": "btn btn-outline-danger",
+              "tag": "BUTTON",
+              "x": 331,
+              "y": 349.1875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "edDepartment",
+              "tag": "SELECT",
+              "x": 25,
+              "y": 428.1875,
+              "w": 54,
+              "h": 44
+            },
+            {
+              "key": "btn btn-light",
+              "tag": "BUTTON",
+              "x": 83,
+              "y": 428.1875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "edDepartment",
+              "tag": "SELECT",
+              "x": 25,
+              "y": 428.1875,
+              "w": 54,
+              "h": 44
+            },
+            {
+              "key": "btn btn-light",
+              "tag": "BUTTON",
+              "x": 119,
+              "y": 428.1875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "edDepartment",
+              "tag": "SELECT",
+              "x": 25,
+              "y": 428.1875,
+              "w": 54,
+              "h": 44
+            },
+            {
+              "key": "btn btn-outline-danger",
+              "tag": "BUTTON",
+              "x": 155,
+              "y": 428.1875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "btn btn-light",
+              "tag": "BUTTON",
+              "x": 83,
+              "y": 428.1875,
+              "w": 34,
+              "h": 40
+            },
+            {
+              "key": "btn btn-danger align-self-end",
+              "tag": "BUTTON",
+              "x": 201,
+              "y": 428.1875,
+              "w": 164,
+              "h": 44
+            }
+          ],
+          [
+            {
+              "key": "btn btn-light",
+              "tag": "BUTTON",
+              "x": 119,
+              "y": 428.1875,
+              "w": 34,
+              "h": 40
+            },
+            {
+              "key": "btn btn-danger align-self-end",
+              "tag": "BUTTON",
+              "x": 201,
+              "y": 428.1875,
+              "w": 164,
+              "h": 44
+            }
+          ],
+          [
+            {
+              "key": "btn btn-outline-danger",
+              "tag": "BUTTON",
+              "x": 155,
+              "y": 428.1875,
+              "w": 34,
+              "h": 40
+            },
+            {
+              "key": "btn btn-danger align-self-end",
+              "tag": "BUTTON",
+              "x": 201,
+              "y": 428.1875,
+              "w": 164,
+              "h": 44
+            }
+          ]
+        ]
+      }
+    ],
+    "width": 390,
+    "route": "ExecutiveDashboard",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [
+      {
+        "root": "row mb-3 g-2",
+        "pairs": [
+          [
+            {
+              "key": "filterBranch",
+              "tag": "SELECT",
+              "x": 40,
+              "y": 353.796875,
+              "w": 200,
+              "h": 44
+            },
+            {
+              "key": "btn btn-light",
+              "tag": "BUTTON",
+              "x": 244,
+              "y": 353.796875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "filterBranch",
+              "tag": "SELECT",
+              "x": 40,
+              "y": 353.796875,
+              "w": 200,
+              "h": 44
+            },
+            {
+              "key": "btn btn-light",
+              "tag": "BUTTON",
+              "x": 280,
+              "y": 353.796875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "filterBranch",
+              "tag": "SELECT",
+              "x": 40,
+              "y": 353.796875,
+              "w": 200,
+              "h": 44
+            },
+            {
+              "key": "btn btn-outline-danger",
+              "tag": "BUTTON",
+              "x": 316,
+              "y": 353.796875,
+              "w": 34,
+              "h": 40
+            }
+          ]
+        ]
+      }
+    ],
+    "width": 390,
+    "route": "Employee",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "Employee/Create",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "EmployeeContract",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [
+      {
+        "root": "",
+        "pairs": [
+          [
+            {
+              "key": "Contract_ContractTypeID",
+              "tag": "SELECT",
+              "x": 48,
+              "y": 503.1875,
+              "w": 184,
+              "h": 44
+            },
+            {
+              "key": "btn btn-light",
+              "tag": "BUTTON",
+              "x": 236,
+              "y": 503.1875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "Contract_ContractTypeID",
+              "tag": "SELECT",
+              "x": 48,
+              "y": 503.1875,
+              "w": 184,
+              "h": 44
+            },
+            {
+              "key": "btn btn-light",
+              "tag": "BUTTON",
+              "x": 272,
+              "y": 503.1875,
+              "w": 34,
+              "h": 40
+            }
+          ],
+          [
+            {
+              "key": "Contract_ContractTypeID",
+              "tag": "SELECT",
+              "x": 48,
+              "y": 503.1875,
+              "w": 184,
+              "h": 44
+            },
+            {
+              "key": "btn btn-outline-danger",
+              "tag": "BUTTON",
+              "x": 308,
+              "y": 503.1875,
+              "w": 34,
+              "h": 40
+            }
+          ]
+        ]
+      }
+    ],
+    "width": 390,
+    "route": "EmployeeContract/Create",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "AccountManagement",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "Branch",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "Department",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "Position",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "ContractType",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "WorkShift",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "WorkShift/Edit",
+    "http": 200,
+    "jsErrors": []
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "AuthorizationV2/Roles",
+    "http": 200,
+    "jsErrors": []
+  }
+]

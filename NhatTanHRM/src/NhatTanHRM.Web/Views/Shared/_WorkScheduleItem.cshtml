@@ -1,0 +1,43 @@
+@model WorkSchedule
+@using NhatTanHRM.Services
+@if (Model.IsDayOff)
+{
+    <div class="mb-1"><span class="badge text-bg-secondary">Ngày nghỉ</span> @Model.Note</div>
+}
+else
+{
+    var configuration = ShiftRules.Read(Model.Configuration!);
+    string Offset(int day) => day == 0 ? "" : $" (+{day} ngày)";
+    <details class="mb-1">
+        <summary>
+            <span class="badge border" style="background-color:@configuration.Color" aria-hidden="true">&nbsp;</span>
+            <strong>@configuration.Name</strong>
+            @if (configuration.IsDispatch && Model.Branch is { } branch)
+            {
+                <span class="badge text-bg-info">@branch.BranchName</span>
+            }
+            <span>@string.Join(" / ", configuration.Periods.Select(p => $"{p.Start}{Offset(p.StartDay)}–{p.End}{Offset(p.EndDay)}"))</span>
+        </summary>
+        <ul class="small mb-1">
+            @foreach (var period in configuration.Periods)
+            {
+                <li>
+                    @($"{period.Start}{Offset(period.StartDay)} – {period.End}{Offset(period.EndDay)}")
+                    @foreach (var pause in period.Breaks)
+                    {
+                        <div>@($"Nghỉ {pause.Start}{Offset(pause.StartDay)} – {pause.End}{Offset(pause.EndDay)}") (@(pause.Paid ? "tính giờ làm" : "không tính giờ làm"))</div>
+                    }
+                </li>
+            }
+        </ul>
+        <div class="small">Thời lượng dự kiến @(Model.WorkMinutes / 60) giờ @(Model.WorkMinutes % 60) phút</div>
+        @if (configuration.WorkCredit.HasValue)
+        {
+            <div class="small">Số công quy đổi @configuration.WorkCredit</div>
+        }
+        @if (!string.IsNullOrWhiteSpace(Model.Note))
+        {
+            <div class="small">Ghi chú @Model.Note</div>
+        }
+    </details>
+}

@@ -1,0 +1,24 @@
+﻿@model List<StockRange>
+@{
+    ViewData["Title"] = "Dải sêri còn tồn";
+    var companies = (Dictionary<int, string>)ViewBag.Companies;
+    var permittedCost = (int[])ViewBag.Cost;
+    bool showCost = companies.Keys.Any(permittedCost.Contains);
+    int page = ViewBag.Page;
+    int? company = ViewBag.Company, product = ViewBag.Product, supplier = ViewBag.Supplier, lot = ViewBag.Lot;
+    string N(decimal n) => DocumentExport.N(n);
+}
+<div class="pagehead"><div><h1>Dải sêri còn tồn</h1></div><a class="btn" asp-action="Index" asp-route-company="@company" asp-route-product="@product" asp-route-supplier="@supplier" asp-route-lot="@lot">Về tồn kho</a></div>
+<div class="panel flush"><div class="table-wrap"><table><thead><tr><th>Công ty</th><th>Sêri đầu</th><th>Sêri cuối</th><th class="num">Số lượng</th>
+<th>Nguồn nhập</th><th>Lô nhập gốc</th><th>Ngày nhập gốc</th><th>Ngày nhận tại công ty</th><th>Tuổi tồn</th>@if (showCost) { <th class="num">Giá vốn/thẻ</th> }</tr></thead><tbody>
+@foreach (var row in Model)
+{
+    <tr><td>@companies.GetValueOrDefault(row.Owner)</td><td class="serial">@row.Start</td><td class="serial">@row.End</td><td class="num">@N(row.Quantity)</td>
+    <td>@row.Supplier</td><td>@row.RootNumber <small>(#@row.RootId)</small></td><td>@row.RootDate.ToString("dd/MM/yyyy")</td><td>@row.Received.ToString("dd/MM/yyyy")</td>
+    <td>@(Ledger.Today.DayNumber - row.Received.DayNumber) ngày</td>
+    @if (showCost) { <td class="num">@(permittedCost.Contains(row.Owner) ? N(company is > 0 ? row.Unit : row.OriginalUnit) : "—")</td> }</tr>
+}
+@if (Model.Count == 0) { <tr><td colspan="10" class="empty">Không có dải sêri còn tồn.</td></tr> }
+</tbody></table></div></div>
+<div class="pager" data-ajax-pager>@if (page > 1) { <a class="btn" asp-route-page="@(page - 1)" asp-route-product="@product" asp-route-company="@company" asp-route-supplier="@supplier" asp-route-lot="@lot">Trang trước</a> }
+<span>Trang @(page)</span>@if ((bool)ViewBag.More) { <a class="btn" asp-route-page="@(page + 1)" asp-route-product="@product" asp-route-company="@company" asp-route-supplier="@supplier" asp-route-lot="@lot">Trang tiếp</a> }</div>

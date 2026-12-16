@@ -1,0 +1,31 @@
+@model NhatTanHRM.Models.WorkTask
+@using NhatTanHRM.Models
+@{
+    var depth = ViewData["TaskTreeDepth"] is int d ? d : 0;
+    var hasChildren = Model.Children.Count > 0;
+    var employeeId = ViewBag.CurrentEmployeeId is int value ? value : 0;
+    var archivedSources = ViewData["ChildArchivedSources"] as HashSet<int>;
+    var options = new List<string>();
+    if (!Model.IsArchived && (Model.WorkspaceId == null || archivedSources != null && !archivedSources.Contains(Model.WorkspaceId.Value)))
+    {
+        if (Model.AssignedToEmployeeId == employeeId && ViewBag.ChildCanProgress is true && Model.AcceptanceState is not (WorkAcceptanceState.Pending or WorkAcceptanceState.Declined))
+        {
+            if (Model.Status is WorkTaskStatus.Todo or WorkTaskStatus.Blocked or WorkTaskStatus.OnHold) options.Add("InProgress");
+            if (Model.Status == WorkTaskStatus.InProgress) { options.Add("Blocked"); options.Add("OnHold"); if (!Model.RequiresReview) options.Add("Completed"); else if (!string.IsNullOrWhiteSpace(Model.Result)) options.Add("PendingReview"); }
+        }
+        if (Model.Status == WorkTaskStatus.PendingReview && Model.ReviewerEmployeeId == employeeId && ViewBag.ChildCanReview is true) { options.Add("Completed"); options.Add("InProgress"); }
+        if (Model.CreatedByEmployeeId == employeeId && ViewBag.ChildCanProgress is true && Model.Status is (WorkTaskStatus.Todo or WorkTaskStatus.InProgress or WorkTaskStatus.Blocked or WorkTaskStatus.OnHold)) options.Add("Cancelled");
+    }
+}
+<details class="wm-subtree-node" open>
+<summary class="wm-subtree-row" data-tree-depth="@depth" data-parent-id="@Model.ParentTaskId">
+<span class="wm-subtree-name" style="--wm-tree-depth:@depth">@if(hasChildren){<button type="button" class="wm-subtree-toggle" aria-label="Thu gọn hoặc mở rộng công việc con" aria-expanded="true"><i class="bi bi-chevron-down wm-subtree-arrow" aria-hidden="true"></i></button>}else{<span class="wm-child-placeholder" aria-hidden="true"></span>}<a asp-controller="@(ViewBag.ManagedDetailController as string ?? "MyWork")" asp-action="Details" asp-route-mode="@ViewBag.ManagedReportMode" asp-route-workspaceId="@ViewBag.ManagedReportWorkspaceId" asp-route-id="@Model.Id" class="wm-open-detail" data-task-id="@Model.Id">@Model.Title</a>@if((ViewBag.ChildReportStates as Dictionary<int,string>)?.TryGetValue(Model.Id,out var reportState) is true){<small class="badge text-bg-light">@reportState</small>}</span>
+<span>@Model.AssignedToEmployee?.LastName @Model.AssignedToEmployee?.FirstName</span>
+<span>@(Model.DueAt?.ToString("dd/MM/yyyy HH:mm") ?? "Không hạn")</span>
+<span class="priority-@Model.Priority.ToString().ToLowerInvariant()">@WorkTaskStatusText.Get(Model.Priority)</span>
+<span>@Model.Progress.ToString("0.#")%</span>
+<span class="wm-status status-@Model.Status.ToString().ToLowerInvariant()">@if(options.Count>0){<button type="button" class="wm-status-button" data-task-id="@Model.Id" data-version="@Convert.ToBase64String(Model.RowVersion)" data-status="@Model.Status" data-choices="@string.Join(",",options)">@WorkTaskStatusText.Get(Model.Status) <i class="bi bi-chevron-down" aria-hidden="true"></i></button>}else{<span class="wm-status-label">@WorkTaskStatusText.Get(Model.Status)</span>}</span>
+<span class="wm-subtree-actions"><a href="@Url.Action("Details",ViewBag.ManagedDetailController as string??"MyWork",new{id=Model.Id,mode=ViewBag.ManagedReportMode,workspaceId=ViewBag.ManagedReportWorkspaceId})" class="wm-open-detail" data-task-id="@Model.Id" aria-label="Mở @Model.Title"><i aria-hidden="true" class="bi bi-arrow-up-right"></i></a></span>
+</summary>
+@if(hasChildren){<div class="wm-subtree-children">@foreach(var child in Model.Children.OrderBy(x=>x.CreatedAtUtc)){<partial name="~/Views/MyWork/_DetailChildTree.cshtml" model="child" view-data="@(new Microsoft.AspNetCore.Mvc.ViewFeatures.ViewDataDictionary(ViewData) { ["TaskTreeDepth"] = depth + 1 })"/>}</div>}
+</details>

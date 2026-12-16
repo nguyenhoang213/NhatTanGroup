@@ -1,0 +1,7 @@
+﻿@model PublicPageModel
+@{var item=Model.Content!;var d=item.Document;var vi=Model.Language=="vi";var local=HospitalityImages.For(Model.Module,d.Title,item.Item.Slug);}
+@if(Model.DesignerCanvas||d.VisualPage?.ShowPageHeading!=false){<section class="page-heading hospitality-detail-heading"><div class="container-wide"><div class="signature-breadcrumb"><a href="/@Model.Language">@(vi?"Trang chủ":"Home")</a><span aria-hidden="true">/</span><a href="@(Model.Module=="pages"?$"/{Model.Language}":$"/{Model.Language}/{Model.Module}")">@Ui.T(Model.Language,Model.Module=="pages"?"Giới thiệu":Catalog.Modules[Model.Module])</a></div><span class="eyebrow">NHẬT TÂN GROUP</span><h1>@d.Title</h1>@if(d.Summary.Length>0){<p>@d.Summary</p>}<div class="hp-detail-meta">@if(d.Location.Length>0){<span>@d.Location</span>}@if(d.Category.Length>0){<span>@d.Category</span>}@if(Model.Module=="news"){<time datetime="@item.Item.UpdatedAt.ToString("O")">@item.Item.UpdatedAt.ToString("dd.MM.yyyy")</time>}@if(Model.Module=="jobs"&&d.Department.Length>0){<span>@d.Department</span>}</div></div></section>}
+@if(Model.DesignerCanvas||d.VisualPage?.ShowFeaturedImage!=false){
+    @if(d.ImageId!=null){<div class="container-wide nt-featured-image"><img class="detail-cover" src="/media/@d.ImageId" alt="@(Model.Media.GetValueOrDefault(d.ImageId.Value)?.Alt??d.Title)" fetchpriority="high" /></div>}
+    else if(local!=null){<div class="container-wide nt-featured-image"><img class="detail-cover" src="@local" alt="@d.Title" fetchpriority="high" /></div>}
+}

@@ -1,0 +1,39 @@
+@model NhatTanHRM.Models.ViewModels.AddressNormalizationPage
+@{ ViewData["Title"] = "Chuẩn hóa địa chỉ nhân viên"; }
+<div data-ajax-region="EmployeeAddress-Index">
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div><h3 class="fw-bold">Chuẩn hóa địa chỉ</h3><p class="text-muted mb-0">Xem trước và xác nhận từng nhóm tối đa 25 hồ sơ. Địa chỉ chi tiết được giữ nguyên.</p></div>
+    <a asp-controller="Employee" asp-action="Index" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-1"></i>Danh sách nhân viên</a>
+</div>
+
+<div class="card border-0 shadow-sm"><div class="card-body">
+    <form method="get" data-ajax-auto class="row g-2 mb-3">
+        <div class="col-md-5"><label for="branchId" class="form-label">Chi nhánh</label><select id="branchId" name="branchId" class="form-select"><option value="">Tất cả trong phạm vi được phép</option>@foreach (var branch in Model.Branches) { <option value="@branch.BranchId" selected="@(Model.BranchId == branch.BranchId)">@branch.BranchName</option> }</select></div>
+        <div class="col-md-4"><label for="status" class="form-label">Trạng thái địa chỉ</label><select id="status" name="status" class="form-select"><option value="unverified" selected="@(Model.Status == "unverified")">Chưa xác nhận theo phiên bản hiện tại</option><option value="verified" selected="@(Model.Status == "verified")">Đã xác nhận phiên bản hiện tại</option><option value="all" selected="@(Model.Status == "all")">Tất cả</option></select></div>
+        <div class="col-md-3 align-self-end"><button class="btn btn-danger"><i class="bi bi-funnel me-1"></i>Lọc</button></div>
+    </form>
+    <form method="post" asp-action="Confirm">
+        <input type="hidden" name="dataVersion" value="@Model.DataVersion" />
+        <div class="table-responsive"><table class="table align-middle"><thead><tr><th>Chọn</th><th>Nhân viên</th><th>Địa chỉ đang lưu</th><th>Đề xuất xác nhận</th><th>Trạng thái</th></tr></thead><tbody>
+        @for (var i = 0; i < Model.Rows.Count; i++)
+        {
+            var row = Model.Rows[i];
+            <tr><td><input type="hidden" name="rows[@i].EmployeeId" value="@row.EmployeeId" /><input type="hidden" name="rows[@i].RowVersion" value="@row.RowVersion" />
+                <input type="checkbox" class="form-check-input" name="rows[@i].Selected" value="true" disabled="@(!row.CanNormalize)" aria-label="Chọn @row.Name" /></td>
+                <td><strong>@row.Name</strong><div class="small text-muted">@row.Code · @row.Branch</div></td>
+                <td><div><small class="text-muted">Thường trú:</small> @row.CurrentPermanent</div><div><small class="text-muted">Tạm trú:</small> @row.CurrentTemporary</div></td>
+                <td><div>@row.ProposedPermanent</div><div>@row.ProposedTemporary</div></td>
+                <td><span class="badge @(row.CanNormalize ? "text-bg-success" : "text-bg-warning")">@(row.CanNormalize ? "Có đề xuất" : "Cần xác minh")</span><p class="small mb-1">@row.Message</p><a asp-controller="Employee" asp-action="Edit" asp-route-id="@row.EmployeeId">Xác minh/chỉnh sửa</a></td></tr>
+        }
+        @if (Model.Rows.Count == 0) { <tr><td colspan="5" class="text-center text-muted p-4">Không có hồ sơ phù hợp.</td></tr> }
+        </tbody></table></div>
+        <div class="form-check mb-3"><input id="normalize-confirm" class="form-check-input" type="checkbox" name="confirmed" value="true" required /><label for="normalize-confirm" class="form-check-label">Tôi đã xem trước và đồng ý cập nhật các hồ sơ được chọn.</label></div>
+        <button class="btn btn-danger" type="submit"><i class="bi bi-check2-circle me-1"></i>Xác nhận chuẩn hóa</button>
+    </form>
+    <nav class="d-flex gap-2 align-items-center mt-3" aria-label="Phân trang"><span>@Model.Total hồ sơ · Trang @Model.Page</span>
+        @if (Model.Page > 1) { <a class="btn btn-outline-secondary btn-sm" asp-action="Index" asp-route-page="@(Model.Page-1)" asp-route-branchId="@Model.BranchId" asp-route-status="@Model.Status">Trước</a> }
+        @if (Model.Page*25 < Model.Total) { <a class="btn btn-outline-secondary btn-sm" asp-action="Index" asp-route-page="@(Model.Page+1)" asp-route-branchId="@Model.BranchId" asp-route-status="@Model.Status">Sau</a> }
+    </nav>
+</div></div>
+
+</div>

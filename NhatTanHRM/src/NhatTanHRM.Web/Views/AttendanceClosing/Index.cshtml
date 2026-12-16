@@ -1,0 +1,46 @@
+@model NhatTanHRM.Models.ViewModels.AttendanceClosingPage
+@using NhatTanHRM.Models
+@{
+    ViewData["Title"] = "Chốt công";
+}
+<link rel="stylesheet" href="~/css/personal-attendance.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/attendance-closing.css" asp-append-version="true" />
+<div id="attendanceClosing" data-year="@Model.Month.Year" data-month="@Model.Month.Month" data-base="@Url.Action("Index", "AttendanceClosing")">
+    <header class="ac-page-header">
+        <div class="ac-page-heading"><span class="ac-page-icon"><i class="bi bi-calendar2-check" aria-hidden="true"></i></span><div><h1>Chốt công</h1><p>Tổng hợp công tháng, kiểm tra bất thường và theo dõi phê duyệt.</p></div></div>
+        <span class="ac-period-chip"><i class="bi bi-calendar3" aria-hidden="true"></i> Kỳ công <strong>@Model.Month.ToString("MM/yyyy")</strong></span>
+    </header>
+    <div class="ac-statistics" aria-live="polite">
+        <div class="ac-stat"><span class="ac-stat-icon"><i class="bi bi-buildings" aria-hidden="true"></i></span><div><span>Chi nhánh</span><strong data-stat="branches">@Model.Branches.Count</strong></div></div>
+        <div class="ac-stat"><span class="ac-stat-icon ac-tone-blue"><i class="bi bi-people" aria-hidden="true"></i></span><div><span>Nhân viên</span><strong data-stat="employees">@Model.Branches.Sum(b => b.Employees.Count)</strong></div></div>
+        <div class="ac-stat"><span class="ac-stat-icon ac-tone-green"><i class="bi bi-check2-circle" aria-hidden="true"></i></span><div><span>Đã chốt</span><strong data-stat="closed">@Model.Branches.Count(b => b.Status == AttendanceClosingStatus.Closed)</strong></div></div>
+        <div class="ac-stat"><span class="ac-stat-icon ac-tone-amber"><i class="bi bi-hourglass-split" aria-hidden="true"></i></span><div><span>Chờ duyệt cấp 1</span><strong data-stat="level1">@Model.Branches.Count(b => b.Status == AttendanceClosingStatus.PendingLevel1)</strong></div></div>
+        <div class="ac-stat"><span class="ac-stat-icon ac-tone-violet"><i class="bi bi-shield-check" aria-hidden="true"></i></span><div><span>Chờ duyệt cấp 2</span><strong data-stat="level2">@Model.Branches.Count(b => b.Status == AttendanceClosingStatus.PendingLevel2)</strong></div></div>
+    </div>
+    <section class="ac-filter-panel" aria-label="Bộ lọc bảng công">
+        <div class="ac-panel-heading"><strong><i class="bi bi-sliders2" aria-hidden="true"></i> Bộ lọc bảng công</strong></div>
+        <form asp-action="Index" method="get" data-closing-filter>
+        <div class="ac-toolbar ac-period-filters">
+            <label>Tháng <select name="month" class="form-select form-select-sm">@for (var m = 1; m <= 12; m++) { <option value="@m" selected="@(Model.Month.Month == m)">Tháng @m</option> }</select></label>
+            <label>Năm <input name="year" type="number" min="1901" max="9997" value="@Model.Month.Year" class="form-control form-control-sm" /></label>
+            <label>Chi nhánh <select name="branchId" class="form-select form-select-sm"><option value="">Tất cả trong phạm vi quyền</option>@foreach (var b in Model.Options) { <option value="@b.Id" selected="@(Model.BranchId == b.Id)">@b.Name</option> }</select></label>
+            <label>Trạng thái <select name="status" class="form-select form-select-sm"><option value="">Tất cả trạng thái</option><option value="open" selected="@(Model.Status == "open")">Chưa chốt / đang duyệt</option><option value="closed" selected="@(Model.Status == "closed")">Đã chốt</option><option value="reopened" selected="@(Model.Status == "reopened")">Đã mở lại</option></select></label>
+            <button class="btn btn-danger btn-sm" type="submit"><i class="bi bi-funnel" aria-hidden="true"></i> Áp dụng</button>
+        </div>
+        <details class="ui-advanced"><summary>Tìm nhân viên và lọc bất thường</summary><div class="ac-toolbar ac-people-filters" data-ac-local-filters>
+            <label class="ac-search-label">Tìm nhân viên <span class="ac-search-control"><i class="bi bi-search" aria-hidden="true"></i><input type="search" name="keyword" maxlength="100" class="form-control form-control-sm" data-ac-keyword placeholder="Nhập mã hoặc họ tên nhân viên…" /></span></label>
+            <label>Phòng ban <select name="departmentId" class="form-select form-select-sm" data-ac-department><option value="">Tất cả phòng ban</option></select></label>
+            <label>Bất thường <select name="anomaly" class="form-select form-select-sm" data-ac-anomaly><option value="">Tất cả nhân viên</option><option value="blocking">Cần xử lý</option><option value="warning">Có cảnh báo</option><option value="clear">Không có bất thường</option></select></label>
+        </div>
+        </details></form>
+        <div class="ac-filter-footer"><span><i class="bi bi-info-circle" aria-hidden="true"></i> Gửi duyệt và xuất Excel áp dụng toàn chi nhánh trong phạm vi quyền.</span><span class="ac-visible-count" data-ac-visible aria-live="polite"></span></div>
+    </section>
+    <details class="ac-legend"><summary><i class="bi bi-question-circle" aria-hidden="true"></i> Hướng dẫn đọc bảng công <i class="bi bi-chevron-down" aria-hidden="true"></i></summary><div><span><b>?</b> Chưa đủ căn cứ</span><span><b>…</b> Chưa kết thúc</span><span><b class="ac-corrected"><i class="bi bi-pencil-square" aria-hidden="true"></i></b> Đủ công sau điều chỉnh / giải trình đã duyệt</span><span><b>L</b> Công lễ</span><span><b>P</b> Phép hưởng lương</span><span><b>N</b> Nghỉ theo lịch</span><span><b>—</b> Không có ca</span><small>Chọn ô ngày để xem chi tiết và căn cứ chấm công.</small></div></details>
+    <div class="alert alert-danger d-none" data-ac-error role="alert"></div>
+    <div class="alert alert-success d-none" data-ac-success role="status"></div>
+    @if (Model.Branches.Count == 0) { <div class="ac-empty-state"><i class="bi bi-building" aria-hidden="true"></i><h2>Không có chi nhánh phù hợp</h2><p>Thay đổi bộ lọc để xem bảng công trong phạm vi quyền của bạn.</p></div> }
+    @foreach (var branch in Model.Branches) { <partial name="_Branch" model="branch" /> }
+    <form class="d-none" data-ac-token>@Html.AntiForgeryToken()</form>
+</div>
+<partial name="_AttendanceDayModal" />
+@section Scripts { <script src="~/js/attendance-closing.js" asp-append-version="true"></script> }

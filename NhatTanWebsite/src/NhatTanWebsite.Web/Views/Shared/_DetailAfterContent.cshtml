@@ -1,0 +1,24 @@
+﻿@model PublicPageModel
+@{var item=Model.Content!;var d=item.Document;}
+@if(Model.Module=="brands")
+{
+    <section class="section hp-detail-section bg-white"><div class="container-wide split-grid"><div><h2>@Ui.T(Model.Language,"Thông tin & tiện ích")</h2><p>@d.Amenities</p><p>@d.Address</p>@if(d.Phone.Length>0){<p><a href="tel:@d.Phone">@d.Phone</a></p>}@if(d.Email.Length>0){<p><a href="mailto:@d.Email">@d.Email</a></p>}@if(d.Website.Length>0){<a class="text-link" href="@d.Website" rel="noopener noreferrer" target="_blank">Website ↗</a>}@if(d.BookingUrl.Length>0){<a class="button primary" href="@d.BookingUrl" rel="noopener noreferrer" target="_blank">@Ui.T(Model.Language,"Đặt phòng / Liên hệ") ↗</a>}</div>@if(d.MapQuery.Length>0){<iframe class="map-frame" title="Bản đồ cơ sở" src="https://www.google.com/maps?q=@Uri.EscapeDataString(d.MapQuery)&amp;output=embed" loading="lazy"></iframe>}</div></section>
+}
+@if(d.Gallery.Count>0){<section class="section hp-detail-section"><div class="container-wide gallery-grid">@foreach(var id in d.Gallery){<a href="/media/@id" target="_blank" rel="noopener"><img src="/media/@id/thumb" loading="lazy" alt="@(Model.Media.GetValueOrDefault(id)?.Alt??"")" /></a>}</div></section>}
+@if(Model.Module=="news")
+{
+    <div class="container-reading share-links"><span>@Ui.T(Model.Language,"Chia sẻ")</span><a href="https://www.facebook.com/sharer/sharer.php?u=@Uri.EscapeDataString(Context.Request.Scheme+"://"+Context.Request.Host+Context.Request.Path)" target="_blank" rel="noopener noreferrer">Facebook ↗</a><button class="text-link" data-share>@Ui.T(Model.Language,"Sao chép liên kết")</button></div>
+    var related=Model.Collections["news"].Where(x=>x.Item.Id!=item.Item.Id && x.Document.Category==d.Category).Take(3).ToList();
+    <section class="section hp-detail-section"><div class="container-wide"><h2>@Ui.T(Model.Language,"Bài viết liên quan")</h2><partial name="_Cards" model="@((related,Model))" /></div></section>
+}
+@if(Model.Module=="sectors")
+{
+    var related=Model.Collections["brands"].Where(x=>x.Document.SectorId==item.Item.Id).ToList();
+    <section class="section hp-detail-section"><div class="container-wide"><h2>@Ui.T(Model.Language,"Thương hiệu trong lĩnh vực")</h2><partial name="_Cards" model="@((related,Model))" /></div></section>
+}
+@if(Model.Module=="jobs")
+{
+    <section class="section hp-detail-section bg-white"><div class="container-reading"><p>@d.Location · @d.Department</p>@if(d.ClosingAt.HasValue){<p>@Ui.T(Model.Language,"Hạn nhận hồ sơ:") @d.ClosingAt.Value.ToString("dd/MM/yyyy")</p>}
+    @if(!d.ClosingAt.HasValue || d.ClosingAt>DateTimeOffset.UtcNow){<h2>@Ui.T(Model.Language,"Ứng tuyển trực tuyến")</h2><partial name="_SubmissionForm" model="@((Model.Language,(Guid?)item.Item.Id,Model.Submission??(SubmissionModel?)ViewBag.Form))" />}else{<p>@Ui.T(Model.Language,"Vị trí đã kết thúc nhận hồ sơ.")</p>}</div></section>
+}
+

@@ -1,0 +1,11 @@
+@model NhatTanHRM.Models.ViewModels.WorkTaskListItem
+@using NhatTanHRM.Models
+@using NhatTanHRM.Services
+@{
+    var statuses=ViewBag.FilterStatuses as List<WorkWorkspaceStatus> ?? [];
+    var priorities=ViewBag.VisiblePriorities as List<WorkWorkspacePriority> ?? [];
+}
+<small class="d-flex flex-wrap gap-1">
+@if(Model.CustomStatusId is int statusId && statuses.SingleOrDefault(s=>s.Id==statusId) is {} status){<span style="color:@status.Color">@status.Name</span>}
+@if(priorities.SingleOrDefault(p=>p.WorkspaceId==Model.WorkspaceId && p.Priority==Model.Priority) is {} priority){<span style="color:@priority.Color">@priority.Name</span>}
+</small>

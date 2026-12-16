@@ -1,0 +1,16 @@
+@model NhatTanHRM.Models.ViewModels.ConfirmOfficialForm
+@{ ViewData["Title"] = "Xác nhận nhân viên chính thức"; }
+<h1 class="h4 mb-3">@ViewData["Title"]</h1>
+<div class="alert alert-light border"><strong>@Model.Employee?.EmployeeCode · @Model.Employee?.LastName @Model.Employee?.FirstName</strong>
+    <p class="mb-0 mt-1">@Model.Employee?.Branch?.BranchName · Thử việc từ @Model.Employee?.ProbationStartDate?.ToString("dd/MM/yyyy")
+        @if(Model.Employee?.ProbationEndDate is DateOnly end){<span>· Dự kiến kết thúc @end.ToString("dd/MM/yyyy")</span>}</p>
+</div>
+<form asp-action="ConfirmOfficial" asp-route-id="@Model.Id" method="post" class="card card-body">
+    <input asp-for="Id" type="hidden" /><input asp-for="RowVersion" type="hidden" />
+    <div asp-validation-summary="All" class="text-danger mb-3" role="alert"></div>
+    <div class="mb-3"><label asp-for="OfficialFrom" class="form-label">Chính thức từ ngày</label><input asp-for="OfficialFrom" type="date" class="form-control" max="@NhatTanHRM.Services.CandidateProbationService.Today.ToString("yyyy-MM-dd")" /><span asp-validation-for="OfficialFrom" class="text-danger"></span></div>
+    <div class="mb-3"><label asp-for="Reason" class="form-label">Ghi chú xác nhận</label><textarea asp-for="Reason" class="form-control" rows="3" maxlength="500" placeholder="Kết quả đánh giá và căn cứ xác nhận"></textarea><span asp-validation-for="Reason" class="text-danger"></span></div>
+    <p>Nhân viên sẽ chuyển sang danh sách Nhân viên. Mã nhân viên, hồ sơ, tài liệu và lịch đã xếp được giữ nguyên; hệ thống lưu lịch sử xác nhận.</p>
+    <div class="d-flex flex-wrap gap-2"><button class="btn btn-danger" type="submit">Xác nhận chính thức</button><a asp-action="Probation" data-record-close class="btn btn-outline-secondary">Quay lại danh sách thử việc</a></div>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

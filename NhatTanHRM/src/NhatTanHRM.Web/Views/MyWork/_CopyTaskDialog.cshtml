@@ -1,0 +1,59 @@
+@model NhatTanHRM.Models.ViewModels.WorkTaskSpawnModel
+@using NhatTanHRM.Services
+@using NhatTanHRM.Models
+@using NhatTanHRM.Models.ViewModels
+@{
+    var blueprint = ViewBag.Blueprint as WorkTaskBlueprint ?? new();
+    var root = blueprint.Nodes.SingleOrDefault(node => node.ParentKey == null);
+    var title = Model.IncludeChildren ? "Sao chép cả cây công việc" : "Sao chép công việc";
+    var editor = ViewBag.CopyEditorModel as WorkTaskCreateModel ?? new() { Title = Model.Title ?? root?.Title ?? "", Description = root?.Description, AssignedToEmployeeId = root?.AssigneeId ?? 0,
+        StartAt = Model.StartsAtLocal, Privacy = root?.Privacy ?? WorkTaskPrivacy.Private, Priority = root?.Priority ?? WorkTaskPriority.Normal,
+        Weight = root?.Weight is > 0 ? root.Weight : 1, WorkspaceId = Model.DestinationWorkspaceId, Space = Model.DestinationWorkspaceId.HasValue ? "shared" : "personal" };
+    var spaces = ViewBag.RepeatWorkspaces as List<WorkWorkspaceTab> ?? [];
+    var groups = ViewBag.RepeatGroups as List<WorkRepeatGroup> ?? [];
+    ViewBag.CopyTaskEditor = true;
+}
+<div class="wm-create wm-copy-dialog"><div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center gap-2">
+        <div><h1 id="wmCreateModalTitle" class="h5 mb-1">@title</h1>
+            <small class="text-muted">@(Model.IncludeChildren ? "Tạo bản mới của công việc và toàn bộ nhánh con." : "Chỉ tạo bản mới của công việc đang chọn, không kèm công việc con.")</small>
+        </div>
+        <button type="button" class="btn btn-sm btn-light" data-bs-dismiss="modal" aria-label="Đóng"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+    </div>
+    <form asp-controller="MyWork" asp-action="CopyTask" method="post" class="wm-repeat-form wm-copy-form" data-work-composer data-copy-composer>
+        @Html.AntiForgeryToken()
+        <input name="IncludeChildren" value="@(Model.IncludeChildren ? "true" : "false")" type="hidden" />
+        <input name="SourceTaskId" value="@Model.SourceTaskId" type="hidden" />
+        <input name="SourceHash" value="@Model.SourceHash" type="hidden" />
+        <input name="RequestId" value="@Model.RequestId" type="hidden" />
+        <input name="DraftTreeJson" type="hidden" />
+        <input name="ComposerLibraryId" type="hidden" /><input name="ComposerLibraryVersion" type="hidden" />
+        <input name="StartsAtLocal" type="hidden" value="@Model.StartsAtLocal.ToString("yyyy-MM-ddTHH:mm")" />
+        <input name="TimeZoneId" type="hidden" value="@Model.TimeZoneId" />
+        <script type="application/json" data-copy-blueprint>@Html.Raw(System.Text.Json.JsonSerializer.Serialize(blueprint))</script>
+        <partial name="_ComposerTabs" />
+        <div class="wm-composer-current"><button type="button" data-composer-root class="btn btn-light btn-sm">Công việc chính</button><strong data-composer-current>@editor.Title</strong></div>
+        <div class="card-body wm-composer-scroll">
+            <section data-composer-pane="general">
+                <div class="row g-2 mb-3">
+                    <div class="col-md-6"><label for="copy-destination" class="form-label">Không gian đích</label><select id="copy-destination" name="DestinationWorkspaceId" class="form-select" data-repeat-destination><option value="">Cá nhân</option>@foreach(var space in spaces){<option value="@space.Id" selected="@(space.Id == Model.DestinationWorkspaceId)">@space.Name</option>}</select></div>
+                    <div class="col-md-6" data-copy-shared-group><label for="copy-group" class="form-label">Nhóm công việc chung</label><select id="copy-group" name="WorkGroupId" class="form-select"><option value="">Chưa phân nhóm</option>@foreach(var group in groups){<option value="@group.Id" data-workspace-id="@group.WorkspaceId" selected="@(group.Id == Model.WorkGroupId)">@group.Name</option>}</select></div>
+                    <div class="col-md-6" data-copy-personal-group><label for="copy-personal-group" class="form-label">Nhóm cá nhân</label><select id="copy-personal-group" name="PersonalGroupId" class="form-select"><option value="">Chưa phân nhóm</option>@foreach(var group in (ViewBag.Groups as IEnumerable<WorkPersonalGroupItem>) ?? []){<option value="@group.Id">@group.Name</option>}</select></div>
+                </div>
+                <partial name="_TaskGeneralFields" model="editor" />
+            </section>
+            <section data-composer-pane="items" hidden><partial name="_ComposerItems" /><p class="small text-muted mt-2">Chế độ sao chép giữ nguyên các nhánh đã chọn. Chọn từng công việc để chỉnh thông tin và checklist trước khi tạo bản mới.</p></section>
+            <section data-composer-pane="reports" hidden><partial name="_ComposerReports" /></section>
+            <section data-composer-pane="settings" hidden>
+                <div class="row g-2"><label class="col-md-6"><input type="checkbox" data-composer-option="Acceptance" /> Yêu cầu tiếp nhận</label><label class="col-md-6"><input type="checkbox" data-composer-option="Checklist" checked /> Hoàn thành toàn bộ checklist</label><label class="col-md-6"><input type="checkbox" data-composer-option="Notifications" checked /> Thông báo công việc</label><label class="col-md-6"><input type="checkbox" data-composer-option="Reminders" checked /> Nhắc hạn</label></div>
+                <partial name="_TaskExecutionSettings" model="editor" />
+            </section>
+            <div class="wm-repeat-error text-danger mt-2" role="alert"></div>
+        </div>
+        <div class="card-footer d-flex flex-wrap align-items-center gap-2">
+            <span class="small text-muted me-auto" data-composer-total>@blueprint.Nodes.Count công việc sẽ tạo</span>
+            <button type="button" class="btn btn-light" data-bs-dismiss="modal">Hủy</button>
+            <button type="submit" class="btn btn-danger"><i class="bi bi-copy me-1" aria-hidden="true"></i>Tạo bản sao</button>
+        </div>
+    </form>
+</div></div>

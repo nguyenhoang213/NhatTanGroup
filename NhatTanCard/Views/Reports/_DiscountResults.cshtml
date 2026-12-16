@@ -1,0 +1,53 @@
+﻿@model DiscountReport
+@inject Access Access
+@{
+    string N(decimal amount) => DocumentExport.N(amount);
+    var viewSale = await Access.Companies("sale.view");
+    var viewAdjustments = await Access.Companies("adjust");
+    var offset = Model.Rows.Sum(x => x.Offset);
+}
+<div data-report-result data-month="@Model.Month.ToString("yyyy-MM")" data-company="@(Model.CompanyId ?? 0)" data-partner="@(Model.PartnerId ?? 0)"
+     data-period="@($"Tháng {Model.Month:MM/yyyy} · theo công ty và khách hàng")">
+<div class="metrics">
+    <div class="metric"><div><small>Tổng chiết khấu</small><strong>@N(Model.Rows.Sum(x => x.Total))</strong><span class="unit">₫</span></div></div>
+    <div class="metric"><div><small>Chiết khấu trừ trên phiếu</small><strong>@N(Model.Rows.Sum(x => x.Deducted))</strong><span class="unit">₫</span></div></div>
+    <div class="metric"><div><small>Chiết khấu cần trả riêng</small><strong>@N(Model.Rows.Sum(x => x.ToPay))</strong><span class="unit">₫</span></div></div>
+</div>
+@if (offset > 0)
+{
+    <p class="notice">Có @N(offset) ₫ chiết khấu đối soát riêng cần giảm do trả hàng hoặc đảo phiếu. Xem số âm theo từng khách hàng bên dưới.</p>
+}
+<div class="panel flush">
+    <div class="panel-head"><h2>Tổng hợp theo khách hàng</h2></div>
+    <div class="table-wrap"><table>
+        <thead><tr><th>Công ty</th><th>Khách hàng</th><th class="num">Tổng chiết khấu</th><th class="num">Trừ trên phiếu</th><th class="num">Đối soát riêng</th><th class="num">Cần trả riêng</th></tr></thead>
+        <tbody>
+        @foreach (var row in Model.Rows)
+        {
+            <tr><td>@row.Company</td><td>@row.Partner</td><td class="num">@N(row.Total)</td><td class="num">@N(row.Deducted)</td><td class="num">@N(row.Separate)</td><td class="num">@N(row.ToPay)</td></tr>
+        }
+        @if (Model.Rows.Count == 0) { <tr><td colspan="6" class="empty">Chưa có phiếu xuất hoặc điều chỉnh đã xác nhận trong tháng này.</td></tr> }
+        </tbody>
+    </table></div>
+</div>
+@if (Model.Activity.Count > 0)
+{
+    <details class="panel flush">
+        <summary class="panel-head"><strong>Chứng từ trong tháng (@Model.Activity.Count)</strong></summary>
+        <div class="table-wrap"><table>
+            <thead><tr><th>Ngày</th><th>Chứng từ</th><th>Công ty</th><th>Khách hàng</th><th>Hình thức</th><th class="num">Chiết khấu</th></tr></thead>
+            <tbody>
+            @foreach (var row in Model.Activity)
+            {
+                <tr><td>@row.Date.ToString("dd/MM/yyyy")</td><td>
+                    @if ((row.Kind == DocumentKind.Sale ? viewSale : viewAdjustments).Contains(row.CompanyId))
+                    { <a asp-controller="Documents" asp-action="Detail" asp-route-id="@row.Id">@row.Number</a> }
+                    else { @row.Number }
+                </td><td>@row.Company</td><td>@row.Partner</td><td>@(row.Separate ? "Đối soát riêng" : "Trừ trên phiếu")</td><td class="num">@N(row.Amount)</td></tr>
+            }
+            </tbody>
+        </table></div>
+    </details>
+}
+<p class="muted">Phiếu trả hàng và phiếu đảo được bù trừ theo tháng ghi trên chứng từ.</p>
+</div>

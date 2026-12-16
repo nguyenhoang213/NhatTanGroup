@@ -1,0 +1,62 @@
+@model PublicPageModel
+@foreach(var s in Model.Content?.Document.Sections.Where(x=>x.Visible||Model.DesignerCanvas)??[])
+{
+    <section class="section block-@s.Type bg-@s.Background align-@s.Align space-@s.Spacing layout-@s.Layout @(Model.DesignerCanvas&&!s.Visible?"nt-hidden":"")" data-section="@s.Id">
+    @if(s.Type=="hero")
+    {
+        <div class="hero-media" data-carousel>
+        @if(s.ImageId!=null){<img src="/media/@s.ImageId" alt="@(Model.Media.GetValueOrDefault(s.ImageId.Value)?.Alt??"")" fetchpriority="high" class="active" />}
+        @foreach(var image in s.Images){<img src="/media/@image" alt="@(Model.Media.GetValueOrDefault(image)?.Alt??"")" loading="lazy" />}
+        @if(s.VideoUrl.Length>0){<video muted loop autoplay playsinline aria-label="Video giới thiệu"><source src="@s.VideoUrl" /></video>}
+        </div>
+        <div class="hero-content container-wide"><span class="eyebrow">@s.Eyebrow</span><h1>@s.Title</h1><div class="rich-copy">@Html.Raw(s.Body)</div>@if(s.ButtonText.Length>0){<a class="button champagne" href="@s.ButtonUrl">@s.ButtonText <span>↗</span></a>}<div class="hero-bottom"><span>NHẬT TÂN GROUP</span><span>SCROLL TO EXPLORE ↓</span></div></div>
+        @if(s.Images.Count>0){<button class="carousel-next" aria-label="@(Model.Language=="vi"?"Banner tiếp theo":"Next banner")">→</button>}
+    }
+    else if(s.Type=="spacer"){<div aria-hidden="true"></div>}
+    else
+    {
+        @if(s.Type=="cta"&&s.ImageId!=null){<img class="cta-background" src="/media/@s.ImageId" alt="" loading="lazy" />}
+        <div class="container-wide">
+        @if(s.Type=="split")
+        {
+            <div class="split-grid"><div><span class="eyebrow">@s.Eyebrow</span><h2>@s.Title</h2><div class="rich-copy">@Html.Raw(s.Body)</div>@if(s.ButtonText.Length>0){<a class="text-link" href="@s.ButtonUrl">@s.ButtonText ↗</a>}</div><div class="split-image">@if(s.ImageId!=null){<img src="/media/@s.ImageId" alt="@(Model.Media.GetValueOrDefault(s.ImageId.Value)?.Alt??"")" loading="lazy" />}else{<div class="image-placeholder">@Ui.T(Model.Language,"Chờ hình ảnh chính thức")</div>}</div></div>
+        }
+        else
+        {
+            @if(s.Eyebrow.Length>0){<span class="eyebrow">@s.Eyebrow</span>}
+            @if(s.Title.Length>0){<h2>@s.Title</h2>}
+            @if(s.Body.Length>0){<div class="rich-copy">@Html.Raw(s.Body)</div>}
+            @switch(s.Type)
+            {
+                case "stats":
+                    <div class="stats-grid">@foreach(var entry in s.Entries){<div><strong>@entry.Value</strong><span>@entry.Label</span></div>}</div>
+                    break;
+                case "timeline":
+                    <ol class="timeline">@foreach(var entry in s.Entries){<li><strong>@entry.Value</strong><h3>@entry.Label</h3><p>@entry.Text</p></li>}</ol>
+                    break;
+                case "sectors": case "brands": case "news": case "jobs":
+                    var items=Model.Collections.GetValueOrDefault(s.Type,[]).OrderByDescending(x=>x.Document.Featured).Take(s.Type=="brands"?6:3).ToList();
+                    <div class="@(s.Type=="news"?"news-editorial":"")" data-nt-source="@s.Type" data-nt-count="@(s.Type=="brands"?6:3)" data-nt-order="featured" data-nt-layout="grid">
+                    @if(items.Count>0){<partial name="_Cards" model="@((items,Model))" />}else{<p class="empty-state">@(Model.Language=="vi"?"Nội dung đang được cập nhật.":"Content is being updated.")</p>}
+                    </div>
+                    <a class="text-link section-more" href="/@Model.Language/@s.Type">@(Model.Language=="vi"?"Xem tất cả":"View all") ↗</a>
+                    break;
+                case "image":
+                    if(s.ImageId!=null){<img class="full-image" src="/media/@s.ImageId" alt="@(Model.Media.GetValueOrDefault(s.ImageId.Value)?.Alt??"")" loading="lazy" />}
+                    break;
+                case "gallery":
+                    <div class="gallery-grid">@foreach(var image in s.Images){<a href="/media/@image" target="_blank" rel="noopener"><img src="/media/@image/thumb" alt="@(Model.Media.GetValueOrDefault(image)?.Alt??"")" loading="lazy" /></a>}</div>
+                    break;
+                case "video":
+                    if(s.VideoUrl.Length>0){<video class="full-image" controls preload="none"><source src="@s.VideoUrl" /></video>}
+                    break;
+                case "map":
+                    if(s.MapQuery.Length>0){<iframe class="map-frame" title="Bản đồ" src="https://www.google.com/maps?q=@Uri.EscapeDataString(s.MapQuery)&amp;output=embed" loading="lazy" referrerpolicy="no-referrer"></iframe>}
+                    break;
+            }
+            @if(s.ButtonText.Length>0){<a class="button @(s.Background=="red"?"light":"primary")" href="@s.ButtonUrl">@s.ButtonText ↗</a>}
+        }
+        </div>
+    }
+    </section>
+}

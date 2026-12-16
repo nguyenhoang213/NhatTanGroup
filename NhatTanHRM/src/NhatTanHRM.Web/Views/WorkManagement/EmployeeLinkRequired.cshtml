@@ -1,0 +1,8 @@
+@{ViewData["Title"]="Quản lý công việc";}
+<section class="card border-0 shadow-sm p-4 mx-auto" style="max-width:760px" data-work-management-setup>
+    <div class="d-flex align-items-center gap-3 mb-3"><span class="rounded-circle p-3 text-danger" style="background:#fff1f2"><i class="bi bi-kanban fs-4"></i></span><h1 class="fs-4 mb-0">Quản lý công việc</h1></div>
+    <h2 class="fs-6">Tài khoản chưa liên kết nhân viên đang hoạt động</h2>
+    <p class="text-muted">Dữ liệu công việc được giới hạn theo nhân viên, thành viên không gian chung và quyền riêng tư. Hãy liên kết tài khoản quản trị với hồ sơ nhân viên phù hợp trước khi mở Dashboard.</p>
+    <p class="small text-muted">Chưa tải số liệu hoặc nội dung công việc. Hệ thống không tự tạo hồ sơ hay tự gán tài khoản cho một nhân viên.</p>
+    <div><a asp-controller="AccountManagement" asp-action="Index" class="btn btn-danger"><i class="bi bi-person-gear me-1"></i> Quản lý tài khoản</a></div>
+</section>

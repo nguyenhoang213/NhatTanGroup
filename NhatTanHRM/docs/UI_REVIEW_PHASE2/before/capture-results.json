@@ -1,0 +1,418 @@
+[
+  {
+    "viewport": "desktop",
+    "route": "Payroll",
+    "http": 200,
+    "outerOverflow": false,
+    "jsErrors": [],
+    "image": "desktop-Payroll.png"
+  },
+  {
+    "viewport": "desktop",
+    "route": "SalarySettings",
+    "http": 200,
+    "outerOverflow": false,
+    "jsErrors": [],
+    "image": "desktop-SalarySettings.png"
+  },
+  {
+    "viewport": "desktop",
+    "route": "PayrollPayments",
+    "http": 200,
+    "outerOverflow": false,
+    "jsErrors": [],
+    "image": "desktop-PayrollPayments.png"
+  },
+  {
+    "viewport": "desktop",
+    "route": "AttendanceClosing",
+    "http": 200,
+    "outerOverflow": false,
+    "jsErrors": [],
+    "image": "desktop-AttendanceClosing.png"
+  },
+  {
+    "viewport": "desktop",
+    "route": "Attendance",
+    "http": 200,
+    "outerOverflow": false,
+    "jsErrors": [],
+    "image": "desktop-Attendance.png"
+  },
+  {
+    "viewport": "desktop",
+    "route": "AuthorizationV2/Roles",
+    "http": 200,
+    "outerOverflow": false,
+    "jsErrors": [],
+    "image": "desktop-AuthorizationV2-Roles.png"
+  },
+  {
+    "viewport": "desktop",
+    "route": "WorkSchedule",
+    "http": 200,
+    "outerOverflow": false,
+    "jsErrors": [],
+    "image": "desktop-WorkSchedule.png"
+  },
+  {
+    "viewport": "desktop",
+    "route": "ManagedAttendance",
+    "http": 200,
+    "outerOverflow": false,
+    "jsErrors": [],
+    "image": "desktop-ManagedAttendance.png"
+  },
+  {
+    "viewport": "desktop",
+    "route": "MyWork",
+    "http": 200,
+    "outerOverflow": false,
+    "jsErrors": [],
+    "image": "desktop-MyWork.png"
+  },
+  {
+    "viewport": "desktop",
+    "route": "WorkManagement",
+    "http": 200,
+    "outerOverflow": false,
+    "jsErrors": [],
+    "image": "desktop-WorkManagement.png"
+  },
+  {
+    "viewport": "desktop",
+    "route": "ExecutiveDashboard",
+    "http": 200,
+    "outerOverflow": false,
+    "jsErrors": [],
+    "image": "desktop-ExecutiveDashboard.png"
+  },
+  {
+    "viewport": "desktop",
+    "route": "Employee",
+    "http": 200,
+    "outerOverflow": false,
+    "jsErrors": [],
+    "image": "desktop-Employee.png"
+  },
+  {
+    "viewport": "desktop",
+    "route": "AccountManagement",
+    "http": 200,
+    "outerOverflow": false,
+    "jsErrors": [],
+    "image": "desktop-AccountManagement.png"
+  },
+  {
+    "viewport": "laptop",
+    "route": "Payroll",
+    "http": 200,
+    "outerOverflow": false,
+    "jsErrors": [],
+    "image": "laptop-Payroll.png"
+  },
+  {
+    "viewport": "laptop",
+    "route": "SalarySettings",
+    "http": 200,
+    "outerOverflow": false,
+    "jsErrors": [],
+    "image": "laptop-SalarySettings.png"
+  },
+  {
+    "viewport": "laptop",
+    "route": "PayrollPayments",
+    "http": 200,
+    "outerOverflow": false,
+    "jsErrors": [],
+    "image": "laptop-PayrollPayments.png"
+  },
+  {
+    "viewport": "laptop",
+    "route": "AttendanceClosing",
+    "http": 200,
+    "outerOverflow": false,
+    "jsErrors": [],
+    "image": "laptop-AttendanceClosing.png"
+  },
+  {
+    "viewport": "laptop",
+    "route": "Attendance",
+    "http": 200,
+    "outerOverflow": false,
+    "jsErrors": [],
+    "image": "laptop-Attendance.png"
+  },
+  {
+    "viewport": "laptop",
+    "route": "AuthorizationV2/Roles",
+    "http": 200,
+    "outerOverflow": false,
+    "jsErrors": [],
+    "image": "laptop-AuthorizationV2-Roles.png"
+  },
+  {
+    "viewport": "laptop",
+    "route": "WorkSchedule",
+    "http": 200,
+    "outerOverflow": false,
+    "jsErrors": [],
+    "image": "laptop-WorkSchedule.png"
+  },
+  {
+    "viewport": "laptop",
+    "route": "ManagedAttendance",
+    "http": 200,
+    "outerOverflow": false,
+    "jsErrors": [],
+    "image": "laptop-ManagedAttendance.png"
+  },
+  {
+    "viewport": "laptop",
+    "route": "MyWork",
+    "http": 200,
+    "outerOverflow": false,
+    "jsErrors": [],
+    "image": "laptop-MyWork.png"
+  },
+  {
+    "viewport": "laptop",
+    "route": "WorkManagement",
+    "http": 200,
+    "outerOverflow": false,
+    "jsErrors": [],
+    "image": "laptop-WorkManagement.png"
+  },
+  {
+    "viewport": "laptop",
+    "route": "ExecutiveDashboard",
+    "http": 200,
+    "outerOverflow": false,
+    "jsErrors": [],
+    "image": "laptop-ExecutiveDashboard.png"
+  },
+  {
+    "viewport": "laptop",
+    "route": "Employee",
+    "http": 200,
+    "outerOverflow": false,
+    "jsErrors": [],
+    "image": "laptop-Employee.png"
+  },
+  {
+    "viewport": "laptop",
+    "route": "AccountManagement",
+    "http": 200,
+    "outerOverflow": false,
+    "jsErrors": [],
+    "image": "laptop-AccountManagement.png"
+  },
+  {
+    "viewport": "tablet",
+    "route": "Payroll",
+    "http": 200,
+    "outerOverflow": false,
+    "jsErrors": [],
+    "image": "tablet-Payroll.png"
+  },
+  {
+    "viewport": "tablet",
+    "route": "SalarySettings",
+    "http": 200,
+    "outerOverflow": false,
+    "jsErrors": [],
+    "image": "tablet-SalarySettings.png"
+  },
+  {
+    "viewport": "tablet",
+    "route": "PayrollPayments",
+    "http": 200,
+    "outerOverflow": false,
+    "jsErrors": [],
+    "image": "tablet-PayrollPayments.png"
+  },
+  {
+    "viewport": "tablet",
+    "route": "AttendanceClosing",
+    "http": 200,
+    "outerOverflow": false,
+    "jsErrors": [],
+    "image": "tablet-AttendanceClosing.png"
+  },
+  {
+    "viewport": "tablet",
+    "route": "Attendance",
+    "http": 200,
+    "outerOverflow": false,
+    "jsErrors": [],
+    "image": "tablet-Attendance.png"
+  },
+  {
+    "viewport": "tablet",
+    "route": "AuthorizationV2/Roles",
+    "http": 200,
+    "outerOverflow": false,
+    "jsErrors": [],
+    "image": "tablet-AuthorizationV2-Roles.png"
+  },
+  {
+    "viewport": "tablet",
+    "route": "WorkSchedule",
+    "http": 200,
+    "outerOverflow": false,
+    "jsErrors": [],
+    "image": "tablet-WorkSchedule.png"
+  },
+  {
+    "viewport": "tablet",
+    "route": "ManagedAttendance",
+    "http": 200,
+    "outerOverflow": false,
+    "jsErrors": [],
+    "image": "tablet-ManagedAttendance.png"
+  },
+  {
+    "viewport": "tablet",
+    "route": "MyWork",
+    "http": 200,
+    "outerOverflow": false,
+    "jsErrors": [],
+    "image": "tablet-MyWork.png"
+  },
+  {
+    "viewport": "tablet",
+    "route": "WorkManagement",
+    "http": 200,
+    "outerOverflow": false,
+    "jsErrors": [],
+    "image": "tablet-WorkManagement.png"
+  },
+  {
+    "viewport": "tablet",
+    "route": "ExecutiveDashboard",
+    "http": 200,
+    "outerOverflow": false,
+    "jsErrors": [],
+    "image": "tablet-ExecutiveDashboard.png"
+  },
+  {
+    "viewport": "tablet",
+    "route": "Employee",
+    "http": 200,
+    "outerOverflow": false,
+    "jsErrors": [],
+    "image": "tablet-Employee.png"
+  },
+  {
+    "viewport": "tablet",
+    "route": "AccountManagement",
+    "http": 200,
+    "outerOverflow": false,
+    "jsErrors": [],
+    "image": "tablet-AccountManagement.png"
+  },
+  {
+    "viewport": "mobile",
+    "route": "Payroll",
+    "http": 200,
+    "outerOverflow": false,
+    "jsErrors": [],
+    "image": "mobile-Payroll.png"
+  },
+  {
+    "viewport": "mobile",
+    "route": "SalarySettings",
+    "http": 200,
+    "outerOverflow": false,
+    "jsErrors": [],
+    "image": "mobile-SalarySettings.png"
+  },
+  {
+    "viewport": "mobile",
+    "route": "PayrollPayments",
+    "http": 200,
+    "outerOverflow": false,
+    "jsErrors": [],
+    "image": "mobile-PayrollPayments.png"
+  },
+  {
+    "viewport": "mobile",
+    "route": "AttendanceClosing",
+    "http": 200,
+    "outerOverflow": false,
+    "jsErrors": [],
+    "image": "mobile-AttendanceClosing.png"
+  },
+  {
+    "viewport": "mobile",
+    "route": "Attendance",
+    "http": 200,
+    "outerOverflow": false,
+    "jsErrors": [],
+    "image": "mobile-Attendance.png"
+  },
+  {
+    "viewport": "mobile",
+    "route": "AuthorizationV2/Roles",
+    "http": 200,
+    "outerOverflow": false,
+    "jsErrors": [],
+    "image": "mobile-AuthorizationV2-Roles.png"
+  },
+  {
+    "viewport": "mobile",
+    "route": "WorkSchedule",
+    "http": 200,
+    "outerOverflow": false,
+    "jsErrors": [],
+    "image": "mobile-WorkSchedule.png"
+  },
+  {
+    "viewport": "mobile",
+    "route": "ManagedAttendance",
+    "http": 200,
+    "outerOverflow": false,
+    "jsErrors": [],
+    "image": "mobile-ManagedAttendance.png"
+  },
+  {
+    "viewport": "mobile",
+    "route": "MyWork",
+    "http": 200,
+    "outerOverflow": false,
+    "jsErrors": [],
+    "image": "mobile-MyWork.png"
+  },
+  {
+    "viewport": "mobile",
+    "route": "WorkManagement",
+    "http": 200,
+    "outerOverflow": false,
+    "jsErrors": [],
+    "image": "mobile-WorkManagement.png"
+  },
+  {
+    "viewport": "mobile",
+    "route": "ExecutiveDashboard",
+    "http": 200,
+    "outerOverflow": false,
+    "jsErrors": [],
+    "image": "mobile-ExecutiveDashboard.png"
+  },
+  {
+    "viewport": "mobile",
+    "route": "Employee",
+    "http": 200,
+    "outerOverflow": false,
+    "jsErrors": [],
+    "image": "mobile-Employee.png"
+  },
+  {
+    "viewport": "mobile",
+    "route": "AccountManagement",
+    "http": 200,
+    "outerOverflow": false,
+    "jsErrors": [],
+    "image": "mobile-AccountManagement.png"
+  }
+]

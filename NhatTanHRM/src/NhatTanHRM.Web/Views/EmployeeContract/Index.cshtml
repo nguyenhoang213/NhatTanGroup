@@ -1,0 +1,302 @@
+@model IEnumerable<NhatTanHRM.Models.EmployeeContract>
+@using NhatTanHRM.Models
+
+@{
+    ViewData["Title"] = "Quản lý hợp đồng";
+    var status = ViewData["Status"] as ContractStatus?;
+    var expiring = ViewData["Expiring"] is true;
+    var expiringCount = (int)ViewData["ExpiringCount"]!;
+    var branchId = ViewData["BranchId"] as int?;
+}
+
+<div data-ajax-region="EmployeeContract-Index">
+<div class="container-fluid">
+
+
+
+
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h3 class="fw-bold mb-1">Quản lý hợp đồng</h3>
+            <p class="text-muted mb-0">
+                Quản lý hợp đồng lao động của nhân viên
+            </p>
+        </div>
+
+        <div class="d-flex gap-2">
+
+            <a asp-controller="ContractType"
+               asp-action="Index"
+               class="btn btn-outline-secondary">
+
+                <i class="bi bi-gear me-1"></i>
+                Quản lý loại hợp đồng
+
+            </a>
+
+            <a asp-action="Create" class="btn btn-danger">
+
+                <i class="bi bi-plus-lg me-1"></i>
+                Thêm hợp đồng
+
+            </a>
+
+        </div>
+
+    </div>
+
+    @if (expiringCount > 0)
+    {
+        <div class="alert alert-warning" role="status">
+            <i class="bi bi-exclamation-triangle me-1" aria-hidden="true"></i>
+            Có @expiringCount hợp đồng đang hiệu lực sẽ hết hạn trong @ViewData["WarningDays"] ngày tới.
+            <a asp-action="Index" asp-route-expiring="true" asp-route-branchId="@branchId" class="alert-link">Xem hợp đồng sắp hết hạn</a>
+        </div>
+    }
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+
+            <form asp-action="Index" method="get" data-ajax-auto class="row mb-3 g-2 align-items-end">
+                <input type="hidden" name="pageSize" value="@(((NhatTanHRM.Models.ViewModels.PageInfo)ViewBag.Pagination).PageSize)" />
+                @if (branchId.HasValue)
+                {
+                    <input type="hidden" name="branchId" value="@branchId" />
+                    <div class="col-12 small">
+                        <span class="badge text-bg-light">Đang lọc theo chi nhánh</span>
+                        <a asp-action="Index" asp-route-status="@status" asp-route-expiring="@expiring">Bỏ lọc chi nhánh</a>
+                    </div>
+                }
+                <div class="col-md-4">
+                    <label for="searchContract" class="form-label">Tìm hợp đồng</label>
+                    <input type="search" id="searchContract" name="keyword" value="@ViewData["Keyword"]"
+                           class="form-control" placeholder="Mã hợp đồng, nhân viên, loại hợp đồng" />
+                </div>
+                <div class="col-md-3">
+                    <label for="filterStatus" class="form-label">Trạng thái</label>
+                    <select id="filterStatus" name="status" class="form-select">
+                        <option value="">Tất cả trạng thái</option>
+                        @foreach (var option in Enum.GetValues<ContractStatus>())
+                        {
+                            <option value="@option" selected="@(status == option)">@option.GetLabel()</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-auto">
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" id="expiringContracts" name="expiring"
+                               type="checkbox" value="true" checked="@expiring" />
+                        <label class="form-check-label" for="expiringContracts">Sắp hết hạn</label>
+                    </div>
+                </div>
+                <div class="col-auto d-flex flex-wrap gap-2">
+                    <button type="submit" class="btn btn-outline-secondary">Lọc</button>
+                    <button type="submit" asp-action="ExportToExcel" class="btn btn-outline-success">
+                        <i class="bi bi-file-earmark-excel me-1" aria-hidden="true"></i>Xuất Excel
+                    </button>
+                </div>
+            </form>
+            <!-- DANH SÁCH HỢP ĐỒNG -->
+            <div class="table-responsive">
+
+                <table data-mobile-list class="table table-hover align-middle">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>STT</th>
+                            <th>Mã hợp đồng</th>
+                            <th>Nhân viên</th>
+                            <th>Loại hợp đồng</th>
+                            <th>Ngày bắt đầu</th>
+                            <th>Ngày hết hạn</th>
+                            <th>Trạng thái</th>
+                            <th class="text-center">Thao tác</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="contractTable">
+
+                        @{
+                            var stt = ((NhatTanHRM.Models.ViewModels.PageInfo)ViewBag.Pagination).Offset + 1;
+                        }
+
+                        @foreach (var item in Model)
+                        {
+                            <tr data-status="@item.Status">
+
+                                <td>@stt</td>
+
+                                <td class="fw-semibold">
+                                    @item.ContractCode
+                                </td>
+
+                                <td>
+                                    <div class="fw-semibold">
+                                        @item.Employee.LastName
+                                        @item.Employee.FirstName
+                                    </div>
+
+                                    <div class="text-muted small" data-server-total>
+                                        @item.Employee.EmployeeCode
+                                    </div>
+                                </td>
+
+                                <td>
+                                    @item.ContractType.ContractTypeName
+                                </td>
+
+                                <td>
+                                    @item.StartDate.ToString("dd/MM/yyyy")
+                                </td>
+
+                                <td>
+                                    @(item.EndDate?.ToString("dd/MM/yyyy")
+                                        ?? "Không xác định")
+                                </td>
+
+                                <td>
+
+                                    @switch (item.Status)
+                                    {
+                                        case ContractStatus.Draft:
+                                            <span class="badge bg-secondary">
+                                                Bản nháp
+                                            </span>
+                                            break;
+
+                                        case ContractStatus.Pending:
+                                            <span class="badge bg-info text-dark">
+                                                Chờ hiệu lực
+                                            </span>
+                                            break;
+
+                                        case ContractStatus.Active:
+                                            <span class="badge bg-success">
+                                                Đang hiệu lực
+                                            </span>
+                                            break;
+
+                                        case ContractStatus.Expired:
+                                            <span class="badge bg-warning text-dark">
+                                                Đã hết hạn
+                                            </span>
+                                            break;
+
+                                        case ContractStatus.Terminated:
+                                            <span class="badge bg-danger">
+                                                Đã chấm dứt
+                                            </span>
+                                            break;
+
+                                        case ContractStatus.Cancelled:
+                                            <span class="badge bg-dark">
+                                                Đã hủy
+                                            </span>
+                                            break;
+                                    }
+
+                                </td>
+
+                                <td class="text-center text-nowrap">
+
+                                <!-- XEM CHI TIẾT -->
+                                <a asp-action="Details"
+                                   asp-route-id="@item.ContractID"
+                                   class="btn btn-sm btn-outline-info me-1"
+                                   title="Xem chi tiết">
+
+                                    <i class="bi bi-eye"></i>
+
+                                </a>
+
+                                <!-- CHỈNH SỬA -->
+                                @if (item.Status != ContractStatus.Terminated &&
+                                     item.Status != ContractStatus.Cancelled)
+                                {
+                                    <a asp-action="Edit"
+                                       asp-route-id="@item.ContractID"
+                                       class="btn btn-sm btn-outline-primary me-1"
+                                       title="Chỉnh sửa">
+
+                                        <i class="bi bi-pencil"></i>
+
+                                    </a>
+                                }
+
+                                @if (item.CanRenew(DateTime.Today))
+                                {
+                                    <a asp-action="Renew" asp-route-id="@item.ContractID"
+                                       class="btn btn-sm btn-outline-primary me-1"
+                                       title="Gia hạn hợp đồng" aria-label="Gia hạn hợp đồng">
+                                        <i class="bi bi-calendar-plus" aria-hidden="true"></i>
+                                    </a>
+                                }
+
+                                <!-- XÓA HỢP ĐỒNG BẢN NHÁP -->
+                                @if (item.Status == ContractStatus.Draft)
+                                {
+                                    <a asp-action="Delete"
+                                       asp-route-id="@item.ContractID"
+                                       class="btn btn-sm btn-outline-danger"
+                                       title="Xóa hợp đồng">
+
+                                        <i class="bi bi-trash"></i>
+
+                                    </a>
+                                }
+
+                                <!-- HỦY HỢP ĐỒNG CHƯA HIỆU LỰC -->
+                                @if (item.Status == ContractStatus.Pending &&
+                                     item.StartDate.Date > DateTime.Today)
+                                {
+                                    <a asp-action="Cancel"
+                                       asp-route-id="@item.ContractID"
+                                       class="btn btn-sm btn-outline-danger"
+                                       title="Hủy hợp đồng">
+
+                                        <i class="bi bi-x-circle"></i>
+
+                                    </a>
+                                }
+
+                            </td>
+
+                            </tr>
+
+                            stt++;
+                        }
+
+                        @if (!Model.Any())
+                        {
+                            <tr>
+                                <td colspan="8"
+                                    class="text-center text-muted py-4">
+
+                                    Không tìm thấy hợp đồng phù hợp
+
+                                </td>
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="text-muted small" data-server-total>
+                Tổng số hợp đồng: @Model.Count()
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<partial name="_ServerPaging" model="(NhatTanHRM.Models.ViewModels.PageInfo)ViewBag.Pagination" />
+
+</div>
+@section Scripts {
+}

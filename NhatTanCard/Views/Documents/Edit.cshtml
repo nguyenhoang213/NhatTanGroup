@@ -1,0 +1,278 @@
+﻿@model DocumentInput
+@{
+    var title = Ledger.Title(Model.Kind);
+    ViewData["Title"] = title;
+    var transfer = Model.Kind == DocumentKind.TransferOut;
+    var receipt = Model.Kind == DocumentKind.Receipt;
+    var sale = Model.Kind == DocumentKind.Sale;
+    var grouped = receipt || sale;
+    var reversal = Model.Kind == DocumentKind.Reversal;
+    var adjustment = Model.Kind is DocumentKind.Reversal or DocumentKind.CustomerReturn or DocumentKind.SupplierReturn;
+    var products = (List<Product>)ViewBag.Products;
+}
+<div class="pagehead"><div><h1>@(Model.Id == 0 ? "Lập phiếu" : "Sửa phiếu nháp") · @title</h1>
+<p>@(reversal ? "Đảo toàn bộ dải sêri của chứng từ gốc còn đủ điều kiện." : "Kiểm tra dải sêri và thông tin phiếu trước khi xác nhận.")</p></div>
+<div class="actions"><a class="btn" asp-action="Index" asp-route-kind="@(adjustment ? DocumentKind.CustomerReturn : Model.Kind)" asp-route-company="@Model.CompanyId">Về danh sách</a></div></div>
+<form asp-action="Save" method="post" enctype="multipart/form-data" id="document-form"
+      data-rate="@Url.Action("Rate")" data-preview="@Url.Action("Preview")" data-fifo="@Url.Action("Fifo")" data-import="@Url.Action("Import")"
+      data-template="@Url.Action("Template")" data-adjust="@adjustment.ToString().ToLowerInvariant()" data-reversal="@reversal.ToString().ToLowerInvariant()"
+      data-check-sale-stock="@Url.Action("CheckSaleStock")" data-stock-available="@Url.Action("SaleStockAvailable")"
+      data-browse-stock="@Url.Action("BrowseSaleStock")" data-suggest-stock="@Url.Action("SuggestSaleStock")"
+      data-confirm-companies="@string.Join(",", (int[])ViewBag.Confirm)">
+    <input asp-for="Id" type="hidden" /><input asp-for="Version" type="hidden" /><input type="hidden" name="Kind" value="@Model.Kind" />
+    <input type="hidden" name="Rows" id="document-rows" value="@Model.Rows" />
+    @if (sale) { <input type="hidden" name="SaleDraft" id="sale-draft" value="@Model.SaleDraft" /> }
+    <div asp-validation-summary="All" role="alert"></div>
+    <div class="panel"><h2>Thông tin phiếu</h2>
+        <div class="grid-form">
+            <label for="CompanyId">@(receipt ? "Công ty nhập" : transfer ? "Công ty giao" : "Công ty") 
+                @if (Model.Id != 0) { <input type="hidden" name="CompanyId" value="@Model.CompanyId" /> }
+                <select asp-for="CompanyId" required disabled="@(Model.Id != 0)">
+                    <option value="">Chọn công ty</option>@foreach (var c in (List<Company>)ViewBag.Companies) { <option value="@c.Id">@c.Name</option> }
+                </select>
+            </label>
+            @if (transfer)
+            {
+                <label>Công ty nhận<select asp-for="ToCompanyId" required><option value="">Chọn công ty nhận</option>
+                    @foreach (var c in (List<Company>)ViewBag.Destinations) { <option value="@c.Id">@c.Name</option> }
+                </select></label>
+            }
+            @if (receipt || sale)
+            {
+                <div><label>@(receipt ? "Nhà cung cấp" : "Khách hàng")
+                    <select asp-for="PartnerId" required><option value="">Chọn đối tác</option>
+                    @foreach (var p in (List<Partner>)ViewBag.Partners) { <option value="@p.Id">@p.Name · @p.Code</option> }
+                    </select></label>
+                    @if ((bool)ViewBag.QuickPartner) { <button class="plain" type="button" data-open="quick-partner">+ Thêm nhanh đối tác</button> }
+                </div>
+            }
+            @if (adjustment)
+            { <label>ID chứng từ gốc<input asp-for="OriginalId" type="number" min="1" required /></label> }
+            <label>Ngày chứng từ<input asp-for="Date" type="date" max="@Ledger.Today.ToString("yyyy-MM-dd")" required /></label>
+            <label>Số phiếu nội bộ<input asp-for="Number" maxlength="50" placeholder="Tự cấp nếu để trống" /></label>
+            @if (receipt) { <label>Số chứng từ bên ngoài<input asp-for="ExternalNumber" maxlength="100" /></label> }
+            @if (sale)
+            {
+                <label>Địa chỉ nhận hàng<input asp-for="DeliveryAddress" maxlength="250" placeholder="Mặc định theo địa chỉ công ty xuất" /></label>
+                <label>Hình thức chiết khấu
+                    <select asp-for="ReconcileDiscountSeparately">
+                        <option value="false">Trừ trên phiếu</option>
+                        <option value="true">Đối soát riêng</option>
+                    </select>
+                </label>
+            }
+            @if (sale || adjustment) { <label>Lý do<input asp-for="Reason" maxlength="250" /></label> }
+            <label>Đính kèm<input asp-for="Attachment" type="file" accept=".pdf,.png,.jpg,.jpeg,.xlsx" />
+                @if (ViewBag.Attachment is string name) { <a asp-action="Attachment" asp-route-id="@Model.Id">@name</a> }
+            </label>
+            <label class="span-all">Ghi chú<textarea asp-for="Note" maxlength="1000"></textarea></label>
+        </div>
+    </div>
+    @if (grouped)
+    {
+        <section class="panel serial-editor" aria-label="Hàng hóa">
+            <div class="serial-editor-heading">
+                <h2>Hàng hóa</h2>
+                <div class="actions serial-editor-tools">
+                    <button class="btn" type="button" data-open="paste-dialog">Dán từ Excel</button>
+                    <button class="btn" type="button" data-open="import-dialog">Nhập Excel</button>
+                    <details class="serial-bulk-rate">
+                        <summary class="btn">Chiết khấu hàng loạt<svg class="icon" aria-hidden="true"><use href="#i-chevron" /></svg></summary>
+                        <div class="serial-bulk-panel">
+                            <label for="bulk-rate">Chiết khấu cho các nhóm (%)</label>
+                            <div class="actions">
+                                <input id="bulk-rate" type="number" min="0" max="100" step="0.0001" />
+                                <button class="btn primary" type="button" id="apply-rate">Áp dụng</button>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+            </div>
+            <div class="serial-table-scroll" tabindex="0" role="region" aria-label="Bảng hàng hóa">
+                <table class="serial-range-table" id="serial-groups" aria-label="Các dải sêri theo loại thẻ">
+                    <colgroup>
+                        <col class="serial-type-col" /><col class="serial-rate-col" /><col /><col />
+                        <col class="serial-qty-col" /><col class="serial-check-col" />
+                        <col class="serial-amount-col" /><col class="serial-action-col" />
+                    </colgroup>
+                    <thead><tr>
+                        <th scope="col">Loại thẻ</th><th scope="col">CK (%)</th>
+                        <th scope="col">Sêri đầu</th><th scope="col">Sêri cuối</th>
+                        <th scope="col" class="num">Số lượng</th><th scope="col">Kiểm tra</th>
+                        <th scope="col" class="num">Thành tiền</th><th scope="col">Thao tác</th>
+                    </tr></thead>
+                    <tfoot><tr><td colspan="8">
+                        <button class="btn small" type="button" id="add-group">+ Thêm loại thẻ</button>
+                    </td></tr></tfoot>
+                </table>
+            </div>
+            <p id="row-feedback" class="form-error" role="alert"></p>
+        </section>
+        <template id="serial-group-template">
+            <tbody class="serial-group">
+                <tr class="serial-group-footer">
+                    <td colspan="4">
+                        <div class="serial-group-actions">
+                            <button class="btn small serial-quiet" type="button" data-add-range>+ Thêm dải sêri</button>
+                            @if (sale)
+                            {
+                                <button class="btn small" type="button" data-browse-group>Chọn từ tồn kho</button>
+                                <button class="btn small" type="button" data-fifo-group>Chọn tự động</button>
+                                <span class="muted">Tồn khả dụng <b data-stock-count>—</b></span>
+                            }
+                        </div>
+                        <span class="form-error group-feedback" role="status"></span>
+                    </td>
+                    <td class="num"><span class="sr-only">Tổng số lượng nhóm</span><b data-group-total="qty">0</b></td>
+                    <td></td>
+                    <td class="num"><span class="sr-only">Thành tiền nhóm</span><b data-group-total="amount">0</b></td>
+                    <td><button class="btn small serial-quiet" type="button" data-remove-group>Xóa nhóm</button></td>
+                </tr>
+            </tbody>
+        </template>
+        <template id="serial-group-fields">
+            <div class="serial-group-product">
+                <select class="product" aria-label="Loại thẻ">
+                        <option value="">Chọn loại thẻ</option>
+                        @foreach (var p in products)
+                        {
+                            <option value="@p.Id" disabled="@(!p.Carrier.Active)" data-face="@p.Face" data-carrier="@p.Carrier.Name"
+                                    data-carrier-id="@p.CarrierId" data-code="@(p.Code ?? ProductCodes.Default(p.CarrierId, p.Face))">@ProductCodes.Label(p)@(!p.Carrier.Active ? " (đã tắt)" : "")</option>
+                        }
+                </select>
+            </div>
+            <input class="rate" aria-label="Chiết khấu nhóm (%)" type="number" min="0" max="100" step="0.0001" placeholder="Mặc định" />
+        </template>
+        <template id="serial-range-template">
+            <tr class="serial-range">
+                <td></td><td></td>
+                <td><input class="serial start" aria-label="Sêri đầu" inputmode="numeric" maxlength="38" autocomplete="off" /></td>
+                <td><input class="serial end" aria-label="Sêri cuối" inputmode="numeric" maxlength="38" autocomplete="off" /></td>
+                <td class="num"><input class="qty" aria-label="Số lượng" inputmode="numeric" maxlength="13" autocomplete="off" /></td>
+                <td>
+                    @if (sale) { <span class="stock-status"></span><span class="stock-feedback form-error"></span> }
+                    else { <span class="range-format muted" hidden>Đúng định dạng</span> }
+                    <span class="range-feedback form-error" role="status"></span>
+                </td>
+                <td class="num" data-range-amount>—</td>
+                <td><button type="button" class="btn small serial-quiet remove" aria-label="Xóa dải sêri">×</button></td>
+            </tr>
+        </template>
+    }
+    else if (!reversal)
+    {
+        <div class="panel flush">
+            <div class="panel-head"><h2>Dải sêri</h2><button class="btn small" type="button" id="add-row">+ Thêm dòng</button></div>
+            <div class="panel">
+                <div class="toolbar">
+                    <button class="btn" type="button" data-open="paste-dialog">Dán từ Excel</button>
+                    <button class="btn" type="button" data-open="import-dialog">Nhập Excel</button>
+                    @if (sale || transfer) { <button class="btn" type="button" data-open="fifo-dialog">Chọn từ tồn kho</button> }
+                    @if (!adjustment)
+                    {
+                        <label class="sr-only" for="bulk-rate">Chiết khấu hàng loạt</label>
+                        <input id="bulk-rate" type="number" min="0" max="100" step="0.0001" placeholder="CK (%)" style="width:95px" />
+                        <button class="btn" type="button" id="apply-rate">Áp dụng cho các dòng</button>
+                    }
+                </div>
+                <div class="table-wrap">
+                <table class="document-table"><thead><tr><th>Nhà mạng · Mệnh giá</th><th>Sêri đầu</th><th>Sêri cuối</th><th class="num">Số lượng</th>
+                @if (!adjustment) { <th>CK (%)</th><th class="num">Thành tiền</th> }<th></th></tr></thead><tbody id="line-items"></tbody></table>
+                </div>
+                <p id="row-feedback" class="form-error" role="alert"></p>
+            </div>
+            <div class="totals">
+                <div><span>Tổng số lượng</span><b id="total-qty">0</b></div><div><span>Tổng mệnh giá</span><b id="total-face">0</b></div>
+                @if (!adjustment) { <div><span>Tiền chiết khấu</span><b id="total-discount">0</b></div><div><span>Tổng tiền</span><b id="total-amount">0</b></div> }
+            </div>
+        </div>
+        <template id="line-template">
+            <tr><td><select class="product" aria-label="Nhà mạng và mệnh giá" required>
+                <option value="">Chọn mệnh giá</option>@foreach (var p in products) { <option value="@p.Id" disabled="@(!adjustment && !p.Carrier.Active)" data-face="@p.Face" data-carrier="@p.Carrier.Name">@ProductCodes.Label(p)@(!p.Carrier.Active && !adjustment ? " (đã tắt)" : "")</option> }
+            </select></td><td><input class="serial start" aria-label="Sêri đầu" inputmode="numeric" maxlength="38" pattern="[0-9]+" required /></td>
+            <td><input class="serial end" aria-label="Sêri cuối" inputmode="numeric" maxlength="38" pattern="[0-9]+" required /></td><td class="num qty">—</td>
+            @if (!adjustment) { <td><input class="rate" aria-label="Chiết khấu" type="number" min="0" max="100" step="0.0001" placeholder="Nhập CK" /></td><td class="num amount">—</td> }
+            <td><button type="button" class="btn small danger remove" aria-label="Xóa dòng">×</button></td></tr>
+        </template>
+    }
+    <div class="@(grouped ? "document-sticky-footer" : null)">
+        <div class="@(grouped ? "document-footer-row" : null)">
+        @if (grouped)
+        {
+            <div class="totals" tabindex="0" aria-label="Tổng hợp phiếu" role="region">
+                <div><span>Tổng số lượng</span><b id="total-qty">0</b></div><div><span>Tổng mệnh giá</span><b id="total-face">0</b></div>
+                <div><span>Tiền chiết khấu</span><b id="total-discount">0</b></div><div><span>Tổng tiền</span><b id="total-amount">0</b></div>
+                @if (sale) { <div id="collection-total" hidden="@(!Model.ReconcileDiscountSeparately)"><span>Tiền thu theo mệnh giá</span><b id="total-collection">0</b></div> }
+                @if (sale) { <div><span>Hợp lệ</span><b id="stock-valid">—</b></div><div><span>Không hợp lệ</span><b id="stock-invalid">—</b></div> }
+            </div>
+        }
+        <div class="actions">
+            <button class="btn" type="button" id="preview">Kiểm tra dữ liệu</button>
+            <button name="confirm" value="false" class="btn" formnovalidate="@sale">Lưu nháp</button>
+            <button name="confirm" value="true" class="btn primary" id="confirm-document">Xác nhận phiếu</button>
+        </div>
+        </div>
+        <p id="preview-feedback" role="status"></p>
+    </div>
+</form>
+@if (!reversal)
+{
+    <dialog id="paste-dialog"><div class="dialog-head"><h2>Dán dữ liệu từ Excel</h2><button class="btn small" type="button" data-close>Đóng</button></div>
+        <p>Sao chép năm cột theo thứ tự nhà mạng, mệnh giá, sêri đầu, sêri cuối, CK (%). Có thể để trống cột CK.</p>
+        @if (grouped) { <p>Có thể dùng bốn cột mã thẻ, sêri đầu, sêri cuối, CK (%), hoặc dán riêng hai cột sêri ngay trong nhóm.</p> }
+        <label>Dữ liệu<textarea id="paste-data" rows="7"></textarea></label><p class="form-error" id="paste-error"></p>
+        <button class="btn primary" id="apply-paste" type="button">Đưa vào phiếu</button>
+    </dialog>
+    <dialog id="import-dialog"><div class="dialog-head"><h2>Nhập dải sêri từ Excel</h2><button class="btn small" type="button" data-close>Đóng</button></div>
+        <p>Tệp XLSX với cột sêri định dạng văn bản để giữ số 0 đầu.</p>
+        <label>Tệp Excel<input type="file" id="import-file" accept=".xlsx" /></label><p class="form-error" id="import-error"></p>
+        <div class="actions"><button class="btn primary" id="apply-import" type="button">Đưa vào phiếu</button><a class="btn" id="get-template" href="#">Tải mẫu Excel</a></div>
+    </dialog>
+}
+@if (sale || transfer)
+{
+    <dialog id="fifo-dialog"><div class="dialog-head"><h2>Chọn tự động theo FIFO</h2><button class="btn small" type="button" data-close>Đóng</button></div>
+        <p>Đề xuất theo lô được công ty nhận sớm nhất. Có thể sửa các dải trên phiếu trước khi xác nhận.</p>
+        <div class="grid-form"><label>Mệnh giá<select id="fifo-product"><option value="">Chọn mệnh giá</option>
+        @foreach (var p in products.Where(p => p.Carrier.Active)) { <option value="@p.Id">@ProductCodes.Label(p)</option> }</select></label>
+        <label>Số lượng<input type="number" id="fifo-qty" min="1" max="1000000000000" /></label></div><p class="form-error" id="fifo-error"></p>
+        <button class="btn primary" id="apply-fifo" type="button">Thêm các dải đề xuất</button>
+    </dialog>
+}
+@if (sale)
+{
+    <dialog id="sale-stock-dialog">
+        <div class="dialog-head"><h2>Chọn từ tồn kho</h2><button class="btn small" type="button" data-close>Đóng</button></div>
+        <p id="sale-stock-context" class="muted"></p>
+        <form id="sale-stock-filters" class="filters">
+            <label>Nguồn nhập<select name="supplier"><option value="">Tất cả nguồn nhập</option></select></label>
+            <label>Ngày nhập kho<input type="date" name="received" /></label>
+            <label>Lô nhập<input type="search" name="lot" maxlength="50" placeholder="Số phiếu nhập" /></label>
+            <button class="btn">Lọc</button>
+        </form>
+        <div class="table-wrap"><table class="sale-stock-table">
+            <thead><tr><th><input type="checkbox" id="sale-stock-check-page" aria-label="Chọn cả trang" /></th><th>Lô nhập</th><th>Sêri đầu</th><th>Sêri cuối</th><th class="num">Đang tồn</th><th class="num">CK nhập</th><th>Bắt đầu chọn</th><th>Số lượng chọn</th></tr></thead>
+            <tbody id="sale-stock-results"></tbody>
+        </table></div>
+        <div class="pager"><button type="button" class="btn small" id="sale-stock-previous">Trang trước</button>
+            <span id="sale-stock-page"></span><button type="button" class="btn small" id="sale-stock-next">Trang tiếp</button></div>
+        <p class="form-error" id="sale-stock-error" role="alert"></p>
+        <div class="actions"><button class="btn primary" type="button" id="apply-sale-stock">Thêm dải đã chọn</button><span id="sale-stock-selected" role="status"></span></div>
+    </dialog>
+}
+@if ((receipt || sale) && (bool)ViewBag.QuickPartner)
+{
+    <dialog id="quick-partner"><div class="dialog-head"><h2>Thêm nhanh đối tác</h2><button class="btn small" type="button" data-close>Đóng</button></div>
+        <form method="post" asp-controller="Catalog" asp-action="Partner" id="quick-partner-form" class="stack">
+            <input type="hidden" name="Kind" value="@(receipt ? "Supplier" : "Customer")" />
+            <div class="grid-form"><label>Tên đối tác<input name="Name" maxlength="150" required /></label><label>Mã đối tác<input name="Code" maxlength="30" required /></label>
+            <label>Số điện thoại<input name="Phone" maxlength="40" /></label><label>Địa chỉ<input name="Address" maxlength="250" /></label></div>
+            <p class="form-error" id="partner-error"></p><div><button class="btn primary">Lưu và chọn</button></div>
+        </form>
+    </dialog>
+}
+@section Scripts {
+    @if (grouped) { <script src="~/js/document-groups.js" asp-append-version="true"></script> }
+    @if (sale) { <script src="~/js/sale-stock.js" asp-append-version="true"></script> }
+    <script src="~/js/documents.js" asp-append-version="true"></script>
+}

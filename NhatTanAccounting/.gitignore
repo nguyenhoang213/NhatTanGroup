@@ -1,0 +1,11 @@
+bin/
+obj/
+artifacts/
+.vs/
+PrivateUploads/
+App_Data/
+appsettings.*.json
+!appsettings.json
+*.user
+*.log
+*.env

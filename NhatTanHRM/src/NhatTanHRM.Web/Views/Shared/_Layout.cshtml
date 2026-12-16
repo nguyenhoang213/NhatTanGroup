@@ -1,0 +1,142 @@
+@using NhatTanHRM.Models.ViewModels
+@using NhatTanHRM.Services
+@inject NhatTanHRM.Services.AuthorizationV2.SidebarServiceV2 SidebarV2
+
+@{
+    var pageTitle = ViewData["Title"] ?? "Tổng quan";
+
+    var sidebarV2Model = await SidebarV2.BuildAsync(User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ?? "", Context.RequestAborted);
+    var v2Links = sidebarV2Model?.Sections.SelectMany(s => s.Groups).SelectMany(g => g.Items).ToArray() ?? [];
+    var canViewPersonalProfile = v2Links.Any(i => i.Key == "profile");
+    var canViewAccounts = v2Links.Any(i => i.Key == "accounts");
+    var mobileNavigation = User.Identity?.IsAuthenticated == true;
+    var isDashboard = ViewData["IsDashboard"] is true;
+
+
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <partial name="_PwaMetadata" />
+
+    <title>@pageTitle - Nhật Tân Group</title>
+
+    <!-- Bootstrap -->
+    <link href="~/lib/bootstrap/dist/css/bootstrap.min.css" asp-append-version="true"
+          rel="stylesheet" />
+    <!-- Bootstrap Icons -->
+    <link href="~/lib/bootstrap-icons/bootstrap-icons.min.css" asp-append-version="true"
+          rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/notifications.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/record-modal.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/modal-typography.css" asp-append-version="true" />
+    @if (Context.Request.RouteValues["controller"]?.ToString() is "SystemWork" or "MyWork" or "WorkManagement" or "Workspaces" or "WorkReports" or "PersonalAttendance" or "MySchedule" ||
+        Context.Request.RouteValues["controller"]?.ToString() == "ManagedAttendance" && Context.Request.RouteValues["action"]?.ToString() == "Details")
+    {
+        <link rel="stylesheet" href="~/css/work-management.css" asp-append-version="true" />
+    }
+
+    <link rel="stylesheet" href="~/css/app-layout.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/sidebar.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/mobile-content.css" asp-append-version="true" media="(max-width: 767.98px)" />
+    <link rel="stylesheet" href="~/css/design-system.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/work-people-picker.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/modal-layout.css" asp-append-version="true" />
+    <script src="~/js/mobile-lists.js" asp-append-version="true" defer></script>
+<link rel="stylesheet" href="~/css/module-workspace.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/lookup-select.css" asp-append-version="true" />
+</head>
+
+<body class="hrms-ui @(mobileNavigation ? "has-mobile-navigation" : null)">
+
+
+
+    @if(sidebarV2Model is not null){<partial name="_SidebarV2" model="sidebarV2Model" />}
+
+    <!-- MAIN WRAPPER -->
+    <div class="main-wrapper">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-heading">
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <button type="button" class="btn btn-light border topbar-icon d-md-none"
+                        data-bs-toggle="offcanvas" data-bs-target="#sidebar"
+                        aria-controls="sidebar" aria-label="Mở menu">
+                    <i class="bi bi-list" aria-hidden="true"></i>
+                    </button>
+                }
+
+                <a asp-controller="Home" asp-action="Index" class="topbar-brand">
+                    <img src="~/assets/images/logo.png" width="32" height="32" alt="" />
+                    <span>Nhật Tân Group</span>
+                </a>
+            </div>
+
+            <div class="user-info">
+
+                @if (User.Identity?.IsAuthenticated == true && isDashboard && ViewData["DashboardHeaderNotifications"] is NotificationHeader header)
+                {
+                    <partial name="~/Views/Shared/Components/HeaderNotifications/Default.cshtml" model="header" />
+                }
+                else if (User.Identity?.IsAuthenticated == true)
+                {
+                    @await Component.InvokeAsync("HeaderNotifications")
+                }
+
+                <partial name="_AccountMenu" model="canViewPersonalProfile" />
+
+            </div>
+
+        </header>
+
+
+
+        <!-- PAGE CONTENT -->
+        <main class="content">
+            <partial name="_PageMessages" />
+
+            @RenderBody()
+
+        </main>
+
+        <footer class="app-copyright"><partial name="_Copyright" /></footer>
+    </div>
+
+    @if (mobileNavigation)
+    {
+        @if(sidebarV2Model is not null){<partial name="_MobileBottomNavigationV2" model="sidebarV2Model" />}
+        else {<partial name="_MobileBottomNavigation" />}
+    }
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js" asp-append-version="true"></script>
+    <script src="~/js/page-messages.js" asp-append-version="true"></script>
+    <script src="~/js/ui-lifecycle.js" asp-append-version="true"></script>
+    <script src="~/js/record-modal.js" asp-append-version="true" defer></script>
+    <script src="~/js/header-notifications.js" asp-append-version="true"></script>
+    <script src="~/js/sidebar.js" asp-append-version="true" defer></script>
+    <script src="~/js/date-range.js" asp-append-version="true" defer></script>
+    <script src="~/js/ajax-lists.js" asp-append-version="true" defer></script>
+
+    <script src="~/js/module-workspace.js" asp-append-version="true"></script>
+    <script src="~/js/lookup-select.js" asp-append-version="true"></script>
+    @if (Context.Request.RouteValues["controller"]?.ToString() is "SystemWork" or "MyWork" or "WorkManagement" or "MySchedule" or "Workspaces")
+    {
+        <script src="~/js/work-task-repeating.js" asp-append-version="true"></script>
+        <script src="~/js/work-report-numbers.js" asp-append-version="true"></script>
+        <script src="~/js/work-task-reports.js" asp-append-version="true"></script>
+        <script src="~/js/work-child-draft.js" asp-append-version="true"></script>
+        <script src="~/js/work-composer.js" asp-append-version="true"></script>
+        <script src="~/js/work-people-picker.js" asp-append-version="true"></script>
+        <script src="~/js/work-recurring-title.js" asp-append-version="true"></script>
+        <script src="~/js/work-copy.js" asp-append-version="true"></script>
+    }
+@await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

@@ -1,0 +1,4 @@
+<Solution>
+  <Folder Name="/src/"><Project Path="src/NhatTanWebsite.Web/NhatTanWebsite.Web.csproj" /></Folder>
+  <Folder Name="/tests/"><Project Path="tests/NhatTanWebsite.Tests.csproj" /></Folder>
+</Solution>

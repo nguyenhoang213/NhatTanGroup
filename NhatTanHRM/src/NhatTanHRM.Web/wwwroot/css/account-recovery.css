@@ -1,0 +1,8 @@
+body { font: 14px/1.5 Arial, sans-serif; color: #243047; background: #f5f7fb; }
+.recovery-shell { min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 24px 12px; }
+.hrms-ui.auth-page .recovery-shell { padding: 24px 12px; }
+.recovery-card { width: 400px; max-width: 100%; padding: 24px; }
+.recovery-card .form-control, .recovery-card .btn { font-size: inherit; }
+.recovery-card a:not(.btn) { color: #b91c1c; }
+.recovery-card .btn-danger { background: #dc2626; border-color: #dc2626; }
+.recovery-otp { text-align: center; letter-spacing: .35em; font-size: 20px !important; }

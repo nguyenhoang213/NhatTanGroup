@@ -1,0 +1,29 @@
+@model NhatTanHRM.Models.ViewModels.DashboardManagement
+@{
+    var branchId = Model.BranchId;
+    var cards = new[]
+    {
+        ("Tổng nhân viên", Model.Employees, "bi-people", "red", Url.Action("Index", "Employee", new { branchId }), true),
+        ("Đang làm việc", Model.ActiveEmployees, "bi-person-check", "green", Url.Action("Index", "Employee", new { branchId, active = true }), true),
+        ("Đã nghỉ làm", Model.Employees - Model.ActiveEmployees, "bi-person-dash", "slate", Url.Action("Index", "Employee", new { branchId, active = false }), false),
+        ("Chi nhánh", Model.BranchCount, "bi-buildings", "blue", branchId is null ? Url.Action("Index", "Branch") : null, true),
+        (branchId is null ? "Phòng ban" : "Phòng ban có nhân sự", Model.DepartmentCount, "bi-diagram-3", "slate", branchId is null ? Url.Action("Index", "Department") : null, false),
+        ("Hợp đồng hiệu lực", Model.ActiveContracts, "bi-file-earmark-check", "green", Url.Action("Index", "EmployeeContract", new { branchId, status = ContractStatus.Active }), true)
+    };
+}
+<section class="dashboard-stats" aria-label="Chỉ số nhân sự">
+    @foreach (var (label, count, icon, color, url, mobile) in cards)
+    {
+        <article class="dashboard-stat dashboard-tone-@color @(!mobile ? "d-none d-md-flex" : "")">
+            <span class="dashboard-icon"><i class="bi @icon" aria-hidden="true"></i></span>
+            <div>
+                <span class="dashboard-stat-label">@label</span>
+                <strong>@count.ToString("N0", System.Globalization.CultureInfo.GetCultureInfo("vi-VN"))</strong>
+            </div>
+            @if (url is not null)
+            {
+                <a href="@url" class="stretched-link" aria-label="@label"></a>
+            }
+        </article>
+    }
+</section>

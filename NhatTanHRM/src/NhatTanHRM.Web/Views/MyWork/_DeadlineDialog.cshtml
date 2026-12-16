@@ -1,0 +1,15 @@
+<div class="modal fade" id="wmDeadlineModal" tabindex="-1" aria-labelledby="wmDeadlineTitle">
+    <div class="modal-dialog modal-dialog-centered modal-sm"><form class="modal-content" id="wmDeadlineForm" action="@Url.Action("SetDeadline", "MyWork")" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="Id"/><input type="hidden" name="RowVersion"/>
+        <div class="modal-header"><h2 class="modal-title fs-6" id="wmDeadlineTitle">Sửa hạn xử lý</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button></div>
+        <div class="modal-body">
+            <p class="small text-muted text-break" data-deadline-task-title></p>
+            <label class="form-label" for="wmDeadlineValue">Ngày giờ hạn xử lý (UTC+7)</label>
+            <input type="datetime-local" class="form-control" id="wmDeadlineValue" name="DueAt"/>
+            <button type="button" class="btn btn-link btn-sm px-0 text-danger mt-1" data-deadline-clear>Bỏ hạn xử lý</button>
+            <p class="text-danger small mb-0 mt-2" data-deadline-error role="alert" hidden></p>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-light btn-sm" data-bs-dismiss="modal">Hủy</button><button type="submit" class="btn btn-danger btn-sm">Lưu</button></div>
+    </form></div>
+</div>

@@ -1,0 +1,58 @@
+@model NhatTanHRM.Models.WorkRequest
+@using NhatTanHRM.Models
+@{ ViewData["Title"] = "Chi tiết giải trình chấm công"; var detail = Model.AttendanceExplanation!;
+   var history = ViewBag.History as IEnumerable<WorkRequestHistory> ?? []; }
+<h1 class="h3 mb-3">Giải trình chấm công #@Model.Id</h1>
+@if (ViewBag.ApprovalTimeline is ApprovalInstance timeline)
+{
+    <partial name="_ApprovalTimeline" model="timeline" />
+}
+<div class="card card-body mb-3">
+    <p><strong>Nhân viên:</strong> @Model.Employee.LastName @Model.Employee.FirstName</p>
+    <p><strong>Ngày công:</strong> @detail.WorkDate.ToString("dd/MM/yyyy") · Khung @(detail.PeriodIndex + 1)</p>
+    <p><strong>Chi nhánh:</strong> @Model.Branch.BranchName · <strong>Trạng thái:</strong> @Model.Status</p>
+    <p><strong>Giờ lịch:</strong> @detail.ExpectedStart.ToString("dd/MM/yyyy HH:mm") – @detail.ExpectedEnd.ToString("dd/MM/yyyy HH:mm")</p>
+    <p><strong>Giờ gốc:</strong> @(detail.OriginalCheckIn?.ToOffset(TimeSpan.FromHours(7)).ToString("dd/MM/yyyy HH:mm") ?? "—") – @(detail.OriginalCheckOut?.ToOffset(TimeSpan.FromHours(7)).ToString("dd/MM/yyyy HH:mm") ?? "—")</p>
+    <p><strong>Giờ đề nghị:</strong> @(detail.RequestedCheckIn?.ToOffset(TimeSpan.FromHours(7)).ToString("dd/MM/yyyy HH:mm") ?? "—") – @(detail.RequestedCheckOut?.ToOffset(TimeSpan.FromHours(7)).ToString("dd/MM/yyyy HH:mm") ?? "—")</p>
+    <p><strong>Giờ duyệt:</strong> @(detail.ApprovedCheckIn?.ToOffset(TimeSpan.FromHours(7)).ToString("dd/MM/yyyy HH:mm") ?? "—") – @(detail.ApprovedCheckOut?.ToOffset(TimeSpan.FromHours(7)).ToString("dd/MM/yyyy HH:mm") ?? "—")</p>
+    <p><strong>Lý do:</strong> @Model.Reason</p>
+    @if (!string.IsNullOrWhiteSpace(detail.ReviewNote)) { <p><strong>Ghi chú xử lý:</strong> @detail.ReviewNote</p> }
+</div>
+<div class="card card-body mb-3"><h2 class="h5">Minh chứng</h2>
+    @foreach (var file in Model.Attachments) {
+        <div><a asp-action="Attachment" asp-route-id="@file.Id" target="_blank" rel="noopener">@file.FileName</a>
+            <a asp-action="Attachment" asp-route-id="@file.Id" asp-route-download="true" class="ms-2">Tải xuống</a></div> }
+    @if (Model.EvidencePdf is { Length: > 0 }) { <a asp-action="Evidence" asp-route-id="@Model.Id">PDF cũ</a> }
+    @if (Model.Attachments.Count == 0 && Model.EvidencePdf is null) { <span class="text-muted">Không có minh chứng.</span> }
+</div>
+@if (Model.Status == WorkRequestStatus.Pending && (ViewBag.IsOwner == true || ViewBag.CanApprove == true || ViewBag.CanReject == true)) {
+    <button type="button" class="btn btn-outline-danger mb-3" data-bs-toggle="modal" data-bs-target="#explanationDecision">@(ViewBag.IsOwner == true ? "Hủy đơn" : "Xử lý đơn")</button>
+    <div class="modal fade" id="explanationDecision" tabindex="-1" aria-labelledby="explanationDecisionTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header">
+        <h2 class="modal-title h5" id="explanationDecisionTitle">Xử lý giải trình chấm công</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button></div>
+    <form asp-action="Decide" method="post" class="modal-body">
+        @Html.AntiForgeryToken()<input type="hidden" name="Id" value="@Model.Id" />
+        @if (ViewBag.IsOwner == true) { <input type="hidden" name="ActionName" value="cancel" /> }
+        <label for="note" class="form-label">@(ViewBag.IsOwner == true ? "Lý do hủy" : "Ghi chú xử lý")</label>
+        <textarea id="note" name="Note" class="form-control mb-3" maxlength="500" rows="3" required="@(ViewBag.IsOwner == true)"></textarea>
+        @if (ViewBag.IsOwner != true && ViewBag.CanApprove == true) {
+            <div class="row g-2 mb-3"><div class="col-sm-6"><label for="approvedIn" class="form-label">Giờ vào được duyệt</label>
+                <input id="approvedIn" name="ApprovedCheckIn" type="datetime-local" class="form-control" value="@detail.RequestedCheckIn?.ToOffset(TimeSpan.FromHours(7)).ToString("yyyy-MM-ddTHH:mm")" /></div>
+            <div class="col-sm-6"><label for="approvedOut" class="form-label">Giờ ra được duyệt</label>
+                <input id="approvedOut" name="ApprovedCheckOut" type="datetime-local" class="form-control" value="@detail.RequestedCheckOut?.ToOffset(TimeSpan.FromHours(7)).ToString("yyyy-MM-ddTHH:mm")" /></div></div>
+            <label class="form-check mb-2"><input type="checkbox" name="ExcuseLateArrival" value="true" class="form-check-input" /><span class="form-check-label">Miễn đi muộn</span></label>
+            <label class="form-check mb-3"><input type="checkbox" name="ExcuseEarlyDeparture" value="true" class="form-check-input" /><span class="form-check-label">Miễn về sớm</span></label>
+        }
+        <div class="d-flex gap-2">
+            @if (ViewBag.IsOwner == true) { <button class="btn btn-outline-danger" type="submit" onclick="return confirm('Hủy đơn giải trình này?')">Hủy đơn</button> }
+            else {
+                @if (ViewBag.CanApprove == true) { <button class="btn btn-danger" type="submit" name="ActionName" value="approve">Duyệt</button> }
+                @if (ViewBag.CanReject == true) { <button class="btn btn-outline-danger" type="submit" name="ActionName" value="reject">Từ chối</button> }
+            }
+        </div>
+    </form></div></div></div>
+}
+<div class="card card-body"><h2 class="h5">Lịch sử</h2>
+    @foreach (var entry in history) { <div class="border-bottom py-2">@entry.At.ToOffset(TimeSpan.FromHours(7)).ToString("dd/MM/yyyy HH:mm") · @entry.Action · @entry.Note</div> }
+</div>

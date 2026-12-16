@@ -1,0 +1,54 @@
+@model PublicPageModel
+@{
+    var vi=Model.Language=="vi";
+    string T(string vn,string en)=>vi?vn:en;
+    var properties=new (string Name,string Place,string Url)[]{
+        ("Nhật Tân Vĩnh Ngọc","Đông Anh, Hà Nội","https://www.booking.com/hotel/vn/nhat-tan-vinh-ngoc-i.vi.html"),
+        ("Nhật Tân Đông Trù","Đông Anh, Hà Nội","https://nhattanhotel.com/nhat-tan-hotel"),
+        ("Nhật Tân Thăng Long","Hải Bối, Hà Nội","https://nhattanhotel.com/nhat-tan-hotel"),
+        ("Nhật Tân Lê Trọng Tấn","An Khánh, Hà Nội","https://nhattanhotel.com/venus-hotel-hn"),
+        ("Zen Shunga Hotel","Yên Hòa, Hà Nội","https://www.booking.com/hotel/vn/zenshunga.vi.html"),
+        ("Nhật Tân Vĩnh Thanh","Hà Nội",$"/{Model.Language}/contact"),
+        ("Nhật Tân Vườn Đào","Hà Nội","https://nhattanhotel.com/khach-san-nhat-tan-vuon-dao"),
+        ("Nhật Tân An Phú","Hà Nội",$"/{Model.Language}/contact"),
+        ("Love Hotel","","https://www.facebook.com/nhattanlovehotel"),
+        ("Sapa Symphony","07 Hoàng Liên, Sa Pa","https://www.booking.com/hotel/vn/sapa-symphony-lao-cai.html"),
+        ("Nhật Tân Red River","Đông Anh, Hà Nội",$"/{Model.Language}/contact")
+    };
+}
+<div class="nt-home">
+    <section class="nth-hero">
+        <img class="nth-hero-photo" src="/images/properties/le-trong-tan.jpg" alt="@T("Phòng nghỉ tại Nhật Tân Lê Trọng Tấn", "Guest room at Nhật Tân Lê Trọng Tấn")" width="2560" height="1920" fetchpriority="high" />
+        <div class="nth-hero-shade" aria-hidden="true"></div>
+        <div class="nth-wrap nth-hero-content">
+            <p class="nth-eyebrow">NHẬT TÂN GROUP · HOSPITALITY</p>
+            <h1>@T("Đi để khám phá.","Go. Discover.")<br /><em>@T("Dừng để tận hưởng.","Stay. Unwind.")</em></h1>
+            <p class="nth-hero-description">@T("Một đêm nghỉ ngơi, một buổi hẹn bên ly cà phê, một bữa ăn cùng người thân. Nhật Tân chào đón bạn trong những hành trình đời thường.","A restful night, a conversation over coffee, a meal with the people you love. Find your own welcome with Nhật Tân.")</p>
+            <div class="nth-actions"><a class="nth-button" href="#nth-stays">@T("Tìm chốn dừng chân", "Find your stay") <span aria-hidden="true">↗</span></a><a class="nth-light-link" href="/@Model.Language/pages/gioi-thieu">@T("Về Nhật Tân", "About Nhật Tân") <span aria-hidden="true">↗</span></a></div>
+            <div class="nth-hero-bottom"><span>HÀ NỘI <span aria-hidden="true">—</span> SA PA</span><span>@T("Không gian Nhật Tân Lê Trọng Tấn", "Nhật Tân Lê Trọng Tấn")</span></div>
+        </div>
+    </section>
+    <nav class="nth-facts nth-wrap" aria-label="@T("Khám phá Nhật Tân", "Explore Nhật Tân")"><a href="#nth-directory"><strong>11</strong><span>@T("Cơ sở lưu trú", "Places to stay")</span><span aria-hidden="true">↗</span></a><a href="#nth-cafe"><strong>01</strong><span>Café Nhật Tân</span><span aria-hidden="true">↗</span></a><a href="#nth-dining"><strong>01</strong><span>@T("Nhà hàng Nhật Tân", "Nhật Tân Restaurant")</span><span aria-hidden="true">↗</span></a></nav>
+
+    <section class="nth-section nth-wrap nth-intro">
+        <div class="nth-intro-visual"><img src="/images/properties/dong-tru.jpg" alt="@T("Mặt tiền khách sạn Nhật Tân Đông Trù", "Nhật Tân Đông Trù exterior")" width="2048" height="1536" loading="lazy" /><span>NHẬT TÂN · ĐÔNG TRÙ</span></div>
+        <div class="nth-intro-copy"><p class="nth-eyebrow">@T("CHÀO MỪNG ĐẾN VỚI NHẬT TÂN", "WELCOME TO NHẬT TÂN")</p><h2>@T("Từ Hà Nội", "From Hanoi")<br /><em>@T("đến Sa Pa.", "to Sa Pa.")</em></h2><p class="nth-lead">@T("Nhiều điểm đến, cùng một lời chào gần gũi.","Different destinations. The same warm welcome.")</p><p>@T("Hệ thống Nhật Tân mang đến những lựa chọn lưu trú tại Hà Nội và Sa Pa, bên cạnh Café Nhật Tân và Nhà hàng Nhật Tân. Chọn một nơi phù hợp với lịch trình của bạn, rồi dành thời gian cho những điều mình yêu thích.","Discover accommodation in Hanoi and Sa Pa, alongside Café Nhật Tân and Nhật Tân Restaurant. Choose a place that fits your plans and make time for what you enjoy.")</p><a class="nth-text-link" href="/@Model.Language/pages/gioi-thieu">@T("Khám phá câu chuyện Nhật Tân", "Discover our story") <span aria-hidden="true">↗</span></a></div>
+    </section>
+
+    <section class="nth-stays" id="nth-stays"><div class="nth-wrap"><div class="nth-section-heading"><div><p class="nth-eyebrow">STAY WITH NHẬT TÂN</p><h2>@T("Một nơi vừa ý.","A place that fits.")<br /><em>@T("Một kỳ nghỉ của riêng bạn.","A stay of your own.")</em></h2></div><a class="nth-text-link" href="#nth-directory">@T("Xem đủ 11 cơ sở", "Explore all 11 properties") <span aria-hidden="true">↗</span></a></div>
+        <div class="nth-featured-grid">
+            <a class="nth-stay-card" href="https://nhattanhotel.com/venus-hotel-hn" target="_blank" rel="noopener noreferrer"><div class="nth-stay-photo"><img src="/images/properties/le-trong-tan.jpg" alt="@T("Không gian phòng nghỉ Nhật Tân Lê Trọng Tấn", "Room at Nhật Tân Lê Trọng Tấn")" width="2560" height="1920" loading="lazy" /><span>HÀ NỘI</span></div><div class="nth-stay-copy"><p>AN KHÁNH</p><h3>Nhật Tân<br />Lê Trọng Tấn</h3><span class="nth-card-link">@T("Khám phá cơ sở", "Discover the property") <span aria-hidden="true">↗</span></span></div></a>
+            <a class="nth-stay-card" href="https://www.booking.com/hotel/vn/zenshunga.vi.html" target="_blank" rel="noopener noreferrer"><div class="nth-stay-photo"><img src="/images/properties/zen-shunga.jpg" alt="@T("Mặt tiền Zen Shunga Hotel Yên Hòa", "Zen Shunga Hotel in Yên Hòa")" width="640" height="480" loading="lazy" /><span>HÀ NỘI</span></div><div class="nth-stay-copy"><p>YÊN HÒA</p><h3>Zen Shunga<br />Hotel</h3><span class="nth-card-link">@T("Khám phá cơ sở", "Discover the property") <span aria-hidden="true">↗</span></span></div></a>
+            <a class="nth-stay-card" href="https://www.booking.com/hotel/vn/sapa-symphony-lao-cai.html" target="_blank" rel="noopener noreferrer"><div class="nth-stay-photo"><img src="/images/properties/sapa-symphony.jpg" alt="@T("Lễ tân Sapa Symphony Hotel", "Reception at Sapa Symphony Hotel")" width="1000" height="667" loading="lazy" /><span>SA PA</span></div><div class="nth-stay-copy"><p>07 HOÀNG LIÊN</p><h3>Sapa<br />Symphony</h3><span class="nth-card-link">@T("Khám phá cơ sở", "Discover the property") <span aria-hidden="true">↗</span></span></div></a>
+        </div>
+    </div></section>
+
+    <section class="nth-section nth-wrap" id="nth-directory"><div class="nth-section-heading"><div><p class="nth-eyebrow">OUR PLACES</p><h2>@T("Chọn cơ sở", "Find a place")<br /><em>@T("gần hành trình của bạn.","along your journey.")</em></h2></div><p>@T("Đi công tác, ghé thăm Hà Nội hay lên đường đến phố núi — tìm một điểm dừng phù hợp ngay tại đây.","Travelling for work, visiting Hanoi or heading to the mountains? Explore our collection and find your next stop.")</p></div><div class="nth-directory-grid">@for(var index=0;index<properties.Length;index++){var property=properties[index];<a class="nth-property-link" href="@property.Url" target="@(property.Url.StartsWith("https:")?"_blank":null)" rel="@(property.Url.StartsWith("https:")?"noopener noreferrer":null)"><span class="nth-property-number">@((index+1).ToString("00"))</span><span><strong>@property.Name</strong>@if(property.Place.Length>0){<small>@property.Place</small>}</span><span class="nth-property-arrow" aria-hidden="true">↗</span></a>}</div></section>
+
+    <section class="nth-lifestyle"><div class="nth-wrap"><div class="nth-section-heading"><div><p class="nth-eyebrow">MORE MOMENTS TO ENJOY</p><h2>@T("Một cuộc hẹn.","A conversation.")<br /><em>@T("Thêm nhiều kết nối.","A little connection.")</em></h2></div><p>@T("Ngoài những đêm nghỉ ngơi, Nhật Tân còn có những điểm hẹn để bạn gặp gỡ và dành thời gian bên nhau.","Beyond your stay, discover places to meet and share a little time together.")</p></div><div class="nth-lifestyle-grid">
+        <article class="nth-cafe" id="nth-cafe"><div class="nth-lifestyle-mark" aria-hidden="true">Café.</div><p class="nth-eyebrow">01 / COFFEE &amp; CONVERSATION</p><h3>Café Nhật Tân</h3><p>@T("Một ly cà phê, một câu chuyện mới. Chọn Nhật Tân làm điểm hẹn cho những cuộc gặp trong ngày.","A cup of coffee and a new conversation. Make Nhật Tân your meeting place for the day.")</p><a class="nth-text-link" href="https://www.facebook.com/cafenhattan" target="_blank" rel="noopener noreferrer">@T("Ghé Café Nhật Tân", "Visit Café Nhật Tân") <span aria-hidden="true">↗</span></a></article>
+        <article class="nth-restaurant" id="nth-dining"><div class="nth-lifestyle-mark" aria-hidden="true">Dine.</div><p class="nth-eyebrow">02 / FOOD &amp; TOGETHERNESS</p><h3>@T("Nhà hàng Nhật Tân", "Nhật Tân Restaurant")</h3><p>@T("Gặp gỡ bên bàn ăn, chia sẻ những câu chuyện. Thêm một nơi để hẹn người thân, bạn bè và đồng nghiệp.","Gather around the table and share your stories. A place to meet family, friends and colleagues.")</p><a class="nth-text-link" href="https://www.facebook.com/nhahangnhattandonganh" target="_blank" rel="noopener noreferrer">@T("Khám phá nhà hàng", "Explore the restaurant") <span aria-hidden="true">↗</span></a></article>
+    </div></div></section>
+
+    <section class="nth-section nth-wrap nth-connect"><div><p class="nth-eyebrow">LET’S PLAN YOUR NEXT STAY</p><h2>@T("Bạn muốn dừng chân", "Where would you")<br /><em>@T("ở đâu tiếp theo?", "like to stay next?")</em></h2><p>@T("Kết nối với Nhật Tân để được tư vấn cơ sở và phòng phù hợp với chuyến đi của bạn.","Talk to Nhật Tân about a property and room that suit your journey.")</p></div><a class="nth-button" href="/@Model.Language/contact">@T("Liên hệ Nhật Tân", "Get in touch") <span aria-hidden="true">↗</span></a></section>
+</div>

@@ -1,0 +1,13 @@
+@model NhatTanHRM.Models.ViewModels.EmployeeResignationForm
+@{ ViewData["Title"] = "Xác nhận nhân viên nghỉ việc"; }
+<h1 class="h4 mb-3">@ViewData["Title"]</h1>
+<p class="fw-semibold">@Model.Employee?.EmployeeCode · @Model.Employee?.LastName @Model.Employee?.FirstName</p>
+<div class="alert alert-warning">Nhân viên sẽ chuyển sang trạng thái <strong>Đã nghỉ việc</strong>. Tài khoản liên kết sẽ chuyển sang <strong>Ngừng hoạt động</strong> và không thể tiếp tục đăng nhập.
+    @if (!string.IsNullOrWhiteSpace(Model.AccountName)) { <span class="d-block mt-1">Tài khoản: @Model.AccountName</span> }
+</div>
+<form asp-action="Resign" asp-route-id="@Model.Id" method="post" class="card card-body">
+    <input asp-for="Id" type="hidden" /><input asp-for="RowVersion" type="hidden" /><input asp-for="AccountId" type="hidden" /><input asp-for="AccountVersion" type="hidden" />
+    <div asp-validation-summary="All" class="text-danger mb-3" role="alert"></div>
+    <div class="mb-3"><label asp-for="Reason" class="form-label">Ghi chú (không bắt buộc)</label><textarea asp-for="Reason" class="form-control" rows="2" maxlength="500"></textarea><span asp-validation-for="Reason" class="text-danger"></span></div>
+    <div class="d-flex gap-2"><button type="submit" class="btn btn-danger">Xác nhận nghỉ việc</button><a asp-action="Index" class="btn btn-outline-secondary" data-record-close>Hủy</a></div>
+</form>

@@ -1,0 +1,50 @@
+.wm-structured-report{margin-top:24px;padding-top:18px;border-top:1px solid #e2e8f0}.wm-report-values>div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid #f1f5f9}.wm-report-values dt{font-size:14px;font-weight:500}.wm-report-values dd{font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}.wm-report-field{padding:14px;border:1px solid #e2e8f0;border-radius:8px;margin:12px 0;background:#fafbfc}.wm-report-field .form-label{display:block;font-size:12px}.wm-report-field .form-control,.wm-report-field .form-select{font-size:14px}.wm-report-field-actions{display:flex;gap:6px;justify-content:flex-end}.wm-report-designer>summary{color:#64748b;font-size:14px;cursor:pointer}.wm-report-chart>div{display:grid;grid-template-columns:minmax(90px,1fr) 2fr minmax(60px,1fr);gap:12px;align-items:center;margin:10px 0;font-size:12px}.wm-report-chart strong{text-align:right}.wm-report-chart-track{height:8px;background:#f1f5f9;border-radius:4px;overflow:hidden}.wm-report-chart-track>span{height:100%;display:block;background:#dc2626}.wm-structured-report .table{font-size:14px}
+
+/* Shared report designer in task, library and recurring editors. */
+.wm-detail .wm-structured-report{margin:0 0 18px;padding:20px;border:1px solid #e2e8f0;border-radius:12px;background:#fff}
+.wm-report-heading{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.wm-report-heading h2{margin:0!important;font-size:16px}
+.wm-report-heading p{margin:4px 0 0;color:#64748b;font-size:12px}
+.wm-report-emblem{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#fee2e2;color:#b91c1c;font-size:22px;flex:none}
+.wm-detail .wm-report-primary{border-top:3px solid #dc2626;background:linear-gradient(180deg,#fff7f7 0,#fff 130px)}
+.wm-detail .wm-report-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0}
+.wm-detail .wm-report-values>div{display:flex;flex-direction:column;justify-content:start;gap:10px;padding:18px;border:1px solid #e2e8f0;border-radius:10px;background:#fff;min-width:0}
+.wm-detail .wm-report-values dt{color:#64748b;font-size:13px;font-weight:500}
+.wm-detail .wm-report-values dd{font-size:16px;font-weight:600;color:#1e293b}
+.wm-detail .wm-report-values .wm-report-numeric dd{font-size:clamp(20px,2.6vw,28px);color:#b91c1c;font-variant-numeric:tabular-nums;line-height:1.3}
+.wm-report-history>details{border:1px solid #edf0f4;border-radius:8px;margin-top:10px;background:#f8fafc}
+.wm-report-history>details>summary{padding:12px;cursor:pointer;font-weight:500}
+.wm-report-history>details>dl{padding:0 16px 12px;margin:0;overflow-wrap:anywhere}
+.wm-report-history dd{white-space:pre-wrap}
+@media(max-width:767px){.wm-detail .wm-structured-report{padding:14px}.wm-detail .wm-report-values{grid-template-columns:1fr}.wm-detail .wm-report-values>div{padding:14px}}
+
+.wm-report-field-list>.wm-report-card{margin:14px 0;padding:0;border:1px solid #e2e8f0;border-radius:10px;background:#fff;overflow:hidden}
+.wm-report-card>summary{padding:14px 18px;background:#f8fafc;font-weight:600;color:#334155;cursor:pointer}
+.wm-report-card>.wm-report-grid,.wm-report-card>.wm-report-source,.wm-report-card>.wm-report-options,.wm-report-card>.wm-report-technical,.wm-report-card>.wm-report-aggregation{margin:16px 18px}
+.wm-report-card .wm-report-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.wm-report-card .wm-report-grid>label,.wm-report-card .wm-report-source>label,.wm-report-card .wm-report-technical>label{display:flex;flex-direction:column;gap:6px;min-width:0;font-size:14px;color:#475569}
+.wm-report-card .wm-report-wide{grid-column:1/-1}
+.wm-report-card .form-control,.wm-report-card .form-select{width:100%;min-width:0;font-size:14px;border-radius:6px!important}
+.wm-report-card .wm-report-check{display:flex!important;flex-direction:row!important;align-items:center;gap:8px;line-height:1.5;margin:0}
+.wm-report-card .wm-report-check input[type=checkbox]{flex:0 0 auto;width:16px;height:16px;accent-color:#dc2626;margin:0}
+.wm-report-card .wm-report-aggregation{padding:16px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px}
+.wm-report-aggregation h4{font-size:14px;font-weight:600;margin:0 0 16px}
+.wm-report-card .wm-report-options,.wm-report-card .wm-report-technical{border-top:1px solid #edf0f4;padding-top:12px}
+.wm-report-card .wm-report-options>summary,.wm-report-card .wm-report-technical>summary{cursor:pointer;color:#64748b;font-size:14px;padding:0 0 12px}
+.wm-report-card small{font-size:12px;color:#64748b;line-height:1.5}
+.wm-report-card-footer{padding:12px 18px;background:#fafafa;border-top:1px solid #edf0f4;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.wm-report-card-actions{display:flex;gap:6px;flex-wrap:wrap}
+.wm-report-card [hidden]{display:none!important}
+.wm-report-save-template{margin-top:20px;padding:14px;border:1px dashed #e2e8f0;border-radius:8px}
+.wm-report-save-template>summary{cursor:pointer;font-size:14px;color:#64748b}
+.wm-report-field-list>.wm-report-card{margin:10px 0}
+.wm-report-card>summary{padding:9px 12px;font-size:13px}
+.wm-report-card>.wm-report-grid,.wm-report-card>.wm-report-source,.wm-report-card>.wm-report-options,.wm-report-card>.wm-report-technical,.wm-report-card>.wm-report-aggregation{margin:10px 12px}
+.wm-report-card .wm-report-grid{gap:10px 12px}
+.wm-report-card .wm-report-grid>label,.wm-report-card .wm-report-source>label,.wm-report-card .wm-report-technical>label{gap:4px;font-size:13px}
+.wm-report-card .form-control,.wm-report-card .form-select{padding:6px 10px;min-height:34px}
+.wm-report-card .wm-report-options,.wm-report-card .wm-report-technical{padding-top:8px}
+.wm-report-card .wm-report-options>summary,.wm-report-card .wm-report-technical>summary{padding-bottom:4px;font-size:12px}
+.wm-report-card-footer{padding:8px 12px}
+.wm-report-card-actions .btn{padding:4px 8px;font-size:12px}
+@media(max-width:767px){.wm-report-card .wm-report-grid{grid-template-columns:minmax(0,1fr);gap:14px}.wm-report-card>.wm-report-grid,.wm-report-card>.wm-report-source,.wm-report-card>.wm-report-options,.wm-report-card>.wm-report-technical,.wm-report-card>.wm-report-aggregation{margin:14px 12px}.wm-report-card>summary{padding:12px}.wm-report-card-footer{padding:12px}.wm-report-card-actions .btn{font-size:12px}}

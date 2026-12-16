@@ -1,0 +1,25 @@
+@model NhatTanHRM.Models.ViewModels.RecordDetailsViewModel
+@{ ViewData["Title"] = Model.Title; }
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h1 class="h4 mb-0">@Model.Title</h1>
+    <div class="d-flex flex-wrap gap-2">
+        @if (Model.CanEdit) { <a asp-controller="@Model.Controller" asp-action="@Model.EditAction" asp-route-id="@Model.Id" class="btn btn-outline-danger"><i class="bi bi-pencil-square me-1" aria-hidden="true"></i>Sửa</a> }
+        <a asp-controller="@Model.Controller" asp-action="@Model.BackAction" data-record-close class="btn btn-outline-secondary">Quay lại</a>
+    </div>
+</div>
+
+@if(Model.Controller == "Attendance" && Model.EditAction == "Device"){
+    <section class="card p-3 mb-3" aria-label="Chức năng thiết bị"><h2 class="h6">Quản lý thiết bị</h2><div class="row g-3">
+    <div class="col-12 col-lg-4"><h3 class="h6">Đồng bộ</h3><div class="d-grid gap-2"><a asp-controller="EmployeeBiometrics" asp-action="BulkSync" asp-route-deviceId="@Model.Id" class="btn btn-outline-danger">Đồng bộ xuống máy</a><a asp-controller="EmployeeBiometrics" asp-action="Import" asp-route-deviceId="@Model.Id" class="btn btn-outline-secondary">Đọc nhân viên từ máy</a></div></div>
+    <div class="col-12 col-lg-4"><h3 class="h6">Nhân viên và sinh trắc học</h3><p class="small text-muted">Chọn phạm vi nhân viên, khuôn mặt, vân tay hoặc thẻ trong biểu mẫu đồng bộ đầy đủ.</p><a asp-controller="EmployeeBiometrics" asp-action="BulkSync" asp-route-deviceId="@Model.Id" class="btn btn-light">Chọn dữ liệu đồng bộ</a></div>
+    <div class="col-12 col-lg-4"><h3 class="h6">Nhật ký và kết nối</h3><div class="d-grid gap-2"><a asp-controller="Attendance" asp-action="Events" asp-route-deviceId="@Model.Id" class="btn btn-outline-secondary">Nhật ký sự kiện</a><a asp-controller="Attendance" asp-action="Device" asp-route-id="@Model.Id" class="btn btn-light">Cấu hình kết nối</a></div></div>
+    </div></section>
+}
+<div class="card border-0 shadow-sm"><div class="card-body">
+    <dl class="row mb-0">
+        @foreach (var field in Model.Fields)
+        {
+            <dt class="col-sm-4 text-muted mb-2">@field.Label</dt><dd class="col-sm-8 mb-3" style="white-space:pre-line;overflow-wrap:anywhere">@(string.IsNullOrWhiteSpace(field.Value) ? "—" : field.Value)</dd>
+        }
+    </dl>
+</div></div>

@@ -1,0 +1,5 @@
+@model NhatTanHRM.Models.ViewModels.WorkReportMetricGroup
+@using NhatTanHRM.Services
+<div class="wr-metrics" aria-label="@Model.Title">
+@foreach(var metric in Model.Metrics){<div class="wr-metric"><a data-wr-link href="@WorkReportLinks.Link(Model.Filter,new{tab="details",metric=metric.Code,page=1,drillDimension=(string?)null,drillId=(int?)null,eventMetric=(string?)null,eventFrom=(string?)null,eventTo=(string?)null,drillRating=(int?)null})"><span>@metric.Name</span><strong>@metric.Value @if(metric.Value!="—"){<small>@metric.Unit</small>}</strong><small>Xem công việc <i class="bi bi-arrow-right"></i></small></a><button class="wr-info" type="button" data-bs-toggle="popover" data-bs-trigger="focus" data-bs-content="@metric.Help" aria-label="Cách tính @metric.Name"><i class="bi bi-info-circle" aria-hidden="true"></i></button></div>}
+</div>

@@ -1,0 +1,396 @@
+@model NhatTanHRM.Models.Employee
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body">
+            <div class="row align-items-center">
+                <div class="col-md-2 text-center mb-3 mb-md-0">
+                    <div class="position-relative mx-auto" style="width:120px;height:120px" data-own-profile-avatar="@(ViewData["OwnAvatarEditor"] is true ? "true" : null)">
+                    @if (!string.IsNullOrEmpty(Model.Profile?.AvatarPath))
+                    {
+                        <img src="@Model.Profile.AvatarPath"
+                             class="rounded-circle border"
+                             style="width:120px;height:120px;object-fit:cover;" />
+                    }
+                    else
+                    {
+                        <div class="rounded-circle bg-light border d-flex align-items-center justify-content-center mx-auto"
+                             style="width:120px;height:120px;">
+                            <i class="bi bi-person text-secondary"
+                               style="font-size:55px;"></i>
+                        </div>
+                    }
+                    @if (ViewData["OwnAvatarEditor"] is true)
+                    {
+                        <button type="button" class="btn position-absolute top-0 start-0 w-100 h-100 rounded-circle p-0" data-bs-toggle="modal" data-bs-target="#myProfileAvatarModal" aria-label="@(string.IsNullOrWhiteSpace(Model.Profile?.AvatarPath) ? "Thêm ảnh đại diện" : "Thay hoặc xóa ảnh đại diện")">
+                            <span class="visually-hidden">Ảnh đại diện</span>
+                        </button>
+                    }
+                    </div>
+                </div>
+
+                <div class="col-md-10">
+                    <h4 class="fw-bold mb-1">
+                        @Model.LastName @Model.FirstName
+                    </h4>
+
+                    <p class="text-muted mb-2">
+                        Mã nhân viên: <strong>@Model.EmployeeCode</strong>
+                    </p>
+                    @if(Model.EmploymentStage == NhatTanHRM.Models.EmploymentStage.Probation){<p class="mb-2"><span class="badge text-bg-warning">Thử việc</span> Từ @Model.ProbationStartDate?.ToString("dd/MM/yyyy") @if(Model.ProbationEndDate is DateOnly probationEnd){<span>· Dự kiến đến @probationEnd.ToString("dd/MM/yyyy")</span>}</p>}
+                    @if(Model.EmploymentStage == NhatTanHRM.Models.EmploymentStage.Official){<p class="mb-2"><span class="badge text-bg-success">Chính thức</span> Từ @Model.OfficialFromDate?.ToString("dd/MM/yyyy")</p><p class="small text-muted">Bắt đầu thử việc: @Model.ProbationStartDate?.ToString("dd/MM/yyyy") · Kết thúc dự kiến ban đầu: @(Model.ProbationEndDate?.ToString("dd/MM/yyyy") ?? "Chưa xác định")</p>}
+
+                    <div class="d-flex flex-wrap gap-3">
+                        <span>
+                            <i class="bi bi-building me-1"></i>
+                            @(Model.Branch?.BranchName ?? "Chưa cập nhật")
+                        </span>
+
+                        <span>
+                            <i class="bi bi-diagram-3 me-1"></i>
+                            @(Model.Department?.DepartmentName ?? "Chưa cập nhật")
+                        </span>
+
+                        <span>
+                            <i class="bi bi-person-badge me-1"></i>
+                            @(Model.Position?.PositionName ?? "Chưa cập nhật")
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-white py-3">
+            <h5 class="fw-bold mb-0">
+                <i class="bi bi-person-vcard me-2"></i>
+                Thông tin nhân viên
+            </h5>
+        </div>
+
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label class="text-muted small">Họ và tên</label>
+                    <div class="fw-semibold">@Model.LastName @Model.FirstName</div>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="text-muted small">Mã nhân viên</label>
+                    <div class="fw-semibold">@Model.EmployeeCode</div>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="text-muted small">Giới tính</label>
+                    <div class="fw-semibold">@(Model.Gender ? "Nam" : "Nữ")</div>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="text-muted small">Ngày sinh</label>
+                    <div class="fw-semibold">
+                        @(Model.DateOfBirth?.ToString("dd/MM/yyyy") ?? "Chưa cập nhật")
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="text-muted small">Số điện thoại</label>
+                    <div class="fw-semibold">@(Model.PhoneNumber ?? "Chưa cập nhật")</div>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="text-muted small">Email</label>
+                    <div class="fw-semibold">@(Model.Email ?? "Chưa cập nhật")</div>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="text-muted small">Ngày vào làm</label>
+                    <div class="fw-semibold">
+                        @(Model.StartDate?.ToString("dd/MM/yyyy") ?? "Chưa cập nhật")
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="text-muted small">Trạng thái</label>
+                    <div>
+                        @if (Model.isActive)
+                        {
+                            <span class="badge bg-success">Đang làm việc</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Ngừng hoạt động</span>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (Model.Profile != null)
+    {
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-header bg-white py-3">
+                <h5 class="fw-bold mb-0">
+                    <i class="bi bi-card-text me-2"></i>
+                    Thông tin hồ sơ cá nhân
+                </h5>
+            </div>
+
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label class="text-muted small">Số CCCD/CMND</label>
+                        <div class="fw-semibold">
+                            @(Model.Profile.IdentityNumber ?? "Chưa cập nhật")
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="text-muted small">Ngày cấp</label>
+                        <div class="fw-semibold">
+                            @(Model.Profile.IdentityIssueDate?.ToString("dd/MM/yyyy") ?? "Chưa cập nhật")
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="text-muted small">Nơi cấp</label>
+                        <div class="fw-semibold">
+                            @(Model.Profile.IdentityIssuePlace ?? "Chưa cập nhật")
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="text-muted small">Quốc tịch</label>
+                        <div class="fw-semibold">
+                            @(Model.Profile.Nationality ?? "Chưa cập nhật")
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="text-muted small">Dân tộc</label>
+                        <div class="fw-semibold">
+                            @(Model.Profile.Ethnicity ?? "Chưa cập nhật")
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="text-muted small">Tôn giáo</label>
+                        <div class="fw-semibold">
+                            @(Model.Profile.Religion ?? "Chưa cập nhật")
+                        </div>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="text-muted small">Tình trạng hôn nhân</label>
+                        <div class="fw-semibold">
+                            @(Model.Profile.MaritalStatus ?? "Chưa cập nhật")
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="text-muted small">Địa chỉ thường trú</label>
+                        <div class="fw-semibold">
+                            @Model.Profile.PermanentFullAddress
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="text-muted small">Địa chỉ tạm trú</label>
+                        <div class="fw-semibold">
+                            @Model.Profile.TemporaryFullAddress
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-white py-3">
+            <h5 class="fw-bold mb-0">
+                <i class="bi bi-mortarboard me-2"></i>
+                Quá trình học tập
+            </h5>
+        </div>
+
+        <div class="card-body">
+            @if (Model.Educations.Any())
+            {
+                <div class="table-responsive">
+                    <table data-mobile-list class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Trường học</th>
+                                <th>Chuyên ngành</th>
+                                <th>Bằng cấp</th>
+                                <th>Thời gian</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.Educations)
+                            {
+                                <tr>
+                                    <td>@item.SchoolName</td>
+                                    <td>@item.Major</td>
+                                    <td>@item.Degree</td>
+                                    <td>
+                                        @(item.StartDate?.ToString("MM/yyyy") ?? "")
+                                        -
+                                        @(item.EndDate?.ToString("MM/yyyy") ?? "")
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <p class="text-muted mb-0">Chưa có thông tin học tập.</p>
+            }
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-white py-3">
+            <h5 class="fw-bold mb-0">
+                <i class="bi bi-telephone me-2"></i>
+                Người thân
+            </h5>
+        </div>
+
+        <div class="card-body">
+            @if (Model.EmergencyContacts.Any())
+            {
+                <div class="table-responsive">
+                    <table data-mobile-list class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Họ tên</th>
+                                <th>Mối quan hệ</th>
+                                <th>Ngày sinh</th>
+                                <th>Số điện thoại</th>
+                                <th>Địa chỉ</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.EmergencyContacts)
+                            {
+                                <tr>
+                                    <td>@item.FullName</td>
+                                    <td>@item.Relationship</td>
+                                    <td>@(string.IsNullOrWhiteSpace(item.DateOfBirth) ? "—" : item.DateOfBirth)</td>
+                                    <td>@(string.IsNullOrWhiteSpace(item.PhoneNumber) ? "—" : item.PhoneNumber)</td>
+                                    <td>@item.Address</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <p class="text-muted mb-0">Chưa có người thân.</p>
+            }
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-white py-3">
+            <h5 class="fw-bold mb-0">
+                <i class="bi bi-bank me-2"></i>
+                Tài khoản ngân hàng
+            </h5>
+        </div>
+
+        <div class="card-body">
+            @if (Model.BankAccounts.Any())
+            {
+                <div class="table-responsive">
+                    <table data-mobile-list class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Ngân hàng</th>
+                                <th>Số tài khoản</th>
+                                <th>Chủ tài khoản</th>
+                                <th>Chi nhánh</th>
+                                <th>Trạng thái</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.BankAccounts)
+                            {
+                                <tr>
+                                    <td>@item.BankName</td>
+                                    <td>@item.AccountNumber</td>
+                                    <td>@item.AccountHolder</td>
+                                    <td>@item.BranchName</td>
+                                    <td>
+                                        @if (item.IsPrimary)
+                                        {
+                                            <span class="badge bg-primary">Chính</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">Phụ</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <p class="text-muted mb-0">Chưa có tài khoản ngân hàng.</p>
+            }
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-header bg-white py-3">
+            <h5 class="fw-bold mb-0">
+                <i class="bi bi-folder2-open me-2"></i>
+                Tài liệu cá nhân
+            </h5>
+        </div>
+
+        <div class="card-body">
+            @if (Model.Documents.Any())
+            {
+                <div class="table-responsive">
+                    <table data-mobile-list class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Tên tài liệu</th>
+                                <th>Loại tài liệu</th>
+                                <th>Ngày tải lên</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.Documents)
+                            {
+                                <tr>
+                                    <td>@item.DocumentName</td>
+                                    <td>@item.DocumentType</td>
+                                    <td>@item.UploadDate.ToString("dd/MM/yyyy")</td>
+                                    <td class="text-end">
+                                        <a href="@item.FilePath"
+                                           target="_blank"
+                                           class="btn btn-sm btn-outline-primary">
+                                            <i class="bi bi-eye"></i> Xem
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <p class="text-muted mb-0">Chưa có tài liệu cá nhân.</p>
+            }
+        </div>
+    </div>

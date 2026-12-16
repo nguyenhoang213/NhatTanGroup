@@ -1,0 +1,53 @@
+@model NhatTanHRM.Services.AuthorizationV2.SidebarPreviewV2
+@{
+    Layout = null;
+    var login = ViewData["AccountLogin"] as string;
+    var permissions = ViewData["AccountPermissions"] as string[] ?? [];
+}
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Xem thử sidebar · Nhật Tân Group</title>
+    <link rel="stylesheet" href="/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/lib/bootstrap-icons/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="/css/app-layout.css" />
+    <link rel="stylesheet" href="/css/sidebar.css" />
+    <link rel="stylesheet" href="/css/design-system.css" />
+    <style>
+        body{background:#f5f7fb}.preview-banner{font-size:12px;padding:8px 20px;background:#fffbeb;color:#92400e;border-bottom:1px solid #fde68a}
+        .preview-toolbar{display:flex;gap:10px;align-items:center;margin-bottom:20px;flex-wrap:wrap}.preview-note{color:#64748b;font-size:13px;max-width:680px;line-height:1.7}
+        .preview-card{border:1px solid #e2e8f0;border-radius:12px;background:white;padding:24px;max-width:900px}.preview-card h1{font-size:22px;font-weight:700}.preview-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.preview-chips span{font-size:12px;padding:6px 10px;background:#f1f5f9;border-radius:6px;color:#475569}
+    </style>
+</head>
+<body>
+    <partial name="_SidebarV2" model="Model" />
+    <div class="main-wrapper">
+        <div class="preview-banner">Bản xem thử tại máy · Không kết nối HRM_DB · Chưa triển khai VPS</div>
+        <header class="topbar"><div class="topbar-heading"><button type="button" class="btn btn-light d-md-none" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="Mở menu"><i class="bi bi-list"></i></button><span class="topbar-title">Quản lý chấm công</span></div><span class="text-secondary small">Nhật Tân Group</span></header>
+        <main class="content">
+            <div class="preview-toolbar"><a class="btn btn-sm btn-outline-danger" href="/ManagedAttendance/Index?account=hoang2103">Quyền Hoang2103</a><a class="btn btn-sm btn-outline-secondary" href="/ManagedAttendance/Index">Mẫu đầy đủ</a><a class="btn btn-sm btn-outline-secondary" href="/MyWork/Index?role=employee">Mẫu nhân viên</a></div>
+            <div class="preview-card">
+                @if (login is not null)
+                {
+                    <h1>Menu theo quyền: @login</h1>
+                    <p class="preview-note">Quyền được đọc từ VPS để dựng menu local. Đây là bản xem thử, không đăng nhập hoặc thao tác thay tài khoản này.</p>
+                    <div class="preview-chips"><span>Nhóm: @string.Join(", ", ViewData["AccountRoles"] as string[] ?? [])</span><span>Phạm vi: @ViewData["AccountScope"]</span><span>@(ViewData["AccountActive"] is true ? "Đang hoạt động" : "Đã vô hiệu hóa")</span><span>@Model.Sections.SelectMany(s => s.Groups).Sum(g => g.Items.Count) mục menu</span></div>
+                    <details class="mt-4"><summary>Xem @permissions.Length quyền chức năng được phép</summary>
+                        @foreach (var module in permissions.GroupBy(code => code.Split('.')[0]))
+                        {
+                            <div class="mt-3"><strong class="small">@NhatTanHRM.Services.AuthorizationV2.AuthorizationAdministrationDisplayV2.Module(module.Key)</strong><div class="preview-note">@string.Join(" · ", module.Select(code => NhatTanHRM.Services.AuthorizationV2.AuthorizationAdministrationDisplayV2.Action(code[(code.IndexOf('.') + 1)..])))</div></div>
+                        }
+                    </details>
+                }
+                else
+                {
+                <h1>Giao diện sidebar cũ</h1>
+                <p class="preview-note">Bố cục, màu sắc, nhóm chức năng và khoảng cách đã trở về như trước đợt thiết kế thử. Giữ cỡ chữ nhỏ hiện tại và thanh cuộn mảnh màu đỏ nhẹ trên toàn trang.</p>
+                }
+            </div>
+        </main>
+    </div>
+    <script src="/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script><script src="/js/sidebar.js"></script>
+</body>
+</html>

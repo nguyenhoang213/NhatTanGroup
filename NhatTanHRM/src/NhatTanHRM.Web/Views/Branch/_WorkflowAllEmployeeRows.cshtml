@@ -1,0 +1,58 @@
+@model NhatTanHRM.Models.ViewModels.BranchWorkflowPanel
+@using NhatTanHRM.Models
+@{
+    string Names(IEnumerable<int> ids) => string.Join(", ", ids.Select(id => Model.ApproverNames.GetValueOrDefault(id, $"#{id}")));
+    string TypeName(string code) => ApprovalRequestTypes.Find(code)?.Name ?? code;
+    string SourceName(string source) => source == "override" ? "Riêng nhân viên" : source == "department" ? "Phòng ban" : "Mặc định cơ sở";
+}
+@foreach (var employee in Model.Employees)
+{
+    var workflows = Model.EmployeeWorkflows.GetValueOrDefault(employee.Id) ?? Array.Empty<NhatTanHRM.Models.ViewModels.BranchEmployeeWorkflow>();
+    <tr data-employee-search="@employee.Code @employee.Name @employee.Department @employee.Position" data-department="@employee.Department" data-position="@employee.Position" data-source="@string.Join(",", workflows.Select(row => row.Source).Distinct())">
+        <td class="align-top"><input type="checkbox" class="form-check-input approval-employee-check" name="employeeIds" value="@employee.Id" aria-label="Chọn @employee.Name" /></td>
+        <td class="align-top">@employee.Code</td><td class="align-top">@employee.Name</td><td class="align-top">@employee.Department</td><td class="align-top">@employee.Position</td>
+        <td colspan="5" class="approval-workflow-cell">
+            <div class="approval-all-workflows" aria-label="Quy trình duyệt của @employee.Name">
+                @foreach (var group in workflows.GroupBy(row => new { First = string.Join(",", row.Level1.Order()), Second = string.Join(",", row.Level2.Order()) }))
+                {
+                    var rows = group.ToArray();
+                    var row = rows[0];
+                    var editable = rows.Where(item => !item.BranchOnly).ToArray();
+                    var branchTypes = rows.Where(item => item.BranchOnly).ToArray();
+                    var payrollNeedsFirst = row.Level1.Count == 0 && rows.Any(item => item.RequestTypeCode == ApprovalRequestTypes.Payroll);
+                    <section class="approval-workflow-group" data-workflow-type="@string.Join(" ", rows.Select(item => item.RequestTypeCode))">
+                        <strong class="approval-workflow-title" title="@string.Join(", ", rows.Select(item => TypeName(item.RequestTypeCode)))">@(rows.Length == ApprovalRequestTypes.All.Count ? "Toàn bộ đơn" : rows.Length == 1 ? TypeName(row.RequestTypeCode) : $"{rows.Length} loại đơn")</strong>
+                        <div class="approval-workflow-reviewers">
+                            <div><span class="approval-workflow-label">Cấp 1:</span><span>@(row.Level1.Count == 0 ? rows.All(item => item.RequestTypeCode == ApprovalRequestTypes.Payroll) ? "Chưa cấu hình" : "Bỏ qua" : Names(row.Level1))</span></div>
+                            <div><span class="approval-workflow-label">Cấp 2:</span><span>@(row.Level2.Count == 0 ? "Chưa cấu hình" : Names(row.Level2))</span></div>
+                        </div>
+                        <div class="approval-workflow-footer">
+                            <span class="approval-workflow-source">@(rows.Select(item => item.Source).Distinct().Count() == 1 ? SourceName(row.Source) : "Nhiều nguồn cấu hình")</span>
+                            <span class="approval-workflow-status @(rows.All(item => item.Valid) ? "is-valid" : "needs-setup")">@(rows.All(item => item.Valid) ? "Hợp lệ" : rows.All(item => !item.Valid) ? "Cần cấu hình" : "Một số loại cần cấu hình")</span>
+                            @if (editable.Length > 0)
+                            {
+                                <button type="button" class="btn btn-sm btn-outline-danger approval-edit" disabled="@(!Model.CanEdit)"
+                                        aria-label="Chỉnh sửa quy trình của @employee.Name cho @string.Join(", ", editable.Select(item => TypeName(item.RequestTypeCode)))"
+                                        data-id="@employee.Id" data-name="@employee.Name" data-request-type="@editable[0].RequestTypeCode"
+                                        data-level1="@string.Join(",", row.Level1)" data-level2="@string.Join(",", row.Level2)"
+                                        data-request-types="@string.Join(",", editable.Select(item => item.RequestTypeCode))"
+                                        data-configured-types="@string.Join(", ", editable.Where(item => item.Source == "override").Select(item => TypeName(item.RequestTypeCode)))">Chỉnh sửa</button>
+                            }
+                        </div>
+                            <details class="approval-workflow-notes">
+                                <summary>Chi tiết áp dụng</summary>
+                                <div class="approval-workflow-tags" aria-label="Loại đơn áp dụng">
+                                    @foreach (var item in rows) { <span>@TypeName(item.RequestTypeCode)</span> }
+                                </div>
+                                @if (branchTypes.Length > 0) { <p>Dùng cấu hình chi nhánh: @string.Join(", ", branchTypes.Select(item => TypeName(item.RequestTypeCode)))</p> }
+                                @if (payrollNeedsFirst) { <p>Bảng lương bắt buộc có người duyệt cấp 1; hiện chưa cấu hình.</p> }
+                                @if (row.Level1.Contains(employee.Id) && rows.Any(item => item.RequestTypeCode != ApprovalRequestTypes.Payroll)) { <p>Bỏ qua cấp 1 khi nhân viên này gửi đơn (trừ bảng lương).</p> }
+                                @if (rows.Select(item => item.Source).Distinct().Count() > 1) { foreach (var item in rows) { <p>@TypeName(item.RequestTypeCode): @SourceName(item.Source)</p> } }
+                                @if (rows.Any(item => item.Valid != row.Valid)) { foreach (var status in rows.GroupBy(item => item.Valid)) { <p>@(status.Key ? "Hợp lệ" : "Cần cấu hình"): @string.Join(", ", status.Select(item => TypeName(item.RequestTypeCode)))</p> } }
+                            </details>
+                    </section>
+                }
+            </div>
+        </td>
+    </tr>
+}

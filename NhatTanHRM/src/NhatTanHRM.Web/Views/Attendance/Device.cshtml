@@ -1,0 +1,23 @@
+@model NhatTanHRM.Models.ViewModels.AttendanceDeviceForm
+@{ ViewData["Title"] = Model.Id == 0 ? "Thêm thiết bị chấm công" : "Sửa thiết bị chấm công"; }
+<h1 class="h3 mb-3">@ViewData["Title"]</h1>
+<partial name="_Navigation" />
+<form asp-action="Device" method="post" class="card card-body">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <input asp-for="Id" type="hidden" /><input asp-for="Version" type="hidden" />
+    <div class="row g-3">
+        <div class="col-md-6"><label asp-for="Code" class="form-label">Mã thiết bị</label><input asp-for="Code" class="form-control" readonly /><span asp-validation-for="Code" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="Name" class="form-label">Tên thiết bị</label><input asp-for="Name" class="form-control"  /><span asp-validation-for="Name" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="Model" class="form-label">Model</label><input asp-for="Model" class="form-control"  /><span asp-validation-for="Model" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="SerialNumber" class="form-label">Serial Number</label><input asp-for="SerialNumber" class="form-control"  /><span asp-validation-for="SerialNumber" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="MacAddress" class="form-label">MAC Address</label><input asp-for="MacAddress" class="form-control"  /><span asp-validation-for="MacAddress" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="IpAddress" class="form-label">IP Address</label><input asp-for="IpAddress" class="form-control"  /><span asp-validation-for="IpAddress" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="IsupDeviceId" class="form-label">ISUP Device ID</label><input asp-for="IsupDeviceId" class="form-control" /><span asp-validation-for="IsupDeviceId" class="text-danger"></span></div>
+        <div class="col-md-6"><label asp-for="IsupKey" class="form-label">Encryption Password (ISUP Key)</label><input asp-for="IsupKey" type="password" autocomplete="new-password" class="form-control" /><span asp-validation-for="IsupKey" class="text-danger"></span><div class="form-text">@(Model.HasIsupKey ? "Đã lưu key. Để trống nếu không đổi." : "Nhập key trùng với Platform Access trên máy.")</div></div>
+        <div class="col-md-6"><label asp-for="BranchId" class="form-label">Chi nhánh</label><select asp-for="BranchId" asp-items="ViewBag.Branches" class="form-select"><option value="">Chọn chi nhánh</option></select></div>
+        <div class="col-12"><label asp-for="Note" class="form-label">Ghi chú</label><textarea asp-for="Note" class="form-control"></textarea></div>
+        <div class="col-12"><input asp-for="IsActive" class="form-check-input" /> <label asp-for="IsActive">Đang sử dụng</label></div>
+    </div>
+    <p class="small text-body-secondary mt-3">ISUP Device ID và Encryption Password phải trùng với Platform Access trên máy. Key đã lưu không được hiển thị lại. Chỉ nhập key trên localhost hoặc qua HTTPS.</p>
+    <div class="d-flex gap-2"><button class="btn btn-primary">Lưu</button><a asp-action="Index" class="btn btn-outline-secondary">Quay lại</a></div>
+</form>

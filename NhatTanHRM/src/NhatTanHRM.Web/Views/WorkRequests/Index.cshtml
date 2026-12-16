@@ -1,0 +1,119 @@
+@model NhatTanHRM.Models.ViewModels.WorkRequestList
+@using NhatTanHRM.Controllers
+<div data-ajax-region="WorkRequests-Index">
+@{
+    var leave = Model.Kind == WorkRequestKind.Leave;
+    var selectedStatus = ViewData["WorkRequestStatus"] is WorkRequestStatus value ? value : (WorkRequestStatus?)null;
+    ViewData["Title"] = leave ? "Đơn nghỉ phép" : Model.Review ? "Đơn tăng ca" : "Đăng ký tăng ca";
+}
+<div class="d-flex flex-wrap gap-2 align-items-center justify-content-between mb-3">
+    <h1 class="h3 mb-0">@ViewData["Title"]</h1>
+    @if (!Model.Review)
+    {
+        <a asp-action="Create" asp-route-kind="@Model.Kind" class="btn btn-primary"><i class="bi bi-plus-lg" aria-hidden="true"></i> Tạo đơn</a>
+    }
+    @if (Model.Review && User.IsInRole("SuperAdmin"))
+    {
+        <div class="d-flex flex-wrap gap-2">
+            <a asp-controller="LeaveManagement" asp-action="Index" class="btn btn-outline-secondary">Quản lý loại đơn nghỉ</a>
+            <a asp-controller="OvertimeSettings" asp-action="Index" class="btn btn-outline-secondary">Cấu hình hệ số tăng ca</a>
+        </div>
+    }
+</div>
+<nav class="d-flex flex-wrap gap-2 mb-3" aria-label="Yêu cầu nhân sự">
+    <a asp-action="Index" asp-route-kind="Leave" asp-route-review="@Model.Review" asp-route-branchId="@Model.BranchId" asp-route-keyword="@Model.Keyword" asp-route-status="@selectedStatus" class="btn @(leave ? "btn-primary" : "btn-outline-secondary")" aria-current="@(leave ? "page" : null)">@(Model.Review ? "Duyệt đơn nghỉ" : "Nghỉ phép")</a>
+    <a asp-action="Index" asp-route-kind="Overtime" asp-route-review="@Model.Review" asp-route-branchId="@Model.BranchId" asp-route-keyword="@Model.Keyword" asp-route-status="@selectedStatus" class="btn @(!leave ? "btn-primary" : "btn-outline-secondary")" aria-current="@(!leave ? "page" : null)">@(Model.Review ? "Duyệt đơn tăng ca" : "Tăng ca")</a>
+    @if (!Model.Review && ViewData["CanReviewWorkRequests"] is true)
+    {
+        <a asp-action="Index" asp-route-kind="@Model.Kind" asp-route-review="true" class="btn btn-outline-secondary">Duyệt đơn</a>
+    }
+</nav>
+@if (Model.Review)
+{
+    <nav class="d-flex gap-2 mb-3" aria-label="Danh sách duyệt của tôi">
+        <a asp-action="Index" asp-route-kind="@Model.Kind" asp-route-review="true" asp-route-queue="waiting" class="btn @(ViewData["WorkflowQueue"] as string == "waiting" ? "btn-danger" : "btn-outline-danger")">Chờ tôi duyệt</a>
+        <a asp-action="Index" asp-route-kind="@Model.Kind" asp-route-review="true" asp-route-queue="processed" class="btn @(ViewData["WorkflowQueue"] as string == "processed" ? "btn-danger" : "btn-outline-danger")">Tôi đã xử lý</a>
+    </nav>
+}
+<form asp-action="Index" method="get" data-ajax-auto class="card card-body mb-3" data-work-request-filters>
+        <input type="hidden" name="kind" value="@Model.Kind" />
+        <input type="hidden" name="review" value="@Model.Review.ToString().ToLowerInvariant()" />
+        <input type="hidden" name="queue" value="@ViewData["WorkflowQueue"]" />
+        <div class="row g-2 align-items-end">
+            <div class="col-md-3">
+                <label for="status" class="form-label">Trạng thái</label>
+                <select id="status" name="status" class="form-select">
+                    <option value="" selected="@(!selectedStatus.HasValue)">Tất cả trạng thái</option>
+                    @foreach (var state in Enum.GetValues<WorkRequestStatus>())
+                    {
+                        <option value="@state" selected="@(selectedStatus == state)">@WorkRequestsController.StatusName(state)</option>
+                    }
+                </select>
+            </div>
+            @if (Model.Review)
+            {
+            <div class="col-md-4">
+                <label for="branchId" class="form-label">Chi nhánh</label>
+                <select id="branchId" name="branchId" class="form-select">
+                    <option value="">Tất cả chi nhánh</option>
+                    @foreach (var (id, name) in Model.Branches) { <option value="@id" selected="@(Model.BranchId == id)">@name</option> }
+                </select>
+            </div>
+            <div class="col-md-5">
+                <label for="keyword" class="form-label">Tìm nhân viên</label>
+                <input id="keyword" name="keyword" type="search" value="@Model.Keyword" maxlength="100" placeholder="Tên hoặc mã nhân viên" class="form-control" />
+            </div>
+            }
+            <div class="col-md-auto d-flex flex-wrap gap-2">
+                <a asp-action="Index" asp-route-kind="@Model.Kind" asp-route-review="@Model.Review" class="btn btn-outline-secondary">Xóa bộ lọc</a>
+            </div>
+        </div>
+</form>
+@if (leave && !Model.Review)
+{
+    <section class="card card-body mb-3">
+        <h2 class="h5">Số dư phép</h2>
+        @if (Model.Balances.Count == 0) { <p class="text-body-secondary mb-0">Chưa có số dư phép.</p> }
+        else
+        {
+            <ul class="mb-0">
+            @foreach (var balance in Model.Balances)
+            {
+                <li>Năm @balance.Year · @LeaveManagementController.UnitName(balance.Unit) · còn @((balance.Granted - balance.Used).ToString("0.####")) / @balance.Granted.ToString("0.####") đã cấp</li>
+            }
+            </ul>
+        }
+    </section>
+}
+<div class="row g-2">
+    @foreach (var item in Model.Rows.Take(30))
+    {
+        <div class="col-12 col-xl-6"><div class="card card-body h-100 @(!leave ? "position-relative" : null)">
+            <div class="d-flex flex-wrap gap-2 align-items-center justify-content-between">
+                <h2 class="h6 mb-0"><a asp-action="Details" asp-route-id="@item.Id" target="@(!leave ? "_blank" : null)" rel="@(!leave ? "noopener" : null)" class="@(!leave ? "stretched-link" : null)">@item.Label · #@item.Id</a></h2>
+                <span class="badge @WorkRequestsController.StatusBadgeClass(item.Status)">@(leave ? WorkRequestsController.StatusName(item.Status) :
+                    WorkRequestsController.OvertimeStatus(item.Status, item.Actual, item.ApprovedEnd ?? item.End))</span>
+            </div>
+            <div class="small text-body-secondary mt-2">@if (Model.Review) { <span>@item.EmployeeCode · </span> }@item.Employee · @item.Branch</div>
+            <div>
+                @if (item.FullDay) { <span>@item.Start.ToString("dd/MM/yyyy") – @item.End.AddDays(-1).ToString("dd/MM/yyyy") · Cả ngày</span> }
+                else { <span>@item.Start.ToString("dd/MM/yyyy HH:mm") – @item.End.ToString("dd/MM/yyyy HH:mm")</span> }
+            </div>
+            @if (!leave)
+            {
+                <div class="small text-body-secondary">Đã duyệt @(item.Approved?.ToString() ?? "—") · Thực tế @(item.Actual?.ToString() ?? "—") · Tính lương @(item.Payroll?.ToString() ?? "—") phút</div>
+            }
+        </div></div>
+    }
+    @if (Model.Rows.Count == 0) { <p class="text-body-secondary py-3">@(Model.BranchId.HasValue || !string.IsNullOrEmpty(Model.Keyword) || selectedStatus.HasValue ? "Không tìm thấy đơn phù hợp." : "Chưa có đơn.")</p> }
+</div>
+
+<div class="d-flex gap-2 mt-3">
+    @if (Model.Page > 1) { <a asp-route-kind="@Model.Kind" asp-route-review="@Model.Review" asp-route-branchId="@Model.BranchId" asp-route-keyword="@Model.Keyword" asp-route-status="@selectedStatus" asp-route-page="@(Model.Page - 1)" class="btn btn-outline-secondary">Trang trước</a> }
+    @if (Model.Rows.Count > 30 && Model.Page < 100000) { <a asp-route-kind="@Model.Kind" asp-route-review="@Model.Review" asp-route-branchId="@Model.BranchId" asp-route-keyword="@Model.Keyword" asp-route-status="@selectedStatus" asp-route-page="@(Model.Page + 1)" class="btn btn-outline-secondary">Trang sau</a> }
+</div>
+
+</div>
+@section Scripts {
+    <script src="~/js/work-request.js" asp-append-version="true" defer></script>
+}

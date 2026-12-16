@@ -1,0 +1,89 @@
+﻿@model NhatTanHRM.Models.Employee
+
+@{
+    ViewData["Title"] = "Xóa nhân viên";
+}
+
+<div class="container-fluid">
+    <div class="mb-4">
+        <h3 class="fw-bold mb-1">Xóa nhân viên</h3>
+        <p class="text-muted mb-0">Kiểm tra thông tin trước khi xóa</p>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+
+            <div class="alert alert-warning">
+                <i class="bi bi-exclamation-triangle me-2"></i>
+                Bạn có chắc chắn muốn xóa nhân viên này không?
+                Thao tác này không thể hoàn tác.
+            </div>
+
+            <h5 class="fw-bold mb-3">Thông tin cá nhân</h5>
+
+            <dl class="row">
+                <dt class="col-sm-3">Mã nhân viên</dt>
+                <dd class="col-sm-9">@Model.EmployeeCode</dd>
+
+                <dt class="col-sm-3">Họ và tên</dt>
+                <dd class="col-sm-9">@Model.LastName @Model.FirstName</dd>
+
+                <dt class="col-sm-3">Giới tính</dt>
+                <dd class="col-sm-9">@(Model.Gender ? "Nam" : "Nữ")</dd>
+
+                <dt class="col-sm-3">Ngày sinh</dt>
+                <dd class="col-sm-9">
+                    @(Model.DateOfBirth?.ToString("dd/MM/yyyy") ?? "Chưa cập nhật")
+                </dd>
+
+                <dt class="col-sm-3">Email</dt>
+                <dd class="col-sm-9">@(Model.Email ?? "Chưa cập nhật")</dd>
+
+                <dt class="col-sm-3">Số điện thoại</dt>
+                <dd class="col-sm-9">@(Model.PhoneNumber ?? "Chưa cập nhật")</dd>
+
+                <dt class="col-sm-3">Chi nhánh</dt>
+                <dd class="col-sm-9">@Model.Branch?.BranchName</dd>
+
+                <dt class="col-sm-3">Phòng ban</dt>
+                <dd class="col-sm-9">@Model.Department?.DepartmentName</dd>
+
+                <dt class="col-sm-3">Chức vụ</dt>
+                <dd class="col-sm-9">@Model.Position?.PositionName</dd>
+
+                <dt class="col-sm-3">Trạng thái</dt>
+                <dd class="col-sm-9">
+                    @(Model.isActive ? "Đang làm việc" : "Đã nghỉ việc")
+                </dd>
+            </dl>
+
+            @if (Model.SocialInsurance is not null)
+            {
+                <hr />
+                <h5 class="fw-bold mb-3">Bảo hiểm xã hội</h5>
+                <dl class="row">
+                    <dt class="col-sm-3">Số sổ BHXH</dt><dd class="col-sm-9">@(Model.SocialInsurance.SocialInsuranceNumber ?? "Chưa cập nhật")</dd>
+                    <dt class="col-sm-3">Số thẻ BHYT</dt><dd class="col-sm-9">@(Model.SocialInsurance.HealthInsuranceNumber ?? "Chưa cập nhật")</dd>
+                </dl>
+            }
+
+            <hr />
+
+            <form asp-action="Delete" method="post">
+                <input type="hidden" name="id" value="@Model.EmployeeID" />
+
+                <div class="d-flex justify-content-end gap-2">
+                    <a asp-action="Index" class="btn btn-light border">
+                        Hủy
+                    </a>
+
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash me-1"></i>
+                        Xác nhận xóa
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>

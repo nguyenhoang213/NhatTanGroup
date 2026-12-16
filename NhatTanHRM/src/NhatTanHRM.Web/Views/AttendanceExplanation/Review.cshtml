@@ -1,0 +1,50 @@
+@model IReadOnlyList<NhatTanHRM.Models.WorkRequest>
+@using NhatTanHRM.Models
+@using NhatTanHRM.Controllers
+@using Microsoft.AspNetCore.Mvc.Rendering
+<div data-ajax-region="AttendanceExplanation-Review">
+@{ ViewData["Title"] = "Duyệt giải trình chấm công"; var page = (int)(ViewBag.Page ?? 1); var selectedStatus = (WorkRequestStatus?)ViewBag.Status; }
+<h1 class="h3 mb-3">Duyệt giải trình chấm công</h1>
+@if (ViewBag.CanExport == true) { <a asp-action="Export" asp-route-fromDate="@ViewBag.FromDate" asp-route-toDate="@ViewBag.ToDate"
+    asp-route-branchId="@ViewBag.BranchId"
+    asp-route-status="@ViewBag.Status" asp-route-type="@ViewBag.Type" class="btn btn-outline-danger mb-3">Xuất Excel</a> }
+<form asp-action="Review" method="get" data-ajax-auto class="card card-body mb-3" data-review-filters>
+    <div class="row g-2 align-items-end"><div class="col-md-3"><label for="keyword" class="form-label">Nhân viên</label>
+        <input id="keyword" name="keyword" value="@ViewBag.Keyword" maxlength="100" class="form-control" /></div>
+    <div class="col-md-2"><label for="branchId" class="form-label">Chi nhánh</label>
+        <select id="branchId" name="branchId" class="form-select"><option value="">Tất cả</option>
+            @foreach (SelectListItem option in ViewBag.Branches) { <option value="@option.Value" selected="@(ViewBag.BranchId?.ToString() == option.Value)">@option.Text</option> }
+        </select></div>
+    <div class="col-md-2"><label for="fromDate" class="form-label">Từ ngày</label>
+        <input id="fromDate" name="fromDate" type="date" value="@(((DateOnly?)ViewBag.FromDate)?.ToString("yyyy-MM-dd"))" class="form-control" /></div>
+    <div class="col-md-2"><label for="toDate" class="form-label">Đến ngày</label>
+        <input id="toDate" name="toDate" type="date" value="@(((DateOnly?)ViewBag.ToDate)?.ToString("yyyy-MM-dd"))" class="form-control" /></div></div>
+    <div class="d-flex flex-wrap gap-2 align-items-end mt-2">
+    <label for="status" class="form-label mb-0">Trạng thái</label>
+    <select id="status" name="status" class="form-select w-auto">
+        <option value="" selected="@(!selectedStatus.HasValue)">Tất cả</option>
+        @foreach (var value in Enum.GetValues<WorkRequestStatus>()) { <option value="@value" selected="@(selectedStatus == value)">@WorkRequestsController.StatusName(value)</option> }
+    </select><label for="type" class="form-label mb-0">Loại</label>
+    <select id="type" name="type" class="form-select w-auto"><option value="">Tất cả</option>
+        @foreach (var value in Enum.GetValues<AttendanceExplanationType>()) { <option value="@value" selected="@(ViewBag.Type == value)">@value</option> }
+    </select></div>
+</form>
+@if (ViewBag.Counts is IDictionary<WorkRequestStatus, int> counts)
+{ <div class="d-flex flex-wrap gap-2 mb-3"><span class="badge text-bg-light border">Tất cả: @counts.Values.Sum()</span>@foreach (var state in Enum.GetValues<WorkRequestStatus>())
+    { var count = counts.TryGetValue(state, out var value) ? value : 0;
+      <span class="badge text-bg-light border">@WorkRequestsController.StatusName(state): @count</span> }</div> }
+<div class="card"><div class="table-responsive"><table class="table table-hover mb-0">
+    <thead><tr><th>Nhân viên</th><th>Chi nhánh</th><th>Ngày công</th><th>Khung ca</th><th>Trạng thái</th><th></th></tr></thead><tbody>
+    @foreach (var row in Model) { <tr><td>@row.Employee.LastName @row.Employee.FirstName</td><td>@row.Branch.BranchName</td>
+        <td>@row.AttendanceExplanation?.WorkDate.ToString("dd/MM/yyyy")</td><td>@(row.AttendanceExplanation?.PeriodIndex + 1)</td>
+        <td>@WorkRequestsController.StatusName(row.Status)</td><td><a asp-action="Details" asp-route-id="@row.Id" class="btn btn-outline-primary btn-sm">Chi tiết</a></td></tr> }
+    @if (Model.Count == 0) { <tr><td colspan="6" class="text-center text-muted py-4">Không có đơn phù hợp.</td></tr> }
+</tbody></table></div></div>
+<nav class="d-flex gap-2 mt-3" aria-label="Phân trang">
+    @if (page > 1) { <a asp-action="Review" asp-route-status="@ViewBag.Status" asp-route-keyword="@ViewBag.Keyword" asp-route-branchId="@ViewBag.BranchId" asp-route-fromDate="@ViewBag.FromDate" asp-route-toDate="@ViewBag.ToDate" asp-route-type="@ViewBag.Type" asp-route-page="@(page - 1)" class="btn btn-outline-secondary btn-sm">Trước</a> }
+    @if (Model.Count == 30) { <a asp-action="Review" asp-route-status="@ViewBag.Status" asp-route-keyword="@ViewBag.Keyword" asp-route-branchId="@ViewBag.BranchId" asp-route-fromDate="@ViewBag.FromDate" asp-route-toDate="@ViewBag.ToDate" asp-route-type="@ViewBag.Type" asp-route-page="@(page + 1)" class="btn btn-outline-secondary btn-sm">Sau</a> }
+</nav>
+
+
+</div>
+@section Scripts { <script src="~/js/attendance-explanation-review.js" asp-append-version="true" defer></script> }

@@ -1,0 +1,55 @@
+.authv2-admin { max-width: 1500px; margin: 0 auto; }
+.authv2-admin .table-responsive { position: relative; }
+.authv2-sidebar-preview { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 1.5rem; }
+.authv2-preview-nav { background: white; border: 1px solid #e5e7eb; border-radius: .75rem; padding: 1rem; }
+.authv2-preview-nav section + section { border-top: 1px solid #e5e7eb; padding-top: 1rem; margin-top: 1rem; }
+.authv2-preview-nav .authv2-preview-group summary { padding: .75rem .25rem; font-weight: 600; }
+.authv2-preview-item { display: flex; align-items: center; gap: .65rem; padding: .65rem; border-radius: .5rem; overflow-wrap: anywhere; }
+.authv2-preview-item:hover { background: #fef2f2; color: #b91c1c; }
+.authv2-preview-explanation { min-width: 0; }
+.authv2-route-list { overflow-wrap: anywhere; }
+.authv2-tabs { gap: .35rem; padding: .4rem; background: #fff; border-radius: .75rem; border: 1px solid #e5e7eb; }
+.authv2-tabs .nav-link { color: #4b5563; border-radius: .5rem; padding: .65rem 1rem; }
+.authv2-tabs .nav-link.active { background: #dc2626; color: #fff; }
+.authv2-tabs .nav-link:hover:not(.active) { background: #fef2f2; color: #991b1b; }
+.authv2-search { max-width: 400px; flex: 1 1 220px; }
+.authv2-group-title { border-left: 3px solid #dc2626; padding: .5rem .75rem; background: #f9fafb; }
+.authv2-matrix { table-layout: fixed; min-width: 850px; font-size: .875rem; }
+.authv2-matrix thead th { background: #f8fafc; color: #374151; }
+.authv2-matrix thead th:first-child { width: 18%; }
+.authv2-matrix thead th:last-child { width: 28%; }
+.authv2-matrix th, .authv2-matrix td { padding: .75rem; }
+.authv2-module { background: #fff; color: #374151; }
+.authv2-permission + .authv2-permission { margin-top: .8rem; padding-top: .7rem; border-top: 1px solid #e5e7eb; }
+.authv2-permission .form-check { min-height: 2rem; display: flex; align-items: center; gap: .4rem; }
+.authv2-permission .form-check-label { overflow-wrap: anywhere; cursor: pointer; }
+.authv2-permission .form-check-input { flex: 0 0 auto; }
+.authv2-permission .form-select { min-width: 110px; }
+.authv2-admin .form-check-input:checked { background-color: #dc2626; border-color: #dc2626; }
+.authv2-admin .form-check-input:disabled { opacity: .75; }
+.authv2-admin .form-check-input:disabled ~ .form-check-label { opacity: 1; }
+.authv2-admin .form-select:disabled { background-color: #f8fafc; color: #374151; opacity: 1; }
+.authv2-sources { display: flex; flex-wrap: wrap; gap: .25rem; }
+.authv2-dependency { margin-top: .3rem; overflow-wrap: anywhere; }
+.authv2-branch-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .5rem; }
+.authv2-list { min-width: 650px; }
+.authv2-effective { min-width: 780px; }
+.authv2-admin [hidden] { display: none !important; }
+.authv2-admin summary { cursor: pointer; padding: 1rem; }
+.authv2-admin :focus-visible { outline: 3px solid #dc2626; outline-offset: 3px; }
+@media (max-width: 767.98px) {
+  .authv2-sidebar-preview { grid-template-columns: minmax(0, 1fr); }
+  .authv2-tabs { flex-direction: column; }
+  .authv2-tabs .nav-link { width: 100%; }
+  .authv2-matrix { min-width: 0; table-layout: auto; display: block; border: 0; }
+  .authv2-matrix thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .authv2-matrix tbody { display: block; }
+  .authv2-matrix tr { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 1rem; border: 1px solid #d1d5db; border-radius: .5rem; overflow: hidden; }
+  .authv2-matrix .authv2-module { grid-column: 1 / -1; background: #f8fafc; border: 0; }
+  .authv2-matrix td { display: block; border: 0; border-top: 1px solid #e5e7eb; min-width: 0; }
+  .authv2-matrix td::before { content: attr(data-label); display: block; font-weight: 600; font-size: .75rem; color: #4b5563; margin-bottom: .35rem; }
+  .authv2-matrix td.authv2-other { grid-column: 1 / -1; }
+  .authv2-permission .form-check { min-height: 2.25rem; }
+  .authv2-list td:last-child .btn { display: block; margin: .35rem 0; }
+  .authv2-save .btn { width: 100%; }
+}

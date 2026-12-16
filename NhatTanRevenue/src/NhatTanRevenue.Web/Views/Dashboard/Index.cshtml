@@ -1,0 +1,36 @@
+@model NhatTanRevenue.Web.Models.ReportViewModel
+@using System.Text.Json
+@{ Layout = null; }
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Nhật Tân Group · Quản lý doanh thu</title><link rel="stylesheet" href="/css/app.css"><link rel="stylesheet" href="/css/rooms.css"><link rel="stylesheet" href="/css/daily-sales.css"></head>
+<body>
+<aside id="sidebar">
+    <a class="brand" href="/"><span class="brand-mark">N<span>ᵀ</span></span><span class="brand-copy"><b>NHẬT TÂN <em>GROUP</em></b><small>QUẢN LÝ DOANH THU</small></span></a>
+    <div class="workspace"><span class="workspace-icon">▦</span><div><b>Hệ thống khách sạn</b><small>Không gian quản trị</small></div><span>⌄</span></div>
+    <div class="nav-label">ĐIỀU HÀNH KINH DOANH</div>
+    <nav id="navigation"></nav>
+    <div class="sidebar-bottom"><div class="mock-note"><span class="dot"></span><b>Môi trường mô phỏng</b><small>Dữ liệu mẫu · Chưa kết nối OHOTEL</small></div><button id="collapse"><span>⇤</span><span class="collapse-label">Thu gọn menu</span></button></div>
+</aside>
+<div class="shell">
+<header class="topbar"><div class="crumb"><button id="menu" aria-label="Mở menu">☰</button><span>Nhật Tân Group</span><span class="slash">/</span><b id="breadcrumb">Tổng quan</b></div><div class="top-actions"><span class="environment"><i></i> Dữ liệu mô phỏng</span><span class="divider"></span><span class="avatar">BG</span><span class="account"><b>Ban giám đốc</b><small>Quản trị hệ thống</small></span></div></header>
+<main>
+    <div class="page-heading"><div><div class="eyebrow">NHẬT TÂN BUSINESS INTELLIGENCE</div><h1 id="page-title">Tổng quan kinh doanh</h1><p id="page-description">Theo dõi sức khỏe kinh doanh của toàn hệ thống khách sạn.</p></div><div class="heading-actions"><span id="last-update"></span><button class="button" id="export"><span>⇩</span> Xuất Excel</button></div></div>
+    <section class="filter-panel" aria-label="Bộ lọc báo cáo">
+        <div class="filter-top"><label class="hotel-filter">Cơ sở<details id="hotel-picker"><summary id="hotel-summary">Toàn hệ thống</summary><div class="hotel-options"><label><input id="all-hotels" type="checkbox" checked> Toàn hệ thống</label>@foreach(var h in Model.Hotels){<label><input type="checkbox" class="hotel-check" value="@h.Id" checked> @h.Name</label>}</div></details></label>
+        <label>Kỳ báo cáo<select id="period"><option value="today">Hôm nay</option><option value="yesterday">Hôm qua</option><option value="week">Tuần này</option><option value="month" selected>Tháng này</option><option value="quarter">Quý này</option><option value="year">Năm nay</option><option value="custom">Tùy chỉnh</option></select></label>
+        <label>Từ ngày<input type="date" id="start"></label><span class="date-arrow">→</span><label>Đến ngày<input type="date" id="end"></label>
+        <label>Đối chiếu<select id="compare"><option value="previous">Kỳ trước tương đương</option><option value="year">Cùng kỳ năm trước</option><option value="custom">Khoảng tùy chỉnh</option></select></label>
+        <button class="button primary" id="apply">Áp dụng bộ lọc</button></div>
+        <div class="filter-bottom"><span id="range-description"></span><div id="previous-inputs" hidden><label>Từ <input id="previous-start" type="date"></label><label>Đến <input id="previous-end" type="date"></label></div><label class="unit-label">Đơn vị thời gian <select id="unit"><option value="day">Ngày</option><option value="week">Tuần</option><option value="month">Tháng</option><option value="quarter">Quý</option><option value="year">Năm</option></select></label></div>
+    </section>
+    <div id="status" role="status" aria-live="polite"></div>
+    <div id="content" aria-busy="true"><div class="loading">Đang tổng hợp dữ liệu mô phỏng…</div></div>
+    <footer><span>© @Model.Today.Year Nhật Tân Group <span class="footer-dot">·</span> Hệ thống quản lý doanh thu tập trung</span><span>Dữ liệu mô phỏng <span class="footer-dot">·</span> VND</span></footer>
+</main>
+</div>
+<div id="tooltip" role="tooltip"></div>
+<dialog id="modal"><div class="modal-head"><h2 id="modal-title"></h2><button id="modal-close" aria-label="Đóng">×</button></div><div id="modal-body"></div></dialog>
+<div id="toast" role="status"></div>
+<script>window.revenueConfig=@Html.Raw(JsonSerializer.Serialize(new { today=Model.Today.ToString("yyyy-MM-dd"), historyStart=Model.HistoryStart.ToString("yyyy-MM-dd"), page=ViewData["Page"], hotels=Model.Hotels }, new JsonSerializerOptions { PropertyNamingPolicy=JsonNamingPolicy.CamelCase }));</script>
+<script src="/lib/chart.umd.min.js"></script><script src="/js/rooms.js"></script><script src="/js/daily-sales.js"></script><script src="/js/app.js"></script>
+</body></html>

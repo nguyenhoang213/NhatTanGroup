@@ -1,0 +1,10 @@
+@model NhatTanHRM.Models.ViewModels.WorkLibraryShareModel
+@using NhatTanHRM.Models
+@using NhatTanHRM.Models.ViewModels
+<form asp-action="ShareLibrary" method="post" class="wm-library-ajax">
+@Html.AntiForgeryToken()<input asp-for="Id" type="hidden"/><input asp-for="RowVersion" type="hidden"/>
+<h3 class="h5">Chia sẻ @(((WorkLibraryTemplate)ViewBag.LibraryEntry).Name)</h3>
+<p class="text-muted">Thay đổi phạm vi tạo phiên bản mới. Các bản đã sử dụng được giữ nguyên. Phiên bản riêng tư trước đây vẫn giữ giới hạn truy cập của nó.</p>
+<div class="row g-3"><label class="col-md-6">Phạm vi sử dụng<select asp-for="Scope" class="form-select"><option value="Personal">Cá nhân</option><option value="Workspace">Không gian làm việc</option><option value="System">Toàn hệ thống</option></select></label><label class="col-md-6">Không gian làm việc<select asp-for="WorkspaceId" class="form-select"><option value="">Chọn không gian</option>@foreach(var w in (List<WorkWorkspaceTab>)ViewBag.LibrarySpaces){<option value="@w.Id">@w.Name</option>}</select></label></div>
+<div data-library-error hidden role="alert" class="alert alert-danger mt-3"></div><button class="btn btn-danger mt-3" type="submit">Lưu phạm vi sử dụng</button>
+</form>

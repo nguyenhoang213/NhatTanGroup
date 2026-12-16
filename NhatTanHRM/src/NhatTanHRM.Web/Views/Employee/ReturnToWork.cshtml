@@ -1,0 +1,11 @@
+@model NhatTanHRM.Models.ViewModels.EmployeeReturnToWorkForm
+@{ ViewData["Title"] = "Xác nhận nhân viên quay lại làm việc"; }
+<h1 class="h4 mb-3">@ViewData["Title"]</h1>
+<p class="fw-semibold">@Model.Employee?.EmployeeCode · @Model.Employee?.LastName @Model.Employee?.FirstName</p>
+<div class="alert alert-info">Nhân viên sẽ chuyển sang trạng thái <strong>Đang làm việc</strong>. Thông tin hồ sơ và lịch sử làm việc được giữ nguyên. Trạng thái tài khoản đăng nhập liên kết giữ nguyên; việc kích hoạt tài khoản thực hiện tại Quản lý tài khoản.</div>
+<form asp-action="ReturnToWork" asp-route-id="@Model.Id" method="post" class="card card-body">
+    <input asp-for="Id" type="hidden" /><input asp-for="RowVersion" type="hidden" />
+    <div asp-validation-summary="All" class="text-danger mb-3" role="alert"></div>
+    <div class="mb-3"><label asp-for="Reason" class="form-label">Ghi chú (không bắt buộc)</label><textarea asp-for="Reason" class="form-control" rows="2" maxlength="500"></textarea><span asp-validation-for="Reason" class="text-danger"></span></div>
+    <div class="d-flex gap-2"><button type="submit" class="btn btn-success">Xác nhận quay lại làm việc</button><a asp-action="Index" class="btn btn-outline-secondary" data-record-close>Hủy</a></div>
+</form>

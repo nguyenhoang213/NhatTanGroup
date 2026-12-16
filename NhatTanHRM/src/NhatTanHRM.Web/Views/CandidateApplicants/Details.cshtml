@@ -1,0 +1,37 @@
+@model NhatTanHRM.Models.CandidateApplicant
+@using NhatTanHRM.Controllers
+@{ ViewData["Title"] = "Chi tiết hồ sơ ứng viên"; }
+<div class="container-fluid">
+
+
+    @if(Model.ConvertedEmployeeId is int employeeId){<div class="alert alert-info">Đã chuyển sang hồ sơ nhân viên. <a asp-controller="Employee" asp-action="Details" asp-route-id="@employeeId">Mở hồ sơ nhân viên</a></div>}
+    else if(Model.Status == NhatTanHRM.Models.CandidateStatus.Hired){<div class="mb-3"><a asp-action="ConvertToProbation" asp-route-id="@Model.Id" class="btn btn-danger"><i class="bi bi-person-plus me-1" aria-hidden="true"></i>Chuyển thành nhân viên thử việc</a></div>}
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+        <div><h1 class="h3 fw-bold mb-1">@Model.FullName</h1><div class="text-muted">@Model.CandidateCode · @CandidateApplicantsController.StatusName(Model.Status)</div></div>
+        <div class="d-flex gap-2"><a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary"><i class="bi bi-pencil me-1"></i>Sửa</a><a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-outline-danger"><i class="bi bi-trash me-1"></i>Xóa</a><a asp-action="Index" class="btn btn-outline-secondary">Danh sách</a></div>
+    </div>
+    <div class="card border-0 shadow-sm"><div class="card-body p-4">
+        @if (Model.AvatarFileName is not null) { <img src="@Url.Action("Avatar", new { id = Model.Id })" alt="Ảnh của @Model.FullName" class="rounded-circle mb-3" width="120" height="120" style="object-fit:cover" /> }
+        <dl class="row mb-0">
+            <dt class="col-sm-3">Vị trí ứng tuyển</dt><dd class="col-sm-9">@Model.AppliedPosition</dd>
+            <dt class="col-sm-3">Chi nhánh mong muốn</dt><dd class="col-sm-9">@(Model.Branches.Count == 0 ? "Chưa xác định" : string.Join(", ", Model.Branches.OrderBy(link => link.Branch.SortOrder <= 0 ? int.MaxValue : link.Branch.SortOrder).ThenBy(link => link.BranchId).Select(link => link.Branch.BranchName)))</dd>
+            <dt class="col-sm-3">Số điện thoại</dt><dd class="col-sm-9">@(Model.PhoneNumber ?? "—")</dd>
+            <dt class="col-sm-3">Email</dt><dd class="col-sm-9">@(Model.Email ?? "—")</dd>
+            <dt class="col-sm-3">Ngày sinh</dt><dd class="col-sm-9">@(Model.DateOfBirth?.ToString("dd/MM/yyyy") ?? "—")</dd>
+            <dt class="col-sm-3">CCCD/CMND</dt><dd class="col-sm-9">@(Model.IdentityNumber ?? "—") · @(Model.IdentityIssueDate?.ToString("dd/MM/yyyy") ?? "—") · @(Model.IdentityIssuePlace ?? "—")</dd>
+            <dt class="col-sm-3">Địa chỉ</dt><dd class="col-sm-9">@(NhatTanHRM.Models.AdministrativeAddressSnapshot.Read(Model.AddressSnapshot)?.FullAddress ?? Model.Address)</dd>
+            <dt class="col-sm-3">Học vấn</dt><dd class="col-sm-9">@Model.EducationLevel · @Model.Degree · @Model.Major · @Model.SchoolName</dd>
+            <dt class="col-sm-3">Ngày tiếp nhận</dt><dd class="col-sm-9">@Model.AppliedOn.ToString("dd/MM/yyyy")</dd>
+            <dt class="col-sm-3">Nguồn ứng viên</dt><dd class="col-sm-9">@(Model.Source ?? "—")</dd>
+            <dt class="col-sm-3">CV</dt><dd class="col-sm-9">@if (Model.ResumeFileName is null) { <span>Chưa có CV</span> } else { <a asp-action="Resume" asp-route-id="@Model.Id">Tải CV</a> }</dd>
+            <dt class="col-sm-3">Ghi chú</dt><dd class="col-sm-9 text-break">@(Model.Notes ?? "—")</dd>
+        </dl>
+    </div></div>
+    <section class="card border-0 shadow-sm mt-3"><div class="card-body"><h2 class="h5">Quá trình học vấn</h2>
+        @if (Model.Educations.Count == 0) { <p class="text-body-secondary mb-0">Chưa có thông tin học vấn chi tiết.</p> }
+        else { <div class="table-responsive"><table data-mobile-list class="table table-sm align-middle mb-0"><thead><tr><th>Trường</th><th>Trình độ</th><th>Bằng cấp</th><th>Chuyên ngành</th><th>Thời gian</th><th>Mô tả</th></tr></thead><tbody>
+            @foreach (var education in Model.Educations.OrderByDescending(row => row.EndDate)) { <tr><td>@education.SchoolName</td><td>@education.EducationLevel</td><td>@education.Degree</td><td>@education.Major</td><td>@education.StartDate?.ToString("dd/MM/yyyy") – @education.EndDate?.ToString("dd/MM/yyyy")</td><td>@education.Description</td></tr> }
+        </tbody></table></div> }
+    </div></section>
+    <div class="small text-body-secondary mt-3">Cập nhật lần cuối: @Model.UpdatedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</div>
+</div>

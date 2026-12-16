@@ -1,0 +1,15 @@
+{
+  "oldBuildOutputsFreedGBApprox": 12.8,
+  "currentBuildOutputsFreedGB": 8.93,
+  "totalBuildOutputsFreedGBApprox": 21.7,
+  "freeGBBeforeArchive": 47.44,
+  "preserved": [
+    "source code",
+    "HRM_DB and uploads",
+    "existing application processes",
+    "ISUP Worker and its runtime",
+    "docs/UI_REVIEW",
+    "docs/UI_REVIEW_AFTER"
+  ],
+  "temporaryReviewHostStopped": true
+}

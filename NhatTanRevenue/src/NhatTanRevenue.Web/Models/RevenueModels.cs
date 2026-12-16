@@ -1,0 +1,20 @@
+namespace NhatTanRevenue.Web.Models;
+
+public record HotelDto(string Id, string Name, string Address, int Rooms, string? OhotelCode, bool Active = true);
+public record TransactionDto(string Id, string HotelId, DateOnly Date, string Category, string RentalType, string Channel, string RoomType, decimal Amount);
+public record DailyDto(string HotelId, DateOnly Date, int Available, int Sold, int Rentals);
+public record DailyRentalTypeDto(string HotelId, DateOnly Date, int Hourly, int Overnight, int FullDay);
+public record DailyHotelSalesDto(string HotelId, string HotelName, decimal? Revenue, int? Hourly, int? Overnight, int? FullDay, int? TotalRentals);
+public record DailySalesReportDto(DateOnly Date, IReadOnlyList<DailyHotelSalesDto> Hotels);
+public record DailyRoomTypeDto(string HotelId, DateOnly Date, string RoomType, int Available, int Sold, int Rentals);
+public record RoomTypePerformanceDto(string Name, decimal? Revenue, int? Sold, int Available, int? Rentals, decimal? Occupancy, decimal? Adr, decimal? Revpar);
+public record TargetDto(string HotelId, DateOnly Date, decimal Amount);
+public record RoomDto(string HotelId, string Number, int Floor, string Type, string Status, DateTime UpdatedAt);
+public record SyncLogDto(DateTime Time, string HotelId, int Success, int Failed, string Message);
+public record DataQuery(DateOnly Start, DateOnly End, DateOnly PreviousStart, DateOnly PreviousEnd, string[] Hotels);
+public record MetricsDto(decimal? Total, decimal? RoomRevenue, decimal? ServiceRevenue, decimal? Occupancy, decimal? Adr, decimal? Revpar, decimal? Completion, decimal? Target, int? Sold, int Available, int? Rentals, decimal? AverageTransaction);
+public record HotelSummaryDto(HotelDto Hotel, MetricsDto Current, MetricsDto Previous, decimal? Today, int? Occupied, int? Empty);
+public record SeriesDto(string Date, MetricsDto Current, MetricsDto? Previous);
+public record BreakdownDto(string Name, decimal Value);
+public record ReportViewModel(DateOnly Today, DateOnly HistoryStart, DateOnly HistoryEnd, IReadOnlyList<HotelDto> Hotels);
+public record DashboardDto(DataQuery Query, MetricsDto Current, MetricsDto Previous, IReadOnlyList<HotelSummaryDto> Hotels, IReadOnlyList<SeriesDto> Series, IReadOnlyList<BreakdownDto> RentalTypes, IReadOnlyList<BreakdownDto> Channels, IReadOnlyList<BreakdownDto> RoomTypes, IReadOnlyList<RoomTypePerformanceDto> RoomTypePerformance, IReadOnlyList<BreakdownDto> Weekdays, int TransactionCount, DateOnly HistoryStart, DateOnly HistoryEnd);

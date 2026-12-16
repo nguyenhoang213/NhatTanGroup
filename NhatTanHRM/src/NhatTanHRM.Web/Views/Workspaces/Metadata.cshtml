@@ -1,0 +1,21 @@
+@model NhatTanHRM.Models.ViewModels.WorkMetadataCatalog
+@using NhatTanHRM.Models
+@using NhatTanHRM.Models.ViewModels
+@using NhatTanHRM.Services
+@{ViewData["Title"]="Tùy chỉnh công việc · "+Model.WorkspaceName;}
+<div class="card wm-module"><div class="card-body">
+<a asp-controller="MyWork" asp-action="Index" asp-route-workspaceId="@Model.WorkspaceId" asp-route-space="shared" class="btn btn-light btn-sm mb-3">← Công việc · @Model.WorkspaceName</a>
+<h1 class="h4">Tùy chỉnh công việc</h1><p>Trạng thái ánh xạ quy trình chuẩn. Thiết lập trạng thái và mức độ ưu tiên của công việc.</p>
+@foreach(var kind in new[]{"status","priority"}){
+    var heading=kind switch{"status"=>"Trạng thái","priority"=>"Ưu tiên","label"=>"Nhãn",_=>"Trường tùy chỉnh"};
+    <section class="mb-4"><h2 class="h5">@heading</h2>
+    @if(kind=="status"){
+        foreach(var s in Model.Statuses){<details class="mb-2"><summary><span style="color:@s.Color">●</span> @s.Name · @WorkTaskStatusText.Get(s.Status) @(s.IsArchived?"(đã lưu trữ)":"")</summary>@if(Model.CanConfigure){<partial name="_MetadataForm" model="@(new WorkspaceMetadataModel{WorkspaceId=Model.WorkspaceId,RowVersion=Model.RowVersion,Kind=kind,Id=s.Id,Name=s.Name,Color=s.Color,Status=s.Status,SortOrder=s.SortOrder,IsArchived=s.IsArchived})"/>}</details>}
+    }else if(kind=="priority"){
+        foreach(var p in Model.Priorities){<p style="color:@p.Color">@p.Name</p>@if(Model.CanConfigure){<partial name="_MetadataForm" model="@(new WorkspaceMetadataModel{WorkspaceId=Model.WorkspaceId,RowVersion=Model.RowVersion,Kind=kind,Name=p.Name,Color=p.Color,Priority=p.Priority})"/>}}
+    }
+    @if(Model.CanConfigure){ViewBag.MetadataField=null;<details><summary>Thêm @heading.ToLowerInvariant()</summary><partial name="_MetadataForm" model="@(new WorkspaceMetadataModel{WorkspaceId=Model.WorkspaceId,RowVersion=Model.RowVersion,Kind=kind})"/></details>}
+    </section>
+}
+</div></div>
+@section Scripts{<script src="~/js/work-task-metadata.js" asp-append-version="true"></script>}

@@ -1,0 +1,143 @@
+@model IEnumerable<NhatTanHRM.Models.EmployeeChangeRequest>
+
+@{
+    ViewData["Title"] = "Yêu cầu chỉnh sửa của tôi";
+}
+
+
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="fw-bold mb-1">Yêu cầu chỉnh sửa của tôi</h3>
+            <p class="text-muted mb-0">
+                Theo dõi tiến trình xử lý các yêu cầu đã gửi.
+            </p>
+        </div>
+
+        <a asp-action="RequestChange" class="btn btn-primary">
+            <i class="bi bi-plus-lg me-1"></i>
+            Tạo yêu cầu mới
+        </a>
+    </div>
+
+
+
+
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+
+            @if (Model != null && Model.Any())
+            {
+                <div class="table-responsive">
+                    <table data-mobile-list class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Mã yêu cầu</th>
+                                <th>Ngày gửi</th>
+                                <th>Số nội dung</th>
+                                <th>Trạng thái</th>
+                                <th>Ngày xử lý</th>
+                                <th>Ghi chú</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var item in Model.OrderByDescending(x => x.RequestDate))
+                            {
+                                <tr>
+                                    <td class="fw-semibold">
+                                        #@item.RequestID
+                                    </td>
+
+                                    <td>
+                                        @item.RequestDate.ToString("dd/MM/yyyy HH:mm")
+                                    </td>
+
+                                    <td>
+                                        @item.Details.Count nội dung
+                                    </td>
+
+                                    <td>
+                                        @if (item.Status == "Pending")
+                                        {
+                                            <span class="badge bg-warning text-dark">
+                                                Chờ duyệt
+                                            </span>
+                                        }
+                                        else if (item.Status == "Approved")
+                                        {
+                                            <span class="badge bg-success">
+                                                Đã duyệt
+                                            </span>
+                                        }
+                                        else if (item.Status == "Rejected")
+                                        {
+                                            <span class="badge bg-danger">
+                                                Từ chối
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">
+                                                @item.Status
+                                            </span>
+                                        }
+                                    </td>
+
+                                    <td>
+                                        @(item.ReviewDate?.ToString("dd/MM/yyyy HH:mm") ?? "Chưa xử lý")
+                                    </td>
+
+                                    <td>
+                                        @(string.IsNullOrWhiteSpace(item.ReviewNote)
+                                            ? "—"
+                                            : item.ReviewNote)
+                                    </td>
+
+                                    <td class="text-end">
+                                        <a asp-action="RequestDetails"
+                                           asp-route-id="@item.RequestID"
+                                           class="btn btn-sm btn-outline-primary">
+                                            <i class="bi bi-eye"></i>
+                                            Chi tiết
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-5">
+                    <i class="bi bi-inbox text-muted"
+                       style="font-size:48px;"></i>
+
+                    <h5 class="mt-3">Chưa có yêu cầu nào</h5>
+
+                    <p class="text-muted">
+                        Bạn chưa gửi yêu cầu chỉnh sửa thông tin.
+                    </p>
+
+                    <a asp-action="RequestChange"
+                       class="btn btn-primary">
+                        Gửi yêu cầu đầu tiên
+                    </a>
+                </div>
+            }
+
+        </div>
+    </div>
+
+    <div class="mt-3">
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-1"></i>
+            Quay lại hồ sơ
+        </a>
+    </div>
+
+</div>

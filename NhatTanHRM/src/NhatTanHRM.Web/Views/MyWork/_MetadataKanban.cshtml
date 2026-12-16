@@ -1,0 +1,25 @@
+@model NhatTanHRM.Models.ViewModels.MyWorkViewModel
+@using NhatTanHRM.Models
+@using NhatTanHRM.Services
+@{
+    var statuses=ViewBag.FilterStatuses as List<WorkWorkspaceStatus> ?? [];
+    var columns=new List<(string Key,string Name,WorkTaskStatus? Status,int? Custom)>();
+    if(Model.KanbanGroup=="assignee")columns.AddRange(Model.Tasks.GroupBy(t=>t.AssignedToEmployeeId).Select(g=>(g.Key.ToString(),g.First().Assignee,(WorkTaskStatus?)null,(int?)null)));
+    else if(Model.KanbanGroup=="group")columns.AddRange(Model.Tasks.GroupBy(t=>Model.Space=="personal"?Model.PersonalGroupByTask.GetValueOrDefault(t.Id):t.WorkGroupId).Select(g=>(g.Key?.ToString()??"",Model.Space=="personal"?Model.Groups.SingleOrDefault(p=>p.Id==g.Key)?.Name??"Chưa phân nhóm":g.First().Group??"Chưa phân nhóm",(WorkTaskStatus?)null,(int?)null)));
+    else{
+        foreach(var status in Enum.GetValues<WorkTaskStatus>()){
+            columns.Add(("canonical-"+status,WorkTaskStatusText.Get(status),status,null));
+            if(Model.WorkspaceId.HasValue)columns.AddRange(statuses.Where(s=>s.Status==status && (!s.IsArchived || Model.Tasks.Any(t=>t.CustomStatusId==s.Id))).Select(s=>("custom-"+s.Id,s.Name+(s.IsArchived?" (đã lưu trữ)":""),(WorkTaskStatus?)status,(int?)s.Id)));
+        }
+    }
+}
+<div class="wm-kanban">
+@foreach(var column in columns){
+    var rows=Model.Tasks.Where(t=>Model.KanbanGroup=="assignee"?t.AssignedToEmployeeId.ToString()==column.Key:Model.KanbanGroup=="group"?(Model.Space=="personal"?Model.PersonalGroupByTask.GetValueOrDefault(t.Id):t.WorkGroupId)?.ToString()==(column.Key==""?null:column.Key):
+        t.Status==column.Status && (!Model.WorkspaceId.HasValue || t.CustomStatusId==column.Custom)).ToList();
+    var archived=column.Custom.HasValue && statuses.Any(s=>s.Id==column.Custom && s.IsArchived);
+    <section class="wm-kanban-column" data-status="@(archived?null:column.Status?.ToString())" data-custom-status-id="@column.Custom"><h2>@column.Name <span>@rows.Count</span></h2>
+    @foreach(var item in rows){<a asp-action="Details" asp-route-id="@item.Id" class="wm-kanban-card wm-open-detail" data-task-id="@item.Id" data-version="@Convert.ToBase64String(item.RowVersion??[])" data-status="@item.Status" data-read-only="@(ViewBag.SystemWorkPage is true || Model.KanbanGroup!="status" || item.IsSourceArchived || item.Status is WorkTaskStatus.Completed or WorkTaskStatus.Cancelled || item.AcceptanceState is WorkAcceptanceState.Pending or WorkAcceptanceState.Declined?"true":"false")"><strong>@item.Title</strong><small>@WorkTaskMetadataDisplay.Status(item.Status,item.AcceptanceState,item.CustomStatusId,statuses)</small><small>@item.Assignee · @(item.DueAt?.ToString("dd/MM")??"Không hạn")</small><partial name="_MetadataSummary" model="item"/><div class="wm-card-bottom"><span>@WorkTaskMetadataDisplay.Priority(item.Priority,item.WorkspaceId,ViewBag.VisiblePriorities as List<WorkWorkspacePriority>)</span><span>@item.Progress.ToString("0.#")%</span></div></a>}
+    </section>
+}
+</div>

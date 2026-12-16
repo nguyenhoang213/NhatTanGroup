@@ -1,0 +1,94 @@
+﻿
+@model NhatTanHRM.Models.Department
+
+@{
+    ViewData["Title"] = "Thêm phòng ban";
+}
+
+<div class="container-fluid">
+
+    <div class="mb-4">
+        <h3 class="fw-bold mb-1">Thêm phòng ban</h3>
+        <p class="text-muted mb-0">
+            Nhập thông tin phòng ban mới
+        </p>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+
+            <form asp-action="Create" method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3"></div>
+
+                <div class="row">
+
+                    <div class="mb-3">
+                        <label asp-for="DepartmentCode" class="form-label">
+                            Mã phòng ban
+                        </label>
+
+                        <input asp-for="DepartmentCode"
+                               class="form-control"
+                               readonly />
+
+                        <span asp-validation-for="DepartmentCode"
+                              class="text-danger"></span>
+
+                        <small class="text-muted">
+                            Mã phòng ban được hệ thống tự động tạo.
+                        </small>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="DepartmentName"
+                               class="form-label fw-semibold">
+                            Tên phòng ban *
+                        </label>
+
+                        <input asp-for="DepartmentName"
+                               class="form-control"
+                               placeholder="Nhập tên phòng ban" />
+
+                        <span asp-validation-for="DepartmentName"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-12 mb-3">
+                        <label asp-for="Description"
+                               class="form-label fw-semibold">
+                            Mô tả
+                        </label>
+
+                        <textarea asp-for="Description"
+                                  class="form-control"
+                                  rows="3"
+                                  placeholder="Mô tả chức năng phòng ban"></textarea>
+                    </div>
+
+                </div>
+
+                <partial name="_RequestReviewers" />
+                <hr />
+
+                <div class="d-flex justify-content-end gap-2">
+                    <a asp-action="Index"
+                       class="btn btn-light border">
+                        Hủy
+                    </a>
+
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-save me-1"></i>
+                        Lưu phòng ban
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

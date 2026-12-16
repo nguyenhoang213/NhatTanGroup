@@ -1,0 +1,46 @@
+@model NhatTanHRM.Models.ViewModels.DashboardViewModel
+<partial name="_DashboardWelcome" model="Model" />
+@if (Model.Personal is not null) { <div class="d-md-none mb-3"><partial name="_DashboardToday" model="Model" /></div> }
+@if (Model.Management is { } management)
+{
+    <partial name="_DashboardStatistics" model="management" />
+}
+<div class="dashboard-desktop-grid @(Model.Management is null && Model.Personal is null ? "dashboard-single-column" : "")">
+    @if (Model.Management is not null || Model.Personal is not null)
+    {
+        <div class="dashboard-stack">
+            @if (Model.Management is { } overview)
+            {
+                <partial name="_DashboardWork" model="overview" />
+                <partial name="_DashboardCharts" model="overview" />
+            }
+            @if (Model.Personal is not null)
+            {
+                <partial name="_DashboardSchedule" model="Model" />
+            }
+        </div>
+    }
+    <div class="dashboard-stack">
+        <partial name="_DashboardQuickActions" model="Model" />
+        <partial name="_DashboardNotifications" model="Model" />
+        @if (Model.Personal is { } personal)
+        {
+            <partial name="_DashboardRequests" model="personal.Requests" />
+        }
+        @if (Model.Management?.Activity.Count > 0)
+        {
+            <section class="dashboard-panel">
+                <div class="dashboard-panel-heading">
+                    <h2>Điều chỉnh lịch gần đây</h2>
+                    <a asp-controller="WorkSchedule" asp-action="History">Xem lịch sử</a>
+                </div>
+                <ul class="dashboard-list">
+                    @foreach (var activity in Model.Management.Activity)
+                    {
+                        <li><span>@activity.Label</span><time datetime="@activity.AtUtc.ToString("s")Z">@DateTime.SpecifyKind(activity.AtUtc, DateTimeKind.Utc).ToLocalTime().ToString("dd/MM HH:mm")</time></li>
+                    }
+                </ul>
+            </section>
+        }
+    </div>
+</div>

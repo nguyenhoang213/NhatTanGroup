@@ -1,0 +1,5 @@
+﻿<Solution>
+  <Project Path="src/NhatTanHRM.Web/NhatTanHRM.csproj" />
+  <Project Path="src/NhatTanHRM.ISUP.Worker/NhatTanHRM.ISUP.Worker.csproj" />
+  <Project Path="tests/NhatTanHRM.Tests/NhatTanHRM.Tests.csproj" />
+</Solution>

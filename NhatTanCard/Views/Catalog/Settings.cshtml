@@ -1,0 +1,18 @@
+﻿@model CompanySetting
+@{
+    ViewData["Title"] = "Cài đặt";
+    var companies = (List<Company>)ViewBag.Companies;
+}
+<h1>Cài đặt</h1>
+<form data-ajax-list method="get" class="filters"><label>Công ty<select name="company">@foreach (var c in companies) { <option value="@c.Id" selected="@(c.Id == Model.CompanyId)">@c.Name</option> }</select></label><button type="submit" class="btn">Chọn công ty</button></form>
+<section class="panel narrow"><h2>Cảnh báo tồn kho</h2>
+@if (Model.CompanyId == 0) { <p>Chưa có công ty để cấu hình.</p> }
+else
+{
+    <form method="post" asp-action="Settings" class="stack">
+        <input type="hidden" name="companyId" value="@Model.CompanyId" />
+        <label>Ngưỡng mặc định (thẻ)<input name="defaultLowStock" type="number" min="0" required value="@Model.DefaultLowStock" /></label>
+        <div><button class="btn primary">Lưu cài đặt</button></div>
+    </form>
+}
+</section>

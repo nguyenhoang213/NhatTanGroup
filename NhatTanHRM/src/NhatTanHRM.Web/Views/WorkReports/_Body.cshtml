@@ -1,0 +1,39 @@
+@model NhatTanHRM.Models.ViewModels.WorkspaceReportPage
+@using NhatTanHRM.Models.ViewModels
+@using NhatTanHRM.Services
+@{var f=Model.Filter;}
+@if(f.Mode=="management"){<p class="small text-muted mb-2">Bao gồm công việc cá nhân và riêng tư trong phạm vi được cấp quyền báo cáo.</p>}
+<header class="wa-heading"><div><span class="wa-eyebrow">PHÂN TÍCH TIẾN ĐỘ &amp; KẾT QUẢ</span><h1>Báo cáo công việc</h1></div><button class="btn btn-sm btn-light" type="button" data-bs-toggle="modal" data-bs-target="#wrGuide"><i class="bi bi-info-circle"></i> Hướng dẫn đọc báo cáo</button></header>
+<partial name="_Toolbar" model="Model"/>
+<nav class="wa-tabs" aria-label="Báo cáo công việc">
+@foreach(var tab in new[]{("overview","Tổng quan","bi-grid-1x2"),("progress","Tiến độ","bi-graph-up"),("results","Kết quả và nghiệm thu","bi-clipboard-check"),("employees","Theo nhân viên","bi-people"),("workspaces","Theo không gian","bi-grid"),("groups","Theo nhóm","bi-collection"),("details","Tất cả công việc","bi-table")}){
+    <a class="@(f.Tab==tab.Item1?"active":"")" aria-current="@(f.Tab==tab.Item1?"page":null)" href="@WorkReportLinks.Link(f,new{tab=tab.Item1,page=1,groupPage=1,metric="all",drillDimension=(string?)null,drillId=(int?)null,drillTo=(string?)null,eventMetric=(string?)null,eventFrom=(string?)null,eventTo=(string?)null,drillRating=(int?)null})" data-wr-tab="@tab.Item1"><i class="bi @tab.Item3" aria-hidden="true"></i>@tab.Item2</a>
+}
+</nav>
+<div class="wr-scope"><i class="bi bi-shield-check"></i> @(f.Mode=="personal"?"Công việc liên quan trực tiếp đến bạn":f.Mode=="workspace"?"Không gian chung được chọn":"Phạm vi quản lý được cấp quyền") <span>· Theo giờ Việt Nam</span></div>
+@if(f.Compare!="none"){<partial name="_Comparison" model="Model"/>}
+@if(f.Tab is "employees" or "workspaces" or "groups"){<partial name="_Groups" model="Model"/>}
+else if(f.Tab=="details"){<partial name="_Details" model="Model"/>}else{
+    <div class="wa-dashboard">
+    @foreach(var widget in Model.Layout.Widgets.Where(w=>w.Enabled && WorkReportLayout.ForTab(f.Tab!).Contains(w.Id))){
+        <section class="wa-widget wr-widget @(widget.Collapsed?"wa-widget-collapsed":"")" data-widget="@widget.Id" draggable="true" style="--wa-span:@widget.Size">
+            <header><h2><i class="bi bi-grip-vertical" aria-hidden="true"></i> @WorkReportLayout.Names[widget.Id]</h2><button type="button" data-wr-collapse="@widget.Id" aria-label="Thu gọn hoặc mở @WorkReportLayout.Names[widget.Id]"><i class="bi @(widget.Collapsed?"bi-chevron-down":"bi-chevron-up")"></i></button></header>
+            @if(!widget.Collapsed){<div class="wa-widget-body">
+                @if(widget.Id=="metrics"){<partial name="_MetricCards" model="@(new WorkReportMetricGroup(f,WorkReportMetrics.Overview(Model.Summary),"Tổng quan"))"/>}
+                @if(widget.Id=="deadline" && f.Tab=="progress"){<partial name="_MetricCards" model="@(new WorkReportMetricGroup(f,WorkReportMetrics.Deadlines(Model.Summary),"Thời hạn và thời gian lịch"))"/>}
+                @if(widget.Id=="results"){<partial name="_MetricCards" model="@(new WorkReportMetricGroup(f,WorkReportMetrics.Results(Model.Summary),"Kết quả công việc"))"/>}
+                @if(widget.Id=="review" && f.Tab=="results"){<partial name="_MetricCards" model="@(new WorkReportMetricGroup(f,WorkReportMetrics.Reviews(Model.Reviews),"Lượt và công việc nghiệm thu"))"/>}
+                @if(widget.Id=="quality"){<partial name="_MetricCards" model="@(new WorkReportMetricGroup(f,WorkReportMetrics.Quality(Model.Reviews),"Điểm chất lượng"))"/>}
+                @if(Model.Charts.TryGetValue(widget.Id,out var chart)){
+                    @if(chart.Note.Length>0){<button class="wr-info" type="button" data-bs-toggle="popover" data-bs-trigger="focus" data-bs-content="@chart.Note" aria-label="Cách đọc @WorkReportLayout.Names[widget.Id]"><i class="bi bi-info-circle"></i> Cách đọc</button>}
+                    <div class="wa-chart wr-chart"><canvas data-report-chart="@widget.Id" role="img" aria-label="@WorkReportLayout.Names[widget.Id]"></canvas></div><div class="wr-legend" data-legend="@widget.Id"></div>
+                }
+            </div>}
+        </section>
+    }
+    </div>
+    @if(!Model.Layout.Widgets.Any(w=>w.Enabled && WorkReportLayout.ForTab(f.Tab!).Contains(w.Id))){<p class="wa-empty">Các nhóm nội dung của tab đang tắt. Mở Tùy chỉnh để bật lại hoặc khôi phục mặc định.</p>}
+}
+<partial name="_Customize" model="Model"/>
+<partial name="_Guide" model="Model"/>
+<script type="application/json" class="wr-data">@Html.Raw(System.Text.Json.JsonSerializer.Serialize(new{Model.Filter,Model.Layout,Model.PreferenceVersion,Model.Charts,Defaults=new WorkReportLayout()},WorkAnalyticsLinks.Json))</script>

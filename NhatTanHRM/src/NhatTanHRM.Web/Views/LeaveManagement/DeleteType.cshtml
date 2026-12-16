@@ -1,0 +1,24 @@
+@model LeaveType
+@{ ViewData["Title"] = "Xóa loại nghỉ"; }
+<h1 class="h3 mb-3">@ViewData["Title"]</h1>
+
+<section class="card card-body">
+    <h2 class="h5">@Model.Code · @Model.Name</h2>
+    @if (ViewBag.InUse is true)
+    {
+        <p>Loại nghỉ đã được dùng trong đơn. Bạn có thể ngừng sử dụng trong trang chỉnh sửa.</p>
+        <div class="d-flex flex-wrap gap-2">
+            <a asp-action="Type" asp-route-id="@Model.Id" class="btn btn-outline-primary">Sửa loại nghỉ</a>
+            <a asp-action="Index" class="btn btn-outline-secondary">Quay lại</a>
+        </div>
+    }
+    else
+    {
+        <p>Bạn có chắc muốn xóa loại nghỉ này?</p>
+        <form asp-action="DeleteType" asp-route-id="@Model.Id" method="post" class="d-flex flex-wrap gap-2">
+            <input type="hidden" name="version" value="@Convert.ToBase64String(Model.Version)" />
+            <button class="btn btn-danger">Xác nhận xóa</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Hủy</a>
+        </form>
+    }
+</section>

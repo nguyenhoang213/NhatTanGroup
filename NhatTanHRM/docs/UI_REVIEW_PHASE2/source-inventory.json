@@ -1,0 +1,1054 @@
+[
+  {
+    "view": "Views/_ViewImports.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/_ViewStart.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Account/AccessDenied.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Account/ChangePassword.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Account/ForgotPassword.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Account/Login.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Account/RecoverPassword.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Account/VerifyPasswordOtp.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/AccountManagement/Create.cshtml",
+    "selects": 2
+  },
+  {
+    "view": "Views/AccountManagement/Edit.cshtml",
+    "selects": 2
+  },
+  {
+    "view": "Views/AccountManagement/Index.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/AccountManagement/ResetPassword.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Admin/Index.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/ApprovalInbox/Index.cshtml",
+    "selects": 4
+  },
+  {
+    "view": "Views/Attendance/Device.cshtml",
+    "selects": 1
+  },
+  {
+    "view": "Views/Attendance/Events.cshtml",
+    "selects": 1
+  },
+  {
+    "view": "Views/Attendance/Index.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Attendance/Mapping.cshtml",
+    "selects": 1
+  },
+  {
+    "view": "Views/Attendance/Mappings.cshtml",
+    "selects": 1
+  },
+  {
+    "view": "Views/Attendance/Resolve.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Attendance/_Navigation.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/AttendanceClosing/Index.cshtml",
+    "selects": 5
+  },
+  {
+    "view": "Views/AttendanceClosing/_Branch.cshtml",
+    "selects": 1
+  },
+  {
+    "view": "Views/AttendanceClosing/_Changes.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/AttendanceClosing/_Day.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/AttendanceClosing/_History.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/AttendanceExplanation/Details.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/AttendanceExplanation/Index.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/AttendanceExplanation/Review.cshtml",
+    "selects": 3
+  },
+  {
+    "view": "Views/AttendanceExplanation/_CreateModal.cshtml",
+    "selects": 1
+  },
+  {
+    "view": "Views/AuthorizationV2/Editor.cshtml",
+    "selects": 2
+  },
+  {
+    "view": "Views/AuthorizationV2/List.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/AuthorizationV2/RoleDefinition.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/AuthorizationV2/Sidebar.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/AuthorizationV2/_Effective.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/AuthorizationV2/_Matrix.cshtml",
+    "selects": 1
+  },
+  {
+    "view": "Views/AuthorizationV2/_Navigation.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/AuthorizationV2/_ViewImports.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Branch/Create.cshtml",
+    "selects": 1
+  },
+  {
+    "view": "Views/Branch/Delete.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Branch/Edit.cshtml",
+    "selects": 2
+  },
+  {
+    "view": "Views/Branch/Index.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Branch/_EmployeesPanel.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Branch/_WorkflowPanel.cshtml",
+    "selects": 10
+  },
+  {
+    "view": "Views/Branch/_WorkflowRequestTypes.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/CandidateApplicants/ApplicationSubmitted.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/CandidateApplicants/Apply.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/CandidateApplicants/ConvertToProbation.cshtml",
+    "selects": 4
+  },
+  {
+    "view": "Views/CandidateApplicants/Create.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/CandidateApplicants/Delete.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/CandidateApplicants/Details.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/CandidateApplicants/Edit.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/CandidateApplicants/Index.cshtml",
+    "selects": 2
+  },
+  {
+    "view": "Views/CandidateApplicants/_Form.cshtml",
+    "selects": 1
+  },
+  {
+    "view": "Views/CompanyHolidays/Edit.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/CompanyHolidays/Index.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/ContractType/Create.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/ContractType/Delete.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/ContractType/Edit.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/ContractType/Index.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Department/Create.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Department/Delete.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Department/Edit.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Department/Index.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Department/_RequestReviewers.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Employee/ConfirmOfficial.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Employee/Create.cshtml",
+    "selects": 7
+  },
+  {
+    "view": "Views/Employee/Delete.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Employee/Details.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Employee/Edit.cshtml",
+    "selects": 14
+  },
+  {
+    "view": "Views/Employee/Index.cshtml",
+    "selects": 1
+  },
+  {
+    "view": "Views/Employee/Probation.cshtml",
+    "selects": 2
+  },
+  {
+    "view": "Views/EmployeeAddress/Index.cshtml",
+    "selects": 2
+  },
+  {
+    "view": "Views/EmployeeBiometrics/BulkSync.cshtml",
+    "selects": 1
+  },
+  {
+    "view": "Views/EmployeeBiometrics/Import.cshtml",
+    "selects": 3
+  },
+  {
+    "view": "Views/EmployeeChangeRequests/Details.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/EmployeeChangeRequests/Index.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/EmployeeContract/Cancel.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/EmployeeContract/Create.cshtml",
+    "selects": 2
+  },
+  {
+    "view": "Views/EmployeeContract/Delete.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/EmployeeContract/Details.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/EmployeeContract/Edit.cshtml",
+    "selects": 1
+  },
+  {
+    "view": "Views/EmployeeContract/Index.cshtml",
+    "selects": 1
+  },
+  {
+    "view": "Views/EmployeeContract/Mine.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/EmployeeContract/Renew.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/EmployeeContract/Terminate.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/EmployeeEducation/Create.cshtml",
+    "selects": 1
+  },
+  {
+    "view": "Views/EmployeeEducation/Edit.cshtml",
+    "selects": 1
+  },
+  {
+    "view": "Views/EmployeeEducation/Index.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/ExecutiveDashboard/Details.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/ExecutiveDashboard/Index.cshtml",
+    "selects": 5
+  },
+  {
+    "view": "Views/Home/Index.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Home/Management.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Home/Privacy.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Home/_DashboardCharts.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Home/_DashboardDesktop.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Home/_DashboardMobile.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Home/_DashboardNotifications.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Home/_DashboardQuickActions.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Home/_DashboardRequests.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Home/_DashboardSchedule.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Home/_DashboardShifts.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Home/_DashboardStatistics.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Home/_DashboardToday.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Home/_DashboardWelcome.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Home/_DashboardWork.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/LeaveManagement/Balances.cshtml",
+    "selects": 1
+  },
+  {
+    "view": "Views/LeaveManagement/DeleteType.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/LeaveManagement/Index.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/LeaveManagement/OvertimeTypes.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/LeaveManagement/Type.cshtml",
+    "selects": 1
+  },
+  {
+    "view": "Views/ManagedAttendance/Index.cshtml",
+    "selects": 1
+  },
+  {
+    "view": "Views/MyPayslips/Detail.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/MyPayslips/Index.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/MyProfile/Index.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/MyProfile/MyRequests.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/MyProfile/RequestChange.cshtml",
+    "selects": 10
+  },
+  {
+    "view": "Views/MyProfile/RequestDetails.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/MySchedule/Index.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/MySchedule/_ApprovedLeaveItem.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/MySchedule/_ConfirmedOvertimeItem.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/MySchedule/_PersonalScheduleItem.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/MySchedule/_Tasks.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/MyWork/Collaboration.cshtml",
+    "selects": 1
+  },
+  {
+    "view": "Views/MyWork/CopyTask.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/MyWork/Create.cshtml",
+    "selects": 1
+  },
+  {
+    "view": "Views/MyWork/Details.cshtml",
+    "selects": 2
+  },
+  {
+    "view": "Views/MyWork/Edit.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/MyWork/Index.cshtml",
+    "selects": 6
+  },
+  {
+    "view": "Views/MyWork/Repeating.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/MyWork/Schedule.cshtml",
+    "selects": 3
+  },
+  {
+    "view": "Views/MyWork/_ArchivedDetails.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/MyWork/_BulkTools.cshtml",
+    "selects": 3
+  },
+  {
+    "view": "Views/MyWork/_Calendar.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/MyWork/_CalendarTask.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/MyWork/_ComposerItems.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/MyWork/_ComposerReports.cshtml",
+    "selects": 1
+  },
+  {
+    "view": "Views/MyWork/_ComposerTabs.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/MyWork/_DateRangeFilter.cshtml",
+    "selects": 1
+  },
+  {
+    "view": "Views/MyWork/_DetailChildTree.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/MyWork/_ExportListButton.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/MyWork/_LibraryDetails.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/MyWork/_LibraryEditor.cshtml",
+    "selects": 3
+  },
+  {
+    "view": "Views/MyWork/_LibraryManager.cshtml",
+    "selects": 3
+  },
+  {
+    "view": "Views/MyWork/_LibraryShare.cshtml",
+    "selects": 2
+  },
+  {
+    "view": "Views/MyWork/_LibraryTree.cshtml",
+    "selects": 5
+  },
+  {
+    "view": "Views/MyWork/_LibraryUse.cshtml",
+    "selects": 5
+  },
+  {
+    "view": "Views/MyWork/_Metadata.cshtml",
+    "selects": 7
+  },
+  {
+    "view": "Views/MyWork/_MetadataFilterHidden.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/MyWork/_MetadataFilters.cshtml",
+    "selects": 8
+  },
+  {
+    "view": "Views/MyWork/_MetadataKanban.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/MyWork/_MetadataSummary.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/MyWork/_RecurringEditor.cshtml",
+    "selects": 11
+  },
+  {
+    "view": "Views/MyWork/_RecurringManager.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/MyWork/_RecurringRecords.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/MyWork/_RecurringReportFields.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/MyWork/_RepeatFields.cshtml",
+    "selects": 6
+  },
+  {
+    "view": "Views/MyWork/_ReportFieldCard.cshtml",
+    "selects": 1
+  },
+  {
+    "view": "Views/MyWork/_ReportFieldOptions.cshtml",
+    "selects": 4
+  },
+  {
+    "view": "Views/MyWork/_SharedTasks.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/MyWork/_StructuredReport.cshtml",
+    "selects": 4
+  },
+  {
+    "view": "Views/MyWork/_TablePreferences.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/MyWork/_TaskExecutionSettings.cshtml",
+    "selects": 2
+  },
+  {
+    "view": "Views/MyWork/_TaskGeneralFields.cshtml",
+    "selects": 5
+  },
+  {
+    "view": "Views/MyWork/_TaskManagement.cshtml",
+    "selects": 2
+  },
+  {
+    "view": "Views/MyWork/_TaskPeople.cshtml",
+    "selects": 2
+  },
+  {
+    "view": "Views/MyWork/_TaskRow.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/MyWork/_TemplateManager.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/MyWork/_ToolsModal.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/MyWork/_Workflow.cshtml",
+    "selects": 2
+  },
+  {
+    "view": "Views/News/Details.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/News/Edit.cshtml",
+    "selects": 1
+  },
+  {
+    "view": "Views/News/Index.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Notifications/Index.cshtml",
+    "selects": 1
+  },
+  {
+    "view": "Views/Notifications/_HeaderList.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Notifications/_HeaderNotificationItem.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Notifications/_NotificationItem.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/OvertimeSettings/Index.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Payroll/Index.cshtml",
+    "selects": 2
+  },
+  {
+    "view": "Views/Payroll/Inquiries.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Payroll/_Branches.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Payroll/_Detail.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/PayrollComponents/Edit.cshtml",
+    "selects": 2
+  },
+  {
+    "view": "Views/PayrollComponents/Index.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/PayrollOverview/Index.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/PayrollPayments/Index.cshtml",
+    "selects": 3
+  },
+  {
+    "view": "Views/PayrollReports/Index.cshtml",
+    "selects": 8
+  },
+  {
+    "view": "Views/PayrollTemplates/Details.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/PayrollTemplates/Edit.cshtml",
+    "selects": 5
+  },
+  {
+    "view": "Views/PayrollTemplates/Index.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/PersonalAttendance/Index.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Position/Create.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Position/Delete.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Position/Edit.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Position/Index.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Position/_RequestApproval.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/SalarySettings/Index.cshtml",
+    "selects": 5
+  },
+  {
+    "view": "Views/SalarySettings/_Detail.cshtml",
+    "selects": 1
+  },
+  {
+    "view": "Views/Shared/Error.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Shared/RecordDetails.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Shared/_AccountEmailMap.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Shared/_AccountMenu.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Shared/_AccountRecoveryLayout.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Shared/_AdministrativeAddress.cshtml",
+    "selects": 1
+  },
+  {
+    "view": "Views/Shared/_AdministrativeAddressScripts.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Shared/_ApprovalTimeline.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Shared/_AttendanceDayDetails.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Shared/_AttendanceDayModal.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Shared/_CalendarDisplay.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Shared/_EmployeeBiometrics.cshtml",
+    "selects": 4
+  },
+  {
+    "view": "Views/Shared/_EmployeeRecord.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Shared/_EmployeeRelativeFields.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Shared/_EmployeeRelativesForm.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Shared/_Layout.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Shared/_MobileBottomNavigation.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Shared/_MobileBottomNavigationV2.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Shared/_PayrollWorkspace.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Shared/_PermissionMatrixToolbar.cshtml",
+    "selects": 2
+  },
+  {
+    "view": "Views/Shared/_PublicRecruitmentLayout.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Shared/_PwaMetadata.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Shared/_RecordModalLayout.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Shared/_ServerPaging.cshtml",
+    "selects": 1
+  },
+  {
+    "view": "Views/Shared/_SidebarV2.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Shared/_ValidationScriptsPartial.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Shared/_WorkScheduleItem.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Shared/_WorkTaskDetailHost.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/WorkManagement/Details.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/WorkManagement/EmployeeLinkRequired.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/WorkManagement/Index.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/WorkManagement/_AnalyticsTaskRow.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/WorkManagement/_Body.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/WorkManagement/_Content.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/WorkManagement/_Customize.cshtml",
+    "selects": 1
+  },
+  {
+    "view": "Views/WorkManagement/_Dashboard.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/WorkManagement/_Filters.cshtml",
+    "selects": 10
+  },
+  {
+    "view": "Views/WorkManagement/_Groups.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/WorkManagement/_TaskList.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/WorkManagement/_TaskTreeRow.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/WorkReports/Index.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/WorkReports/_Body.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/WorkReports/_Comparison.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/WorkReports/_Content.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/WorkReports/_Customize.cshtml",
+    "selects": 1
+  },
+  {
+    "view": "Views/WorkReports/_Details.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/WorkReports/_Guide.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/WorkReports/_MetricCards.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/WorkReports/_Toolbar.cshtml",
+    "selects": 13
+  },
+  {
+    "view": "Views/WorkRequests/Create.cshtml",
+    "selects": 2
+  },
+  {
+    "view": "Views/WorkRequests/Details.cshtml",
+    "selects": 1
+  },
+  {
+    "view": "Views/WorkRequests/Index.cshtml",
+    "selects": 2
+  },
+  {
+    "view": "Views/WorkRequests/OvertimeReport.cshtml",
+    "selects": 3
+  },
+  {
+    "view": "Views/WorkRequests/_OvertimeSegments.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/WorkSchedule/History.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/WorkSchedule/Index.cshtml",
+    "selects": 10
+  },
+  {
+    "view": "Views/WorkSchedulePattern/Edit.cshtml",
+    "selects": 1
+  },
+  {
+    "view": "Views/WorkSchedulePattern/Index.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/WorkShift/Edit.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/WorkShift/Index.cshtml",
+    "selects": 2
+  },
+  {
+    "view": "Views/Workspaces/Create.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Workspaces/Metadata.cshtml",
+    "selects": 0
+  },
+  {
+    "view": "Views/Workspaces/Settings.cshtml",
+    "selects": 1
+  },
+  {
+    "view": "Views/Workspaces/_MetadataForm.cshtml",
+    "selects": 6
+  },
+  {
+    "view": "Views/Shared/Components/HeaderNotifications/Default.cshtml",
+    "selects": 0
+  }
+]

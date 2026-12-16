@@ -1,0 +1,12 @@
+﻿@model NhatTanHRM.Models.CandidateApplicant
+@using NhatTanHRM.Controllers
+@{ ViewData["Title"] = "Xóa hồ sơ ứng viên"; }
+<div class="container-fluid">
+    <div class="mb-4"><h1 class="h3 fw-bold mb-1">Xóa hồ sơ ứng viên</h1><p class="text-muted mb-0">Xác nhận xóa hồ sơ này khỏi hệ thống.</p></div>
+    <div class="card border-0 shadow-sm"><div class="card-body p-4">
+        <div class="alert alert-warning">Bạn đang xóa hồ sơ <strong>@Model.CandidateCode · @Model.FullName</strong> (@Model.AppliedPosition).</div>
+        <p>Trạng thái: @CandidateApplicantsController.StatusName(Model.Status) · Chi nhánh: @(Model.Branches.Count == 0 ? "Chưa xác định" : string.Join(", ", Model.Branches.OrderBy(link => link.Branch.SortOrder <= 0 ? int.MaxValue : link.Branch.SortOrder).ThenBy(link => link.BranchId).Select(link => link.Branch.BranchName)))</p>
+        <p>CV và ảnh cá nhân đính kèm cũng sẽ bị xóa.</p>
+        <form asp-action="Delete" asp-route-id="@Model.Id" method="post">@Html.AntiForgeryToken()<button type="submit" class="btn btn-danger">Xác nhận xóa</button> <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-secondary">Hủy</a></form>
+    </div></div>
+</div>

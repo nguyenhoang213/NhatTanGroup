@@ -1,0 +1,33 @@
+@model NhatTanHRM.Models.ViewModels.WorkWorkspaceForm
+<div class="modal-header"><h2 class="modal-title h5" id="workspaceModalTitle">Tạo không gian chung</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button></div>
+<form asp-controller="Workspaces" asp-action="Create" method="post" class="ws-form">
+    @Html.AntiForgeryToken()<input asp-for="RequestId" type="hidden" />
+    <div class="modal-body">
+        <div class="ws-error text-danger" role="alert"></div>
+        <label class="form-label" asp-for="Name">Tên không gian</label><input asp-for="Name" class="form-control mb-3" required maxlength="120" />
+        <label class="form-label" asp-for="Description">Mô tả</label><textarea asp-for="Description" class="form-control mb-3" maxlength="2000"></textarea>
+        <label asp-for="Color" class="form-label">Màu nhận diện</label>
+        <div class="d-flex align-items-center gap-2 flex-wrap mb-3">
+            @foreach(var color in new[]{"#dc2626","#ea580c","#ca8a04","#16a34a","#2563eb","#9333ea","#64748b"}){
+                <button type="button" class="ws-color-choice rounded-circle border" data-color="@color" style="background:@color;width:28px;height:28px" aria-label="Chọn màu @color"></button>
+            }
+            <input asp-for="Color" type="color" class="form-control form-control-color" aria-label="Màu tùy chỉnh" />
+        </div>
+        <input type="hidden" name="Icon" value="bi-people" />
+        <hr/><h3 class="h6">Nhân sự</h3>
+        <label class="form-label">Chủ sở hữu</label>
+        <div class="bg-light rounded p-2 mb-3" data-person-id="@ViewBag.OwnerEmployeeId">Bạn (người tạo không gian) <span class="text-muted float-end">Toàn quyền</span></div>
+        @foreach(var role in new[]{("Managers","Người quản lý"),("Members","Nhân viên")}){
+            <div class="ws-picker mb-3" data-role="@role.Item1">
+                <label class="form-label">@role.Item2 <span class="ws-count text-muted">(0)</span></label>
+                <input class="form-control ws-search" data-url="@Url.Action("SearchEmployees","Workspaces")" placeholder="Tên, mã nhân viên, chi nhánh, phòng ban" aria-label="Tìm @role.Item2" autocomplete="off"/>
+                <div class="ws-search-results my-2"></div><div class="ws-selected"></div>
+            </div>
+        }
+        <hr/><h3 class="h6">Quyền của nhân viên</h3>
+        <label class="form-check"><input asp-for="MembersCanViewAllTasks" class="form-check-input" /> Được xem toàn bộ công việc công khai trong không gian</label>
+        <label class="form-check"><input asp-for="MembersCanInviteMembers" class="form-check-input" /> Được thêm thành viên trong phạm vi quyền hệ thống</label>
+        <label class="form-check"><input asp-for="MembersCanCreateTasks" class="form-check-input" /> Thành viên được tạo công việc nếu có quyền hệ thống</label>
+        <label class="form-check"><input asp-for="MembersCanAssignTasks" class="form-check-input" /> Thành viên được giao việc nếu có quyền hệ thống</label>
+    </div><div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Hủy</button><button class="btn btn-danger" type="submit">Tạo không gian</button></div>
+</form>

@@ -1,0 +1,122 @@
+
+@model IEnumerable<NhatTanHRM.Models.Department>
+
+@{
+    ViewData["Title"] = "Quản lý phòng ban";
+}
+
+<div class="container-fluid" data-ajax-region="Department-Index">
+
+
+
+
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="fw-bold mb-1">Quản lý phòng ban</h3>
+            <p class="text-muted mb-0">
+                Quản lý các phòng ban trong hệ thống
+            </p>
+        </div>
+
+        <a asp-action="Create" class="btn btn-danger">
+            <i class="bi bi-plus-lg me-1"></i>
+            Thêm phòng ban
+        </a>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+
+            <form method="get" asp-action="Index" data-ajax-auto class="row mb-3">
+                <div class="col-md-4">
+                    <input type="text"
+                           id="searchDepartment" name="keyword" maxlength="100" value="@ViewBag.Keyword" aria-label="Tìm phòng ban"
+                           class="form-control"
+                           placeholder="Tìm mã hoặc tên phòng ban..." />
+                </div>
+            </form>
+
+            <div class="table-responsive">
+                <table data-mobile-list class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>STT</th>
+                            <th>Mã phòng ban</th>
+                            <th>Tên phòng ban</th>
+                            <th>Mô tả</th>
+                            <th>Người duyệt đơn</th>
+                            <th>Trạng thái</th>
+                            <th class="text-center">Thao tác</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="departmentTable">
+                        @{
+                            var stt = 1;
+                        }
+
+                        @foreach (var department in Model)
+                        {
+                            <tr>
+                                <td>@stt</td>
+                                <td class="fw-semibold">
+                                    @department.DepartmentCode
+                                </td>
+                                <td>@department.DepartmentName</td>
+                                <td>@department.Description</td>
+                                <td>@(department.RequestReviewers.Count == 0 ? "—" : string.Join(", ", department.RequestReviewers
+                                    .OrderBy(row => row.Employee.EmployeeCode).Select(row => row.Employee.LastName + " " + row.Employee.FirstName)))</td>
+                                <td>
+                                    @if (department.isActive)
+                                    {
+                                        <span class="badge bg-success">
+                                            Hoạt động
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary">
+                                            Ngừng hoạt động
+                                        </span>
+                                    }
+                                </td>
+                                <td class="text-center">
+                                    <a asp-action="Details" asp-route-id="@department.DepartmentId" class="btn btn-sm btn-outline-secondary me-1" title="Xem chi ti?t" aria-label="Xem chi ti?t"><i class="bi bi-eye" aria-hidden="true"></i></a>
+                                    <a asp-action="Edit"
+                                       asp-route-id="@department.DepartmentId"
+                                       class="btn btn-sm btn-outline-primary me-1">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+
+                                    <a asp-action="Delete"
+                                       asp-route-id="@department.DepartmentId"
+                                       class="btn btn-sm btn-outline-danger">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+
+                            stt++;
+                        }
+
+                        @if (!Model.Any())
+                        {
+                            <tr>
+                                <td colspan="6"
+                                    class="text-center text-muted py-4">
+                                    Chưa có dữ liệu phòng ban
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="text-muted small">
+                Tổng số phòng ban: @Model.Count()
+            </div>
+
+        </div>
+    </div>
+</div>

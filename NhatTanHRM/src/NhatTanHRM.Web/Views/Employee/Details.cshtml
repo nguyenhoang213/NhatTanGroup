@@ -1,0 +1,32 @@
+@model NhatTanHRM.Models.Employee
+@inject NhatTanHRM.Services.PermissionService Permissions
+@{ ViewData["Title"] = "Chi tiết nhân viên"; }
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+    <h1 class="h4 mb-0">Chi tiết nhân viên</h1>
+    <div class="d-flex flex-wrap gap-2">
+        <a asp-action="Edit" asp-route-id="@Model.EmployeeID" class="btn btn-outline-danger"><i class="bi bi-pencil-square me-1" aria-hidden="true"></i>Sửa nhân viên</a>
+        <a asp-action="Index" class="btn btn-outline-secondary">Quay lại</a>
+    </div>
+</div>
+
+@{
+    var resource = new NhatTanHRM.Services.PermissionResource(Model.EmployeeID,Model.BranchID,Model.DepartmentID);
+    var canBiometrics = await Permissions.AllowsAsync("Biometrics.View",resource);
+    var openBiometrics = canBiometrics && Context.Request.Query["tab"] == "biometrics";
+    var suffix = Guid.NewGuid().ToString("N");
+}
+<div data-employee-profile="@Model.EmployeeID" data-profile-initial-tab="@(openBiometrics ? "biometrics" : null)">
+    <ul class="nav nav-tabs mb-3" role="tablist" aria-label="Hồ sơ nhân viên">
+        <li class="nav-item" role="presentation"><button class="nav-link @(!openBiometrics ? "active" : null)" data-profile-tab="info" data-bs-toggle="tab" data-bs-target="#info-@suffix" type="button" role="tab" aria-selected="@(!openBiometrics ? "true" : "false")">Thông tin cá nhân</button></li>
+        @if(canBiometrics){<li class="nav-item" role="presentation"><button class="nav-link @(openBiometrics ? "active" : null)" data-profile-tab="biometrics" data-bs-toggle="tab" data-bs-target="#biometrics-@suffix" type="button" role="tab" aria-selected="@(openBiometrics ? "true" : "false")">Sinh trắc học</button></li>}
+    </ul>
+    <div class="tab-content">
+        <div class="tab-pane fade @(!openBiometrics ? "show active" : null)" id="info-@suffix" role="tabpanel"><partial name="_EmployeeRecord" model="Model" /></div>
+        @if(canBiometrics){<div class="tab-pane fade @(openBiometrics ? "show active" : null)" id="biometrics-@suffix" role="tabpanel"><partial name="_EmployeeBiometrics" model="Model" /></div>}
+    </div>
+</div>
+@section Scripts {
+    <link rel="stylesheet" href="~/css/employee-biometrics.css" asp-append-version="true" />
+    <script src="~/js/employee-biometrics.js" asp-append-version="true"></script>
+    <script src="~/js/employee-cards.js" asp-append-version="true"></script>
+}

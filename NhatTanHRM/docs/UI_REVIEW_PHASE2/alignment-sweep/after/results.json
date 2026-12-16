@@ -1,0 +1,938 @@
+[
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "MyWork",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1537-MyWork.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "WorkManagement",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1537-WorkManagement.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "Payroll",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1537-Payroll.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "SalarySettings",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1537-SalarySettings.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "PayrollPayments",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1537-PayrollPayments.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "PayrollReports",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1537-PayrollReports.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "PayrollOverview",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1537-PayrollOverview.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "PayrollTemplates",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1537-PayrollTemplates.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "PayrollComponents",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1537-PayrollComponents.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "AttendanceClosing",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1537-AttendanceClosing.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "Attendance",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1537-Attendance.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "ManagedAttendance",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1537-ManagedAttendance.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "WorkSchedule",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1537-WorkSchedule.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "ExecutiveDashboard",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1537-ExecutiveDashboard.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "Employee",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1537-Employee.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "Employee/Create",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1537-Employee-Create.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "EmployeeContract",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1537-EmployeeContract.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "EmployeeContract/Create",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1537-EmployeeContract-Create.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "AccountManagement",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1537-AccountManagement.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "Branch",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1537-Branch.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "Department",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1537-Department.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "Position",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1537-Position.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "ContractType",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1537-ContractType.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "WorkShift",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1537-WorkShift.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "WorkShift/Edit",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1537-WorkShift-Edit.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1537,
+    "route": "AuthorizationV2/Roles",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1537-AuthorizationV2-Roles.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "MyWork",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1366-MyWork.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "WorkManagement",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1366-WorkManagement.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "Payroll",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1366-Payroll.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "SalarySettings",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1366-SalarySettings.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "PayrollPayments",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1366-PayrollPayments.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "PayrollReports",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1366-PayrollReports.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "PayrollOverview",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1366-PayrollOverview.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "PayrollTemplates",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1366-PayrollTemplates.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "PayrollComponents",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1366-PayrollComponents.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "AttendanceClosing",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1366-AttendanceClosing.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "Attendance",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1366-Attendance.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "ManagedAttendance",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1366-ManagedAttendance.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "WorkSchedule",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1366-WorkSchedule.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "ExecutiveDashboard",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1366-ExecutiveDashboard.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "Employee",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1366-Employee.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "Employee/Create",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1366-Employee-Create.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "EmployeeContract",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1366-EmployeeContract.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "EmployeeContract/Create",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1366-EmployeeContract-Create.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "AccountManagement",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1366-AccountManagement.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "Branch",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1366-Branch.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "Department",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1366-Department.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "Position",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1366-Position.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "ContractType",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1366-ContractType.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "WorkShift",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1366-WorkShift.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "WorkShift/Edit",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1366-WorkShift-Edit.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 1366,
+    "route": "AuthorizationV2/Roles",
+    "http": 200,
+    "jsErrors": [],
+    "image": "1366-AuthorizationV2-Roles.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "MyWork",
+    "http": 200,
+    "jsErrors": [],
+    "image": "820-MyWork.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "WorkManagement",
+    "http": 200,
+    "jsErrors": [],
+    "image": "820-WorkManagement.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "Payroll",
+    "http": 200,
+    "jsErrors": [],
+    "image": "820-Payroll.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "SalarySettings",
+    "http": 200,
+    "jsErrors": [],
+    "image": "820-SalarySettings.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "PayrollPayments",
+    "http": 200,
+    "jsErrors": [],
+    "image": "820-PayrollPayments.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "PayrollReports",
+    "http": 200,
+    "jsErrors": [],
+    "image": "820-PayrollReports.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "PayrollOverview",
+    "http": 200,
+    "jsErrors": [],
+    "image": "820-PayrollOverview.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "PayrollTemplates",
+    "http": 200,
+    "jsErrors": [],
+    "image": "820-PayrollTemplates.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "PayrollComponents",
+    "http": 200,
+    "jsErrors": [],
+    "image": "820-PayrollComponents.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "AttendanceClosing",
+    "http": 200,
+    "jsErrors": [],
+    "image": "820-AttendanceClosing.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "Attendance",
+    "http": 200,
+    "jsErrors": [],
+    "image": "820-Attendance.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "ManagedAttendance",
+    "http": 200,
+    "jsErrors": [],
+    "image": "820-ManagedAttendance.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "WorkSchedule",
+    "http": 200,
+    "jsErrors": [],
+    "image": "820-WorkSchedule.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "ExecutiveDashboard",
+    "http": 200,
+    "jsErrors": [],
+    "image": "820-ExecutiveDashboard.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "Employee",
+    "http": 200,
+    "jsErrors": [],
+    "image": "820-Employee.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "Employee/Create",
+    "http": 200,
+    "jsErrors": [],
+    "image": "820-Employee-Create.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "EmployeeContract",
+    "http": 200,
+    "jsErrors": [],
+    "image": "820-EmployeeContract.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "EmployeeContract/Create",
+    "http": 200,
+    "jsErrors": [],
+    "image": "820-EmployeeContract-Create.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "AccountManagement",
+    "http": 200,
+    "jsErrors": [],
+    "image": "820-AccountManagement.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "Branch",
+    "http": 200,
+    "jsErrors": [],
+    "image": "820-Branch.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "Department",
+    "http": 200,
+    "jsErrors": [],
+    "image": "820-Department.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "Position",
+    "http": 200,
+    "jsErrors": [],
+    "image": "820-Position.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "ContractType",
+    "http": 200,
+    "jsErrors": [],
+    "image": "820-ContractType.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "WorkShift",
+    "http": 200,
+    "jsErrors": [],
+    "image": "820-WorkShift.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "WorkShift/Edit",
+    "http": 200,
+    "jsErrors": [],
+    "image": "820-WorkShift-Edit.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 820,
+    "route": "AuthorizationV2/Roles",
+    "http": 200,
+    "jsErrors": [],
+    "image": "820-AuthorizationV2-Roles.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "MyWork",
+    "http": 200,
+    "jsErrors": [],
+    "image": "390-MyWork.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "WorkManagement",
+    "http": 200,
+    "jsErrors": [],
+    "image": "390-WorkManagement.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "Payroll",
+    "http": 200,
+    "jsErrors": [],
+    "image": "390-Payroll.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "SalarySettings",
+    "http": 200,
+    "jsErrors": [],
+    "image": "390-SalarySettings.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "PayrollPayments",
+    "http": 200,
+    "jsErrors": [],
+    "image": "390-PayrollPayments.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "PayrollReports",
+    "http": 200,
+    "jsErrors": [],
+    "image": "390-PayrollReports.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "PayrollOverview",
+    "http": 200,
+    "jsErrors": [],
+    "image": "390-PayrollOverview.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "PayrollTemplates",
+    "http": 200,
+    "jsErrors": [],
+    "image": "390-PayrollTemplates.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "PayrollComponents",
+    "http": 200,
+    "jsErrors": [],
+    "image": "390-PayrollComponents.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "AttendanceClosing",
+    "http": 200,
+    "jsErrors": [],
+    "image": "390-AttendanceClosing.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "Attendance",
+    "http": 200,
+    "jsErrors": [],
+    "image": "390-Attendance.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "ManagedAttendance",
+    "http": 200,
+    "jsErrors": [],
+    "image": "390-ManagedAttendance.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "WorkSchedule",
+    "http": 200,
+    "jsErrors": [],
+    "image": "390-WorkSchedule.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "ExecutiveDashboard",
+    "http": 200,
+    "jsErrors": [],
+    "image": "390-ExecutiveDashboard.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "Employee",
+    "http": 200,
+    "jsErrors": [],
+    "image": "390-Employee.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "Employee/Create",
+    "http": 200,
+    "jsErrors": [],
+    "image": "390-Employee-Create.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "EmployeeContract",
+    "http": 200,
+    "jsErrors": [],
+    "image": "390-EmployeeContract.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "EmployeeContract/Create",
+    "http": 200,
+    "jsErrors": [],
+    "image": "390-EmployeeContract-Create.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "AccountManagement",
+    "http": 200,
+    "jsErrors": [],
+    "image": "390-AccountManagement.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "Branch",
+    "http": 200,
+    "jsErrors": [],
+    "image": "390-Branch.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "Department",
+    "http": 200,
+    "jsErrors": [],
+    "image": "390-Department.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "Position",
+    "http": 200,
+    "jsErrors": [],
+    "image": "390-Position.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "ContractType",
+    "http": 200,
+    "jsErrors": [],
+    "image": "390-ContractType.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "WorkShift",
+    "http": 200,
+    "jsErrors": [],
+    "image": "390-WorkShift.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "WorkShift/Edit",
+    "http": 200,
+    "jsErrors": [],
+    "image": "390-WorkShift-Edit.png"
+  },
+  {
+    "overflow": false,
+    "groups": [],
+    "width": 390,
+    "route": "AuthorizationV2/Roles",
+    "http": 200,
+    "jsErrors": [],
+    "image": "390-AuthorizationV2-Roles.png"
+  }
+]

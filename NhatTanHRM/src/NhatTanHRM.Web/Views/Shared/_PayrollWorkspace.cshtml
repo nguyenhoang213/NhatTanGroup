@@ -1,0 +1,23 @@
+@model string
+@inject NhatTanHRM.Services.PermissionService Permissions
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+    var entries = Model == "settings"
+        ? new[] { ("SalarySettings", "Index", "Nhân viên", "SalarySettings.View"), ("PayrollTemplates", "Index", "Mẫu lương", "PayrollTemplates.View"), ("PayrollComponents", "Index", "Thành phần lương", "PayrollComponents.View") }
+        : Model == "reports"
+        ? new[] { ("PayrollReports", "Index", "Báo cáo lương", "Payroll.Report"), ("PayrollOverview", "Index", "Tổng quan chi phí", "Payroll.Overview") }
+        : new[] { ("Payroll", "Index", "Bảng lương", "Payroll.View"), ("PayrollPayments", "Index", "Thanh toán", "Payroll.Payments"), ("Payroll", "Inquiries", "Giải trình lương", "Payroll.Inquiries") };
+}
+<nav class="nav nav-tabs ui-workspace-tabs mb-3" aria-label="@(Model == "settings" ? "Thiết lập lương" : Model == "reports" ? "Báo cáo lương" : "Kỳ lương")">
+@foreach (var entry in entries)
+{
+    if (await Permissions.AllowsAsync(entry.Item4))
+    {
+        var active = controller == entry.Item1 && action == entry.Item2;
+        <a class="nav-link @(active ? "active" : "")" data-workspace-link asp-controller="@entry.Item1" asp-action="@entry.Item2"
+           asp-route-year="@Context.Request.Query["year"]" asp-route-month="@Context.Request.Query["month"]" asp-route-branchId="@Context.Request.Query["branchId"]"
+           aria-current="@(active ? "page" : null)">@entry.Item3</a>
+    }
+}
+</nav>

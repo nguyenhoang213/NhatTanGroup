@@ -1,0 +1,46 @@
+@model NhatTanHRM.Models.ViewModels.RenewContractViewModel
+
+@{
+    ViewData["Title"] = "Gia hạn hợp đồng";
+    var contract = Model.Contract;
+    var firstExtensionDate = contract.EndDate!.Value.Date.AddDays(1);
+    var minEndDate = firstExtensionDate > DateTime.Today ? firstExtensionDate : DateTime.Today;
+}
+
+<div class="container-fluid">
+    <h3 class="fw-bold mb-3">@ViewData["Title"]</h3>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-4">
+            <dl class="row mb-3">
+                <dt class="col-sm-3">Mã hợp đồng</dt>
+                <dd class="col-sm-9">@contract.ContractCode</dd>
+                <dt class="col-sm-3">Nhân viên</dt>
+                <dd class="col-sm-9">@contract.Employee.LastName @contract.Employee.FirstName</dd>
+                <dt class="col-sm-3">Ngày hết hạn hiện tại</dt>
+                <dd class="col-sm-9">@contract.EndDate.Value.ToString("dd/MM/yyyy")</dd>
+            </dl>
+
+            <form asp-action="Renew" asp-route-id="@contract.ContractID" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <input asp-for="PreviousEndDate" type="hidden" asp-format="{0:yyyy-MM-dd}" />
+
+                <div class="mb-3">
+                    <label asp-for="NewEndDate" class="form-label">Ngày hết hạn mới</label>
+                    <input asp-for="NewEndDate" class="form-control"
+                           min="@minEndDate.ToString("yyyy-MM-dd")" required />
+                    <span asp-validation-for="NewEndDate" class="text-danger"></span>
+                </div>
+
+                <div class="d-flex flex-wrap justify-content-end gap-2">
+                    <a asp-action="Details" asp-route-id="@contract.ContractID"
+                       class="btn btn-outline-secondary">Quay lại</a>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-calendar-plus me-1" aria-hidden="true"></i>
+                        Xác nhận gia hạn
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

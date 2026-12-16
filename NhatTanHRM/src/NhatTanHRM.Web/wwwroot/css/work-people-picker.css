@@ -1,0 +1,31 @@
+.wm-people-select{position:relative;min-width:0;width:100%}
+.wm-people-search-source{display:none!important}
+.wm-recurring-fields>.wm-people-field{display:flex;flex-direction:column;gap:7px;color:#666}
+.wm-people-select>.wm-people-native{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;border:0!important;opacity:0;pointer-events:none;overflow:hidden}
+.wm-people-trigger.form-select{display:flex;align-items:center;gap:8px;width:100%;min-height:36px;padding:6px 12px;background-image:none;text-align:left;font:inherit;font-size:14px;color:#334155;border-color:#d5dce8;cursor:pointer}
+.wm-people-trigger:focus-visible,.wm-people-trigger[aria-expanded=true]{outline:0;border-color:#dc2626;box-shadow:0 0 0 3px #dc26261a}
+.wm-people-trigger[aria-invalid=true]{border-color:#dc2626}
+.wm-people-trigger:disabled{background:#e9ecef;cursor:default;opacity:.7}
+.wm-people-trigger>.wm-people-avatar{display:grid;place-items:center;flex:none;width:23px;height:23px;border-radius:50%;background:#fff1f2;color:#b91c1c;font-size:10px;font-weight:700}
+.wm-people-trigger.is-empty{color:#64748b}
+.wm-people-value{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.wm-people-trigger>i{flex:none;font-size:11px;color:#64748b}
+.wm-people-menu{margin-top:6px;padding:8px;border:1px solid #d5dce8;border-radius:8px;background:#fff;box-shadow:0 4px 12px #0f172a08}
+.wm-people-menu[hidden]{display:none!important}
+.wm-people-search.form-control{min-height:34px;font-size:13px}
+.wm-people-options{max-height:190px;overflow:auto;margin-top:6px;overscroll-behavior:contain}
+.wm-people-option{display:flex!important;align-items:center!important;flex-direction:row!important;gap:9px!important;margin:0!important;padding:8px!important;min-height:38px;border-radius:5px;color:#334155!important;font-size:13px;cursor:pointer}
+.wm-people-option:hover{background:#f8fafc}
+.wm-people-option.is-selected{background:#fff1f2;color:#991b1b!important}
+.wm-people-option input{flex:none;accent-color:#dc2626}
+.wm-people-option span{min-width:0;overflow-wrap:anywhere}
+.wm-people-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;padding-top:6px;border-top:1px solid #f1f5f9;font-size:11px;color:#64748b}
+.wm-people-clear{border:0;background:transparent;padding:4px;color:#b91c1c;font:inherit;cursor:pointer}
+.wm-people-clear:disabled{opacity:.5;cursor:default}
+.wm-people-empty{padding:8px;margin:0;font-size:12px;color:#64748b}
+.wm-recurring-title{padding:14px;border:1px solid #f0dcdc;border-radius:8px;background:#fffafa}
+.wm-recurring-title-heading{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#7f1d1d}
+.wm-recurring-title-preview{display:flex;flex-direction:column;gap:4px;margin:12px 0;padding:10px 12px;border-left:3px solid #d3332e;background:#fff}
+.wm-recurring-title-preview strong{font-size:14px;color:#334155;overflow-wrap:anywhere}
+#wmToolsModal .wm-recurring-fields .wm-people-trigger{border-radius:20px}
+@media(max-width:767.98px){.wm-people-option{min-height:44px}.wm-people-options{max-height:180px}.wm-people-trigger.form-select{min-height:40px}}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+  <rect width="800" height="450" fill="#efede7"/>
+  <g fill="none" stroke="#a8a295" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="365" y="165" width="70" height="54" rx="5"/>
+    <circle cx="385" cy="182" r="6"/>
+    <path d="m368 211 21-20 14 13 11-10 18 17"/>
+  </g>
+  <text x="400" y="255" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" fill="#787267">Chọn hình ảnh</text>
+  <text x="400" y="282" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#999386">Nhấn đúp để mở thư viện</text>
+</svg>

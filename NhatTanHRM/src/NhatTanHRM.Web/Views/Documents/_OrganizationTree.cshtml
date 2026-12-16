@@ -1,0 +1,44 @@
+@model NhatTanHRM.Models.ViewModels.CompanyDocumentList
+<aside class="documents-navigation card" aria-label="Phân nhánh tài liệu">
+    <details open data-document-tree-panel>
+        <summary class="documents-navigation-heading"><span><i class="bi bi-diagram-3 me-2" aria-hidden="true"></i>Phân loại tài liệu</span><i class="bi bi-chevron-down" aria-hidden="true"></i></summary>
+        <nav class="documents-tree" aria-label="Toàn bộ, chi nhánh và phòng ban">
+            <a asp-action="Index" asp-route-keyword="@Model.Keyword" asp-route-archived="@Model.Archived" asp-route-pageSize="@Model.Paging.PageSize"
+               class="document-tree-link document-tree-all @(!Model.BranchId.HasValue?"is-selected":"")" aria-current="@(!Model.BranchId.HasValue?"page":null)">
+                <i class="bi bi-collection" aria-hidden="true"></i><span>Toàn bộ</span><span class="document-tree-count">@Model.NavigationTotal</span>
+            </a>
+            @foreach(var branch in Model.Branches)
+            {
+                @if(branch.Departments.Count==0)
+                {
+                    <div class="document-tree-branch" data-document-branch="@branch.Id">
+                        <a asp-action="Index" asp-route-branchId="@branch.Id" asp-route-keyword="@Model.Keyword" asp-route-archived="@Model.Archived" asp-route-pageSize="@Model.Paging.PageSize"
+                           class="document-tree-link @(Model.BranchId==branch.Id?"is-selected":"")" aria-current="@(Model.BranchId==branch.Id?"page":null)" data-document-branch-link="@branch.Id">
+                            <i class="bi bi-building" aria-hidden="true"></i><span>@branch.Name @if(!branch.IsActive){<small class="text-muted">(Ngừng hoạt động)</small>}</span><span class="document-tree-count">@branch.Count</span>
+                        </a>
+                    </div>
+                    continue;
+                }
+                <details class="document-tree-branch" open="@(Model.BranchId==branch.Id)" data-document-branch="@branch.Id">
+                    <summary><i class="bi bi-chevron-right document-tree-chevron" aria-hidden="true"></i>
+                        <a asp-action="Index" asp-route-branchId="@branch.Id" asp-route-keyword="@Model.Keyword" asp-route-archived="@Model.Archived" asp-route-pageSize="@Model.Paging.PageSize"
+                           class="document-tree-link @(Model.BranchId==branch.Id&&!Model.DepartmentId.HasValue?"is-selected":"")" aria-current="@(Model.BranchId==branch.Id&&!Model.DepartmentId.HasValue?"page":null)" data-document-branch-link="@branch.Id">
+                            <i class="bi bi-building" aria-hidden="true"></i><span>@branch.Name @if(!branch.IsActive){<small class="text-muted">(Ngừng hoạt động)</small>}</span><span class="document-tree-count">@branch.Count</span>
+                        </a>
+                    </summary>
+                    <ul class="document-tree-departments">
+                    @foreach(var department in branch.Departments)
+                    {
+                        <li><a asp-action="Index" asp-route-branchId="@branch.Id" asp-route-departmentId="@department.Id" asp-route-keyword="@Model.Keyword" asp-route-archived="@Model.Archived" asp-route-pageSize="@Model.Paging.PageSize"
+                               class="document-tree-link @(Model.BranchId==branch.Id&&Model.DepartmentId==department.Id?"is-selected":"")" aria-current="@(Model.BranchId==branch.Id&&Model.DepartmentId==department.Id?"page":null)" data-document-department-link="@department.Id">
+                            <i class="bi bi-people" aria-hidden="true"></i><span>@department.Name</span><span class="document-tree-count">@department.Count</span>
+                        </a></li>
+                    }
+                    @if(branch.Departments.Count==0){<li class="small text-muted px-2 py-2">Chưa có phòng ban trong phạm vi truy cập.</li>}
+                    </ul>
+                </details>
+            }
+            @if(Model.Branches.Count==0){<p class="small text-muted px-2 mt-3 mb-1">Chưa có chi nhánh trong phạm vi truy cập.</p>}
+        </nav>
+    </details>
+</aside>

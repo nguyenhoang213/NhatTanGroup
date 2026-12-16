@@ -1,0 +1,18 @@
+@model NhatTanHRM.Models.ViewModels.WorkRecurringDraftModel
+@{
+    var formats=new[]{("{dd}/{MM}/{yyyy}","13/12/2026"),("{dd}/{MM}","13/12"),("{yyyy}-{MM}-{dd}","2026-12-13"),("{MM}/{yyyy}","12/2026"),("Tháng {MM}/{yyyy}","Tháng 12/2026"),("Tuần {ww}/{weekYear}","Tuần 50/2026"),("{start:dd/MM}–{end:dd/MM/yyyy}","07/12–13/12/2026"),("Quý {Q}/{yyyy}","Quý 4/2026"),("{yyyy}","2026")};
+    var customFormat=!formats.Any(f=>f.Item1==Model.TitleDateFormat);
+    var customOffset=Model.TitlePeriodOffset is < -1 or > 1;
+}
+<section class="wm-recurring-wide wm-recurring-title" data-recurring-title>
+    <div class="wm-recurring-title-heading"><strong>Ngày / kỳ báo cáo trong tên công việc</strong><span class="small text-muted">Tự điền khi sinh mỗi kỳ</span></div>
+    <div class="wm-recurring-fields mt-2">
+        <label>Loại kỳ<select asp-for="TitlePeriodUnit" class="form-select"><option value="None">Không thêm ngày / kỳ</option><option value="Day">Ngày</option><option value="Week">Tuần</option><option value="Month">Tháng</option><option value="Quarter">Quý</option><option value="Year">Năm</option></select></label>
+        <label data-recurring-title-options>Thời điểm<select class="form-select" data-recurring-title-offset-choice><option value="0" selected="@(Model.TitlePeriodOffset==0)">Kỳ hiện tại</option><option value="-1" selected="@(Model.TitlePeriodOffset==-1)">Kỳ trước</option><option value="1" selected="@(Model.TitlePeriodOffset==1)">Kỳ sau</option><option value="custom" selected="@customOffset">Dịch chuyển nhiều kỳ…</option></select></label>
+        <label data-recurring-title-custom-offset hidden="@(!customOffset)">Số kỳ dịch chuyển<input asp-for="TitlePeriodOffset" type="number" min="-120" max="120" class="form-control"/><small class="text-muted">Số âm: kỳ trước; số dương: kỳ sau.</small></label>
+        <label data-recurring-title-options>Định dạng hiển thị<select class="form-select" data-recurring-title-format-choice>@foreach(var format in formats){<option value="@format.Item1" selected="@(format.Item1==Model.TitleDateFormat)">@format.Item2</option>}<option value="custom" selected="@customFormat">Tự nhập định dạng…</option></select></label>
+        <label class="wm-recurring-wide" data-recurring-title-custom-format hidden="@(!customFormat)">Định dạng tùy chỉnh<input asp-for="TitleDateFormat" class="form-control" maxlength="100" autocomplete="off"/><small class="text-muted">Dùng {dd}, {MM}, {yyyy}, {yy}, {ww}, {weekYear}, {Q}. Khoảng kỳ: {start:dd/MM}–{end:dd/MM/yyyy}. Có thể thêm chữ, ví dụ: Tháng {MM}/{yyyy}.</small></label>
+    </div>
+    <div class="wm-recurring-title-preview" aria-live="polite"><span class="small text-muted" data-recurring-title-anchor></span><strong data-recurring-title-example></strong><span class="small text-danger" data-recurring-title-error></span></div>
+    <small class="text-muted">Tính theo ngày dự kiến của từng kỳ (UTC+7), kể cả chạy bù. Tuần từ Thứ Hai đến Chủ nhật. Công việc đã sinh không bị đổi tên.</small>
+</section>

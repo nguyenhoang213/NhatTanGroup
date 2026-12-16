@@ -1,0 +1,12 @@
+@using NhatTanHRM.Services
+@inject PermissionService PermissionService
+@{
+    var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+    var canViewMappings = userId is not null &&
+        (await PermissionService.GetScopeAsync(userId, "AttendanceMappings.View"))?.Company == true;
+}
+<nav class="d-flex flex-wrap gap-2 mb-3" aria-label="Quản lý chấm công">
+    <a asp-action="Index" class="btn btn-outline-secondary">Thiết bị</a>
+    @if (canViewMappings) { <a asp-action="Mappings" class="btn btn-outline-secondary">ID nhân viên trên máy</a> }
+    <a asp-action="Events" class="btn btn-outline-secondary">Dữ liệu chấm công</a>
+</nav>

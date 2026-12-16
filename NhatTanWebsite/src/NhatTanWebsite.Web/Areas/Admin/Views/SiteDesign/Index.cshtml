@@ -1,0 +1,8 @@
+@model (List<ContentItem> Items,string Language)
+@{ViewData["Title"]="Thiết kế từng phần website";}
+<div class="toolbar"><div><a class="button" href="?language=vi">Tiếng Việt</a><a class="button" href="?language=en">English</a></div></div>
+<p class="help-text">Mỗi phần mở riêng trong Nhật Tân Studio. Khung thiết kế chỉ hiển thị đúng phần đang sửa; Header và Footer được ghép lại khi xuất bản.</p>
+<div class="design-entry-grid">
+@foreach(var slot in new[]{"header","footer"}){var item=Model.Items.FirstOrDefault(x=>x.Module=="menus"&&x.Slug==slot);<article class="panel design-entry"><span class="eyebrow">DÙNG CHUNG</span><h2>@(slot=="header"?"Menu / Header":"Footer")</h2><p>@(slot=="header"?"Chỉ thiết kế phần đầu trang, logo và điều hướng.":"Chỉ thiết kế phần chân trang và các liên kết cuối trang.")</p><span class="status-pill">@(item?.PublishedJson!=null?"Đã xuất bản":item!=null?"Có bản nháp":"Chưa tạo thiết kế")</span><a class="button primary" href="/admin/site-design/shared/@slot?language=@Model.Language">Mở Studio ↗</a></article>}
+@foreach(var definition in SystemPageLayouts.Pages){var item=Model.Items.FirstOrDefault(x=>x.Module=="layouts"&&x.Slug==definition.Key);<article class="panel design-entry"><span class="eyebrow">BỐ CỤC TRANG</span><h2>@definition.Value.Vi</h2><p>@(definition.Key=="contact"?"Kéo thả bố cục; biểu mẫu liên hệ tiếp tục hoạt động.":"Kéo thả bố cục; danh sách và bộ lọc vẫn lấy dữ liệu từ CMS.")</p><span class="status-pill">@(item?.PublishedJson!=null?"Đã xuất bản":item!=null?"Có bản nháp":"Đang dùng bố cục mặc định")</span><a class="button primary" href="/admin/site-design/page/@definition.Key?language=@Model.Language">Mở Studio ↗</a></article>}
+</div>

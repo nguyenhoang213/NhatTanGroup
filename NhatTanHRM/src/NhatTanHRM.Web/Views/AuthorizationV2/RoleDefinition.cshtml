@@ -1,0 +1,33 @@
+@model AuthorizationRoleDefinitionFormV2
+@{ ViewData["Title"] = Model.Create ? "Tạo nhóm vai trò" : "Thông tin nhóm vai trò"; }
+<link rel="stylesheet" href="~/css/authorization-v2-admin.css" asp-append-version="true" />
+<div class="authv2-admin">
+    <h1 class="h4">@ViewData["Title"]</h1>
+    <p><a asp-action="Roles">Nhóm vai trò</a> @if(!Model.Create){<span> · </span><a asp-action="Role" asp-route-id="@Model.Id">Ma trận quyền</a>}</p>
+
+    @if(!Model.CanWrite){<div class="alert alert-info" data-authv2-readonly="true">Nhóm vai trò được bảo vệ hoặc cấu hình chưa hợp lệ; không thể chỉnh sửa.</div>}
+    @if(Model.Protected){<div class="alert alert-secondary">SuperAdmin được bảo vệ: không tạo bản sao, đổi tên, vô hiệu hóa hoặc xóa.</div>}
+    <div asp-validation-summary="All" class="text-danger" role="alert"></div>
+    <div class="card border-0 shadow-sm"><div class="card-body">
+        <form method="post" asp-action="@(Model.Create ? "CreateRole" : "EditRole")" asp-route-id="@(Model.Create ? null : Model.Id)">
+            <input type="hidden" asp-for="PolicyVersion" />
+            <fieldset disabled="@(!Model.CanWrite)">
+                <div class="mb-3"><label asp-for="Name" class="form-label">Tên nhóm</label><input asp-for="Name" class="form-control" maxlength="256" required /><span asp-validation-for="Name" class="text-danger"></span></div>
+                <div class="mb-3"><label asp-for="Description" class="form-label">Mô tả</label><textarea asp-for="Description" class="form-control" maxlength="500" rows="3"></textarea><span asp-validation-for="Description" class="text-danger"></span></div>
+                <div class="form-check mb-3"><input asp-for="Active" class="form-check-input" /><label asp-for="Active" class="form-check-label">Đang hoạt động</label></div>
+                @if(Model.CanWrite){<div class="mb-3"><label asp-for="Reason" class="form-label">Lý do thay đổi</label><textarea asp-for="Reason" class="form-control" maxlength="1000" rows="2" required></textarea></div><button class="btn btn-danger" type="submit">Lưu nhóm vai trò</button>}
+            </fieldset>
+        </form>
+    </div></div>
+    @if(!Model.Create)
+    {
+        <div class="card border-0 shadow-sm mt-3"><div class="card-body"><h2 class="h6">Xóa nhóm vai trò</h2><p>@Model.Members tài khoản thuộc nhóm. Chỉ xóa nhóm không có tài khoản và không còn dữ liệu quyền cũ tham chiếu.</p>
+        @if(Model.CanWrite && Model.Members == 0)
+        {
+            <form method="post" asp-action="DeleteRole" asp-route-id="@Model.Id" data-authv2-reset="true" data-authv2-confirm="Xóa nhóm vai trò và toàn bộ quyền của nhóm?"><input type="hidden" name="PolicyVersion" value="@Model.PolicyVersion" /><label for="role-delete-reason" class="form-label">Lý do xóa</label><input id="role-delete-reason" class="form-control mb-2" name="Reason" maxlength="1000" required /><button type="submit" class="btn btn-outline-danger">Xóa nhóm vai trò</button></form>
+        }
+        else {<button class="btn btn-outline-secondary" disabled>Xóa nhóm vai trò</button>}
+        </div></div>
+    }
+</div>
+@section Scripts { <script src="~/js/authorization-v2-admin.js" asp-append-version="true"></script> }

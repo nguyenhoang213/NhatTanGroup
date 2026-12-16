@@ -1,0 +1,2383 @@
+[
+  {
+    "actor": "actor-01",
+    "controller": "Account",
+    "action": "Login",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "Account",
+    "action": "AccessDenied",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "Account",
+    "action": "ChangePassword",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "Account",
+    "action": "ForgotPassword",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "Account",
+    "action": "VerifyPasswordOtp",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "Account",
+    "action": "RecoverPassword",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "AccountManagement",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "AccountManagement",
+    "action": "Create",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "AccountManagement",
+    "action": "Edit",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "AccountManagement",
+    "action": "ResetPassword",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "Attendance",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "Attendance",
+    "action": "Device",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "Attendance",
+    "action": "Device",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "Attendance",
+    "action": "Mappings",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "Attendance",
+    "action": "Mapping",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "Attendance",
+    "action": "Mapping",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "Attendance",
+    "action": "Events",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "Attendance",
+    "action": "Resolve",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "LeaveManagement",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "LeaveManagement",
+    "action": "OvertimeTypes",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "LeaveManagement",
+    "action": "Type",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "LeaveManagement",
+    "action": "Balances",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "Admin",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "ApprovalInbox",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "AttendanceClosing",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "AttendanceClosing",
+    "action": "Branch",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "AttendanceClosing",
+    "action": "Day",
+    "http": 400,
+    "jsErrors": [],
+    "outerOverflow": false,
+    "notExercised": "Đầu vào route kiểm kê không hợp lệ hoặc thiếu ngữ cảnh nghiệp vụ; cần chọn bản ghi qua giao diện."
+  },
+  {
+    "actor": "actor-01",
+    "controller": "AttendanceClosing",
+    "action": "Changes",
+    "http": 400,
+    "jsErrors": [],
+    "outerOverflow": false,
+    "notExercised": "Đầu vào route kiểm kê không hợp lệ hoặc thiếu ngữ cảnh nghiệp vụ; cần chọn bản ghi qua giao diện."
+  },
+  {
+    "actor": "actor-01",
+    "controller": "AttendanceClosing",
+    "action": "History",
+    "http": 400,
+    "jsErrors": [],
+    "outerOverflow": false,
+    "notExercised": "Đầu vào route kiểm kê không hợp lệ hoặc thiếu ngữ cảnh nghiệp vụ; cần chọn bản ghi qua giao diện."
+  },
+  {
+    "actor": "actor-01",
+    "controller": "AttendanceClosing",
+    "action": "Version",
+    "http": 400,
+    "jsErrors": [],
+    "outerOverflow": false,
+    "notExercised": "Đầu vào route kiểm kê không hợp lệ hoặc thiếu ngữ cảnh nghiệp vụ; cần chọn bản ghi qua giao diện."
+  },
+  {
+    "actor": "actor-01",
+    "controller": "AttendanceExplanation",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "AttendanceExplanation",
+    "action": "Create",
+    "http": 404,
+    "notExercised": "URL kiểm kê cũ thiếu tham số hoặc bản ghi hiện không còn khả dụng; máy chủ trả 400/404."
+  },
+  {
+    "actor": "actor-01",
+    "controller": "AttendanceExplanation",
+    "action": "Review",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "Branch",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "Branch",
+    "action": "Create",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "Branch",
+    "action": "Edit",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "Branch",
+    "action": "Edit",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "Branch",
+    "action": "WorkflowPanel",
+    "http": 400,
+    "notExercised": "URL kiểm kê cũ thiếu tham số hoặc bản ghi hiện không còn khả dụng; máy chủ trả 400/404."
+  },
+  {
+    "actor": "actor-01",
+    "controller": "Branch",
+    "action": "EmployeesPanel",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "CandidateApplicants",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "CandidateApplicants",
+    "action": "Create",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "CandidateApplicants",
+    "action": "Apply",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "CandidateApplicants",
+    "action": "ApplicationSubmitted",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "CompanyHolidays",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "CompanyHolidays",
+    "action": "Edit",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "ContractType",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "ContractType",
+    "action": "Create",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "ContractType",
+    "action": "Edit",
+    "http": 404,
+    "notExercised": "URL kiểm kê cũ thiếu tham số hoặc bản ghi hiện không còn khả dụng; máy chủ trả 400/404."
+  },
+  {
+    "actor": "actor-01",
+    "controller": "Department",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "Department",
+    "action": "Create",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "Department",
+    "action": "Edit",
+    "http": 404,
+    "notExercised": "URL kiểm kê cũ thiếu tham số hoặc bản ghi hiện không còn khả dụng; máy chủ trả 400/404."
+  },
+  {
+    "actor": "actor-01",
+    "controller": "EmployeeAddress",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "EmployeeBiometrics",
+    "action": "BulkSync",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "EmployeeBiometrics",
+    "action": "Import",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "EmployeeChangeRequests",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "EmployeeContract",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "EmployeeContract",
+    "action": "Create",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "EmployeeContract",
+    "action": "Mine",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "Employee",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "Employee",
+    "action": "Create",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "Employee",
+    "action": "Edit",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "Employee",
+    "action": "Edit",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "Employee",
+    "action": "Probation",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "Employee",
+    "action": "ConfirmOfficial",
+    "http": 400,
+    "jsErrors": [],
+    "outerOverflow": false,
+    "notExercised": "Đầu vào route kiểm kê không hợp lệ hoặc thiếu ngữ cảnh nghiệp vụ; cần chọn bản ghi qua giao diện."
+  },
+  {
+    "actor": "actor-01",
+    "controller": "Employee",
+    "action": "Details",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "EmployeeEducation",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "EmployeeEducation",
+    "action": "Create",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "EmployeeEducation",
+    "action": "Edit",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "ExecutiveDashboard",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "ExecutiveDashboard",
+    "action": "Details",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "Home",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "Home",
+    "action": "Management",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "Home",
+    "action": "Privacy",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "Home",
+    "action": "Error",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "ManagedAttendance",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "ManagedAttendance",
+    "action": "Details",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "MyPayslips",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "MyProfile",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "MyProfile",
+    "action": "RequestChange",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "MyProfile",
+    "action": "MyRequests",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "MySchedule",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "MyWork",
+    "action": "Collaboration",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "MyWork",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "MyWork",
+    "action": "Create",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "MyWork",
+    "action": "Details",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "MyWork",
+    "action": "Edit",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "MyWork",
+    "action": "Library",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "MyWork",
+    "action": "Repeating",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "MyWork",
+    "action": "CopyTask",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "MyWork",
+    "action": "TemplateVersion",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "MyWork",
+    "action": "Schedule",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "News",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "News",
+    "action": "Edit",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "Notifications",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "Notifications",
+    "action": "Header",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "OvertimeSettings",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "PayrollComponents",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "PayrollComponents",
+    "action": "Edit",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "Payroll",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "Payroll",
+    "action": "Inquiries",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "PayrollOverview",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "PayrollPayments",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "PayrollReports",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "PayrollTemplates",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "PayrollTemplates",
+    "action": "Edit",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "PersonalAttendance",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "Position",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "Position",
+    "action": "Create",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "Position",
+    "action": "Edit",
+    "http": 404,
+    "notExercised": "URL kiểm kê cũ thiếu tham số hoặc bản ghi hiện không còn khả dụng; máy chủ trả 400/404."
+  },
+  {
+    "actor": "actor-01",
+    "controller": "Position",
+    "action": "Edit",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "SalarySettings",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "SalarySettings",
+    "action": "Detail",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "WorkShift",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "WorkShift",
+    "action": "Edit",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "WorkSchedulePattern",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "WorkSchedulePattern",
+    "action": "Edit",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "WorkManagement",
+    "action": "Details",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "WorkManagement",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "WorkReports",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "WorkRequests",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "WorkRequests",
+    "action": "Create",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "WorkRequests",
+    "action": "OvertimeReport",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "WorkSchedule",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "WorkSchedule",
+    "action": "History",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "Workspaces",
+    "action": "Create",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "Workspaces",
+    "action": "Settings",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "Workspaces",
+    "action": "Metadata",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "AuthorizationV2",
+    "action": "Sidebar",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "AuthorizationV2",
+    "action": "CreateRole",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "AuthorizationV2",
+    "action": "EditRole",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "AuthorizationV2",
+    "action": "RoleDetails",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "MyWork",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "MyWork",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "MyWork",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "MyWork",
+    "action": "Library",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "MyWork",
+    "action": "Library",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "WorkRequests",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "WorkRequests",
+    "action": "Create",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "WorkReports",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "WorkReports",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "Attendance",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "Employee",
+    "action": "Details",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "AuthorizationV2",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "AuthorizationV2",
+    "action": "Defaults",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "AuthorizationV2",
+    "action": "Roles",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "AuthorizationV2",
+    "action": "Accounts",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "AuthorizationV2",
+    "action": "Role",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "AuthorizationV2",
+    "action": "Account",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-01",
+    "controller": "AuthorizationV2",
+    "action": "Preview",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "Account",
+    "action": "Login",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "Account",
+    "action": "AccessDenied",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "Account",
+    "action": "ChangePassword",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "Account",
+    "action": "ForgotPassword",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "Account",
+    "action": "VerifyPasswordOtp",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "Account",
+    "action": "RecoverPassword",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "AccountManagement",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "AccountManagement",
+    "action": "Create",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "AccountManagement",
+    "action": "Edit",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "AccountManagement",
+    "action": "ResetPassword",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "Attendance",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "Attendance",
+    "action": "Device",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "Attendance",
+    "action": "Device",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "Attendance",
+    "action": "Mappings",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "Attendance",
+    "action": "Mapping",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "Attendance",
+    "action": "Mapping",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "Attendance",
+    "action": "Events",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "Attendance",
+    "action": "Resolve",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "LeaveManagement",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "LeaveManagement",
+    "action": "OvertimeTypes",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "LeaveManagement",
+    "action": "Type",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "LeaveManagement",
+    "action": "Balances",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "Admin",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "ApprovalInbox",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "AttendanceClosing",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "AttendanceClosing",
+    "action": "Branch",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "AttendanceClosing",
+    "action": "Day",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "AttendanceClosing",
+    "action": "Changes",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "AttendanceClosing",
+    "action": "History",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "AttendanceClosing",
+    "action": "Version",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "AttendanceExplanation",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "AttendanceExplanation",
+    "action": "Create",
+    "http": 404,
+    "notExercised": "URL kiểm kê cũ thiếu tham số hoặc bản ghi hiện không còn khả dụng; máy chủ trả 400/404."
+  },
+  {
+    "actor": "actor-02",
+    "controller": "AttendanceExplanation",
+    "action": "Review",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "Branch",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "Branch",
+    "action": "Create",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "Branch",
+    "action": "Edit",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "Branch",
+    "action": "Edit",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "Branch",
+    "action": "WorkflowPanel",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "Branch",
+    "action": "EmployeesPanel",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "CandidateApplicants",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "CandidateApplicants",
+    "action": "Create",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "CandidateApplicants",
+    "action": "Apply",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "CandidateApplicants",
+    "action": "ApplicationSubmitted",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "CompanyHolidays",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "CompanyHolidays",
+    "action": "Edit",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "ContractType",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "ContractType",
+    "action": "Create",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "ContractType",
+    "action": "Edit",
+    "http": 404,
+    "notExercised": "URL kiểm kê cũ thiếu tham số hoặc bản ghi hiện không còn khả dụng; máy chủ trả 400/404."
+  },
+  {
+    "actor": "actor-02",
+    "controller": "Department",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "Department",
+    "action": "Create",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "Department",
+    "action": "Edit",
+    "http": 404,
+    "notExercised": "URL kiểm kê cũ thiếu tham số hoặc bản ghi hiện không còn khả dụng; máy chủ trả 400/404."
+  },
+  {
+    "actor": "actor-02",
+    "controller": "EmployeeAddress",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "EmployeeBiometrics",
+    "action": "BulkSync",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "EmployeeBiometrics",
+    "action": "Import",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "EmployeeChangeRequests",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "EmployeeContract",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "EmployeeContract",
+    "action": "Create",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "EmployeeContract",
+    "action": "Mine",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "Employee",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "Employee",
+    "action": "Create",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "Employee",
+    "action": "Edit",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "Employee",
+    "action": "Edit",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "Employee",
+    "action": "Probation",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "Employee",
+    "action": "ConfirmOfficial",
+    "http": 400,
+    "jsErrors": [],
+    "outerOverflow": false,
+    "notExercised": "Đầu vào route kiểm kê không hợp lệ hoặc thiếu ngữ cảnh nghiệp vụ; cần chọn bản ghi qua giao diện."
+  },
+  {
+    "actor": "actor-02",
+    "controller": "Employee",
+    "action": "Details",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "EmployeeEducation",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "EmployeeEducation",
+    "action": "Create",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "EmployeeEducation",
+    "action": "Edit",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "ExecutiveDashboard",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "ExecutiveDashboard",
+    "action": "Details",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "Home",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "Home",
+    "action": "Management",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "Home",
+    "action": "Privacy",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "Home",
+    "action": "Error",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "ManagedAttendance",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "ManagedAttendance",
+    "action": "Details",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "MyPayslips",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "MyProfile",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "MyProfile",
+    "action": "RequestChange",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "MyProfile",
+    "action": "MyRequests",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "MySchedule",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "MyWork",
+    "action": "Collaboration",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "MyWork",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "MyWork",
+    "action": "Create",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "MyWork",
+    "action": "Details",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "MyWork",
+    "action": "Edit",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "MyWork",
+    "action": "Library",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "MyWork",
+    "action": "Repeating",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "MyWork",
+    "action": "CopyTask",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "MyWork",
+    "action": "TemplateVersion",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "MyWork",
+    "action": "Schedule",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "News",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "News",
+    "action": "Edit",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "Notifications",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "Notifications",
+    "action": "Header",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "OvertimeSettings",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "PayrollComponents",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "PayrollComponents",
+    "action": "Edit",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "Payroll",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "Payroll",
+    "action": "Inquiries",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "PayrollOverview",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "PayrollPayments",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "PayrollReports",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "PayrollTemplates",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "PayrollTemplates",
+    "action": "Edit",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "PersonalAttendance",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "Position",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "Position",
+    "action": "Create",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "Position",
+    "action": "Edit",
+    "http": 404,
+    "notExercised": "URL kiểm kê cũ thiếu tham số hoặc bản ghi hiện không còn khả dụng; máy chủ trả 400/404."
+  },
+  {
+    "actor": "actor-02",
+    "controller": "Position",
+    "action": "Edit",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "SalarySettings",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "SalarySettings",
+    "action": "Detail",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "WorkShift",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "WorkShift",
+    "action": "Edit",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "WorkSchedulePattern",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "WorkSchedulePattern",
+    "action": "Edit",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "WorkManagement",
+    "action": "Details",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "WorkManagement",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "WorkReports",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "WorkRequests",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "WorkRequests",
+    "action": "Create",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "WorkRequests",
+    "action": "OvertimeReport",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "WorkSchedule",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "WorkSchedule",
+    "action": "History",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "Workspaces",
+    "action": "Create",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "Workspaces",
+    "action": "Settings",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "Workspaces",
+    "action": "Metadata",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "AuthorizationV2",
+    "action": "Sidebar",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "AuthorizationV2",
+    "action": "CreateRole",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "AuthorizationV2",
+    "action": "EditRole",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "AuthorizationV2",
+    "action": "RoleDetails",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "MyWork",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "MyWork",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "MyWork",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "MyWork",
+    "action": "Library",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "MyWork",
+    "action": "Library",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "WorkRequests",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "WorkRequests",
+    "action": "Create",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "WorkReports",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "WorkReports",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "Attendance",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "Employee",
+    "action": "Details",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "AuthorizationV2",
+    "action": "Index",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "AuthorizationV2",
+    "action": "Defaults",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "AuthorizationV2",
+    "action": "Roles",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "AuthorizationV2",
+    "action": "Accounts",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "AuthorizationV2",
+    "action": "Role",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "AuthorizationV2",
+    "action": "Account",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  },
+  {
+    "actor": "actor-02",
+    "controller": "AuthorizationV2",
+    "action": "Preview",
+    "http": 200,
+    "jsErrors": [],
+    "outerOverflow": false
+  }
+]

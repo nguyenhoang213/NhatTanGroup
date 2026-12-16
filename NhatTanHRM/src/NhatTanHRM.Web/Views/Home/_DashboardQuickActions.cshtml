@@ -1,0 +1,48 @@
+@model NhatTanHRM.Models.ViewModels.DashboardViewModel
+@{
+    var shortcuts = new List<(string Label, string Icon, string? Url)>();
+    if (Model.Management is { } management)
+    {
+        shortcuts.Add(("Thêm nhân viên", "bi-person-plus", Url.Action("Create", "Employee")));
+        shortcuts.Add(("Nhân viên", "bi-people", Url.Action("Index", "Employee", new { branchId = management.BranchId })));
+        shortcuts.Add(("Chi nhánh", "bi-buildings", Url.Action("Index", "Branch")));
+        shortcuts.Add(("Tạo hợp đồng", "bi-file-earmark-plus", Url.Action("Create", "EmployeeContract")));
+        shortcuts.Add(("Hợp đồng", "bi-file-earmark-text", Url.Action("Index", "EmployeeContract", new { branchId = management.BranchId })));
+        shortcuts.Add(("Xếp lịch", "bi-calendar-week", Url.Action("Index", "WorkSchedule", new { branchId = management.BranchId })));
+        shortcuts.Add(management.CanApprove
+            ? ("Duyệt yêu cầu", "bi-clipboard-check", Url.Action("Index", "EmployeeChangeRequests", new { branchId = management.BranchId, status = "Pending" }))
+            : ("Tài khoản", "bi-person-gear", Url.Action("Index", "AccountManagement")));
+    }
+    if (Model.Personal is not null)
+    {
+        shortcuts.Add(("Hồ sơ của tôi", "bi-person-vcard", Url.Action("Index", "MyProfile")));
+        shortcuts.Add(("Lịch của tôi", "bi-calendar-check", Url.Action("Index", "MySchedule")));
+        shortcuts.Add(("Hợp đồng của tôi", "bi-file-earmark-person", Url.Action("Mine", "EmployeeContract")));
+        shortcuts.Add(("Yêu cầu của tôi", "bi-clipboard", Url.Action("MyRequests", "MyProfile")));
+    }
+    shortcuts.Add(("Thông báo", "bi-bell", Url.Action("Index", "Notifications")));
+}
+<section class="dashboard-panel">
+    <div class="dashboard-panel-heading"><h2>Thao tác nhanh</h2></div>
+    @if (Model.HasPersonalRole && Model.Personal is null)
+    {
+        <p class="dashboard-empty">Tài khoản chưa được liên kết với hồ sơ nhân viên.</p>
+    }
+    <div class="dashboard-shortcuts">
+        @foreach (var (label, icon, url) in shortcuts)
+        {
+            <a href="@url"><span class="dashboard-icon"><i class="bi @icon" aria-hidden="true"></i></span><span>@label</span></a>
+        }
+        @if (Model.Personal is not null)
+        {
+            <button type="button" class="border-0" disabled>
+                <span class="dashboard-icon"><i class="bi bi-calendar2-check" aria-hidden="true"></i></span>
+                <span>Chấm công</span>
+            </button>
+            <a asp-controller="WorkRequests" asp-action="Index" asp-route-kind="Leave">
+                <span class="dashboard-icon"><i class="bi bi-calendar-minus" aria-hidden="true"></i></span>
+                <span>Xin nghỉ phép, tăng ca</span>
+            </a>
+        }
+    </div>
+</section>

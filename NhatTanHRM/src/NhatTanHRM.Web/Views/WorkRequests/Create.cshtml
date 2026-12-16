@@ -1,0 +1,73 @@
+@model NhatTanHRM.Models.ViewModels.WorkRequestForm
+@{
+    var leave = Model.Kind == WorkRequestKind.Leave;
+    ViewData["Title"] = leave ? "Tạo đơn nghỉ phép" : "Đăng ký tăng ca";
+}
+<h1 class="h3 mb-3">@ViewData["Title"]</h1>
+<form asp-action="Create" method="post" enctype="multipart/form-data" data-date-range class="card card-body"
+      data-overtime-preview="@(!leave ? Url.Action("OvertimePreview") : null)">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <input asp-for="Kind" type="hidden" />
+    <div class="row g-3 mb-3">
+        @if (leave)
+        {
+            <div class="col-12">
+                <div class="row">
+                    <div class="col-md-6">
+                        <label asp-for="LeaveTypeId" class="form-label">Loại nghỉ</label>
+                        <select asp-for="LeaveTypeId" asp-items="ViewBag.Types" class="form-select" required>
+                            <option value="">Chọn loại nghỉ</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="col-md-6"><label asp-for="BranchId" class="form-label">Chi nhánh làm tăng ca</label><select asp-for="BranchId" asp-items="ViewBag.Branches" class="form-select" required><option value="">Chọn chi nhánh</option></select></div>
+            <div class="col-12 small text-body-secondary">Với tăng ca qua đêm, chọn ngày kết thúc là ngày hôm sau.</div>
+        }
+        <div class="col-md-6"><label asp-for="From" class="form-label">Từ ngày</label><input asp-for="From" type="date" data-date-start class="form-control" required /></div>
+        <div class="col-md-6"><label asp-for="To" class="form-label">Đến ngày</label><input asp-for="To" type="date" data-date-end class="form-control" required /></div>
+        @if (leave)
+        {
+            <div class="col-md-6"><label asp-for="StartTime" class="form-label">Giờ bắt đầu</label><input asp-for="StartTime" type="time" class="form-control" data-leave-time aria-describedby="leave-time-help" /></div>
+            <div class="col-md-6"><label asp-for="EndTime" class="form-label">Giờ kết thúc</label><input asp-for="EndTime" type="time" class="form-control" data-leave-time aria-describedby="leave-time-help" /></div>
+            <p id="leave-time-help" class="col-12 form-text mb-0">Để trống cả hai ô giờ nếu nghỉ cả ngày.</p>
+        }
+        @if (!leave)
+        {
+            <div class="col-md-6"><label asp-for="StartTime" class="form-label">Giờ bắt đầu</label><input asp-for="StartTime" type="time" class="form-control" required /></div>
+            <div class="col-md-6"><label asp-for="EndTime" class="form-label">Giờ kết thúc</label><input asp-for="EndTime" type="time" class="form-control" required /></div>
+            <div class="col-12" data-breaks-editor data-breaks-single>
+                <div class="form-check">
+                    <input id="hasBreaks" type="checkbox" class="form-check-input" data-breaks-toggle checked="@(Model.BreakDate != null || Model.BreakTime != null || Model.BreakMinutes > 0)" />
+                    <label for="hasBreaks" class="form-check-label">Nghỉ giữa giờ</label>
+                </div>
+                <div class="mt-2" data-breaks-container hidden>
+                    <div class="row g-2">
+                        <div class="col-md-4"><label asp-for="BreakDate" class="form-label">Ngày nghỉ giữa giờ</label><input asp-for="BreakDate" type="date" class="form-control" /></div>
+                        <div class="col-md-4"><label asp-for="BreakTime" class="form-label">Bắt đầu nghỉ</label><input asp-for="BreakTime" type="time" class="form-control" /></div>
+                        <div class="col-md-4"><label asp-for="BreakMinutes" class="form-label">Số phút nghỉ</label><input asp-for="BreakMinutes" type="number" min="1" max="1439" class="form-control" /></div>
+                    </div>
+                    <p class="form-text mb-0">Một khoảng nghỉ trong thời gian tăng ca.</p>
+                </div>
+            </div>
+            <div class="col-12">
+                <h2 class="h6">Phân tích thời gian dự kiến</h2>
+                <div class="small text-body-secondary mb-2" role="status" data-overtime-status>Nhập khoảng thời gian để xem phân tích.</div>
+                <div class="table-responsive"><table data-mobile-compare class="table table-sm" data-overtime-table hidden>
+                    <thead><tr><th>Khoảng thời gian</th><th>Loại tăng ca</th><th>Hệ số</th></tr></thead><tbody></tbody>
+                </table></div>
+            </div>
+            <div class="col-12"><label asp-for="WorkContent" class="form-label">Nội dung công việc</label><textarea asp-for="WorkContent" maxlength="500" class="form-control" required></textarea></div>
+        }
+        <div class="col-12"><label asp-for="Reason" class="form-label">Lý do</label><textarea asp-for="Reason" maxlength="500" class="form-control" required></textarea></div>
+        <div class="col-12"><label asp-for="Evidence" class="form-label">Minh chứng PDF, tối đa 2 MB</label><input asp-for="Evidence" type="file" accept=".pdf,application/pdf" class="form-control" /></div>
+    </div>
+    <div class="d-flex gap-2"><button class="btn btn-primary">Gửi duyệt</button><a asp-action="Index" asp-route-kind="@Model.Kind" class="btn btn-outline-secondary">Quay lại</a></div>
+</form>
+@section Scripts {
+    @if (leave) { <script src="~/js/work-request.js" asp-append-version="true" defer></script> }
+    else { <script src="~/js/overtime-breaks.js" asp-append-version="true" defer></script><script src="~/js/overtime-preview.js" asp-append-version="true" defer></script> }
+}

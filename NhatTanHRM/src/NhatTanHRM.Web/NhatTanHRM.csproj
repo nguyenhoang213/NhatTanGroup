@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>NhatTanHRM</AssemblyName>
+    <RootNamespace>NhatTanHRM</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>8c8f5376-e2f1-41ab-8b37-3802d01ebcc9</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="Hikvision.ISUP.SDK\demo\JavaISUPDemo\.idea\misc.xml" />
+    <Content Include="Hikvision.ISUP.SDK\demo\JavaISUPDemo\.idea\modules.xml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ClosedXML" Version="0.105.1" />
+    <PackageReference Include="PDFsharp" Version="6.2.4" />
+    <PackageReference Include="SkiaSharp" Version="4.151.2" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="4.151.2" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.16" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.16" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.16" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.16">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.13" />
+
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Update="Data\AdministrativeAddress\**\*.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Update="Data\AdministrativeAddress\**\*.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Folder Include="wwwroot\uploads\employees\" />
+    <Content Update="PrivateUploads\**;wwwroot\uploads\**;App_Data\**;appsettings.Development.json;appsettings.Production.json" CopyToPublishDirectory="Never" />
+    <Content Update="Hikvision.ISUP.SDK\**;logs\**" CopyToPublishDirectory="Never" />
+    <None Update="Hikvision.ISUP.SDK\**" CopyToPublishDirectory="Never" />
+    <EmbeddedResource Include="Services\AuthorizationV2\Endpoints\endpoint-manifest.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="Hikvision.ISUP.SDK\demo\JavaISUPDemo\.idea\.gitignore" />
+    <None Include="Hikvision.ISUP.SDK\demo\JavaISUPDemo\.idea\JavaISUPDemo.iml" />
+  </ItemGroup>
+
+</Project>

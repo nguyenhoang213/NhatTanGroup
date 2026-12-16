@@ -1,0 +1,236 @@
+@model NhatTanHRM.Controllers.MyScheduleController.PersonalSchedule
+@using NhatTanHRM.Services
+<div class="wm-page" data-schedule-details>
+<div data-ajax-region="MySchedule-Index">
+@{
+    ViewData["Title"] = "Lịch làm việc của tôi";
+    ViewBag.PersonalCalendarDetails = true;
+    var mode = Model.Month ? "month" : "week";
+    var previous = Model.Month ? Model.Start.AddMonths(-1) : Model.Start.AddDays(-7);
+    var next = Model.Month ? Model.Start.AddMonths(1) : Model.Start.AddDays(7);
+    var leadingDays = ((int)Model.Start.DayOfWeek + 6) % 7;
+    var dayCount = Model.End.DayNumber - Model.Start.DayNumber + 1;
+    var calendarCells = (leadingDays + dayCount + 6) / 7 * 7;
+    var byDate = Enumerable.Range(0, dayCount).Select(Model.Start.AddDays).ToDictionary(
+        day => day,
+        day => Model.Rows.Where(row => WorkScheduleRules.Intersects(row, day, day)).ToArray());
+    var selectedRows = byDate[Model.Selected];
+    var leavesByDate = Model.Leaves.ToLookup(entry => entry.Day);
+    var selectedLeaves = leavesByDate[Model.Selected];
+    var todayLeaves = leavesByDate[Model.Today];
+    var overtimeByDate = Model.Overtime.ToLookup(entry => entry.Day);
+    var selectedOvertime = overtimeByDate[Model.Selected];
+    var todayOvertime = overtimeByDate[Model.Today];
+    var todayRows = Model.Current.Where(row => WorkScheduleRules.Intersects(row, Model.Today, Model.Today)).ToArray();
+    var upcomingByDate = Model.Upcoming.ToLookup(row => row.WorkDate);
+    var upcomingDates = upcomingByDate.Select(group => group.Key)
+        .Concat(Model.Leaves.Where(entry => entry.Day > Model.Today).Select(entry => entry.Day))
+        .Distinct().Order().Take(8).ToArray();
+    var holidays = ViewBag.Holidays as IReadOnlyList<CompanyHoliday> ?? [];
+}
+<link rel="stylesheet" href="~/css/work-schedule.css" asp-append-version="true" />
+<div class="schedule-page personal-calendar-page">
+    <h1 class="h3 mb-3">@ViewData["Title"]</h1>
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+        <div class="btn-group" role="group" aria-label="Điều hướng lịch">
+            <a asp-route-date="@previous.ToString("yyyy-MM-dd")" asp-route-view="@mode" class="btn btn-outline-secondary" aria-label="Kỳ trước"><i class="bi bi-chevron-left" aria-hidden="true"></i></a>
+            <a asp-route-view="@mode" class="btn btn-outline-secondary">Hôm nay</a>
+            <a asp-route-date="@next.ToString("yyyy-MM-dd")" asp-route-view="@mode" class="btn btn-outline-secondary" aria-label="Kỳ sau"><i class="bi bi-chevron-right" aria-hidden="true"></i></a>
+        </div>
+        <div class="btn-group" role="group" aria-label="Chế độ xem">
+            <a asp-route-date="@Model.Selected.ToString("yyyy-MM-dd")" asp-route-view="week" class="btn @(Model.Month ? "btn-outline-primary" : "btn-primary")"
+               aria-current="@(!Model.Month ? "true" : null)">Tuần</a>
+            <a asp-route-date="@Model.Selected.ToString("yyyy-MM-dd")" asp-route-view="month" class="btn @(Model.Month ? "btn-primary" : "btn-outline-primary")"
+               aria-current="@(Model.Month ? "true" : null)">Tháng</a>
+        </div>
+        <strong class="schedule-personal-period">@Model.Start.ToString("dd/MM/yyyy") – @Model.End.ToString("dd/MM/yyyy")</strong>
+    </div>
+
+    <partial name="_CalendarDisplay" />
+    <p class="d-md-none small text-muted mb-2">Vuốt ngang trên lịch để xem các ngày.</p>
+    <section class="card personal-calendar mb-3" aria-label="Lịch đã sắp xếp" tabindex="0">
+        <div class="personal-calendar-grid">
+            @foreach (var weekday in new[] { "T2", "T3", "T4", "T5", "T6", "T7", "CN" })
+            {
+                <span class="personal-calendar-weekday">@weekday</span>
+            }
+            @for (var index = 0; index < calendarCells; index++)
+            {
+                var offset = index - leadingDays;
+                if (offset < 0 || offset >= dayCount)
+                {
+                    <span class="personal-calendar-blank" aria-hidden="true"></span>
+                    continue;
+                }
+
+                var day = Model.Start.AddDays(offset);
+                var holidayName = string.Join(", ", holidays.Where(item => item.StartsOn <= day && item.EndsOn >= day).Select(item => item.Name));
+                var rows = byDate[day];
+                var shiftCount = rows.Count(row => !row.IsDayOff);
+                var hasLeave = leavesByDate.Contains(day);
+                var hasOvertime = overtimeByDate.Contains(day);
+                var status = shiftCount > 0 ? $"{shiftCount} ca" : rows.Length > 0 ? "Ngày nghỉ" :
+                    hasLeave ? "Nghỉ phép" : hasOvertime ? "Tăng ca" : "Chưa có lịch";
+                var selected = day == Model.Selected;
+                <div class="personal-calendar-day @(selected ? "is-selected" : "") @(day == Model.Today ? "is-today" : "")">
+                <a asp-route-date="@day.ToString("yyyy-MM-dd")" asp-route-view="@mode" asp-fragment="personalScheduleSelected" data-ajax-link
+                   class="personal-calendar-date-link"
+                   aria-current="@(day == Model.Today ? "date" : null)"
+                   aria-label="@day.ToString("dd/MM/yyyy"), @status@(hasLeave ? ", có đơn nghỉ đã duyệt" : "")@(hasOvertime ? ", có tăng ca đã xác nhận" : "")@(holidayName.Length == 0 ? "" : ", " + holidayName)@(selected ? ", đang xem" : "")">
+                    <time datetime="@day.ToString("yyyy-MM-dd")">@day.Day</time>
+                    @if (holidayName.Length > 0)
+                    {
+                        <span class="personal-calendar-status text-bg-warning" title="@holidayName">Lễ</span>
+                    }
+                    @if (rows.Length > 0)
+                    {
+                        <span class="personal-calendar-status @(shiftCount > 0 ? "has-shift" : "is-off")">@(shiftCount > 0 ? status : "Nghỉ")</span>
+                    }
+                    @if (hasLeave)
+                    {
+                        var leaveNames = string.Join(", ", leavesByDate[day].Select(entry => entry.Name ?? "Nghỉ phép").Distinct());
+                        <span class="personal-calendar-status schedule-leave-badge schedule-leave-calendar-name" title="@leaveNames">@leaveNames</span>
+                    }
+                    @if (hasOvertime)
+                    {
+                        <span class="personal-calendar-status schedule-overtime-badge">Tăng ca</span>
+                    }
+                    @foreach (var row in rows.Where(row => !row.IsDayOff).Take(2))
+                    {
+                        var shift = ShiftRules.Read(row.Configuration!);
+                        var period = shift.Periods.FirstOrDefault();
+                        <span class="personal-calendar-shift d-none d-lg-block" style="--shift-color: @shift.Color">
+                            <span class="personal-calendar-shift-name">@shift.Name</span>
+                            @if (shift.Periods.Length == 1 && period is { StartDay: 0, EndDay: 0 })
+                            {
+                                <span class="personal-calendar-shift-time">@period.Start – @period.End</span>
+                            }
+                        </span>
+                    }
+                </a>
+                @if (Model.CalendarTasks.TryGetValue(day, out var taskTitles))
+                {
+                    @foreach (var task in taskTitles.Take(PersonalScheduleTasks.CalendarPageSize))
+                    {
+                        <div class="personal-calendar-task-detail"><partial name="~/Views/MyWork/_CalendarTask.cshtml" model="task.CalendarItem(Model.Today)" /></div>
+                    }
+                    @if (taskTitles.Count > PersonalScheduleTasks.CalendarPageSize)
+                    {
+                        <a asp-route-date="@day.ToString("yyyy-MM-dd")" asp-route-view="@mode" asp-fragment="personalScheduleTasks" data-ajax-link class="personal-calendar-task-more">Xem thêm công việc</a>
+                    }
+                }
+                </div>
+            }
+        </div>
+    </section>
+
+    <section class="card card-body mb-3" id="personalScheduleSelected" aria-labelledby="personalScheduleDate">
+        <h2 class="h5" id="personalScheduleDate">
+            @(Model.Selected == Model.Today ? "Hôm nay · " : "")@Model.Selected.ToString("dd/MM/yyyy")
+        </h2>
+        @foreach (var holiday in holidays.Where(item => item.StartsOn <= Model.Selected && item.EndsOn >= Model.Selected))
+        {
+            <p class="small mb-2"><span class="badge text-bg-warning">@holiday.Name</span></p>
+        }
+        <div class="personal-shift-list">
+            @foreach (var leave in selectedLeaves)
+            {
+                <partial name="_ApprovedLeaveItem" model="leave" />
+            }
+            @foreach (var row in selectedRows)
+            {
+                <partial name="_PersonalScheduleItem" model="row" />
+            }
+            @foreach (var overtime in selectedOvertime)
+            {
+                <partial name="_ConfirmedOvertimeItem" model="overtime" />
+            }
+        </div>
+        @if (selectedRows.Length == 0 && !selectedLeaves.Any() && !selectedOvertime.Any())
+        {
+            <p class="text-muted mb-0">Chưa có lịch được sắp xếp.</p>
+        }
+    </section>
+
+    @if (Model.Tasks is not null)
+    {
+        <section class="card card-body mb-3" aria-labelledby="personalScheduleTasksTitle" id="personalScheduleTasks">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                <h2 class="h5 mb-0" id="personalScheduleTasksTitle"><i class="bi bi-list-task text-danger" aria-hidden="true"></i> @(Model.Selected == Model.Today ? "Công việc hôm nay" : $"Công việc ngày {Model.Selected:dd/MM/yyyy}")</h2>
+                <a asp-controller="MyWork" asp-action="Index" asp-route-tab="assigned" asp-route-view="calendar" asp-route-date="@Model.Selected.ToString("yyyy-MM-dd")" asp-route-calendarMode="day" asp-route-calendarBasis="span" class="btn btn-sm btn-outline-danger">Xem tất cả công việc</a>
+            </div>
+            <p class="small text-muted">@(Model.Selected == Model.Today ? "Công việc được giao cho bạn trong ngày, gồm cả công việc chưa có ngày bắt đầu và hạn hoàn thành." : "Công việc được giao cho bạn, theo ngày bắt đầu và hạn hoàn thành.")</p>
+            <partial name="_Tasks" model="Model.Tasks" />
+        </section>
+    }
+
+    <div class="row g-3">
+        @if (Model.Selected != Model.Today)
+        {
+            <section class="col-lg-6">
+                <div class="card card-body h-100">
+                    <h2 class="h5">Hôm nay</h2>
+                    <div class="personal-shift-list">
+                        @foreach (var leave in todayLeaves)
+                        {
+                            <partial name="_ApprovedLeaveItem" model="leave" />
+                        }
+                        @foreach (var row in todayRows)
+                        {
+                            <partial name="_PersonalScheduleItem" model="row" />
+                        }
+                        @foreach (var overtime in todayOvertime)
+                        {
+                            <partial name="_ConfirmedOvertimeItem" model="overtime" />
+                        }
+                    </div>
+                    @if (todayRows.Length == 0 && !todayLeaves.Any() && !todayOvertime.Any())
+                    {
+                        <p class="text-muted mb-0">Chưa có lịch được sắp xếp hôm nay.</p>
+                    }
+                </div>
+            </section>
+        }
+        <section class="@(Model.Selected == Model.Today ? "col-12" : "col-lg-6")">
+            <div class="card card-body h-100">
+                <h2 class="h5">Lịch sắp tới</h2>
+                @foreach (var day in upcomingDates)
+                {
+                    <div class="personal-shift-upcoming">
+                        <h3 class="small fw-semibold text-body-secondary mb-2">
+                            <time datetime="@day.ToString("yyyy-MM-dd")">@day.ToString("dd/MM/yyyy")</time>
+                        </h3>
+                        <div class="personal-shift-list">
+                            @foreach (var leave in leavesByDate[day])
+                            {
+                                <partial name="_ApprovedLeaveItem" model="leave" />
+                            }
+                            @foreach (var row in upcomingByDate[day])
+                            {
+                                <partial name="_PersonalScheduleItem" model="row" />
+                            }
+                        </div>
+                    </div>
+                }
+                @if (upcomingDates.Length == 0)
+                {
+                    <p class="text-muted mb-0">Chưa có ca sắp tới được sắp xếp.</p>
+                }
+            </div>
+        </section>
+    </div>
+</div>
+</div>
+<partial name="_WorkTaskDetailHost" />
+<form id="wmKanbanToken" class="d-none">@Html.AntiForgeryToken()</form>
+</div>
+@section Scripts {
+    <script src="~/js/calendar-display.js" asp-append-version="true"></script>
+    <script src="~/js/work-report-numbers.js" asp-append-version="true"></script>
+    <script src="~/js/work-task-reports.js" asp-append-version="true"></script>
+    <script src="~/js/work-task-metadata.js" asp-append-version="true"></script>
+    <script src="~/js/work-task-editing.js" asp-append-version="true"></script>
+    <script src="~/js/work-management.js" asp-append-version="true"></script>
+    <script src="~/js/work-composer.js" asp-append-version="true"></script>
+    <script src="~/js/work-task-form.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,54 @@
+@model NhatTanHRM.Models.ViewModels.CompanyDocumentList
+@{ ViewData["Title"] = "Quản lý tài liệu"; }
+<link rel="stylesheet" href="~/css/documents.css" asp-append-version="true" />
+<div class="documents-page">
+    <header class="documents-header">
+        <div><span class="documents-eyebrow">NHẬT TÂN GROUP · KHO TÀI LIỆU</span><h1>Quản lý tài liệu</h1><p>Văn bản và tài liệu theo chi nhánh, phòng ban và thư mục.</p></div>
+        <div class="d-flex flex-wrap gap-2"><a asp-action="Folders" class="btn btn-outline-secondary"><i class="bi bi-folder2"></i> Thư mục</a>
+            @if (Model.CanCreate) { <a asp-action="Create" class="btn btn-danger"><i class="bi bi-cloud-arrow-up"></i> Tải tài liệu lên</a> }
+        </div>
+    </header>
+    <div class="documents-browser">
+    <partial name="_OrganizationTree" model="Model" />
+    <section class="documents-results" aria-label="Danh sách tài liệu">
+    <div class="documents-selection mb-3"><h2 class="h6 mb-0">@Model.SelectionName</h2><span class="small text-muted">@Model.Paging.Total tài liệu</span>
+        @if(Model.CanManageFolders){<a asp-action="Folder" asp-route-branchId="@Model.BranchId" asp-route-departmentId="@Model.DepartmentId" class="btn btn-sm btn-outline-secondary ms-auto"><i class="bi bi-folder-plus"></i> Tạo thư mục</a>}
+    </div>
+    <div class="card mb-3"><div class="card-body">
+        <form asp-action="Index" method="get" class="row g-3 align-items-end">
+            <input type="hidden" name="archived" value="@Model.Archived.ToString().ToLowerInvariant()" />
+            <input type="hidden" name="pageSize" value="@Model.Paging.PageSize" />
+            <input type="hidden" name="branchId" value="@Model.BranchId" />
+            <input type="hidden" name="departmentId" value="@Model.DepartmentId" />
+            <div class="col-md-6"><label for="documentKeyword" class="form-label">Tìm tài liệu</label><input id="documentKeyword" name="keyword" value="@Model.Keyword" type="search" maxlength="200" class="form-control" placeholder="Tên, số/ký hiệu, mô tả hoặc tên tệp" /></div>
+            <div class="col-md-4"><label for="documentFolder" class="form-label">Thư mục</label><select id="documentFolder" name="folderId" class="form-select"><option value="">Tất cả thư mục được phép xem</option>
+                @foreach(var folder in Model.Folders) { <option value="@folder.Value" selected="@(folder.Value==Model.FolderId?.ToString())">@folder.Text</option> }
+            </select></div>
+            <div class="col-md-2"><button type="submit" class="btn btn-outline-danger w-100"><i class="bi bi-search"></i> Tìm kiếm</button></div>
+        </form>
+    </div></div>
+    <nav class="d-flex gap-2 mb-3" aria-label="Trạng thái tài liệu">
+        <a asp-action="Index" asp-route-keyword="@Model.Keyword" asp-route-folderId="@Model.FolderId" asp-route-branchId="@Model.BranchId" asp-route-departmentId="@Model.DepartmentId" asp-route-pageSize="@Model.Paging.PageSize" class="btn @(Model.Archived?"btn-outline-secondary":"btn-outline-danger")" aria-current="@(!Model.Archived?"page":null)">Đang sử dụng</a>
+        <a asp-action="Index" asp-route-keyword="@Model.Keyword" asp-route-folderId="@Model.FolderId" asp-route-branchId="@Model.BranchId" asp-route-departmentId="@Model.DepartmentId" asp-route-pageSize="@Model.Paging.PageSize" asp-route-archived="true" class="btn @(Model.Archived?"btn-outline-danger":"btn-outline-secondary")" aria-current="@(Model.Archived?"page":null)">Đã lưu trữ</a>
+    </nav>
+    <div class="card"><div class="table-responsive"><table class="table align-middle mb-0 documents-table">
+        <caption class="visually-hidden">Danh sách tài liệu trong phạm vi truy cập</caption>
+        <thead><tr><th>Tài liệu</th><th>Thư mục</th><th>Phiên bản</th><th>Cập nhật</th><th><span class="visually-hidden">Thao tác</span></th></tr></thead>
+        <tbody>
+        @if(Model.Rows.Count==0) { <tr><td colspan="5" class="text-center text-muted py-5"><i class="bi bi-folder2-open fs-2 d-block mb-2"></i>Chưa có tài liệu phù hợp.
+            @if(Model.CanManageFolders&&Model.Folders.Count==0) { <div class="mt-2"><a asp-action="Folder" asp-route-branchId="@Model.BranchId" asp-route-departmentId="@Model.DepartmentId">Tạo thư mục tại đây</a></div> }
+        </td></tr> }
+        @foreach(var row in Model.Rows) {
+            <tr><td><a asp-action="Details" asp-route-id="@row.Id" class="fw-semibold text-decoration-none document-title"><i class="bi bi-file-earmark-text text-danger me-2"></i>@row.Title</a>
+                @if(!string.IsNullOrEmpty(row.DocumentCode)) { <div class="small text-muted mt-1">Số/ký hiệu: @row.DocumentCode</div> }
+                <div class="small text-muted document-filename">@row.FileName</div></td>
+                <td>@row.FolderName</td><td><span class="badge text-bg-light border">v@(row.Version)</span><div class="small text-muted mt-1">@((row.Length/1024d).ToString("N0")) KB</div></td>
+                <td class="text-nowrap small">@row.UpdatedAt.ToOffset(TimeSpan.FromHours(7)).ToString("dd/MM/yyyy HH:mm")</td>
+                <td><a asp-action="Details" asp-route-id="@row.Id" class="btn btn-sm btn-outline-secondary" aria-label="@("Chi tiết "+row.Title)"><i class="bi bi-eye"></i> Xem</a></td></tr>
+        }
+        </tbody>
+    </table></div><div class="card-body pt-0"><partial name="_ServerPaging" model="Model.Paging" /></div></div>
+    </section>
+    </div>
+</div>
+@section Scripts { <script src="~/js/documents.js" asp-append-version="true"></script> }

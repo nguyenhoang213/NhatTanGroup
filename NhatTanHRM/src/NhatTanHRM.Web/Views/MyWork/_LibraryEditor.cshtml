@@ -1,0 +1,26 @@
+@model NhatTanHRM.Models.ViewModels.WorkLibraryEditModel
+@using NhatTanHRM.Models
+@using NhatTanHRM.Models.ViewModels
+@using NhatTanHRM.Services
+@using System.Text.Json
+@{var task=Model.Kind==WorkLibraryKind.Task;var nodes=JsonSerializer.Deserialize<List<WorkBlueprintNode>>(Model.NodesJson)??[];var tabs=task?new[]{"Thông tin mẫu","Thông tin công việc","Hạng mục thực hiện","Báo cáo","Thiết lập"}:new[]{"Thông tin chung","Thiết kế","Xem trước"};}
+<form asp-action="SaveLibrary" method="post" enctype="multipart/form-data" id="wmLibraryEditor" class="wm-library-ajax wm-library-editor" novalidate>
+<input asp-for="CloneFromId" type="hidden"/>
+<input asp-for="CloneFromVersion" type="hidden"/>
+<script type="application/json" data-library-people>@Html.Raw(JsonSerializer.Serialize((List<WorkEmployeeLookup>)ViewBag.LibraryPeople))</script>
+@Html.AntiForgeryToken()<input asp-for="Id" type="hidden"/><input asp-for="RequestId" type="hidden"/><input asp-for="RowVersion" type="hidden"/><input asp-for="Kind" type="hidden"/><input asp-for="SourceTaskId" type="hidden"/><input asp-for="NodesJson" type="hidden"/>
+<nav class="nav nav-tabs mb-3" role="tablist">@for(var i=0;i<tabs.Length;i++){<button type="button" class="nav-link @(i==0?"active":"")" data-library-tab="@i" role="tab" aria-selected="@(i==0?"true":"false")">@tabs[i]</button>}</nav>
+<section data-library-pane="0"><div class="row g-3"><label class="col-md-8">Tên mẫu<input asp-for="Name" class="form-control" required maxlength="120"/></label><label class="col-md-4">Phân loại<input asp-for="Category" class="form-control" maxlength="80"/></label><label class="col-12">Mô tả<textarea asp-for="Description" class="form-control" rows="3" maxlength="4000"></textarea></label><label class="col-md-6">Phạm vi sử dụng<select asp-for="Scope" class="form-select"><option value="Personal">Cá nhân</option><option value="Workspace">Không gian làm việc</option><option value="System">Toàn hệ thống</option></select></label><label class="col-md-6">Không gian làm việc<select asp-for="WorkspaceId" class="form-select"><option value="">Chọn không gian</option>@foreach(var s in (List<WorkWorkspaceTab>)ViewBag.LibrarySpaces){<option value="@s.Id">@s.Name</option>}</select></label></div><p class="text-muted mt-3">Chia sẻ và xuất bản cần quyền riêng. Người sử dụng chỉ tùy chỉnh bản sao.</p></section>
+@if(task){
+<section data-library-pane="1" hidden><partial name="_LibraryTree" model="nodes.Where(n=>n.ParentKey==null).ToList()"/></section>
+<section data-library-pane="2" hidden><p class="text-muted">Cây tối đa 8 cấp. Thời gian bắt đầu và thời hạn tính theo phút từ thời điểm dùng mẫu.</p><div data-library-children><partial name="_LibraryTree" model="nodes.Where(n=>n.ParentKey!=null).ToList()"/></div><button type="button" data-library-add class="btn btn-outline-secondary btn-sm">+ Thêm công việc con</button></section>
+}
+<section data-library-pane="@(task?3:1)" hidden class="wm-report-builder"><partial name="_RecurringReportFields" model="Model.Fields"/>
+@if(task){<label class="d-block mt-3">Hoặc lấy snapshot từ biểu mẫu thư viện<select asp-for="ReportVersionId" class="form-select"><option value="">Dùng thiết kế phía trên</option>@foreach(var r in (List<WorkLibraryChoice>)ViewBag.LibraryReports){<option value="@r.VersionId">@r.Name · v@r.Version</option>}</select></label>}
+@if(task){<label class="d-block mt-3"><input asp-for="ApplyReportToChildren"/> Áp dụng biểu mẫu chung cho các việc con</label><p class="text-muted">Biểu mẫu có trường tổng hợp cần giữ nguồn ở các việc con, không áp dụng cùng trường tổng hợp vào chính việc lá.</p>}</section>
+@if(task){<section data-library-pane="4" hidden><h3 class="h6">Tài liệu mẫu</h3><input asp-for="TemplateFiles" type="file" multiple class="form-control" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png,.txt"/><small>Tối đa 10 tệp, tổng 20 MB.</small>@foreach(var doc in (List<WorkLibraryDocument>)ViewBag.LibraryDocuments){<input name="DocumentIds" value="@doc.Id" type="hidden"/><label class="d-block my-2"><input name="RemoveFileIds" value="@doc.Id" type="checkbox"/> Bỏ @doc.OriginalName khỏi phiên bản mới</label>}<p class="text-muted mt-3">Mỗi lần lưu tạo một phiên bản độc lập. Tiến độ, trạng thái, kết quả, bình luận, nghiệm thu và lịch sử cũ không được đưa vào mẫu.</p></section>}
+else{<section data-library-pane="2" hidden><h3 class="h6">Xem trước biểu mẫu</h3><div data-library-report-preview></div></section>}
+<div class="alert alert-danger mt-3" data-library-error hidden role="alert"></div><div class="d-flex justify-content-end gap-2 mt-4"><button type="button" data-library-prev class="btn btn-light" hidden>B&#432;&#7899;c tr&#432;&#7899;c</button><button type="button" data-library-next class="btn btn-outline-secondary">Tiếp theo</button><button type="submit" class="btn btn-danger">Lưu mẫu</button></div>
+</form>
+@{var prototype=new List<WorkBlueprintNode>{new(){Key=0,Title="Công việc con",Weight=1,AssigneeMode=WorkAssigneeMode.User,Privacy=WorkTaskPrivacy.Private}};}
+<template id="wmLibraryNodeTemplate"><partial name="_LibraryTree" model="prototype"/></template>

@@ -1,0 +1,36 @@
+@model NhatTanHRM.Models.EmployeeEmergencyContact
+<input asp-for="EmergencyContactID" type="hidden" data-name="EmergencyContactID" />
+<input asp-for="EmployeeID" type="hidden" data-name="EmployeeID" />
+<div class="row g-3">
+    <div class="col-md-6">
+        <label asp-for="FullName" class="form-label" data-label-for="FullName">Họ và tên *</label>
+        <input asp-for="FullName" class="form-control" data-name="FullName" maxlength="100" />
+        <span asp-validation-for="FullName" class="text-danger" data-validation-for="FullName"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Relationship" class="form-label" data-label-for="Relationship">Mối quan hệ *</label>
+        <input asp-for="Relationship" class="form-control" data-name="Relationship" maxlength="50" placeholder="Ví dụ: Bố, mẹ, vợ, chồng, con" />
+        <span asp-validation-for="Relationship" class="text-danger" data-validation-for="Relationship"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="DateOfBirth" class="form-label" data-label-for="DateOfBirth">Ngày sinh</label>
+        <input asp-for="DateOfBirth" type="text" class="form-control" data-name="DateOfBirth" maxlength="10" placeholder="dd/MM/yyyy hoặc yyyy" />
+        <div class="form-text">Có thể nhập đủ ngày/tháng/năm, chỉ năm sinh hoặc để trống.</div>
+        <span asp-validation-for="DateOfBirth" class="text-danger" data-validation-for="DateOfBirth"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="PhoneNumber" class="form-label" data-label-for="PhoneNumber">Số điện thoại (không bắt buộc)</label>
+        <input asp-for="PhoneNumber" type="tel" class="form-control" data-name="PhoneNumber" maxlength="20" />
+        <span asp-validation-for="PhoneNumber" class="text-danger" data-validation-for="PhoneNumber"></span>
+    </div>
+    <div class="col-12">
+        <label asp-for="Address" class="form-label" data-label-for="Address">Địa chỉ</label>
+        <input asp-for="Address" class="form-control" data-name="Address" maxlength="255" />
+        <span asp-validation-for="Address" class="text-danger" data-validation-for="Address"></span>
+    </div>
+    <div class="col-12">
+        <label asp-for="Note" class="form-label" data-label-for="Note">Ghi chú</label>
+        <textarea asp-for="Note" class="form-control" data-name="Note" maxlength="255" rows="2"></textarea>
+        <span asp-validation-for="Note" class="text-danger" data-validation-for="Note"></span>
+    </div>
+</div>

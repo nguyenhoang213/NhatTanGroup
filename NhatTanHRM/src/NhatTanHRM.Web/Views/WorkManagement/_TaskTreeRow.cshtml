@@ -1,0 +1,32 @@
+@model NhatTanHRM.Models.ViewModels.WorkTaskListItem
+@{
+    var depth = ViewData["Depth"] is int value ? value : 0;
+    var children = ViewData["ChildrenByTask"] as IReadOnlyDictionary<int, IReadOnlyList<NhatTanHRM.Models.ViewModels.WorkTaskListItem>>;
+}
+<tr data-managed-task="@Model.Id" data-parent-id="@Model.ParentTaskId">
+    <td>
+        <div style="padding-left:@(depth * 20)px">
+            @if (depth > 0) { <span class="text-muted" aria-hidden="true">↳ </span> }
+            <a asp-controller="WorkManagement" asp-action="Details" asp-route-id="@Model.Id">@Model.Title</a>
+        </div>
+    </td>
+    <td>@Model.Assignee</td><td>@Model.Creator</td>
+    <td>@(Model.DueAt?.ToString("dd/MM/yyyy") ?? "Không hạn")</td>
+    <td>@Model.Progress.ToString("0.#")%</td>
+    <td>@WorkTaskStatusText.Get(Model.Status)
+        @if (!Model.IsSourceArchived && (ViewBag.CanDeleteScopedTasks is true || ViewBag.CurrentEmployeeId is int employeeId && Model.CreatedByEmployeeId == employeeId))
+        {
+            <form asp-controller="WorkManagement" asp-action="DeleteTask" method="post" class="d-inline ms-2" onsubmit="return confirm('Xóa công việc này? Công việc sẽ được lưu trữ và giữ lịch sử.');">
+                @Html.AntiForgeryToken()<input type="hidden" name="rowVersion" value="@Convert.ToBase64String(Model.RowVersion ?? [])" /><input type="hidden" name="id" value="@Model.Id" />
+                <button type="submit" class="btn btn-sm btn-outline-danger" title="Xóa công việc" aria-label="Xóa công việc @Model.Title"><i class="bi bi-trash" aria-hidden="true"></i></button>
+            </form>
+        }
+    </td>
+</tr>
+@if (depth < 8 && children is not null && children.TryGetValue(Model.Id, out var descendants))
+{
+    foreach (var child in descendants)
+    {
+        <partial name="_TaskTreeRow" model="child" view-data="@(new ViewDataDictionary(ViewData) { ["Depth"] = depth + 1 })" />
+    }
+}

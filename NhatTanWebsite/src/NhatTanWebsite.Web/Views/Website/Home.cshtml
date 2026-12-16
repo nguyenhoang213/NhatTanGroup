@@ -1,0 +1,7 @@
+@model PublicPageModel
+@if(Model.Content==null)
+{
+    <section class="empty-home"><div class="container-wide"><p class="eyebrow">NHẬT TÂN GROUP</p><h1>@(Model.Language=="vi"?"Website đang được hoàn thiện":"Our website is taking shape")</h1><p>@(Model.Language=="vi"?"Nội dung chính thức sẽ được cập nhật sau khi được phê duyệt.":"Official content will be available after approval.")</p></div></section>
+}
+else if(Model.Content.Document.VisualPage!=null){<partial name="_VisualPage" model="@((Model.Content,Model))" />}
+else{<partial name="_HospitalityHome" model="Model" />}

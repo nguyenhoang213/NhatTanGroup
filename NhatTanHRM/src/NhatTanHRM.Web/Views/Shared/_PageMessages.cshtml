@@ -1,0 +1,19 @@
+@{
+    var messages = new List<(string Type, string Text)>();
+    foreach (var (key, type) in new[] { ("Success", "success"), ("SuccessMessage", "success"),
+        ("Error", "danger"), ("RecoveryError", "warning"), ("Warning", "warning"), ("Info", "info") })
+    {
+        if (TempData[key] is string text && !string.IsNullOrWhiteSpace(text) && !messages.Contains((type, text)))
+            messages.Add((type, text));
+        TempData.Remove(key);
+    }
+}
+<div id="pageMessages" data-page-messages aria-live="polite">
+    @foreach (var (type, text) in messages)
+    {
+        <div class="alert alert-@type alert-dismissible" role="@(type == "danger" ? "alert" : "status")" data-page-message="@type">
+            <span class="page-message-text">@text</span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng thông báo"></button>
+        </div>
+    }
+</div>

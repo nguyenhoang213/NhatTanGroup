@@ -1,0 +1,29 @@
+﻿@model List<AccountRow>
+@inject Access Access
+@{
+    ViewData["Title"] = "Tài khoản và phân quyền";
+    int company = ViewBag.Company;
+}
+<div class="pagehead"><div><h1>Tài khoản và phân quyền</h1><p>Chọn công ty để cấp hoặc thu hồi từng quyền.</p></div>
+@if (company > 0) { <button class="btn primary" type="button" data-open="account-dialog" data-record="{}">+ Tạo tài khoản</button> }
+</div>
+<form data-ajax-list method="get" class="filters"><label>Công ty<select name="company">@foreach (var c in (List<Company>)ViewBag.Companies) { <option value="@c.Id" selected="@(c.Id == company)">@c.Name</option> }</select></label><button class="btn">Chọn</button></form>
+<div class="panel flush"><div class="table-wrap"><table><thead><tr><th>Tên đăng nhập</th><th>Quyền tại công ty đã chọn</th><th></th></tr></thead><tbody>
+@foreach (var row in Model)
+{
+    var json = System.Text.Json.JsonSerializer.Serialize(new { UserId = row.Id, row.Username, Permissions = row.Permissions });
+    <tr><td>@row.Username</td><td>@row.Permissions.Count quyền</td><td><button class="btn small" data-open="account-dialog" data-record="@json" type="button">Sửa quyền</button></td></tr>
+}
+@if (Model.Count == 0) { <tr><td colspan="3" class="empty">Chưa có tài khoản nhân viên.</td></tr> }
+</tbody></table></div></div>
+<dialog id="account-dialog"><div class="dialog-head"><h2>Tài khoản và quyền</h2><button class="btn small" data-close type="button">Đóng</button></div>
+<form asp-action="Account" method="post" data-ajax class="stack">
+    <input type="hidden" name="Company" value="@company" /><input type="hidden" name="UserId" />
+    <label>Tên đăng nhập<input name="Username" maxlength="100" required autocomplete="off" /></label>
+    <label data-password-field>Mật khẩu<input name="Password" type="password" minlength="12" autocomplete="new-password" /></label>
+    @if (Access.Admin) { <input type="hidden" data-password-admin value="true" /> }
+    <div class="checkboxes">@foreach (var permission in Perm.Labels)
+    { <label><input type="checkbox" name="Permissions" value="@permission.Key" /> @permission.Value</label> }</div>
+    <p class="form-error" role="alert"></p><div><button class="btn primary">Lưu tài khoản và quyền</button></div>
+</form></dialog>
+@section Scripts { <script src="~/js/catalog.js" asp-append-version="true"></script> }
