@@ -19,10 +19,10 @@ public class SaleStock(CardDb db)
     private sealed record Item(int Index, int ProductId, int CarrierId, SerialRange Range);
     private sealed record Slice(string Start, string End, int ProductId, int? OwnerId, DateOnly AvailableFrom, bool Sold);
 
-    public async Task<SaleStockStatus[]> Check(int company, DateOnly date, IReadOnlyList<LineInput> lines)
+    public async Task<SaleStockStatus[]> Check(int company, DateOnly date, IReadOnlyList<LineInput> lines, int editingDocument = 0)
     {
         var ids = lines.Select(x => x.ProductId).Distinct().ToArray();
-        var products = await db.Products.AsNoTracking().Where(x => ids.Contains(x.Id) && x.Carrier.Active)
+        var products = await db.Products.AsNoTracking().Where(x => ids.Contains(x.Id) && x.Carrier.Active && x.Active && (x.ScopeCompanyId == null || x.ScopeCompanyId == company))
             .ToDictionaryAsync(x => x.Id, x => x.CarrierId);
         var result = new SaleStockStatus[lines.Count];
         var items = new List<Item>();
@@ -48,7 +48,9 @@ public class SaleStock(CardDb db)
                 var bounds = batch.Select(window => (window[0].Range.Start, window.Select(x => x.Range.End).Max(StringComparer.Ordinal)!)).ToArray();
                 var stock = await Within(db.Ranges.AsNoTracking().Where(x => x.CarrierId == group.Key.CarrierId &&
                         x.Width == group.Key.Width), bounds)
-                    .OrderBy(x => x.Start).Select(x => new Slice(x.Start, x.End, x.ProductId, x.OwnerId, x.AvailableFrom,
+                    .OrderBy(x => x.Start).Select(x => new Slice(x.Start, x.End, x.ProductId,
+                        editingDocument > 0 && x.OwnerId == null && db.Movements.Any(m => m.Id == x.LastMovementId && m.DocumentId == editingDocument && m.Document.CompanyId == company && m.SaleSign == 1 && !m.Internal) ? company : x.OwnerId,
+                        editingDocument > 0 && x.OwnerId == null ? db.Movements.Where(m => m.Id == x.LastMovementId && m.DocumentId == editingDocument && m.Document.CompanyId == company && m.SaleSign == 1 && !m.Internal).Select(m => (DateOnly?)m.PriorReceived).FirstOrDefault() ?? x.AvailableFrom : x.AvailableFrom,
                         x.OwnerId == null && db.Movements.Any(m => m.Id == x.LastMovementId && m.SaleSign > 0 && !m.Internal)))
                     .ToListAsync();
                 List<Slice>? other = null;
@@ -153,7 +155,7 @@ public class SaleStock(CardDb db)
 
     private IQueryable<CardRange> Stock(int company, int product, DateOnly date) =>
         db.Ranges.AsNoTracking().Where(x => x.OwnerId == company && x.ProductId == product &&
-            x.AvailableFrom <= date && db.Products.Any(p => p.Id == product && p.Carrier.Active));
+            x.AvailableFrom <= date && db.Products.Any(p => p.Id == product && p.Carrier.Active && p.Active && (p.ScopeCompanyId == null || p.ScopeCompanyId == company)));
 
     public Task<long> Available(int company, int product, DateOnly date) => Stock(company, product, date).SumAsync(x => x.Quantity);
 

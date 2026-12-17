@@ -1,27 +1,44 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using NhatTanCard.Data;
 using NhatTanCard.Models;
+using NhatTanCard.ViewModels;
 
 namespace NhatTanCard.Services;
 
-public record SalesRow(int Key, long Quantity, decimal Face, decimal Revenue, decimal Cost);
+public record SalesRow(int Key, long Quantity, decimal Face, decimal Revenue, decimal Cost, decimal EarnedCommission = 0, decimal CustomerCommission = 0);
 public record StockRow(int ProductId, string Carrier, int Face, long In, long Out, long Quantity,
     decimal Value, long Threshold, DateOnly? Oldest, bool CarrierActive);
-public record Totals(long Quantity, decimal Face, decimal Revenue, decimal Cost)
+public record Totals(long Quantity, decimal Face, decimal Revenue, decimal Cost, decimal EarnedCommission = 0, decimal CustomerCommission = 0)
 {
     public decimal Profit => Money.Round(Revenue - Cost);
+    public decimal FinalProfit => Money.Round(Profit + EarnedCommission - CustomerCommission);
     public decimal Discount => Face == 0 ? 0 : (Face - Revenue) / Face * 100;
     public static Totals From(IEnumerable<SalesRow> rows) => new(rows.Sum(x => x.Quantity), rows.Sum(x => x.Face),
-        Money.Round(rows.Sum(x => x.Revenue)), Money.Round(rows.Sum(x => x.Cost)));
+        Money.Round(rows.Sum(x => x.Revenue)), Money.Round(rows.Sum(x => x.Cost)),
+        Money.Round(rows.Sum(x => x.EarnedCommission)), Money.Round(rows.Sum(x => x.CustomerCommission)));
 }
 public record ReportLine(string Name, Totals Current, Totals Previous, Totals LastYear);
 public record ReportData(DateOnly From, DateOnly To, int? Company, string Group, bool Cost, bool Profit,
     Totals Current, Totals Previous, Totals LastYear, List<ReportLine> Rows, decimal StockValue, long StockQuantity);
-public record Chart(string Title, string[] Labels, decimal[] Values, decimal[]? Secondary = null);
+public record Chart(string Title, string[] Labels, decimal[] Values, decimal[]? Secondary = null)
+{
+    public string Unit { get; init; } = "đ";
+}
 public record DashboardData(int? Company, DateOnly From, DateOnly To, Totals Period, Totals Today, Totals Month,
     bool Cost, bool Profit, long Quantity, decimal StockValue, List<StockRow> Stock, List<Chart> Charts,
-    List<(string Name, decimal Face)> Customers, List<RecentRow> Recent);
-public record RecentRow(int Id, string Number, DocumentKind Kind, DateOnly Date, string Company);
+    List<(string Name, decimal Face)> Customers, List<RecentRow> Recent)
+{
+    public string Type { get; init; } = "all";
+    public List<BusinessStock> ElectronicStock { get; init; } = [];
+    public bool CostIncomplete { get; init; }
+    public bool SalesCost { get; init; }
+    public bool CommissionAvailable { get; init; }
+    public bool CommissionIncomplete { get; init; }
+    public decimal ProjectedCommission { get; init; }
+    public decimal ClosedCommission { get; init; }
+    public decimal ProfitAfterCommission => Money.Round(Period.FinalProfit - ProjectedCommission - ClosedCommission);
+}
+public record RecentRow(int Id, string Number, DocumentKind Kind, DateOnly Date, string Company, bool Electronic = false);
 
 public record DiscountActivity(int Id, string Number, DocumentKind Kind, DateOnly Date,
     int CompanyId, string Company, int? PartnerId, string Partner, decimal Amount, bool Separate);
@@ -36,9 +53,9 @@ public record DiscountReport(DateOnly Month, int? CompanyId, int? PartnerId, Lis
 
 public class Analytics(CardDb db)
 {
-    public Task<List<DiscountActivity>> DiscountActivities(int[] scope, DateOnly month, int? partner)
+    public Task<List<DiscountActivity>> DiscountActivities(int[] scope, DateOnly month, int? partner, DateOnly? end = null)
     {
-        var next = month.AddMonths(1);
+        var next = end?.AddDays(1) ?? month.AddMonths(1);
         return db.Documents.AsNoTracking()
             .Where(d => scope.Contains(d.CompanyId) && d.ConfirmedAt != null && d.Date >= month && d.Date < next &&
                 d.PartnerId != null && (partner == null || d.PartnerId == partner) &&
@@ -91,7 +108,9 @@ public class Analytics(CardDb db)
         var result = await grouped.Select(g => new SalesRow(g.Key, g.Sum(x => x.Quantity * x.SaleSign),
             g.Sum(x => x.Quantity * (decimal)x.Face * x.SaleSign),
             g.Sum(x => x.Quantity * x.TransactionUnit * x.SaleSign),
-            g.Sum(x => x.Quantity * (consolidated ? x.OriginalUnitCost : x.PriorUnitCost) * x.SaleSign))).ToListAsync();
+            g.Sum(x => x.Quantity * (consolidated ? x.OriginalUnitCost : x.PriorUnitCost) * x.SaleSign),
+            g.Sum(x => x.Quantity * (consolidated ? x.OriginalCommissionUnit : x.CommissionUnit) * x.SaleSign),
+            g.Sum(x => x.Quantity * x.CommissionExpenseUnit * x.SaleSign))).ToListAsync();
         return group == "day" ? result.Select(x => x with
         {
             Key = new DateOnly(x.Key / 10000, x.Key / 100 % 100, x.Key % 100).DayNumber - origin.DayNumber
@@ -109,9 +128,9 @@ public class Analytics(CardDb db)
     }
 
     public async Task<List<StockRow>> Inventory(int[] scope, int? company, int? carrier = null, int? product = null,
-        int? supplier = null, int? lot = null, DateOnly? asOf = null, bool activeOnly = false)
+        int? supplier = null, int? lot = null, DateOnly? asOf = null, bool activeOnly = false, bool originalBasis = false)
     {
-        var consolidated = company is not > 0;
+        var consolidated = originalBasis || company is not > 0;
         var flow = db.Movements.AsNoTracking().Where(x => x.Document.ConfirmedAt != null);
         if (asOf.HasValue) flow = flow.Where(x => x.Document.Date <= asOf.Value);
         if (carrier is > 0) flow = flow.Where(x => x.CarrierId == carrier);
@@ -182,7 +201,7 @@ public class Analytics(CardDb db)
         var days = Enumerable.Range(0, to.DayNumber - from.DayNumber + 1).Select(from.AddDays).ToArray();
         return new("Số lượng nhập và xuất", days.Select(x => x.ToString("dd/MM")).ToArray(),
             days.Select(x => (decimal)(rows.GetValueOrDefault(x)?.In ?? 0)).ToArray(),
-            days.Select(x => (decimal)(rows.GetValueOrDefault(x)?.Out ?? 0)).ToArray());
+            days.Select(x => (decimal)(rows.GetValueOrDefault(x)?.Out ?? 0)).ToArray()) { Unit = "thẻ" };
     }
 }
 

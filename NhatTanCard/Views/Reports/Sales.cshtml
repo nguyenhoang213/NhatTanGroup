@@ -1,6 +1,6 @@
 ﻿@model ReportData
 @{ ViewData["Title"] = "Doanh số"; }
-<div class="pagehead"><div><h1>Doanh số</h1><p id="report-period">@Model.From.ToString("dd/MM/yyyy") – @Model.To.ToString("dd/MM/yyyy")</p></div></div>
+<div class="pagehead"><div><h1>Doanh số thẻ giấy</h1><p id="report-period">@Model.From.ToString("dd/MM/yyyy") – @Model.To.ToString("dd/MM/yyyy")</p></div><a class="btn primary" asp-action="BusinessExcel" asp-route-type="paper" asp-route-company="@Model.Company" asp-route-from="@Model.From.ToString("yyyy-MM-dd")" asp-route-to="@Model.To.ToString("yyyy-MM-dd")" data-paper-report-export>Xuất Excel</a></div>
 <form asp-action="Sales" method="get" class="filters" id="report-filter">
     <label>Công ty<select name="company"><option value="0">Tất cả công ty</option>@foreach (var c in (List<Company>)ViewBag.Companies) { <option value="@c.Id" selected="@(c.Id == Model.Company)">@c.Name</option> }</select></label>
     <label>Từ ngày<input type="date" name="from" value="@Model.From.ToString("yyyy-MM-dd")" /></label>

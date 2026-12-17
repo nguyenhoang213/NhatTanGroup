@@ -1,0 +1,17 @@
+@model ElectronicPage
+@{
+    var edits = (int[])ViewBag.EditCompanies;
+    var adjusts = (int[])ViewBag.AdjustCompanies;
+    var suppliers = Model.Report.Balances.Where(x => !x.Outgoing && (!Model.SelectedPartner.HasValue || x.PartnerId == Model.SelectedPartner)).ToList();
+}
+<div class="table-wrap"><table><thead><tr><th>Công ty</th><th>Nhà cung cấp</th><th class="num">Đầu kỳ</th><th class="num">Tiền tôi nạp</th><th class="num">Tiền mua thực tế</th><th class="num">Hoàn tiền/điều chỉnh</th><th class="num">Cuối kỳ chọn</th><th class="num">Số dư hiện tại</th><th>Thao tác</th></tr></thead><tbody>
+@foreach (var row in suppliers) {
+    var current = Model.CurrentBalances.FirstOrDefault(x => !x.Outgoing && x.CompanyId == row.CompanyId && x.PartnerId == row.PartnerId)?.Closing ?? 0;
+    <tr><td>@row.Company</td><td>@row.Partner</td><td class="num">@DocumentExport.N(row.Opening)</td><td class="num">@DocumentExport.N(row.Deposits)</td><td class="num">@DocumentExport.N(row.Usage)</td><td class="num">@DocumentExport.N(row.Adjustments)</td><td class="num">@DocumentExport.N(row.Closing)</td><td class="num"><b class="badge @(current < 0 ? "low" : "good")">@DocumentExport.N(current)</b>@if (current < 0) { <small> Còn nợ NCC</small> }</td><td><div class="actions">
+    <a class="btn small" asp-action="Wallet" asp-route-company="@row.CompanyId" asp-route-partner="@row.PartnerId" asp-route-outgoing="false" asp-route-from="@Model.From.ToString("yyyy-MM-dd")" asp-route-to="@Model.To.AddDays(-1).ToString("yyyy-MM-dd")">Lịch sử</a>
+    @if (edits.Contains(row.CompanyId) && Model.Partners.Any(x => x.Id == row.PartnerId && x.Active)) { <button type="button" class="btn small" data-wallet-company="@row.CompanyId" data-wallet-partner="@row.PartnerId" data-wallet-kind="2">Nạp tiền</button>
+    @if (adjusts.Contains(row.CompanyId)) { <button type="button" class="btn small" data-wallet-company="@row.CompanyId" data-wallet-partner="@row.PartnerId" data-wallet-kind="3">Hoàn tiền</button> } }
+    </div></td></tr>
+}
+@if (suppliers.Count == 0) { <tr><td colspan="9" class="empty">Chưa có tài khoản nhà cung cấp điện tử theo phạm vi đang xem. Thiết lập đối tác, rồi ghi số dư khởi tạo hoặc tiền nạp.</td></tr> }
+</tbody></table></div>

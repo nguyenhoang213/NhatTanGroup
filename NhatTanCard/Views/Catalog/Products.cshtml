@@ -1,39 +1,43 @@
-﻿@model List<Product>
+@model ProductCatalogPage
+@inject Access Access
 @{
-    ViewData["Title"] = "Nhà mạng và mệnh giá";
-    var carriers = (List<Carrier>)ViewBag.Carriers;
+    ViewData["Title"] = "Nhà mạng và sản phẩm";
+    var editCompanies = await Access.Companies("electronic.edit");
+    var allCompanies = await Access.Companies();
+    var routes = new Dictionary<string, string?> { ["company"] = Model.Company?.ToString(), ["carrier"] = Model.Carrier?.ToString(), ["status"] = Model.Status, ["search"] = Model.Search };
+    string TypeName(string type) => type == "paper" ? "Thẻ giấy" : type == "topup" ? "Topup" : "Pincode";
 }
-<div class="pagehead"><div><h1>Nhà mạng và mệnh giá</h1></div><div class="actions">
-<button class="btn" type="button" data-open="carrier-dialog" data-record="{}">+ Nhà mạng</button>
-<button class="btn primary" type="button" data-open="product-dialog" data-record="{}" disabled="@(!carriers.Any(c => c.Active))">+ Mệnh giá</button></div></div>
-<form data-ajax-list asp-action="Products" method="get" class="filters"><label>Tìm thẻ<input type="search" name="search" value="@ViewBag.Search" placeholder="Mã thẻ hoặc nhà mạng" /></label><button type="submit" class="btn">Tìm</button></form>
-<div class="dashboard-tables">
-    <section class="panel flush"><div class="panel-head"><h2>Nhà mạng</h2></div><div class="table-wrap"><table><thead><tr><th>Tên nhà mạng</th><th class="num">Thứ tự</th><th>Trạng thái</th><th></th></tr></thead><tbody>
-    @foreach (var carrier in carriers)
-    { <tr><td>@carrier.Name</td><td class="num">@carrier.SortOrder</td><td><span class="badge @(carrier.Active ? "good" : null)">@(carrier.Active ? "Đang bật" : "Đã tắt")</span></td><td class="right"><button class="btn small" type="button" data-open="carrier-dialog" data-record="@System.Text.Json.JsonSerializer.Serialize(carrier)">Sửa</button></td></tr> }
-    </tbody></table></div></section>
-    <section class="panel flush"><div class="panel-head"><h2>Mệnh giá</h2></div><div class="table-wrap"><table><thead><tr><th>Mã thẻ</th><th>Nhà mạng</th><th class="num">Mệnh giá</th><th class="num">Ngưỡng tồn</th><th></th></tr></thead><tbody>
-    @foreach (var row in Model)
-    { <tr><td>@(row.Code ?? ProductCodes.Default(row.CarrierId, row.Face))</td><td>@row.Carrier.Name</td><td class="num">@DocumentExport.N(row.Face)</td><td class="num">@(row.LowStock == 0 ? "Mặc định" : DocumentExport.N(row.LowStock))</td>
-    <td><button class="btn small" type="button" data-open="product-dialog" data-record="@System.Text.Json.JsonSerializer.Serialize(new { row.Id, row.CarrierId, row.Face, row.LowStock, row.Code })">Sửa</button></td></tr> }
-    @if (Model.Count == 0) { <tr><td colspan="5" class="empty">Không có mệnh giá phù hợp.</td></tr> }
-    </tbody></table></div></section>
-</div>
-<dialog id="carrier-dialog"><div class="dialog-head"><h2>Nhà mạng</h2><button class="btn small" data-close type="button">Đóng</button></div>
-<form asp-action="Carrier" method="post" class="stack" data-ajax>
-    <input type="hidden" name="Id" value="0" />
-    <label>Tên nhà mạng<input name="Name" maxlength="80" required /></label>
-    <label>Thứ tự hiển thị <small>(số nhỏ lên trước)</small><input name="SortOrder" type="number" min="0" max="9999" value="100" required /></label>
-    <label>Trạng thái<select name="Active"><option value="true">Đang bật</option><option value="false">Tắt và ẩn mệnh giá</option></select></label>
-    <p class="form-error" role="alert"></p><div><button class="btn primary">Lưu nhà mạng</button></div>
-</form></dialog>
-<dialog id="product-dialog"><div class="dialog-head"><h2>Mệnh giá</h2><button class="btn small" data-close type="button">Đóng</button></div>
-<form asp-action="Product" method="post" class="stack" data-ajax>
-    <input type="hidden" name="Id" value="0" />
-    <label>Nhà mạng<select name="CarrierId" required><option value="">Chọn nhà mạng</option>@foreach (var c in carriers.Where(x => x.Active)) { <option value="@c.Id">@c.Name</option> }</select></label>
-    <label>Mệnh giá (₫)<input name="Face" type="text" inputmode="numeric" data-money-integer placeholder="100,000" required /></label>
-    <label>Mã thẻ<input name="Code" maxlength="30" placeholder="Tự tạo nếu để trống" /></label>
-    <label>Ngưỡng tồn, 0 để dùng mặc định<input name="LowStock" type="number" min="0" value="0" required /></label>
-    <p class="form-error" role="alert"></p><div><button class="btn primary">Lưu mệnh giá</button></div>
-</form></dialog>
-@section Scripts { <script src="~/js/catalog.js" asp-append-version="true"></script> }
+<div class="pagehead"><h1>Nhà mạng và sản phẩm</h1><div class="actions"><button class="btn" type="button" data-open="carrier-dialog">Quản lý nhà mạng</button><button class="btn primary" type="button" data-open="product-dialog" data-record="{}">+ Thêm sản phẩm</button></div></div>
+<div class="catalog-counts"><span>Nhà mạng <b>@Model.Carriers.Count</b></span><span>Thẻ giấy <b>@Model.PaperCount</b></span><span>Topup <b>@Model.TopupCount</b></span><span>Pincode <b>@Model.PincodeCount</b></span></div>
+<nav class="tabs" aria-label="Lọc loại sản phẩm">@foreach (var type in new[] { ("all", "Tất cả"), ("paper", "Thẻ giấy"), ("topup", "Topup"), ("pincode", "Pincode") }) { <a class="@(Model.Type == type.Item1 ? "active" : null)" asp-all-route-data="routes" asp-route-type="@type.Item1">@type.Item2</a> }</nav>
+<form method="get" class="filters" data-ajax-list><input type="hidden" name="type" value="@Model.Type" /><input type="hidden" name="company" value="@Model.Company" />
+<label>Nhà mạng<select name="carrier"><option value="">Tất cả</option>@foreach (var c in Model.Carriers) { <option value="@c.Id" selected="@(c.Id == Model.Carrier)">@c.Name</option> }</select></label>
+<label>Trạng thái<select name="status"><option value="all" selected="@(Model.Status == "all")">Tất cả</option><option value="active" selected="@(Model.Status == "active")">Đang sử dụng</option><option value="inactive" selected="@(Model.Status == "inactive")">Đã ngừng</option></select></label>
+<label>Tìm sản phẩm<input type="search" name="search" value="@Model.Search" placeholder="Mã, tên sản phẩm hoặc nhà mạng" /></label><button class="btn">Lọc</button></form>
+<section class="panel flush"><div class="table-wrap"><table><thead><tr><th>Mã sản phẩm</th><th>Tên sản phẩm</th><th>Nhà mạng</th><th>Loại sản phẩm</th><th>Trả trước / Trả sau</th><th class="num">Mệnh giá</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody>
+@foreach (var row in Model.Rows) {
+    var record = System.Text.Json.JsonSerializer.Serialize(new { row.Key, row.Type, row.CarrierId, row.Code, row.Name, row.Face, row.LowStock, row.ScopeCompanyId, row.Active, row.TopupKind, row.TrackStock });
+    <tr><td><b>@row.Code</b></td><td>@row.Name<br /><small>@row.ScopeName</small></td><td>@row.Carrier</td><td>@TypeName(row.Type)</td><td>@(row.Type == "topup" ? (row.TopupKind == 2 ? "Trả sau" : "Trả trước") : "—")</td><td class="num">@(row.Type == "topup" ? "Theo giao dịch" : DocumentExport.N(row.Face))</td><td><span class="badge @(row.Active && row.CarrierActive ? "good" : null)">@(row.Active && row.CarrierActive ? "Đang sử dụng" : "Đã ngừng")</span></td><td>@if (row.CanEdit) { <button class="btn small" type="button" data-open="product-dialog" data-record="@record">Sửa</button> }</td></tr>
+}
+@if (Model.Rows.Count == 0) { <tr><td colspan="8" class="empty">Không có sản phẩm phù hợp với bộ lọc.</td></tr> }
+</tbody></table></div></section>
+<dialog id="product-dialog" class="document-dialog"><div class="dialog-head"><h2 data-product-title>Thêm sản phẩm</h2><button class="btn small" type="button" data-close>Đóng</button></div>
+<form asp-action="SaveProduct" method="post" data-ajax id="catalog-product-form" class="stack"><input type="hidden" name="Key" />
+<fieldset class="product-types"><legend>Loại sản phẩm</legend><label><input type="radio" name="Type" value="paper" checked /> Thẻ giấy</label><label><input type="radio" name="Type" value="topup" data-unavailable="@(!Model.CanEditElectronic ? "true" : "false")" disabled="@(!Model.CanEditElectronic)" /> Topup</label><label><input type="radio" name="Type" value="pincode" data-unavailable="@(!Model.CanEditElectronic ? "true" : "false")" disabled="@(!Model.CanEditElectronic)" /> Pincode</label></fieldset>
+<div class="grid-form">
+<label>Nhà mạng<select name="CarrierId" required><option value="">Chọn nhà mạng</option>@foreach (var c in Model.Carriers) { <option value="@c.Id" data-name="@c.Name" data-active="@c.Active.ToString().ToLowerInvariant()">@c.Name@(!c.Active ? " (đã ngừng)" : "")</option> }</select></label>
+<label>Mã sản phẩm<input name="Code" maxlength="30" placeholder="Tự tạo nếu để trống" /></label><label>Tên sản phẩm<input name="Name" maxlength="150" placeholder="Tự tạo theo loại và mệnh giá" /></label>
+<label>Phạm vi công ty<select name="ScopeCompanyId"><option value="">Tất cả công ty</option>@foreach (var c in Model.Companies) { <option value="@c.Id" data-electronic-edit="@editCompanies.Contains(c.Id).ToString().ToLowerInvariant()">@c.Name</option> }</select></label>
+<label>Trạng thái<select name="Active"><option value="true">Đang sử dụng</option><option value="false">Ngừng sử dụng</option></select></label>
+<label data-product-types="topup">Dịch vụ Topup<select name="TopupKind"><option value="1">Trả trước</option><option value="2">Trả sau</option></select></label>
+<label data-product-types="paper pincode">Mệnh giá (đ)<input name="Face" type="text" inputmode="numeric" data-money-integer required /></label>
+<label data-product-types="paper">Ngưỡng cảnh báo tồn<input name="LowStock" type="number" min="0" max="1000000000000" value="0" /></label>
+<label data-product-types="pincode">Quản lý Pincode<select name="TrackStock"><option value="true">Quản lý tồn theo số lượng</option><option value="false">Chỉ ghi nhận doanh số</option></select></label>
+</div><p class="muted" data-product-note>Thẻ giấy giữ nguyên cách quản lý dải sêri hiện có.</p><p class="form-error" role="alert"></p><div class="actions"><button class="btn primary">Lưu sản phẩm</button></div></form></dialog>
+<dialog id="carrier-dialog" class="document-dialog"><div class="dialog-head"><h2>Quản lý nhà mạng</h2><button class="btn small" type="button" data-close>Đóng</button></div>
+<div class="panel flush"><div class="table-wrap"><table><thead><tr><th>Nhà mạng</th><th class="num">Thứ tự</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody>
+@foreach (var c in Model.Carriers) { <tr><td>@c.Name</td><td class="num">@c.SortOrder</td><td>@(c.Active ? "Đang sử dụng" : "Đã ngừng")</td><td><button type="button" class="btn small" data-open="carrier-dialog" data-record="@System.Text.Json.JsonSerializer.Serialize(c)">Sửa</button></td></tr> }
+</tbody></table></div></div>
+<button class="btn small" type="button" data-open="carrier-dialog" data-record="{}">+ Thêm nhà mạng</button>
+<form asp-action="Carrier" method="post" class="stack" data-ajax><input type="hidden" name="Id" value="0" /><div class="grid-form"><label>Tên nhà mạng<input name="Name" maxlength="80" required /></label><label>Thứ tự hiển thị<input name="SortOrder" type="number" min="0" max="9999" value="100" required /></label><label>Trạng thái<select name="Active"><option value="true">Đang sử dụng</option><option value="false">Ngừng sử dụng</option></select></label></div><p class="form-error" role="alert"></p><div><button class="btn primary">Lưu nhà mạng</button></div></form></dialog>
+@section Scripts { <link rel="stylesheet" href="~/css/electronic-documents.css" asp-append-version="true" /><link rel="stylesheet" href="~/css/product-catalog.css" asp-append-version="true" /><script src="~/js/catalog.js" asp-append-version="true"></script><script src="~/js/product-catalog.js" asp-append-version="true"></script> }

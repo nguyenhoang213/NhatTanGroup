@@ -1,0 +1,12 @@
+@model ElectronicPage
+@{
+    string PartnerLabel(ElectronicPartner partner)
+    {
+        var sharedCustomer = Model.Outgoing && partner.SharedPartnerId.HasValue && ((int[]?)ViewBag.MultiCompanyCustomers ?? []).Contains(partner.SharedPartnerId.Value);
+        return sharedCustomer ? partner.Name + " - " + DocumentNumbers.CompanyCode(partner.CompanyId, Model.Companies.First(x => x.Id == partner.CompanyId).Name) : partner.Name;
+    }
+}
+@if (Model.Companies.Count == 0) { <p class="notice">Chưa có công ty được cấp quyền thẻ điện tử.</p> }
+@if (ViewContext.RouteData.Values["action"]?.ToString() == "Funds") {
+<form method="get" class="filters" data-ajax-list data-funds-filter><input type="hidden" name="company" value="@Model.Company" /><input type="hidden" name="outgoing" value="@Model.Outgoing.ToString().ToLowerInvariant()" /><label>Từ ngày<input type="date" name="from" value="@Model.From.ToString("yyyy-MM-dd")" min="2000-01-01" max="2099-12-31" /></label><label>Đến ngày<input type="date" name="to" value="@Model.To.AddDays(-1).ToString("yyyy-MM-dd")" min="2000-01-01" max="2099-12-31" /></label><label>Đối tác<select name="partner"><option value="">Tất cả</option>@foreach (var p in Model.Partners.Where(x => (x.Kind & (Model.Outgoing ? PartnerKind.Customer : PartnerKind.Supplier)) != 0)) { <option value="@p.Id" selected="@(p.Id == Model.SelectedPartner)">@PartnerLabel(p)</option> }</select></label></form>
+}

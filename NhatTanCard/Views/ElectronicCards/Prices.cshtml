@@ -1,0 +1,39 @@
+@model ElectronicPage
+@{
+    ViewData["Title"] = "Chiết khấu điện tử";
+    var current = Model.Rates.Where(x => x.Active && x.EffectiveFrom <= Model.From && (x.EffectiveTo == null || x.EffectiveTo >= Model.From))
+        .GroupBy(x => x.ProductId).ToDictionary(x => x.Key, x => x.OrderByDescending(r => r.EffectiveFrom).ThenByDescending(r => r.Id).First());
+    var selectedCompany = Model.Companies.FirstOrDefault(x => x.Id == Model.Company)?.Name ?? "";
+    var selectedPartner = Model.Partners.FirstOrDefault(x => x.Id == Model.SelectedPartner)?.Name ?? "Chọn đối tác";
+}
+<div class="pagehead"><h1>Chiết khấu điện tử</h1></div>
+<nav class="tabs" data-price-tabs><a class="@(!Model.Outgoing ? "active" : null)" asp-action="Prices" asp-route-company="@Model.Company" asp-route-date="@Model.From.ToString("yyyy-MM-dd")" asp-route-outgoing="false">Chiết khấu nhập</a><a class="@(Model.Outgoing ? "active" : null)" asp-action="Prices" asp-route-company="@Model.Company" asp-route-date="@Model.From.ToString("yyyy-MM-dd")" asp-route-outgoing="true">Chiết khấu xuất</a></nav>
+<form method="get" asp-action="Prices" class="filters" data-price-scope>
+<input type="hidden" name="outgoing" value="@Model.Outgoing.ToString().ToLowerInvariant()" />
+<label>Công ty<select name="company">@foreach (var c in Model.Companies) { <option value="@c.Id" selected="@(c.Id == Model.Company)">@c.Name</option> }</select></label>
+<label>@(Model.Outgoing ? "Khách hàng" : "Nhà cung cấp")<select name="partner"><option value="">Chọn @(Model.Outgoing ? "khách hàng" : "nhà cung cấp")</option>@foreach (var p in Model.Partners) { <option value="@p.Id" selected="@(p.Id == Model.SelectedPartner)">@p.Name</option> }</select></label>
+<label>Bảng giá tại ngày<input type="date" name="date" value="@Model.From.ToString("yyyy-MM-dd")" required /></label>
+</form>
+<form asp-action="PriceGrid" method="post" class="panel flush" data-price-grid>
+<input type="hidden" name="company" value="@Model.Company" /><input type="hidden" name="partner" value="@Model.SelectedPartner" /><input type="hidden" name="outgoing" value="@Model.Outgoing.ToString().ToLowerInvariant()" /><input type="hidden" name="asOf" value="@Model.From.ToString("yyyy-MM-dd")" /><input type="hidden" name="rows" />
+<div class="panel-head"><h2>Chiết khấu @(Model.Outgoing ? "xuất" : "nhập") · @selectedCompany · @selectedPartner</h2></div>
+@if (Model.Edit) {
+<div class="panel-head"><div class="actions"><label>Chiết khấu hàng loạt (%)<input type="text" inputmode="decimal" data-rate-input data-price-bulk style="width:110px" pattern="(?:100(?:[.,]0{1,4})?|[0-9]{1,2}(?:[.,][0-9]{1,4})?)" /></label><button class="btn" type="button" data-price-fill>Điền các dòng đã chọn</button><label>Hiệu lực từ<input type="date" name="effectiveFrom" value="@Model.From.ToString("yyyy-MM-dd")" min="2000-01-01" max="2099-12-31" required /></label><label>Đến ngày<input type="date" name="effectiveTo" min="2000-01-01" max="2099-12-31" /></label></div><button class="btn primary" disabled="@(!Model.SelectedPartner.HasValue)">Lưu thay đổi</button></div>
+}
+<p class="form-error" data-price-error role="alert"></p>
+<div class="table-wrap"><table><thead><tr>@if (Model.Edit) { <th><input type="checkbox" data-price-all aria-label="Chọn tất cả sản phẩm" /></th> }<th>Sản phẩm</th><th>Nhà mạng</th><th class="num">Mệnh giá</th><th>Chiết khấu (%)</th><th>Hiệu lực từ</th><th>Đến ngày</th></tr></thead><tbody>
+@foreach (var p in Model.Products) {
+    var rate = current.GetValueOrDefault(p.Id);
+    var value = rate?.Rate.ToString("0.####", CultureInfo.GetCultureInfo("vi-VN")) ?? "";
+    <tr data-price-product="@p.Id">@if (Model.Edit) { <td><input class="mark" type="checkbox" aria-label="Chọn @p.Label" /></td> }<td>@p.Label</td><td>@p.Carrier</td><td class="num">@(p.Kind == ElectronicProductKind.Pincode ? DocumentExport.N(p.Face) : "Theo giao dịch")</td><td>
+    @if (Model.Edit) { <input class="rate" type="text" inputmode="decimal" data-rate-input pattern="(?:100(?:[.,]0{1,4})?|[0-9]{1,2}(?:[.,][0-9]{1,4})?)" value="@value" data-original="@value" data-rate-id="@rate?.Id" placeholder="Chưa thiết lập" style="max-width:160px" aria-label="Chiết khấu @p.Label" /> } else { @value }
+    </td><td>@rate?.EffectiveFrom.ToString("dd/MM/yyyy")</td><td>@rate?.EffectiveTo?.ToString("dd/MM/yyyy")</td></tr>
+}
+@if (Model.Products.Count == 0) { <tr><td colspan="7" class="empty">Chưa có sản phẩm điện tử trong công ty.</td></tr> }
+</tbody></table></div></form>
+@if (Model.Rates.Count > 0) {
+<details class="panel flush"><summary class="panel-head">Lịch sử bảng giá</summary><div class="table-wrap"><table><thead><tr><th>Sản phẩm</th><th class="num">CK (%)</th><th>Hiệu lực từ</th><th>Đến ngày</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody>
+@foreach (var r in Model.Rates) { <tr><td>@r.Product.Label</td><td class="num">@r.Rate.ToString("0.####",CultureInfo.GetCultureInfo("vi-VN"))</td><td>@r.EffectiveFrom.ToString("dd/MM/yyyy")</td><td>@r.EffectiveTo?.ToString("dd/MM/yyyy")</td><td>@(r.Active ? "Đang dùng" : "Đã ngừng")</td><td>@if (Model.Edit) { <form asp-action="PriceActive" method="post" data-wallet-submit><input type="hidden" name="company" value="@Model.Company" /><input type="hidden" name="id" value="@r.Id" /><input type="hidden" name="active" value="@(!r.Active ? "true" : "false")" /><button class="btn small">@(r.Active ? "Ngừng dùng" : "Dùng lại")</button><p class="form-error" data-wallet-error role="alert"></p></form> }</td></tr> }
+</tbody></table></div></details>
+}
+@section Scripts { <script src="~/js/electronic-wallets.js" asp-append-version="true"></script><script src="~/js/electronic-prices.js" asp-append-version="true"></script> }

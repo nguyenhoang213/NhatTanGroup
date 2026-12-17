@@ -1,4 +1,4 @@
-﻿using System.IO.Compression;
+using System.IO.Compression;
 using System.Text.Json;
 using ClosedXML.Excel;
 using Microsoft.AspNetCore.Authorization;
@@ -15,8 +15,12 @@ namespace NhatTanCard.Controllers;
 [Authorize]
 public class DocumentsController(CardDb db, Access access, Ledger ledger, Exports exports, SaleStock saleStock) : Controller
 {
-    public async Task<IActionResult> Index(DocumentKind kind = DocumentKind.Receipt, int? company = null, int page = 1, string? search = null)
+    public async Task<IActionResult> Index(DocumentKind kind = DocumentKind.Receipt, int? company = null, int page = 1, string? search = null,
+        string status = "all", int? partner = null, DateOnly? from = null, DateOnly? to = null, string sort = "date_desc")
     {
+        if (!ModelState.IsValid || !Enum.IsDefined(kind) || status is not ("all" or "draft" or "confirmed") || from > to ||
+            sort is not ("date_desc" or "date_asc" or "face_desc" or "face_asc" or "number_asc" or "number_desc"))
+            return BadRequest("Kiểm tra trạng thái và khoảng ngày lọc chứng từ.");
         var scope = await access.Scope(Perm.Document(kind, "view"), company);
         var kinds = kind switch
         {
@@ -26,16 +30,39 @@ public class DocumentsController(CardDb db, Access access, Ledger ledger, Export
         };
         var query = db.Documents.AsNoTracking().Where(x => scope.Contains(x.CompanyId) && kinds.Contains(x.Kind));
         if (!string.IsNullOrWhiteSpace(search)) query = query.Where(x => x.Number.Contains(search) || x.Partner!.Name.Contains(search));
+        if (status == "draft") query = query.Where(x => x.ConfirmedAt == null);
+        if (status == "confirmed") query = query.Where(x => x.ConfirmedAt != null);
+        if (partner is > 0) query = query.Where(x => x.PartnerId == partner);
+        if (from.HasValue) query = query.Where(x => x.Date >= from.Value);
+        if (to.HasValue) query = query.Where(x => x.Date <= to.Value);
         page = Math.Clamp(page, 1, 100_000);
-        var rows = await query.OrderByDescending(x => x.Date).ThenByDescending(x => x.Id).Skip((page - 1) * 30).Take(31)
+        var ordered = sort switch {
+            "date_asc" => query.OrderBy(x => x.Date).ThenBy(x => x.Id),
+            "face_desc" => query.OrderByDescending(x => x.Lines.Sum(l => l.Quantity * (decimal)l.Face)).ThenByDescending(x => x.Date).ThenByDescending(x => x.Id),
+            "face_asc" => query.OrderBy(x => x.Lines.Sum(l => l.Quantity * (decimal)l.Face)).ThenBy(x => x.Date).ThenBy(x => x.Id),
+            "number_asc" => query.OrderBy(x => x.Number).ThenBy(x => x.Id),
+            "number_desc" => query.OrderByDescending(x => x.Number).ThenByDescending(x => x.Id),
+            _ => query.OrderByDescending(x => x.Date).ThenByDescending(x => x.Id)
+        };
+        var rows = await ordered.Skip((page - 1) * 30).Take(31)
             .Select(x => new DocumentListRow(x.Id, x.Kind, x.Number, x.Date, x.CompanyId, x.Company.Name, x.Partner!.Name,
                 x.Lines.Sum(y => y.Quantity), x.Lines.Sum(y => y.Quantity * (decimal)y.Face), x.Lines.Sum(y => y.Amount),
-                x.ConfirmedAt != null, x.CreatedBy)).ToListAsync();
+                x.ConfirmedAt != null, x.CreatedBy,
+                x.Kind == DocumentKind.Sale || x.Kind == DocumentKind.CustomerReturn || x.Kind == DocumentKind.Reversal &&
+                    (x.Original!.Kind == DocumentKind.Sale || x.Original.Kind == DocumentKind.CustomerReturn)
+                    ? x.Lines.Sum(y => y.CommissionExpense) : x.Lines.Sum(y => y.CommissionIncome))).ToListAsync();
         ViewBag.Kind = kind;
         ViewBag.Page = page;
         ViewBag.More = rows.Count == 31;
         ViewBag.Search = search;
         ViewBag.Company = company;
+        ViewBag.Status = status; ViewBag.Partner = partner; ViewBag.From = from; ViewBag.To = to; ViewBag.Sort = sort;
+        var companies = await access.Companies(Perm.Document(kind, "view"));
+        ViewBag.Companies = await db.Companies.AsNoTracking().Where(x => companies.Contains(x.Id)).OrderBy(x => x.Name).ToListAsync();
+        var partnerKind = kind is DocumentKind.Receipt or DocumentKind.SupplierReturn ? PartnerKind.Supplier :
+            kind is DocumentKind.Sale or DocumentKind.CustomerReturn ? PartnerKind.Customer : PartnerKind.Both;
+        ViewBag.Partners = await db.Partners.AsNoTracking().Where(x => (x.CardScope & PartnerCardScope.Paper) != 0 && (x.Kind & partnerKind) != 0)
+            .OrderBy(x => x.Name).ToListAsync();
         ViewBag.Cost = await access.Companies("cost");
         ViewBag.Create = await access.Any(Perm.Document(kind, "create"));
         return View(rows.Take(30).ToList());
@@ -51,14 +78,15 @@ public class DocumentsController(CardDb db, Access access, Ledger ledger, Export
             var d = await db.Documents.AsNoTracking().Include(x => x.Lines).Include(x => x.DiscountReconciliation)
                 .SingleOrDefaultAsync(x => x.Id == id);
             if (d == null) return NotFound();
-            if (d.ConfirmedAt != null) return RedirectToAction(nameof(Detail), new { id });
+            if (d.ConfirmedAt != null && d.Kind is not (DocumentKind.Receipt or DocumentKind.Sale)) return RedirectToAction(nameof(Detail), new { id });
             if (!await access.Has(Perm.Document(d.Kind, "edit"), d.CompanyId)) return Forbid();
-            input = new DocumentInput { Id = id, Version = Convert.ToBase64String(d.Version), Kind = d.Kind, CompanyId = d.CompanyId,
+            input = new DocumentInput { PostedEdit = d.ConfirmedAt.HasValue, Id = id, Version = Convert.ToBase64String(d.Version), Kind = d.Kind, CompanyId = d.CompanyId,
                 ToCompanyId = d.ToCompanyId, PartnerId = d.PartnerId, Date = d.Date, Number = d.Number, ExternalNumber = d.ExternalNumber,
                 DeliveryAddress = d.DeliveryAddress, Reason = d.Reason, Note = d.Note, OriginalId = d.OriginalId,
                 ReconcileDiscountSeparately = d.DiscountReconciliation != null,
                 SaleDraft = d.SaleDraft,
-                Rows = JsonSerializer.Serialize(d.Lines.Select(x => new LineInput(x.ProductId, x.Start, x.End, x.RateOverride ? x.Rate : null)), Ledger.Json) };
+                Rows = JsonSerializer.Serialize(d.Lines.Select(x => new LineInput(x.ProductId, x.Start, x.End,
+                    d.ConfirmedAt.HasValue || x.RateOverride ? x.CompensationRate ?? x.Rate : null, d.ConfirmedAt.HasValue ? x.Rate : null)), Ledger.Json) };
             ViewBag.Attachment = d.AttachmentName;
         }
         else if (original is int source)
@@ -85,16 +113,16 @@ public class DocumentsController(CardDb db, Access access, Ledger ledger, Export
         var transfer = await access.Companies("transfer");
         ViewBag.Destinations = await db.Companies.Where(x => transfer.Contains(x.Id)).OrderBy(x => x.Name).ToListAsync();
         var flag = input.Kind == DocumentKind.Receipt ? PartnerKind.Supplier : PartnerKind.Customer;
-        ViewBag.Partners = await db.Partners.Where(x => (x.Kind & flag) == flag).OrderBy(x => x.Name).ToListAsync();
+        ViewBag.Partners = await db.Partners.Where(x => (x.Kind & flag) == flag && (x.CardScope & PartnerCardScope.Paper) != 0).OrderBy(x => x.Name).ToListAsync();
         var adjustment = input.Kind is DocumentKind.CustomerReturn or DocumentKind.SupplierReturn or DocumentKind.Reversal;
         int[] draftProducts = [];
-        if (input.Kind == DocumentKind.Sale && input.SaleDraft != null)
+        if (input.Kind is DocumentKind.Receipt or DocumentKind.Sale && input.SaleDraft != null)
         {
             try { draftProducts = Ledger.ReadSaleDraft(input.SaleDraft).Select(g => g.ProductId).Distinct().ToArray(); }
             catch (BusinessException) { }
         }
         ViewBag.Products = await db.Products.Include(x => x.Carrier)
-            .Where(x => adjustment || x.Carrier.Active ||
+            .Where(x => adjustment || x.Active && x.Carrier.Active && (x.ScopeCompanyId == null || x.ScopeCompanyId == input.CompanyId || input.CompanyId == 0) ||
                 draftProducts.Contains(x.Id) ||
                 input.Id != 0 && db.Lines.Any(line => line.DocumentId == input.Id && line.ProductId == x.Id))
             .OrderBy(x => x.Carrier.SortOrder).ThenBy(x => x.Carrier.Name).ThenBy(x => x.Face).ToListAsync();
@@ -158,7 +186,10 @@ public class DocumentsController(CardDb db, Access access, Ledger ledger, Export
     public async Task<IActionResult> Rate(int company, int? partner, int product, DocumentKind kind)
     {
         if (!await CanEnter(kind, company)) return Forbid();
-        return Json(new { rate = await ledger.Rate(company, partner, product, kind != DocumentKind.Receipt) });
+        var configured = await db.Discounts.AsNoTracking().Where(x => x.CompanyId == company && x.ProductId == product &&
+            x.Outgoing == (kind != DocumentKind.Receipt) && (x.PartnerId == null || x.PartnerId == partner))
+            .OrderByDescending(x => x.PartnerId).FirstOrDefaultAsync();
+        return Json(new { rate = configured?.BaseRate ?? configured?.Rate, baseRate = configured?.BaseRate, compensationRate = configured?.Rate });
     }
 
     [HttpGet]
@@ -187,11 +218,17 @@ public class DocumentsController(CardDb db, Access access, Ledger ledger, Export
         (await access.Has(Perm.Document(kind, "create"), company) || await access.Has(Perm.Document(kind, "edit"), company));
 
     [HttpPost]
-    public async Task<IActionResult> CheckSaleStock(int company, DateOnly date, string rows)
+    public async Task<IActionResult> CheckSaleStock(int company, DateOnly date, string rows, int editingDocument = 0, string? version = null)
     {
         if (!await CanEnter(DocumentKind.Sale, company)) return Forbid();
         if (!ModelState.IsValid) return BadRequest(new { message = "Kiểm tra ngày xuất và dải sêri." });
-        try { return Json(await saleStock.Check(company, date, Ledger.Parse(rows))); }
+        if (editingDocument > 0)
+        {
+            var document = await db.Documents.AsNoTracking().SingleOrDefaultAsync(x => x.Id == editingDocument && x.CompanyId == company && x.Kind == DocumentKind.Sale && x.ConfirmedAt != null);
+            if (document == null || !await access.Has("sale.edit", company) || !await access.Has("sale.confirm", company)) return Forbid();
+            if (version != Convert.ToBase64String(document.Version)) return BadRequest(new { message = "Phiếu đã thay đổi. Tải lại trang." });
+        }
+        try { return Json(await saleStock.Check(company, date, Ledger.Parse(rows), editingDocument)); }
         catch (BusinessException ex) { return BadRequest(new { message = ex.Message }); }
     }
 
@@ -293,6 +330,7 @@ public class DocumentsController(CardDb db, Access access, Ledger ledger, Export
     }
 
     private Task<Document?> Load(int id) => db.Documents.AsNoTracking().Include(x => x.Company).Include(x => x.Partner)
+        .Include(x => x.Original)
         .Include(x => x.DiscountReconciliation)
         .Include(x => x.Lines).ThenInclude(x => x.Product).ThenInclude(x => x.Carrier).SingleOrDefaultAsync(x => x.Id == id);
 
@@ -306,6 +344,7 @@ public class DocumentsController(CardDb db, Access access, Ledger ledger, Export
         ViewBag.Edit = await access.Has(Perm.Document(d.Kind, "edit"), d.CompanyId);
         ViewBag.Confirm = await access.Has(Perm.Document(d.Kind, "confirm"), d.CompanyId);
         ViewBag.Adjust = await access.Has("adjust", d.CompanyId);
+        ViewBag.Changes = await db.DocumentChanges.AsNoTracking().Where(x => x.DocumentId == id && x.CompanyId == d.CompanyId).OrderByDescending(x => x.Id).Take(100).ToListAsync();
         ViewBag.Related = await db.Documents.AsNoTracking().Where(x => x.OriginalId == id).OrderByDescending(x => x.Id)
             .Select(x => new { x.Id, x.Number }).ToListAsync();
         var movementId = d.Kind == DocumentKind.TransferIn ? d.LinkedId : id;
@@ -355,7 +394,7 @@ public class DocumentsController(CardDb db, Access access, Ledger ledger, Export
 }
 
 public record DocumentListRow(int Id, DocumentKind Kind, string Number, DateOnly Date, int CompanyId, string Company,
-    string? Partner, long Quantity, decimal Face, decimal Amount, bool Confirmed, string Actor);
+    string? Partner, long Quantity, decimal Face, decimal Amount, bool Confirmed, string Actor, decimal Commission = 0);
 
 
 

@@ -1,0 +1,71 @@
+@model DashboardData
+@{
+    string N(decimal value) => DocumentExport.N(value);
+    var reportOn = (bool)ViewBag.ReportAvailable;
+    var stockOn = (bool)ViewBag.StockAvailable;
+    var electronicOn = (bool)ViewBag.ElectronicAvailable;
+    var topupNominal = Model.ElectronicStock.Where(x => x.Type == "topup").Sum(x => x.Nominal);
+    var customerCommission = Model.Period.CustomerCommission + Model.ProjectedCommission + Model.ClosedCommission;
+}
+@if (reportOn)
+{
+    <section class="dashboard-section" aria-label="Doanh số trong kỳ">
+        <div class="dashboard-section-heading"><h2>Doanh số trong kỳ</h2><span>@Model.From.ToString("dd/MM/yyyy") – @Model.To.ToString("dd/MM/yyyy")</span></div>
+        <div class="metrics dashboard-sales">
+            <section class="metric"><div><small>Mệnh giá đã bán</small><strong>@N(Model.Period.Face)</strong><span class="unit">đ</span><p>Tổng mệnh giá trước chiết khấu</p></div></section>
+            <section class="metric"><div><small>Tiền bán cho khách</small><strong>@N(Model.Period.Revenue)</strong><span class="unit">đ</span><p>Sau chiết khấu thật, trước hoa hồng</p></div></section>
+            @if (Model.SalesCost) { <section class="metric"><div><small>Giá vốn hàng đã bán</small><strong>@N(Model.Period.Cost)</strong><span class="unit">đ</span><p>Tiền hàng theo chiết khấu thật</p></div></section> }
+        </div>
+    </section>
+    @if (Model.SalesCost || Model.CommissionAvailable || Model.Profit)
+    {
+        <section class="dashboard-section" aria-label="Hoa hồng và lợi nhuận">
+            <div class="dashboard-section-heading"><h2>Hoa hồng và lợi nhuận</h2></div>
+            <div class="metrics dashboard-finance">
+                @if (Model.SalesCost)
+                {
+                    <section class="metric dashboard-earned"><div><small>Hoa hồng được hưởng</small><strong>@N(Model.Period.EarnedCommission)</strong><span class="unit">đ</span><p>Từ nguồn nhập thẻ giấy đã bán</p></div></section>
+                }
+                @if (Model.CommissionAvailable)
+                {
+                    <section class="metric dashboard-payable"><div><small>Hoa hồng trả khách</small><strong>@N(customerCommission)</strong><span class="unit">đ</span>
+                        <dl class="dashboard-commission-detail">
+                            @if (Model.Type is "all" or "paper") { <div><dt>Thẻ giấy</dt><dd>@N(Model.Period.CustomerCommission) đ</dd></div> }
+                            @if (electronicOn) {
+                                <div><dt>Điện tử dự kiến</dt><dd>@N(Model.ProjectedCommission) đ</dd></div>
+                                @if (Model.ClosedCommission != 0) { <div><dt>Điện tử đã chốt</dt><dd>@N(Model.ClosedCommission) đ</dd></div> }
+                            }
+                        </dl>
+                    </div></section>
+                }
+                @if (Model.Profit)
+                {
+                    <section class="metric dashboard-profit"><div>
+                        <span class="metric-label"><small>Lợi nhuận cuối</small><button type="button" class="profit-toggle" data-profit-toggle aria-controls="dashboard-profit" aria-pressed="false" aria-label="Hiện lợi nhuận" title="Hiện lợi nhuận"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" /><circle cx="12" cy="12" r="3" /><path d="m3 3 18 18" data-profit-eye-slash /></svg></button></span>
+                        <strong id="dashboard-profit" aria-live="polite"><span data-profit-mask>***</span><span data-profit-value hidden class="@(Model.ProfitAfterCommission < 0 ? "dashboard-loss" : "dashboard-gain")">@N(Model.ProfitAfterCommission)</span></strong><span class="unit" data-profit-unit hidden>đ</span>
+                        <p>Tiền bán − giá vốn + hoa hồng hưởng − hoa hồng trả khách</p>
+                    </div></section>
+                }
+            </div>
+        </section>
+    }
+}
+@if (stockOn)
+{
+    <section class="dashboard-section" aria-label="Tồn kho">
+        <div class="dashboard-section-heading"><h2>Tồn kho</h2><span>Đến @Model.To.ToString("dd/MM/yyyy")</span></div>
+        @if (Model.Quantity == 0 && topupNominal == 0)
+        {
+            <div class="panel dashboard-stock-empty"><svg class="icon" aria-hidden="true"><use href="#i-box" /></svg><div><b>Không có tồn kho</b><span>Không có số dư tồn trong phạm vi và thời gian đang chọn.</span></div></div>
+        }
+        else
+        {
+            <div class="metrics dashboard-stock">
+                @if (Model.Type != "topup") { <section class="metric"><div><small>Thẻ giấy và Pincode còn lại</small><strong>@N(Model.Quantity)</strong><span class="unit">thẻ</span></div></section> }
+                @if (electronicOn && Model.Type is "all" or "topup") { <section class="metric"><div><small>Mệnh giá Topup còn lại</small><strong>@N(topupNominal)</strong><span class="unit">đ</span></div></section> }
+                @if (Model.Cost) { <section class="metric"><div><small>Giá trị tồn kho</small><strong>@N(Model.StockValue)</strong><span class="unit">đ</span></div></section> }
+            </div>
+        }
+    </section>
+}
+@if (!reportOn && !stockOn) { <section class="panel empty">Chưa có công ty hoặc quyền xem doanh số và tồn kho.</section> }

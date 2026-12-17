@@ -26,6 +26,12 @@
             globalCompany.dispatchEvent(new Event('card:refresh'));
         }
         period.textContent = values.period;
+        const exportLink = document.querySelector('[data-paper-report-export]');
+        if (exportLink) {
+            const url = new URL(exportLink.href);
+            for (const name of ['company', 'from', 'to']) url.searchParams.set(name, values[name]);
+            exportLink.href = url;
+        }
     }
 
     async function load(url, historyMode) {

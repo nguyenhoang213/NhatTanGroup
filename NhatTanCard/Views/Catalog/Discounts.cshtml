@@ -1,4 +1,4 @@
-﻿@model List<DiscountRow>
+@model List<DiscountRow>
 @{
     ViewData["Title"] = "Chiết khấu";
     int company = ViewBag.Company;
@@ -10,7 +10,7 @@
     var selectedCompany = companies.FirstOrDefault(x => x.Id == company)?.Name ?? "Chưa chọn công ty";
     var selectedPartner = partners.FirstOrDefault(x => x.Id == partner)?.Name ?? "Mặc định chung";
 }
-<div class="pagehead"><div><h1>Chiết khấu</h1><p>Thiết lập mức mặc định hoặc mức riêng theo đối tác và mệnh giá.</p></div></div>
+<div class="pagehead"><div><h1>Chiết khấu thẻ giấy</h1><p>Chiết khấu tính tiền hàng. Để trống chiết khấu bù sẽ dùng chiết khấu; phần bù cao hơn được tách thành hoa hồng.</p></div></div>
 <div class="tabs" data-ajax-tabs><a class="@(!outgoing ? "active" : null)" asp-route-company="@company" asp-route-outgoing="false">Chiết khấu nhập</a>
 <a class="@(outgoing ? "active" : null)" asp-route-company="@company" asp-route-outgoing="true">Chiết khấu xuất</a></div>
 <form data-ajax-list method="get" asp-action="Discounts" class="filters" data-discount-scope><input type="hidden" name="outgoing" value="@outgoing.ToString().ToLowerInvariant()" />
@@ -23,20 +23,28 @@
     <div class="panel-head"><h2>@(outgoing ? "Chiết khấu xuất" : "Chiết khấu nhập") · @selectedCompany · @selectedPartner</h2></div>
     @if (edit)
     {
-        <div class="panel-head"><div class="actions"><label for="discount-bulk">Chiết khấu hàng loạt (%)</label><input id="discount-bulk" type="number" min="0" max="100" step="0.0001" style="width:100px" />
-        <button class="btn" type="button" data-discount-bulk>Điền các dòng đã chọn</button></div><button class="btn primary">Lưu thay đổi</button></div>
+        <div class="panel-head discount-bulk-toolbar"><div class="actions discount-bulk-fields">
+            <label>Chiết khấu thật (%)<input id="discount-bulk-base" type="text" inputmode="decimal" data-rate-input pattern="(?:100(?:[.,]0{1,4})?|[0-9]{1,2}(?:[.,][0-9]{1,4})?)" placeholder="Giữ nguyên" /></label>
+            <label>Chiết khấu bù (%)<input id="discount-bulk" type="text" inputmode="decimal" data-rate-input pattern="(?:100(?:[.,]0{1,4})?|[0-9]{1,2}(?:[.,][0-9]{1,4})?)" placeholder="Giữ nguyên" /></label>
+            <button class="btn" type="button" data-discount-bulk>Điền các dòng đã chọn</button>
+        </div><button class="btn primary">Lưu thay đổi</button></div>
     }
     <p class="form-error" role="alert"></p>
-    <div class="table-wrap"><table><thead><tr>@if (edit) { <th><input type="checkbox" aria-label="Chọn tất cả" data-select-all /></th> }<th>Nhà mạng</th><th class="num">Mệnh giá</th><th>Chiết khấu (%)</th></tr></thead><tbody>
+    <div class="table-wrap"><table><thead><tr>@if (edit) { <th><input type="checkbox" aria-label="Chọn tất cả" data-select-all /></th> }<th>Nhà mạng</th><th class="num">Mệnh giá</th><th>Chiết khấu (%)</th><th>Chiết khấu bù (%)</th></tr></thead><tbody>
     @foreach (var row in Model)
     {
         <tr data-product="@row.Product.Id">
             @if (edit) { <td><input type="checkbox" class="mark" aria-label="Chọn @row.Product.Carrier.Name @row.Product.Face" /></td> }
             <td>@row.Product.Carrier.Name · @(row.Product.Code ?? ProductCodes.Default(row.Product.CarrierId, row.Product.Face))</td><td class="num">@DocumentExport.N(row.Product.Face)</td><td>
+            @if (edit) {
+                var baseRate = row.BaseRate?.ToString("0.####", CultureInfo.InvariantCulture) ?? "";
+                <input aria-label="Chiết khấu @row.Product.Carrier.Name @row.Product.Face" class="rate base-rate" type="text" inputmode="decimal" data-rate-input pattern="(?:100(?:[.,]0{1,4})?|[0-9]{1,2}(?:[.,][0-9]{1,4})?)" value="@baseRate" data-original="@baseRate" style="max-width:160px" placeholder="Chưa thiết lập" />
+            } else { <span>@(row.BaseRate?.ToString("0.####", CultureInfo.GetCultureInfo("vi-VN")) ?? "—")</span> }
+            </td><td>
             @if (edit)
             {
                 var rate = row.Rate?.ToString("0.####", CultureInfo.InvariantCulture) ?? "";
-                <input aria-label="Chiết khấu @row.Product.Carrier.Name @row.Product.Face" class="rate" type="number" min="0" max="100" step="0.0001" value="@rate" data-original="@rate" style="max-width:160px" placeholder="Chưa thiết lập" />
+                <input aria-label="Chiết khấu bù @row.Product.Carrier.Name @row.Product.Face" class="rate compensation-rate" type="text" inputmode="decimal" data-rate-input pattern="(?:100(?:[.,]0{1,4})?|[0-9]{1,2}(?:[.,][0-9]{1,4})?)" value="@rate" data-original="@rate" style="max-width:160px" placeholder="Dùng chiết khấu" />
             }
             else { <span>@(row.Rate?.ToString("0.####", CultureInfo.GetCultureInfo("vi-VN")) ?? "—")</span> }
             </td>

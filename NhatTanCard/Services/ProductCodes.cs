@@ -11,5 +11,5 @@ public static class ProductCodes
     }
 
     public static string Label(Product product) => $"{product.Code ?? Default(product.CarrierId, product.Face)} · " +
-        $"{product.Carrier.Name} · {DocumentExport.N(product.Face)} ₫";
+        (product.Name ?? $"{product.Carrier.Name} · {DocumentExport.N(product.Face)} ₫");
 }

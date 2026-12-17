@@ -1,28 +1,36 @@
-﻿@model List<Partner>
+@model List<Partner>
 @{
     ViewData["Title"] = "Đối tác";
     int page = ViewBag.Page;
-    string Kind(PartnerKind kind) => kind == PartnerKind.Both ? "Nhà cung cấp và khách hàng" : kind == PartnerKind.Supplier ? "Nhà cung cấp" : "Khách hàng";
+    var electronicUsage = (Dictionary<int, string>)ViewBag.ElectronicUsage;
+    var setupCompanies = (List<Company>)ViewBag.ElectronicSetupCompanies;
+    var partnerCompanies = (Dictionary<int, string[]>)ViewBag.PartnerCompanies;
+    string Kind(PartnerKind kind) => kind == PartnerKind.Both ? "Nhà cung cấp / Khách hàng" : kind == PartnerKind.Supplier ? "Nhà cung cấp" : "Khách hàng";
+    string Scope(PartnerCardScope scope) => scope == PartnerCardScope.Both ? "Cả hai" : scope == PartnerCardScope.Paper ? "Thẻ giấy" : "Thẻ điện tử";
 }
 <div class="pagehead"><div><h1>Đối tác</h1></div><button class="btn primary" type="button" data-open="partner-dialog" data-record="{}">+ Thêm đối tác</button></div>
-<form data-ajax-list method="get" class="filters"><label>Tìm đối tác<input name="search" type="search" value="@ViewBag.Search" placeholder="Mã hoặc tên" /></label><button class="btn">Tìm</button></form>
-<div class="panel flush"><div class="table-wrap"><table><thead><tr><th>Mã</th><th>Tên đối tác</th><th>Loại</th><th>Mã số thuế</th><th>Địa chỉ</th><th>Người liên hệ</th><th>Số điện thoại</th><th></th></tr></thead><tbody>
+<nav class="tabs" aria-label="Lọc vai trò đối tác">@foreach (var tab in new[] { ("all", "Tất cả"), ("supplier", "Nhà cung cấp"), ("customer", "Đối tác") }) { <a class="@(ViewBag.Role == tab.Item1 ? "active" : null)" asp-route-role="@tab.Item1" asp-route-search="@ViewBag.Search">@tab.Item2</a> }</nav>
+<form data-ajax-list method="get" class="filters"><input type="hidden" name="role" value="@ViewBag.Role" /><label>Tìm đối tác<input name="search" type="search" value="@ViewBag.Search" placeholder="Mã hoặc tên" /></label><button class="btn">Tìm</button></form>
+<div class="panel flush"><div class="table-wrap"><table><thead><tr><th>Mã</th><th>Tên đối tác</th><th>Loại đối tác</th><th>Loại thẻ</th><th>Công ty sử dụng điện tử</th><th>Mã số thuế</th><th>Địa chỉ</th><th>Người liên hệ</th><th>Số điện thoại</th><th></th></tr></thead><tbody>
 @foreach (var row in Model)
 {
-    var json = System.Text.Json.JsonSerializer.Serialize(row);
-    <tr><td>@row.Code</td><td><b>@row.Name</b></td><td>@Kind(row.Kind)</td><td>@row.TaxCode</td><td>@row.Address</td><td>@row.Contact</td><td>@row.Phone</td><td><button class="btn small" type="button" data-open="partner-dialog" data-record="@json">Sửa</button></td></tr>
+    var json = System.Text.Json.JsonSerializer.Serialize(new { row.Id, row.Code, row.Name, row.Kind, row.CardScope, row.TaxCode, row.Contact, row.Phone, row.Address, row.Note, ElectronicCompanies = partnerCompanies.GetValueOrDefault(row.Id, []) });
+    <tr><td>@row.Code</td><td><b>@row.Name</b></td><td>@Kind(row.Kind)</td><td>@Scope(row.CardScope)</td><td>@electronicUsage.GetValueOrDefault(row.Id, "Chưa thiết lập")</td><td>@row.TaxCode</td><td>@row.Address</td><td>@row.Contact</td><td>@row.Phone</td><td><button class="btn small" type="button" data-open="partner-dialog" data-record="@json">Sửa</button></td></tr>
 }
-@if (Model.Count == 0) { <tr><td colspan="8" class="empty">Chưa có đối tác phù hợp.</td></tr> }
+@if (Model.Count == 0) { <tr><td colspan="10" class="empty">Chưa có đối tác phù hợp.</td></tr> }
 </tbody></table></div></div>
-<div class="pager">@if (page > 1) { <a class="btn" asp-route-page="@(page - 1)" asp-route-search="@ViewBag.Search">Trang trước</a> }
-<span>Trang @(page)</span>@if ((bool)ViewBag.More) { <a class="btn" asp-route-page="@(page + 1)" asp-route-search="@ViewBag.Search">Trang tiếp</a> }</div>
+<div class="pager">@if (page > 1) { <a class="btn" asp-route-page="@(page - 1)" asp-route-search="@ViewBag.Search" asp-route-role="@ViewBag.Role">Trang trước</a> }
+<span>Trang @(page)</span>@if ((bool)ViewBag.More) { <a class="btn" asp-route-page="@(page + 1)" asp-route-search="@ViewBag.Search" asp-route-role="@ViewBag.Role">Trang tiếp</a> }</div>
 <dialog id="partner-dialog"><div class="dialog-head"><h2>Thông tin đối tác</h2><button class="btn small" data-close type="button">Đóng</button></div>
 <form asp-action="Partner" method="post" class="stack" data-ajax>
     <input type="hidden" name="Id" value="0" />
     <div class="grid-form"><label>Mã đối tác<input name="Code" maxlength="30" required /></label><label>Tên đối tác<input name="Name" maxlength="150" required /></label>
-    <label>Loại<select name="Kind"><option value="1">Nhà cung cấp</option><option value="2">Khách hàng</option><option value="3">Cả hai</option></select></label>
+    <label>Loại đối tác<select name="Kind"><option value="1">Nhà cung cấp</option><option value="2">Khách hàng</option><option value="3">Cả hai</option></select></label>
+    <label>Loại thẻ<select name="CardScope"><option value="3">Cả hai</option><option value="2">Thẻ điện tử</option><option value="1">Thẻ giấy</option></select></label>
+    @if (setupCompanies.Count > 0) { <fieldset class="partner-company-field" data-partner-companies><legend>Công ty sử dụng điện tử</legend><input type="hidden" name="ConfigureElectronicCompanies" value="true" /><details class="company-picker"><summary class="select-trigger"><span data-company-summary>Chọn công ty</span></summary><div class="company-picker-menu"><input type="search" data-company-search placeholder="Tìm công ty…" aria-label="Tìm công ty" /><div class="company-picker-options">@foreach (var c in setupCompanies) { <label><input type="checkbox" name="ElectronicCompanies" value="@c.Id" /> <span>@c.Name</span></label> }</div></div></details></fieldset> }
     <label>Mã số thuế<input name="TaxCode" maxlength="30" /></label><label>Người liên hệ<input name="Contact" maxlength="100" /></label>
     <label>Số điện thoại<input name="Phone" maxlength="40" /></label><label class="span-all">Địa chỉ<input name="Address" maxlength="250" /></label>
     <label class="span-all">Ghi chú<textarea name="Note" maxlength="500"></textarea></label></div><p class="form-error" role="alert"></p><div><button class="btn primary">Lưu đối tác</button></div>
 </form></dialog>
+
 @section Scripts { <script src="~/js/catalog.js" asp-append-version="true"></script> }

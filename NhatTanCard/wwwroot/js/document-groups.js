@@ -1,13 +1,18 @@
-window.cardDocumentGroups = ({ container, groupTemplate, groupFields, rangeTemplate, number, cents, requestRate, renderTotals, feedback }) => {
+window.cardDocumentGroups = ({ container, groupTemplate, groupFields, rangeTemplate, number, cents, requestRate, renderTotals, feedback, allowPending = false }) => {
     const groups = () => [...container.querySelectorAll('.serial-group')];
     const ranges = group => [...group.querySelectorAll('.serial-range')];
     const allRanges = () => groups().flatMap(ranges);
     const input = (row, name) => row.querySelector('.' + name);
     const digits = /^[0-9]{1,38}$/;
     const maxQuantity = 1000000000000n;
+    const quantityFormat = new Intl.NumberFormat('en-US');
+    const rawQuantity = value => String(value ?? '').replace(/,/g, '').trim();
+    const formatQuantity = value => /^[0-9]{1,13}$/.test(rawQuantity(value)) ? quantityFormat.format(BigInt(rawQuantity(value))) : value;
     const hasEntry = row => Boolean(input(row, 'start').value.trim() || input(row, 'end').value.trim() || input(row, 'qty').value.trim());
     const activeGroup = group => ranges(group).some(hasEntry);
     const rateField = group => input(group, 'rate');
+    const actualRate = group => group.dataset.baseOverride ?? group.dataset.baseRate ?? rateField(group).value;
+    const savedBaseRate = group => group.dataset.baseOverride === undefined || group.dataset.baseOverride === '' ? null : cardRate.number(group.dataset.baseOverride);
     const changed = () => container.dispatchEvent(new Event('card:serial-change'));
     let rateVersion = 0;
 
@@ -17,9 +22,11 @@ window.cardDocumentGroups = ({ container, groupTemplate, groupFields, rangeTempl
         const qtyField = input(row, 'qty');
         const start = startField.value.trim();
         const end = endField.value.trim();
-        const qty = qtyField.value.trim();
+        const qty = rawQuantity(qtyField.value);
         const countMode = row.dataset.mode === 'count';
         if (!start && !end && !qty) return {};
+        if (allowPending && !required && !start && !end && countMode && /^[0-9]{1,13}$/.test(qty) && BigInt(qty) >= 1n && BigInt(qty) <= maxQuantity)
+            return { quantity: BigInt(qty), pending: true };
 
         const error = (message, field) => {
             if (countMode) endField.value = '';
@@ -44,7 +51,7 @@ window.cardDocumentGroups = ({ container, groupTemplate, groupFields, rangeTempl
         const quantity = BigInt(end) - BigInt(start) + 1n;
         if (quantity < 1n) return error('Sêri cuối phải từ sêri đầu trở lên.', endField);
         if (quantity > maxQuantity) return error('Dải tối đa 1.000.000.000.000 thẻ.', endField);
-        qtyField.value = quantity.toString();
+        qtyField.value = quantityFormat.format(quantity);
         return { start, end, quantity };
     }
 
@@ -58,6 +65,7 @@ window.cardDocumentGroups = ({ container, groupTemplate, groupFields, rangeTempl
     function showGroupError(group, message, field) {
         input(group, 'product').removeAttribute('aria-invalid');
         rateField(group).removeAttribute('aria-invalid');
+        input(group, 'base-rate').removeAttribute('aria-invalid');
         if (message && field) field.setAttribute('aria-invalid', 'true');
         group.querySelector('.group-feedback').textContent = message || '';
     }
@@ -65,26 +73,30 @@ window.cardDocumentGroups = ({ container, groupTemplate, groupFields, rangeTempl
     function refresh(required = false) {
         const entries = [];
         const errors = [];
-        const totals = { quantity: 0n, face: 0n, amount: 0n, outstanding: false };
+        const totals = { quantity: 0n, face: 0n, amount: 0n, commission: 0n, outstanding: false, pending: false };
         const intervals = new Map();
         for (const group of groups()) {
             const type = input(group, 'product');
             const option = type.selectedOptions[0];
             const rate = rateField(group);
+            const effectiveRate = actualRate(group);
+            input(group, 'base-rate').value = cardRate.format(effectiveRate);
             const active = activeGroup(group);
             const validType = Boolean(type.value && option && !option.disabled);
-            const validRate = rate.value !== '' && rate.validity.valid;
+            const validRate = effectiveRate !== '' && Number.isFinite(cardRate.number(effectiveRate)) && cardRate.number(effectiveRate) >= 0 && cardRate.number(effectiveRate) <= 100 && input(group, 'base-rate').validity.valid && rate.validity.valid;
             const groupError = active && !validType ? 'Chọn loại thẻ đang sử dụng cho nhóm này.'
                 : active && (required || rate.value !== '') && !validRate ? 'Nhập chiết khấu từ 0 đến 100%, tối đa 4 chữ số thập phân.' : '';
-            const groupField = !validType ? type : rate;
+            const groupField = !validType ? type : !input(group, 'base-rate').validity.valid ? input(group, 'base-rate') : rate;
             showGroupError(group, groupError, groupField);
             if (groupError) errors.push(groupField);
             let qty = 0n;
             let face = 0n;
             let amount = 0n;
             let outstanding = false;
+            let pending = false;
             for (const row of ranges(group)) {
                 const range = readRange(row, required);
+                row.classList.toggle('range-pending', Boolean(range.pending));
                 showRangeError(row, range.error, range.field);
                 const lineAmount = row.querySelector('[data-range-amount]');
                 lineAmount.textContent = '—';
@@ -94,9 +106,12 @@ window.cardDocumentGroups = ({ container, groupTemplate, groupFields, rangeTempl
                     if (hasEntry(row)) outstanding = true;
                     continue;
                 }
-                const key = option.dataset.carrierId + '/' + range.start.length;
-                if (!intervals.has(key)) intervals.set(key, []);
-                intervals.get(key).push({ row, start: range.start, end: range.end });
+                if (!range.pending) {
+                    const key = option.dataset.carrierId + '/' + range.start.length;
+                    if (!intervals.has(key)) intervals.set(key, []);
+                    intervals.get(key).push({ row, start: range.start, end: range.end });
+                }
+                pending ||= Boolean(range.pending);
                 qty += range.quantity;
                 const nominal = range.quantity * BigInt(option.dataset.face);
                 face += nominal * 100n;
@@ -104,21 +119,29 @@ window.cardDocumentGroups = ({ container, groupTemplate, groupFields, rangeTempl
                     outstanding = true;
                     continue;
                 }
-                const percent = BigInt(Math.round(Number(rate.value) * 10000));
+                const percent = BigInt(Math.round(cardRate.number(effectiveRate) * 10000));
                 const net = (nominal * (1000000n - percent) + 5000n) / 10000n;
                 lineAmount.textContent = cents(net);
                 amount += net;
-                entries.push({
+                if (rate.value !== '' && rate.validity.valid) {
+                    const compensation = BigInt(Math.round(cardRate.number(rate.value) * 10000));
+                    const settled = (nominal * (1000000n - compensation) + 5000n) / 10000n;
+                    if (net > settled) totals.commission += net - settled;
+                }
+                if (!range.pending) entries.push({
                     productId: Number(type.value), start: range.start, end: range.end,
-                    rate: rate.dataset.manual === 'true' ? Number(rate.value) : null
+                    rate: rate.dataset.manual === 'true' && rate.value !== '' ? cardRate.number(rate.value) : null,
+                    baseRate: savedBaseRate(group)
                 });
             }
             group.querySelector('[data-group-total=qty]').textContent = number.format(qty);
             group.querySelector('[data-group-total=amount]').textContent = outstanding ? '—' : cents(amount);
+            group.querySelectorAll('[data-group-total]').forEach(field => field.classList.toggle('provisional-total', pending));
             totals.quantity += qty;
             totals.face += face;
             totals.amount += amount;
             totals.outstanding ||= outstanding;
+            totals.pending ||= pending;
         }
         for (const list of intervals.values()) {
             list.sort((a, b) => a.start < b.start ? -1 : a.start > b.start ? 1 : 0);
@@ -140,17 +163,18 @@ window.cardDocumentGroups = ({ container, groupTemplate, groupFields, rangeTempl
 
     async function fillRate(group) {
         const rate = rateField(group);
-        if (rate.dataset.manual === 'true') return;
         const version = String(++rateVersion);
         rate.dataset.request = version;
-        rate.value = '';
+        if (rate.dataset.manual !== 'true') rate.value = '';
+        delete group.dataset.baseRate;
         refresh();
         const productId = input(group, 'product').value;
         if (!productId || input(group, 'product').selectedOptions[0]?.disabled) return;
         try {
             const result = await requestRate(productId);
-            if (group.isConnected && rate.dataset.request === version && rate.dataset.manual !== 'true') {
-                rate.value = result?.rate ?? '';
+            if (group.isConnected && rate.dataset.request === version) {
+                if (result?.baseRate !== null && result?.baseRate !== undefined) group.dataset.baseRate = String(result.baseRate);
+                if (rate.dataset.manual !== 'true') rate.value = cardRate.format(result?.compensationRate ?? (result?.baseRate == null ? result?.rate : null));
                 refresh();
             }
         } catch (error) {
@@ -162,7 +186,7 @@ window.cardDocumentGroups = ({ container, groupTemplate, groupFields, rangeTempl
         const row = rangeTemplate.content.firstElementChild.cloneNode(true);
         input(row, 'start').value = values.start ?? '';
         input(row, 'end').value = values.end ?? '';
-        input(row, 'qty').value = values.qty ?? '';
+        input(row, 'qty').value = formatQuantity(values.qty ?? '');
         row.dataset.mode = values.byCount || values.qty && !values.end ? 'count' : 'end';
         if (after) after.after(row);
         else group.querySelector('.serial-group-footer').before(row);
@@ -179,7 +203,7 @@ window.cardDocumentGroups = ({ container, groupTemplate, groupFields, rangeTempl
         row.remove();
     }
 
-    function addGroup(productId, percent) {
+    function addGroup(productId, percent, baseRate) {
         const group = groupTemplate.content.firstElementChild.cloneNode(true);
         const row = addRange(group);
         const [product, discount] = groupFields.content.cloneNode(true).children;
@@ -187,8 +211,9 @@ window.cardDocumentGroups = ({ container, groupTemplate, groupFields, rangeTempl
         row.cells[1].append(discount);
         input(group, 'product').value = productId ?? '';
         const rate = rateField(group);
-        rate.value = percent ?? '';
+        rate.value = cardRate.format(percent);
         rate.dataset.manual = String(percent !== null && percent !== undefined);
+        if (baseRate !== null && baseRate !== undefined) group.dataset.baseOverride = String(baseRate);
         container.tFoot.before(group);
         return group;
     }
@@ -198,19 +223,19 @@ window.cardDocumentGroups = ({ container, groupTemplate, groupFields, rangeTempl
         if (allRanges().filter(hasEntry).length + lines.length > 500)
             throw Error('Tối đa 500 dải sêri trên mỗi phiếu.');
         if (groups().length === 1 && !activeGroup(groups()[0]) && !input(groups()[0], 'product').value) groups()[0].remove();
-        const key = (productId, rate) => productId + '/' + (rate ?? '');
+        const key = (productId, rate, baseRate) => productId + '/' + (rate == null ? '' : cardRate.number(rate)) + '/' + (baseRate ?? '');
         const byKey = new Map();
         const added = [];
         for (const group of groups()) {
             const rate = rateField(group);
-            const id = key(input(group, 'product').value, rate.dataset.manual === 'true' ? rate.value : null);
+            const id = key(input(group, 'product').value, rate.dataset.manual === 'true' ? rate.value : null, group.dataset.baseOverride);
             if (!byKey.has(id)) byKey.set(id, group);
         }
         for (const line of lines) {
-            const id = key(line.productId, line.rate);
+            const id = key(line.productId, line.rate, line.baseRate);
             let group = byKey.get(id);
             if (!group) {
-                group = addGroup(line.productId, line.rate);
+                group = addGroup(line.productId, line.rate, line.baseRate);
                 byKey.set(id, group);
                 added.push(group);
             }
@@ -261,8 +286,16 @@ window.cardDocumentGroups = ({ container, groupTemplate, groupFields, rangeTempl
     container.addEventListener('input', event => {
         const field = event.target;
         const row = field.closest('.serial-range');
+        if (row && field.matches('.qty')) {
+            const digitsBefore = field.value.slice(0, field.selectionStart).replace(/[^0-9]/g, '').length;
+            field.value = formatQuantity(field.value);
+            let caret = 0, remaining = digitsBefore;
+            while (remaining > 0 && caret < field.value.length) if (field.value[caret++] !== ',') remaining--;
+            field.setSelectionRange(caret, caret);
+        }
         if (row && field.matches('.end,.qty')) row.dataset.mode = field.matches('.qty') ? 'count' : 'end';
         if (field.matches('.rate')) field.dataset.manual = 'true';
+        if (field.matches('.base-rate')) field.closest('.serial-group').dataset.baseOverride = field.value;
         feedback.textContent = '';
         refresh();
         if (row) changed();
@@ -270,12 +303,17 @@ window.cardDocumentGroups = ({ container, groupTemplate, groupFields, rangeTempl
     container.addEventListener('change', event => {
         const field = event.target;
         if (field.matches('.product')) {
+            delete field.closest('.serial-group').dataset.baseOverride;
             fillRate(field.closest('.serial-group'));
             changed();
         }
         if (field.matches('.rate') && field.value === '') {
             field.dataset.manual = 'false';
             fillRate(field.closest('.serial-group'));
+        }
+        if (field.matches('.base-rate') && field.value === '') {
+            delete field.closest('.serial-group').dataset.baseOverride;
+            refresh();
         }
     });
     container.addEventListener('click', event => {
@@ -302,6 +340,12 @@ window.cardDocumentGroups = ({ container, groupTemplate, groupFields, rangeTempl
     });
     container.addEventListener('keydown', event => {
         const row = event.target.closest('.serial-range');
+        if (row && event.key === 'Tab' && event.target.matches('.qty') && !event.ctrlKey && !event.altKey && !event.metaKey) {
+            const fields = allRanges().map(row => input(row, 'qty')).filter(field => !field.disabled && field.getClientRects().length);
+            const next = fields[fields.indexOf(event.target) + (event.shiftKey ? -1 : 1)];
+            if (next) { event.preventDefault(); next.focus(); next.select(); }
+            return;
+        }
         if (!row || event.key !== 'Enter' || event.isComposing || !event.target.matches('input')) return;
         event.preventDefault();
         if (event.target.matches('.start')) return input(row, 'end').focus();
@@ -353,7 +397,7 @@ window.cardDocumentGroups = ({ container, groupTemplate, groupFields, rangeTempl
         },
         initializeDraft(draft) {
             for (const values of draft) {
-                const group = addGroup(values.productId, values.manual ? values.rate : null);
+                const group = addGroup(values.productId, values.manual ? values.rate : null, values.baseRate);
                 for (const row of values.ranges) addRange(group, { ...row, qty: row.quantity });
                 if (values.ranges.length) removeRange(group, group.firstElementChild);
             }
@@ -363,27 +407,31 @@ window.cardDocumentGroups = ({ container, groupTemplate, groupFields, rangeTempl
         draft() {
             return groups().filter(group => activeGroup(group) || input(group, 'product').value).map(group => ({
                 productId: Number(input(group, 'product').value),
-                rate: rateField(group).value,
+                rate: rateField(group).value.replace(',', '.'),
                 manual: rateField(group).dataset.manual === 'true',
+                baseRate: savedBaseRate(group),
                 ranges: ranges(group).filter(hasEntry).map(row => ({
                     start: input(row, 'start').value, end: input(row, 'end').value,
-                    quantity: input(row, 'qty').value, byCount: row.dataset.mode === 'count'
+                    quantity: rawQuantity(input(row, 'qty').value), byCount: row.dataset.mode === 'count'
                 }))
             }));
         },
         stockEntries() {
             return groups().flatMap(group => ranges(group).filter(hasEntry).map(row => {
                 const type = input(group, 'product');
-                const { start, end, quantity } = readRange(row, false);
-                return { row, productId: Number(type.value), start, end,
-                    quantity: quantity && !type.selectedOptions[0]?.disabled ? quantity : null };
+                const { start, end, quantity, pending } = readRange(row, false);
+                return { row, productId: Number(type.value), start, end, pending,
+                    quantity: quantity && !pending && !type.selectedOptions[0]?.disabled ? quantity : null };
             }));
         },
         refreshRates: () => groups().forEach(fillRate),
-        applyRate(value) {
+        applyRate(value, baseRate) {
             groups().forEach(group => {
-                rateField(group).value = value;
-                rateField(group).dataset.manual = 'true';
+                if (value !== '') {
+                    rateField(group).value = cardRate.format(value);
+                    rateField(group).dataset.manual = 'true';
+                }
+                if (baseRate !== undefined && baseRate !== '') group.dataset.baseOverride = String(cardRate.number(baseRate));
             });
             refresh();
         },

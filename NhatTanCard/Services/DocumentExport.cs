@@ -18,12 +18,21 @@ public static class DocumentExport
         foreach (var line in d.Lines)
         {
             string[] cells = [line.CarrierName ?? "", N(line.Face), line.Start, line.End, N(line.Quantity)];
-            rows.Add(new(visible ? [.. cells, N(line.Rate), N(line.Amount)] : cells));
+            var money = new List<string> { N(line.Rate), line.CompensationRate.HasValue ? N(line.CompensationRate.Value) : "", N(line.Amount) };
+            if (showCost) money.Add(N(line.CommissionIncome));
+            money.Add(N(line.CommissionExpense));
+            rows.Add(new(visible ? [.. cells, .. money] : cells));
         }
-        rows.Add(new(visible ? ["Tổng cộng", "", "", "", N(d.Lines.Sum(x => x.Quantity)), "", N(d.Lines.Sum(x => x.Amount))]
+        var totalMoney = new List<string> { "", "", N(d.Lines.Sum(x => x.Amount)) };
+        if (showCost) totalMoney.Add(N(d.Lines.Sum(x => x.CommissionIncome)));
+        totalMoney.Add(N(d.Lines.Sum(x => x.CommissionExpense)));
+        rows.Add(new(visible ? ["Tổng cộng", "", "", "", N(d.Lines.Sum(x => x.Quantity)), .. totalMoney]
             : ["Tổng cộng", "", "", "", N(d.Lines.Sum(x => x.Quantity))], true));
         string[] headings = ["Nhà mạng", "Mệnh giá", "Sêri đầu", "Sêri cuối", "Số lượng"];
-        return new(Ledger.Title(d.Kind).ToUpperInvariant(), visible ? [.. headings, "CK (%)", "Thành tiền"] : headings, rows, details);
+        var financialHeaders = new List<string> { "CK thật (%)", "CK bù (%)", "Tiền hàng" };
+        if (showCost) financialHeaders.Add("Hoa hồng hưởng");
+        financialHeaders.Add("Hoa hồng trả khách");
+        return new(Ledger.Title(d.Kind).ToUpperInvariant(), visible ? [.. headings, .. financialHeaders] : headings, rows, details);
     }
 }
 

@@ -1,5 +1,52 @@
-﻿(() => {
+(() => {
+    let sidebarState = {};
+    try { sidebarState = JSON.parse(localStorage.getItem('nhattancard.sidebar.groups') || '{}') || {}; } catch {}
+    window.cardSidebar = () => {
+        document.querySelectorAll('.sidebar .nav-group').forEach(group => {
+            if (group.dataset.ready) return;
+            group.dataset.ready = 'true';
+            const name = group.dataset.group;
+            if (typeof sidebarState[name] === 'boolean') group.open = sidebarState[name];
+            group.addEventListener('toggle', () => {
+                if (group.dataset.compact === 'true') return;
+                sidebarState[name] = group.open;
+                try { localStorage.setItem('nhattancard.sidebar.groups', JSON.stringify(sidebarState)); } catch {}
+            });
+        });
+        queueMicrotask(() => sidebarCompact());
+    };
+    window.cardSidebar();
+    const sidebarCompact = () => {
+        const compact = document.body.classList.contains('collapsed') && !matchMedia('(max-width:768px)').matches;
+        document.querySelectorAll('.sidebar .nav-group').forEach(group => {
+            if (compact) { group.dataset.compact = 'true'; group.open = true; }
+            else if (group.dataset.compact === 'true') {
+                group.open = typeof sidebarState[group.dataset.group] === 'boolean' ? sidebarState[group.dataset.group] : true;
+                delete group.dataset.compact;
+            }
+        });
+    };
     const moneyFormat = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
+    window.cardRate = {
+        number: value => Number(String(value).replace(',', '.')),
+        format: value => String(value ?? '').replace('.', ','),
+        sync(root = document) {
+            root.querySelectorAll('[data-rate-input]').forEach(input => {
+                input.value = this.format(input.value);
+                if (input.dataset.original !== undefined) input.dataset.original = this.format(input.dataset.original);
+            });
+        }
+    };
+    document.addEventListener('input', event => {
+        if (event.target.matches('[data-rate-input]') && !event.isComposing) event.target.value = cardRate.format(event.target.value);
+    }, true);
+    document.addEventListener('formdata', event => {
+        event.target.querySelectorAll('[data-rate-input][name]').forEach(input => {
+            if (!input.disabled) event.formData.set(input.name, input.value.replace(',', '.'));
+        });
+    });
+    cardRate.sync();
+    document.addEventListener('card:content-updated', () => cardRate.sync());
     const moneySelector = '[data-money-integer]';
     window.cardMoney = {
         parse(value) {
@@ -39,6 +86,8 @@
     });
     const menu = document.getElementById('toggle-menu');
     if (localStorage.getItem('card-sidebar') === 'compact') document.body.classList.add('collapsed');
+    sidebarCompact();
+    matchMedia('(max-width:768px)').addEventListener('change', sidebarCompact);
     menu?.addEventListener('click', () => {
         if (window.matchMedia('(max-width: 768px)').matches) {
             menu.setAttribute('aria-expanded', String(document.body.classList.toggle('mobile-menu')));
@@ -46,19 +95,40 @@
             const collapsed = document.body.classList.toggle('collapsed');
             localStorage.setItem('card-sidebar', collapsed ? 'compact' : 'wide');
             menu.setAttribute('aria-expanded', String(!collapsed));
+            sidebarCompact();
         }
     });
-    document.getElementById('global-company')?.addEventListener('change', event => {
+    const companySelector = document.getElementById('global-company');
+    const rememberCompany = value => { document.cookie = 'nhattancard.company=' + encodeURIComponent(value) + '; Path=/; Max-Age=31536000; SameSite=Lax'; };
+    if (companySelector && !document.cookie.split(';').some(part => part.trim().startsWith('nhattancard.company='))) rememberCompany(companySelector.value);
+    companySelector?.addEventListener('change', event => {
         const selected = new CustomEvent('card:company-change', {
             bubbles: true, cancelable: true, detail: event.target.value
         });
-        if (!event.target.dispatchEvent(selected)) return;
+        const navigate = event.target.dispatchEvent(selected);
+        rememberCompany(event.target.value);
+        if (!navigate) return;
         const url = new URL(location.href);
         url.searchParams.set('company', event.target.value);
         url.searchParams.delete('page');
+        if (url.pathname.toLowerCase().startsWith('/electroniccards')) {
+            url.searchParams.delete('partner'); url.searchParams.delete('product');
+        }
         location.assign(url);
     });
     document.addEventListener('click', event => {
+        const profitButton = event.target.closest('[data-profit-toggle]');
+        if (profitButton) {
+            const metric = profitButton.closest('.metric');
+            const reveal = profitButton.getAttribute('aria-pressed') !== 'true';
+            metric.querySelector('[data-profit-value]').hidden = !reveal;
+            metric.querySelector('[data-profit-unit]').hidden = !reveal;
+            metric.querySelector('[data-profit-mask]').hidden = reveal;
+            metric.querySelector('[data-profit-eye-slash]').toggleAttribute('hidden', reveal);
+            profitButton.setAttribute('aria-pressed', String(reveal));
+            const label = reveal ? 'Ẩn lợi nhuận' : 'Hiện lợi nhuận';
+            profitButton.setAttribute('aria-label', label); profitButton.title = label;
+        }
         const dialogButton = event.target.closest('[data-open]');
         if (dialogButton) {
             document.getElementById(dialogButton.dataset.open)?.showModal();

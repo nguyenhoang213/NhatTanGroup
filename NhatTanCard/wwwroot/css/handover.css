@@ -10,6 +10,7 @@
 .handover-intro { padding-bottom:6px; }
 .handover-table { table-layout:fixed; min-width:620px; font-size:inherit; }
 .handover-table td, .handover-table th { border:1px solid #111; padding:4px 6px; text-align:center; color:#111; background:white; font-size:inherit; }
+.handover-table tbody tr:last-child td { border-bottom:1px solid #111; }
 .handover-table th { white-space:pre-line; }
 .handover-table td { overflow-wrap:anywhere; vertical-align:middle; }
 .handover-table td.handover-item { text-align:left; }

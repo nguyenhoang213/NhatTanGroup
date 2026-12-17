@@ -10,6 +10,18 @@ public static class Perm
     public const string Admin = "Administrator";
     public static readonly Dictionary<string, string> Labels = new()
     {
+        ["electronic.view"]="Thẻ điện tử: xem giá, giao dịch và số dư",
+        ["electronic.edit"]="Thẻ điện tử: quản lý giá và ghi giao dịch",
+        ["electronic.export"]="Thẻ điện tử: xuất báo cáo",
+        ["electronic.confirm"]="Thẻ điện tử: ghi sổ phiếu",
+        ["electronic.cancel"]="Thẻ điện tử: hủy phiếu đã ghi sổ",
+        ["electronic.rate"]="Thẻ điện tử: thay đổi chiết khấu trên phiếu",
+        ["electronic.adjust"]="Thẻ điện tử: hoàn tiền, điều chỉnh và chính sách công nợ",
+        ["commission.view"]="Hoa hồng: xem chính sách, tổng hợp và chi trả",
+        ["commission.policy"]="Hoa hồng: cấu hình chính sách",
+        ["commission.adjust"]="Hoa hồng: thưởng bổ sung và điều chỉnh",
+        ["commission.close"]="Hoa hồng: chốt kỳ",
+        ["commission.pay"]="Hoa hồng: chi trả",
         ["receipt.view"]="Xem phiếu nhập", ["receipt.create"]="Tạo phiếu nhập", ["receipt.edit"]="Sửa/xóa nháp nhập", ["receipt.confirm"]="Xác nhận nhập",
         ["sale.view"]="Xem phiếu xuất", ["sale.create"]="Tạo phiếu xuất", ["sale.edit"]="Sửa/xóa nháp xuất", ["sale.confirm"]="Xác nhận xuất",
         ["transfer"]="Chuyển công ty", ["adjust"]="Trả hàng và đảo giao dịch", ["stock"]="Xem tồn kho", ["serial"]="Tra cứu sêri",

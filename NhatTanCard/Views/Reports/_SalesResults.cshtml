@@ -1,36 +1,28 @@
-﻿@model ReportData
-@{
-    string N(decimal n) => DocumentExport.N(n);
-    var days = Model.To.DayNumber - Model.From.DayNumber + 1;
-}
+@model ReportData
+@{ string N(decimal n) => DocumentExport.N(n); }
 <div data-report-result data-company="@(Model.Company ?? 0)" data-from="@Model.From.ToString("yyyy-MM-dd")" data-to="@Model.To.ToString("yyyy-MM-dd")"
      data-group="@Model.Group" data-period="@($"{Model.From:dd/MM/yyyy} – {Model.To:dd/MM/yyyy}")">
 <div class="metrics">
-    <div class="metric"><div><small>Doanh số chạy trong kỳ</small><strong>@N(Model.Current.Face)</strong><span class="unit">₫</span></div></div>
-    <div class="metric"><div><small>Doanh thu sau chiết khấu</small><strong>@N(Model.Current.Revenue)</strong><span class="unit">₫</span></div></div>
-    <div class="metric"><div><small>Doanh số bình quân ngày</small><strong>@N(Model.Current.Face / days)</strong><span class="unit">₫</span></div></div>
-    <div class="metric"><div><small>Doanh số lũy kế từ đầu năm</small><strong>@N((decimal)ViewBag.YearToDate)</strong><span class="unit">₫</span></div></div>
-    <div class="metric"><div><small>Tốc độ chạy hàng</small><strong>@N(Model.Current.Quantity / (decimal)days)</strong><span class="unit">thẻ/ngày</span></div></div>
-    <div class="metric"><div><small>Chiết khấu bình quân gia quyền</small><strong>@N(Model.Current.Discount)</strong><span class="unit">%</span></div></div>
-    @if (Model.Cost)
-    {
-        <div class="metric"><div><small>Giá vốn hàng xuất</small><strong>@N(Model.Current.Cost)</strong><span class="unit">₫</span></div></div>
-        <div class="metric"><div><small>Giá trị tồn cuối kỳ</small><strong>@N(Model.StockValue)</strong><span class="unit">₫</span></div></div>
+    <div class="metric"><div><small>Mệnh giá thực tế đã bán</small><strong>@N(Model.Current.Face)</strong><span class="unit">đ</span></div></div>
+    @if (Model.Cost) {
+        <div class="metric"><div><small>Tiền hàng theo chiết khấu thật</small><strong>@N(Model.Current.Cost)</strong><span class="unit">đ</span></div></div>
+        <div class="metric"><div><small>Hoa hồng được hưởng</small><strong>@N(Model.Current.EarnedCommission)</strong><span class="unit">đ</span></div></div>
     }
-    @if (Model.Profit) { <div class="metric"><div><small>Lợi nhuận gộp</small><strong>@N(Model.Current.Profit)</strong><span class="unit">₫</span></div></div> }
+    <div class="metric"><div><small>Tiền bán cho khách</small><strong>@N(Model.Current.Revenue)</strong><span class="unit">đ</span></div></div>
+    <div class="metric"><div><small>Hoa hồng trả khách</small><strong>@N(Model.Current.CustomerCommission)</strong><span class="unit">đ</span></div></div>
+    @if (Model.Profit) { <div class="metric"><div><small>Lợi nhuận cuối</small><strong>@N(Model.Current.FinalProfit)</strong><span class="unit">đ</span></div></div> }
 </div>
-<section class="panel flush"><div class="panel-head"><h2>So sánh doanh số</h2></div>
+<p class="muted">Tiền hàng và hoa hồng được hưởng tính theo lượng thẻ đã bán. Lợi nhuận cuối = tiền bán − tiền hàng + hoa hồng được hưởng − hoa hồng trả khách.</p>
+<section class="panel flush"><div class="panel-head"><h2>Chi tiết doanh số thẻ giấy</h2></div>
 <div class="table-wrap"><table><thead><tr>
-    <th>@ReportsController.Groups[Model.Group]</th><th class="num">Số lượng</th><th class="num">Doanh số chạy</th>
-    <th class="num">Kỳ trước</th><th class="num">Cùng kỳ năm trước</th><th class="num">Doanh thu</th>
-    @if (Model.Cost) { <th class="num">Giá vốn</th> } @if (Model.Profit) { <th class="num">Lợi nhuận</th> } <th class="num">CK bình quân</th>
+    <th>@ReportsController.Groups[Model.Group]</th><th class="num">Mệnh giá đã bán</th>
+    @if (Model.Cost) { <th class="num">Tiền hàng</th><th class="num">Hoa hồng được hưởng</th> }
+    <th class="num">Tiền bán cho khách</th><th class="num">Hoa hồng trả khách</th>@if (Model.Profit) { <th class="num">Lợi nhuận cuối</th> }
 </tr></thead><tbody>
-@foreach (var row in Model.Rows.Prepend(new ReportLine("Tổng cộng", Model.Current, Model.Previous, Model.LastYear)))
-{
-    <tr class="@(row.Name == "Tổng cộng" ? "total" : null)"><td>@row.Name</td><td class="num">@N(row.Current.Quantity)</td>
-    <td class="num">@N(row.Current.Face)</td><td class="num">@N(row.Previous.Face)</td><td class="num">@N(row.LastYear.Face)</td>
-    <td class="num">@N(row.Current.Revenue)</td>@if (Model.Cost) { <td class="num">@N(row.Current.Cost)</td> }
-    @if (Model.Profit) { <td class="num">@N(row.Current.Profit)</td> }<td class="num">@N(row.Current.Discount)%</td></tr>
+@foreach (var row in Model.Rows.Prepend(new ReportLine("Tổng cộng", Model.Current, Model.Previous, Model.LastYear))) {
+    <tr class="@(row.Name == "Tổng cộng" ? "total" : null)"><td>@row.Name</td><td class="num">@N(row.Current.Face)</td>
+    @if (Model.Cost) { <td class="num">@N(row.Current.Cost)</td><td class="num">@N(row.Current.EarnedCommission)</td> }
+    <td class="num">@N(row.Current.Revenue)</td><td class="num">@N(row.Current.CustomerCommission)</td>@if (Model.Profit) { <td class="num">@N(row.Current.FinalProfit)</td> }</tr>
 }
 </tbody></table></div></section>
 </div>

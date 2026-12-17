@@ -1,36 +1,85 @@
-﻿@inject Access Access
+@inject Access Access
 @inject NhatTanCard.Data.CardDb Db
 @using Microsoft.EntityFrameworkCore
 @{
     var pageTitle = ViewData["Title"]?.ToString() ?? "NhatTanCard";
-    var company = int.TryParse(Context.Request.Query["company"], out var id) ? id : 0;
+    var company = ViewData["Company"] is int selectedCompany ? selectedCompany : int.TryParse(Context.Request.Query["company"], out var id) ? id : 0;
     var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
     var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
     var currentKind = Context.Request.Query["kind"].ToString();
     var ids = await Access.Companies();
     var companies = await Db.Companies.AsNoTracking().Where(x => ids.Contains(x.Id)).OrderBy(x => x.Name).ToListAsync();
-    var menu = new (string Group, string Text, string Icon, string Controller, string Action, string? Kind, string? Permission)[]
+    if (int.TryParse(Context.Request.Cookies["nhattancard.company"], out var chosenCompany))
+        company = chosenCompany == 0 || ids.Contains(chosenCompany) ? chosenCompany : 0;
+    var menu = new SidebarItem[]
     {
-        ("", "Tổng quan", "grid", "Reports", "Index", null, null),
-        ("QUẢN LÝ KHO", "Nhập thẻ", "in", "Documents", "Index", "Receipt", "receipt.view"),
-        ("QUẢN LÝ KHO", "Xuất thẻ", "out", "Documents", "Index", "Sale", "sale.view"),
-        ("QUẢN LÝ KHO", "Tồn kho", "box", "Inventory", "Index", null, "stock"),
-        ("QUẢN LÝ KHO", "Chuyển công ty", "switch", "Documents", "Index", "TransferOut", "transfer"),
-        ("QUẢN LÝ KHO", "Tra cứu sêri", "search", "Inventory", "Serial", null, "serial"),
-        ("QUẢN LÝ KHO", "Trả hàng và điều chỉnh", "undo", "Documents", "Index", "CustomerReturn", "adjust"),
-        ("BÁO CÁO", "Doanh số", "chart", "Reports", "Sales", null, "report"),
-        ("BÁO CÁO", "Báo cáo chiết khấu", "percent", "Reports", "Discounts", null, "report"),
-        ("DANH MỤC", "Đối tác", "people", "Catalog", "Partners", null, "catalog"),
-        ("DANH MỤC", "Nhà mạng và mệnh giá", "card", "Catalog", "Products", null, "catalog"),
-        ("DANH MỤC", "Chiết khấu", "percent", "Catalog", "Discounts", null, "discount.view"),
-        ("HỆ THỐNG", "Công ty", "company", "Catalog", "Companies", null, "company"),
-        ("HỆ THỐNG", "Tài khoản và phân quyền", "shield", "Catalog", "Accounts", null, "accounts"),
-        ("HỆ THỐNG", "Nhật ký hoạt động", "list", "Catalog", "Audit", null, "audit"),
-        ("HỆ THỐNG", "Cài đặt", "settings", "Catalog", "Settings", null, "settings")
+        new("TỔNG QUAN", "Dashboard", "grid", "Reports", "Index"),
+        new("THẺ GIẤY", "Nhập thẻ", "in", "Documents", "Index", "receipt.view", Kind: "Receipt"),
+        new("THẺ GIẤY", "Xuất thẻ", "out", "Documents", "Index", "sale.view", Kind: "Sale"),
+        new("THẺ GIẤY", "Tồn kho", "box", "Inventory", "Index", "stock"),
+        new("THẺ GIẤY", "Chuyển công ty", "switch", "Documents", "Index", "transfer", Kind: "TransferOut"),
+        new("THẺ GIẤY", "Tra cứu sêri", "search", "Inventory", "Serial", "serial"),
+        new("THẺ GIẤY", "Trả hàng và điều chỉnh", "undo", "Documents", "Index", "adjust", Kind: "CustomerReturn"),
+        new("THẺ ĐIỆN TỬ", "Nhập điện tử", "in", "ElectronicCards", "Index", "electronic.view"),
+        new("THẺ ĐIỆN TỬ", "Xuất điện tử", "out", "ElectronicCards", "Sales", "electronic.view"),
+        new("THẺ ĐIỆN TỬ", "Nhập – Xuất trực tiếp", "switch", "ElectronicCards", "Direct", "electronic.edit"),
+        new("THẺ ĐIỆN TỬ", "Tiền nạp và số dư", "company", "ElectronicCards", "Funds", "electronic.view"),
+        new("THẺ ĐIỆN TỬ", "Trả hàng và điều chỉnh", "undo", "ElectronicCards", "Adjustments", "electronic.view"),
+        new("CHÍNH SÁCH KINH DOANH", "Chiết khấu thẻ giấy", "percent", "Catalog", "Discounts", "discount.view"),
+        new("CHÍNH SÁCH KINH DOANH", "Chiết khấu điện tử", "percent", "ElectronicCards", "Prices", "electronic.view"),
+        new("CHÍNH SÁCH KINH DOANH", "Hoa hồng khách hàng", "people", "Commissions", "Index", "commission.view"),
+        new("BÁO CÁO", "Doanh số tổng hợp", "chart", "Reports", "Business"),
+        new("BÁO CÁO", "Thống kê nhập – xuất", "list", "Reports", "Statistics"),
+        new("BÁO CÁO", "Doanh số thẻ giấy", "chart", "Reports", "Sales", "report"),
+        new("BÁO CÁO", "Doanh số điện tử", "chart", "Reports", "Business", "electronic.view", Type: "electronic"),
+        new("BÁO CÁO", "Lợi nhuận", "chart", "Reports", "Business", Focus: "profit"),
+        new("DANH MỤC", "Công ty", "company", "Catalog", "Companies", "company"),
+        new("DANH MỤC", "Đối tác", "people", "Catalog", "Partners", "catalog"),
+        new("DANH MỤC", "Nhà mạng và sản phẩm", "card", "Catalog", "Products", "catalog"),
+        new("HỆ THỐNG", "Tài khoản", "people", "Catalog", "Accounts", "accounts", Section: "accounts"),
+        new("HỆ THỐNG", "Phân quyền", "shield", "Catalog", "Accounts", "accounts", Section: "permissions"),
+        new("HỆ THỐNG", "Nhật ký hoạt động", "list", "Catalog", "Audit", "audit")
     };
-    var allowed = new List<(string Group, string Text, string Icon, string Controller, string Action, string? Kind, string? Permission)>();
+    var allowed = new List<SidebarItem>();
     foreach (var item in menu)
-        if (item.Permission == null || await Access.Any(item.Permission)) allowed.Add(item);
+    {
+        if (item.Action == "Statistics" && !await Access.Any("report") && !await Access.Any("electronic.view")) continue;
+        if (item.Controller == "Catalog" && item.Action == "Products" && !await Access.Any("catalog") && await Access.Any("electronic.view"))
+        { allowed.Add(item with { Controller = "ElectronicCards", Action = "Catalog", Permission = "electronic.view" }); continue; }
+        if ((item.Action != "Business" || await Access.Any("report") || await Access.Any("electronic.view")) &&
+            (item.Focus != "profit" || await Access.Any("profit") && await Access.Any("report") || await Access.Any("electronic.view")) &&
+            (item.Permission == null || await Access.Any(item.Permission))) allowed.Add(item);
+    }
+    bool IsActive(SidebarItem item)
+    {
+        if (item.Controller == "Reports" && item.Action == "Business")
+        {
+            if (currentController == "ElectronicCards" && currentAction == "Report") return item.Type == "electronic";
+            if (currentController != "Reports" || currentAction != "Business") return false;
+            if (Context.Request.Query["focus"] == "profit") return item.Focus == "profit";
+            var electronic = Context.Request.Query["type"].ToString() is "electronic" or "topup" or "pincode";
+            return electronic ? item.Type == "electronic" : item.Type == null && item.Focus == null;
+        }
+        if (currentController == "ElectronicCards" && currentAction == "Catalog") return item.Controller == "Catalog" && item.Action == "Products" || item.Controller == "ElectronicCards" && item.Action == "Catalog";
+        if (currentController != item.Controller) return false;
+        if (item.Controller == "ElectronicCards" && currentAction == "Wallet") return item.Action == "Funds";
+        if (item.Controller == "Catalog" && item.Action == "Accounts" && currentAction == "Accounts")
+            return item.Section == (Context.Request.Query["section"] == "permissions" ? "permissions" : "accounts");
+        if (item.Controller == "Documents" && item.Action == "Index")
+        {
+            var kind = ViewData.Model switch { Document d => d.Kind.ToString(), DocumentInput d => d.Kind.ToString(), _ => currentKind.Length == 0 ? "Receipt" : currentKind };
+            if (kind == "TransferIn") kind = "TransferOut";
+            if (kind is "SupplierReturn" or "Reversal") kind = "CustomerReturn";
+            return kind == item.Kind;
+        }
+        if (item.Controller == "ElectronicCards" && currentAction is "Edit" or "Detail" or "Save")
+        {
+            var outgoing = ViewData.Model switch { ElectronicDocument d => d.Outgoing, ElectronicDocumentInput d => d.Outgoing, _ => false };
+            return item.Action == (outgoing ? "Sales" : "Index");
+        }
+        if (item.Controller == "ElectronicCards" && currentAction is "Direct" or "SaveDirect") return item.Action == "Direct";
+        return currentAction == item.Action;
+    }
     var alerts = 0;
     if (await Access.Any("stock"))
     {
@@ -76,21 +125,23 @@
         <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
     </svg>
     <aside class="sidebar" id="sidebar">
-        <a class="brand" asp-controller="Reports" asp-action="Index"><img src="~/assets/logo.png" alt="" /><span>NhatTan<span class="brand-red">Card</span><small>Quản lý kho thẻ</small></span></a>
+        <a class="brand" asp-controller="Reports" asp-action="Index"><img src="~/assets/logo.png" alt="" /><span>NhatTan<span class="brand-red">Card</span><small>Thẻ giấy · Thẻ điện tử</small></span></a>
         <nav aria-label="Điều hướng chính">
         @foreach (var group in allowed.GroupBy(x => x.Group))
         {
-            @if (group.Key.Length > 0) { <div class="nav-label">@group.Key</div> }
+            <details class="nav-group" data-group="@group.Key" open="@(group.Any(IsActive) || group.Key is "TỔNG QUAN" or "THẺ GIẤY" or "THẺ ĐIỆN TỬ")">
+            <summary><span>@group.Key</span><svg class="icon nav-chevron"><use href="#i-chevron"></use></svg></summary>
+            <div class="nav-group-links">
             @foreach (var item in group)
             {
-                var active = currentController == item.Controller && currentAction == item.Action &&
-                    (item.Kind == null || item.Kind == currentKind || item.Kind == "Receipt" && currentKind == "");
+                var active = IsActive(item);
                 <a class="nav-link @(active ? "active" : "")" asp-controller="@item.Controller" asp-action="@item.Action"
                    asp-route-company="@(company > 0 && (item.Permission == null || await Access.Has(item.Permission, company)) ? (int?)company : null)"
-                   asp-route-kind="@item.Kind" title="@item.Text" aria-current="@(active ? "page" : null)">
+                   asp-route-kind="@item.Kind" asp-route-type="@item.Type" asp-route-section="@item.Section" asp-route-focus="@item.Focus" title="@item.Text" aria-current="@(active ? "page" : null)">
                     <svg class="icon"><use href="#i-@item.Icon"></use></svg><span>@item.Text</span>
                 </a>
             }
+            </div></details>
         }
         </nav>
         <div class="sidebar-footer">NhatTanCard</div>

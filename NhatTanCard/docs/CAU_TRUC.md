@@ -2,6 +2,8 @@
 
 NhatTanCard là một ứng dụng ASP.NET Core MVC `net10.0` với EF Core, SQL Server và ASP.NET Core Identity. Dữ liệu nghiệp vụ nằm trong database `NhatTanCard_DB`.
 
+Phân hệ Topup/Pincode và hoa hồng dùng `ElectronicCards`, `ElectronicDocuments`, `ElectronicReturns`, `ElectronicWallets`, `ElectronicCommissions`; `BusinessReports` tổng hợp hai phân hệ. Tài liệu nghiệp vụ và migration: [THE_DIEN_TU.md](THE_DIEN_TU.md); kết quả và giới hạn nghiệm thu: [NGHIEM_THU_DIEN_TU.md](NGHIEM_THU_DIEN_TU.md).
+
 | Thư mục | Nội dung |
 | --- | --- |
 | Controllers | Danh mục, tài khoản, chứng từ, tồn kho, tra cứu, báo cáo |

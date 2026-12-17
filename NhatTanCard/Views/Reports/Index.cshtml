@@ -1,52 +1,34 @@
-﻿@model DashboardData
+@model DashboardData
 @{
     ViewData["Title"] = "Tổng quan";
     string N(decimal n) => DocumentExport.N(n);
     var companies = (List<Company>)ViewBag.Companies;
     var stockOn = (bool)ViewBag.StockAvailable;
     var reportOn = (bool)ViewBag.ReportAvailable;
+    var paperStockOn = (bool)ViewBag.PaperStockAvailable;
+    var electronicOn = (bool)ViewBag.ElectronicAvailable;
     string stockDate = Model.To == Ledger.Today ? "Hiện tại" : $"Đến {Model.To:dd/MM/yyyy}";
-    var cards = new List<(string Title, decimal Value, string Unit, string Icon)>();
-    if (reportOn)
-    {
-        cards.Add(("Doanh số hôm nay", Model.Today.Face, "₫", "chart"));
-        cards.Add(("Doanh số tháng này", Model.Month.Face, "₫", "chart"));
-        cards.Add(("Doanh thu trong kỳ", Model.Period.Revenue, "₫", "card"));
-        if (Model.Profit) { cards.Add(("Lợi nhuận gộp trong kỳ", Model.Period.Profit, "₫", "percent")); }
-    }
-    if (stockOn)
-    {
-        cards.Add(("Tổng số lượng tồn", Model.Quantity, "thẻ", "box"));
-        if (Model.Cost) { cards.Add(("Giá trị tồn kho", Model.StockValue, "₫", "box")); }
-    }
+
 }
 <div class="pagehead">
-    <div><h1>Tổng quan</h1><p>Theo dõi doanh số và tồn kho thẻ cào.</p></div>
+    <div><h1>Tổng quan</h1><p>Theo dõi doanh số và tồn kho thẻ giấy, Topup và Pincode.</p></div>
     <div class="actions">
         @inject Access Access
         @if (await Access.Any("receipt.create")) { <a class="btn" asp-controller="Documents" asp-action="Edit" asp-route-kind="Receipt" asp-route-company="@Model.Company"><svg class="icon"><use href="#i-in"></use></svg>Nhập thẻ</a> }
         @if (await Access.Any("sale.create")) { <a class="btn primary" asp-controller="Documents" asp-action="Edit" asp-route-kind="Sale" asp-route-company="@Model.Company"><svg class="icon"><use href="#i-plus"></use></svg>Xuất thẻ</a> }
+        @if (await Access.Any("electronic.edit")) { <a class="btn" asp-controller="ElectronicCards" asp-action="Direct" asp-route-company="@Model.Company">Nhập – xuất điện tử</a> }
     </div>
 </div>
-<form method="get" class="filters">
+<form asp-action="Index" method="get" class="filters" data-ajax-list data-dashboard-filter>
     <label>Công ty<select name="company"><option value="0">Tất cả công ty</option>@foreach (var c in companies) { <option value="@c.Id" selected="@(c.Id == Model.Company)">@c.Name</option> }</select></label>
+    <label>Loại thẻ<select name="type">@foreach (var item in new[] { ("all", "Tất cả loại thẻ"), ("paper", "Thẻ giấy"), ("topup", "Topup"), ("pincode", "Pincode") }) { <option value="@item.Item1" selected="@(Model.Type == item.Item1)">@item.Item2</option> }</select></label>
     <label>Từ ngày<input type="date" name="from" value="@Model.From.ToString("yyyy-MM-dd")" /></label>
     <label>Đến ngày<input type="date" name="to" value="@Model.To.ToString("yyyy-MM-dd")" /></label>
     <button class="btn">Áp dụng</button>
 </form>
-@if (cards.Count == 0)
-{
-    <section class="panel empty">Chưa có công ty hoặc quyền xem doanh số và tồn kho.</section>
-}
-else
-{
-    <div class="metrics">
-        @foreach (var card in cards)
-        {
-            <section class="metric"><span class="metric-icon"><svg class="icon"><use href="#i-@card.Icon"></use></svg></span><div><small>@card.Title</small><strong>@N(card.Value)</strong><span class="unit">@card.Unit</span></div></section>
-        }
-    </div>
-}
+@if (Model.CostIncomplete) { <p class="notice">Có giao dịch điện tử chưa xác định giá vốn nên chưa thể tổng hợp đầy đủ lợi nhuận.</p> }
+@if (Model.CommissionIncomplete) { <p class="notice">Có hoa hồng chưa phân bổ theo loại thẻ. Chọn “Tất cả loại thẻ” để xem đủ lợi nhuận sau hoa hồng.</p> }
+<partial name="_DashboardMetrics" model="Model" />
 <div class="chart-grid">
     @for (var i = 0; i < Model.Charts.Count; i++)
     {
@@ -64,10 +46,10 @@ else
     }
 </div>
 <div class="dashboard-tables">
-    @if (stockOn)
+    @if (paperStockOn)
     {
         <section class="panel flush">
-            <div class="panel-head"><h2>Tồn kho tổng hợp</h2><small>@stockDate</small></div>
+            <div class="panel-head"><h2>Tồn kho thẻ giấy</h2><small>@stockDate</small></div>
             <div class="table-wrap"><table><thead><tr><th>Nhà mạng</th><th class="num">Mệnh giá</th><th class="num">Tồn</th>@if (Model.Cost) { <th class="num">Giá trị tồn</th> }</tr></thead><tbody>
             @foreach (var row in Model.Stock.Where(x => x.CarrierActive).Take(8))
             {
@@ -87,9 +69,22 @@ else
     <section class="panel"><h2>Giao dịch gần đây</h2>
         @if (Model.Recent.Count == 0) { <p class="empty">Chưa có giao dịch trong kỳ.</p> }
         <ul class="simple-list">@foreach (var row in Model.Recent)
-        { <li><span class="recent-label"><a asp-controller="Documents" asp-action="Detail" asp-route-id="@row.Id">@row.Number</a> · @Ledger.Title(row.Kind)</span><small>@row.Company · @row.Date.ToString("dd/MM")</small></li> }</ul>
+        { <li><span class="recent-label"><a asp-controller="@(row.Electronic ? "ElectronicCards" : "Documents")" asp-action="Detail" asp-route-id="@row.Id">@row.Number</a> · @(row.Electronic ? row.Kind == DocumentKind.Sale ? "Xuất điện tử" : "Nhập điện tử" : Ledger.Title(row.Kind))</span><small>@row.Company · @row.Date.ToString("dd/MM")</small></li> }</ul>
     </section>
-    @if (stockOn)
+    @if (electronicOn)
+    {
+        <section class="panel flush">
+            <div class="panel-head"><h2>Tồn kho điện tử</h2><small>@stockDate</small></div>
+            <div class="table-wrap"><table><thead><tr><th>Công ty / sản phẩm</th><th class="num">Số lượng Pincode</th><th class="num">Mệnh giá còn lại</th>@if (Model.Cost) { <th class="num">Giá trị tồn</th> }</tr></thead><tbody>
+            @foreach (var item in Model.ElectronicStock.OrderBy(x => x.Company).ThenBy(x => x.Type).ThenBy(x => x.Product))
+            {
+                <tr><td>@item.Product<br /><small>@item.Company</small></td><td class="num">@(item.Quantity.HasValue ? N(item.Quantity.Value) : "—")</td><td class="num">@N(item.Nominal)</td>@if (Model.Cost) { <td class="num">@N(item.Value)</td> }</tr>
+            }
+            @if (Model.ElectronicStock.Count == 0) { <tr><td colspan="4" class="empty">Chưa có tồn kho điện tử.</td></tr> }
+            </tbody></table></div>
+        </section>
+    }
+    @if (paperStockOn)
     {
         var low = Model.Stock.Where(x => x.CarrierActive && x.Quantity <= x.Threshold).OrderBy(x => x.Quantity).Take(6).ToList();
         <section class="panel"><h2>Cảnh báo tồn kho thấp</h2>

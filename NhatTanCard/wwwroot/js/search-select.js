@@ -31,7 +31,9 @@
     const normalize = text => text.toLocaleLowerCase('vi')
         .normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/g, 'd')
         .replace(/(?<=\d)[.,\s](?=\d)/g, '');
-    const isDisabled = option => option.disabled ||
+    const outsideCompany = option => Boolean(option.dataset.scopeCompany && option.closest('select')?.form?.querySelector('[name=CompanyId]')?.value &&
+        option.dataset.scopeCompany !== option.closest('select').form.querySelector('[name=CompanyId]').value);
+    const isDisabled = option => option.disabled || outsideCompany(option) ||
         option.parentElement instanceof HTMLOptGroupElement && option.parentElement.disabled;
 
     function controlLabel(select) {
@@ -231,6 +233,14 @@
     document.addEventListener('pointerdown', closeOutside, true);
     document.addEventListener('focusin', closeOutside);
     document.addEventListener('reset', event => queueMicrotask(() => event.target.querySelectorAll(selector).forEach(refresh)));
+    document.addEventListener('change', event => {
+        if (event.target.name !== 'CompanyId' || !event.target.form) return;
+        event.target.form.querySelectorAll('select').forEach(select => {
+            if (!select.querySelector('option[data-scope-company]')) return;
+            if (select.selectedOptions[0] && outsideCompany(select.selectedOptions[0])) { select.value = ''; select.dispatchEvent(new Event('change', { bubbles: true })); }
+            refresh(select);
+        });
+    });
     document.addEventListener('close', event => {
         if (event.target.contains(current?.button)) close();
     }, true);

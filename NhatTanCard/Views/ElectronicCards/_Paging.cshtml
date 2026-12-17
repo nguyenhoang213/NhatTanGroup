@@ -1,0 +1,5 @@
+@model ElectronicPage
+<div class="panel-head"><div class="actions" data-ajax-pager>
+@if (Model.Page > 1) { <a class="btn" asp-route-company="@Model.Company" asp-route-month="@Model.Month" asp-route-from="@(ViewContext.RouteData.Values["action"]?.ToString() == "Funds" ? Model.From.ToString("yyyy-MM-dd") : null)" asp-route-to="@(ViewContext.RouteData.Values["action"]?.ToString() == "Funds" ? Model.To.AddDays(-1).ToString("yyyy-MM-dd") : null)" asp-route-outgoing="@Model.Outgoing" asp-route-partner="@Model.SelectedPartner" asp-route-page="@(Model.Page - 1)">Trang trước</a> }
+@if (Model.More) { <a class="btn" asp-route-company="@Model.Company" asp-route-month="@Model.Month" asp-route-from="@(ViewContext.RouteData.Values["action"]?.ToString() == "Funds" ? Model.From.ToString("yyyy-MM-dd") : null)" asp-route-to="@(ViewContext.RouteData.Values["action"]?.ToString() == "Funds" ? Model.To.AddDays(-1).ToString("yyyy-MM-dd") : null)" asp-route-outgoing="@Model.Outgoing" asp-route-partner="@Model.SelectedPartner" asp-route-page="@(Model.Page + 1)">Trang sau</a> }
+</div></div>

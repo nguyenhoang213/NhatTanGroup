@@ -1,4 +1,4 @@
-﻿(() => {
+(() => {
     const form = document.getElementById('document-form');
     if (!form) return;
     const get = id => document.getElementById(id);
@@ -25,7 +25,7 @@
     const grouped = groupContainer && window.cardDocumentGroups({
         container: groupContainer, groupTemplate: get('serial-group-template'),
         groupFields: get('serial-group-fields'), rangeTemplate: get('serial-range-template'),
-        number, cents, renderTotals, feedback: get('row-feedback'),
+        number, cents, renderTotals, feedback: get('row-feedback'), allowPending: Boolean(saleDraft),
         requestRate: product => company.value ? cardRequest(query(form.dataset.rate, { product, partner: partner?.value ?? '' })) : null
     });
     const catalogTemplate = grouped ? get('serial-group-fields') : template;
@@ -53,7 +53,7 @@
                 outstanding = true;
                 return;
             }
-            const percent = BigInt(Math.round(Number(rate.value) * 10000));
+            const percent = BigInt(Math.round(cardRate.number(rate.value) * 10000));
             const amount = (nominal * (1000000n - percent) + 5000n) / 10000n;
             cell.textContent = cents(amount);
             total += amount;
@@ -61,9 +61,13 @@
         if (!body) return;
         renderTotals({ quantity: qty, face, amount: total, outstanding });
     }
-    function renderTotals({ quantity, face, amount, outstanding }) {
+    function renderTotals({ quantity, face, amount, outstanding, pending = false, commission = 0n }) {
+        for (const id of ['total-qty', 'total-face', 'total-discount', 'total-amount']) get(id)?.classList.toggle('provisional-total', pending);
+        if (get('total-qty')?.previousElementSibling) get('total-qty').previousElementSibling.textContent = pending ? 'Tổng số lượng (dự kiến)' : 'Tổng số lượng';
         get('total-qty').textContent = number.format(quantity);
         get('total-face').textContent = cents(face);
+        if (get('total-commission')) get('total-commission').textContent = outstanding ? '—' : cents(commission);
+        if (get('total-settlement')) get('total-settlement').textContent = outstanding ? '—' : cents(amount - commission);
         if (discountMode) {
             get('collection-total').hidden = discountMode.value !== 'true';
             get('total-collection').textContent = cents(face);
@@ -85,7 +89,7 @@
         try {
             const data = await cardRequest(query(form.dataset.rate, { product, partner: partner?.value ?? '' }));
             if (field.dataset.request !== version || field.dataset.manual === 'true') return;
-            field.value = data.rate ?? '';
+            field.value = cardRate.format(data.rate);
             calculate();
         } catch (error) {
             if (field.dataset.request === version) get('row-feedback').textContent = error.message;
@@ -99,7 +103,7 @@
         row.querySelector('.end').value = data.end ?? '';
         const field = row.querySelector('.rate');
         if (field) {
-            field.value = data.rate ?? '';
+            field.value = cardRate.format(data.rate);
             field.dataset.manual = String(data.rate !== null && data.rate !== undefined);
             field.addEventListener('input', () => field.dataset.manual = 'true');
         }
@@ -118,6 +122,7 @@
         if (reversal) return;
         if (grouped) {
             hidden.value = JSON.stringify(grouped.collect());
+            if (saleDraft) saleDraft.value = JSON.stringify(grouped.draft());
             return;
         }
         const data = rows().map(row => {
@@ -127,7 +132,7 @@
             if (quantity(start, end) === null) throw Error('Kiểm tra hai sêri cùng độ dài và thứ tự đầu – cuối.');
             return {
                 productId: Number(row.querySelector('.product').value), start, end,
-                rate: !rate || rate.dataset.manual !== 'true' || rate.value === '' ? null : Number(rate.value)
+                rate: !rate || rate.dataset.manual !== 'true' || rate.value === '' ? null : cardRate.number(rate.value)
             };
         });
         hidden.value = JSON.stringify(data);
@@ -151,7 +156,7 @@
     function updateConfirm() {
         get('confirm-document').disabled = !allowed.includes(company.value) || saleControls?.canConfirm() === false;
     }
-    if (saleDraft) saleControls = window.cardSaleStock({ form, company, grouped, updateConfirm });
+    if (saleDraft && kind === 'Sale') saleControls = window.cardSaleStock({ form, company, grouped, updateConfirm });
     const updateHeader = () => {
         updateConfirm();
         if (grouped) grouped.refreshRates();
@@ -165,9 +170,10 @@
     get('add-row')?.addEventListener('click', () => add());
     get('apply-rate')?.addEventListener('click', () => {
         const bulk = get('bulk-rate');
-        if (bulk.value === '' || !bulk.reportValidity()) return cardToast('Nhập chiết khấu từ 0 đến 100%.');
+        const base = get('bulk-base-rate');
+        if (bulk.value === '' && !base?.value || !bulk.reportValidity() || base && !base.reportValidity()) return cardToast('Nhập ít nhất một mức chiết khấu từ 0 đến 100%.');
         if (grouped) {
-            grouped.applyRate(bulk.value);
+            grouped.applyRate(bulk.value, base?.value);
             const details = bulk.closest('details');
             details.open = false;
             details.querySelector('summary').focus();
@@ -184,8 +190,8 @@
     form.addEventListener('submit', async event => {
         try {
             if (saving) { event.preventDefault(); return; }
-            const savingSaleDraft = saleDraft && event.submitter?.value === 'false';
-            if (savingSaleDraft) {
+            const savingDraft = saleDraft && event.submitter?.value === 'false';
+            if (savingDraft) {
                 if (![company, partner, get('Date')].every(field => field.reportValidity())) {
                     event.preventDefault();
                     return;

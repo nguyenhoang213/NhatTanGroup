@@ -17,12 +17,15 @@ using NhatTanCard.Models;
 using NhatTanCard.Services;
 using NhatTanCard.ViewModels;
 
+AppDomain.CurrentDomain.UnhandledException += (_, error) => { Console.Error.WriteLine(error.ExceptionObject); Environment.Exit(1); };
 var browser = args.Contains("--browser");
-var sql = Environment.GetEnvironmentVariable("NHATTANCARD_TEST_SQL");
+var localCheck = args.Contains("--localhost-check");
+var sql = localCheck ? "Server=localhost;Database=NhatTanCard_DB;Integrated Security=True;TrustServerCertificate=True;Application Intent=ReadOnly"
+    : Environment.GetEnvironmentVariable("NHATTANCARD_TEST_SQL");
 if (sql != null)
 {
     var builder = new SqlConnectionStringBuilder(sql);
-    if (!builder.InitialCatalog.StartsWith("NhatTanCard_Test_", StringComparison.Ordinal))
+    if (!localCheck && !builder.InitialCatalog.StartsWith("NhatTanCard_Test_", StringComparison.Ordinal))
         throw new InvalidOperationException("Use a dedicated NhatTanCard_Test_* database.");
 }
 var root = Directory.GetCurrentDirectory();
@@ -49,6 +52,12 @@ var app = CardApplication.Build(new WebApplicationOptions
     });
     if (sql == null) builder.Services.AddScoped<ILedgerLock, OfflineLock>();
 });
+
+if (localCheck)
+{
+    await LocalDatabaseChecks.Run(app);
+    return;
+}
 
 static void Check(bool success, string message)
 {
@@ -172,6 +181,10 @@ await using (var scope = app.Services.CreateAsyncScope())
         "company cost, consolidated original basis, returned and reversed sales");
     var remaining = await sales.Inventory([a, b], null);
     Check(remaining.Single().Quantity == 13 && remaining.Single().Value == 1201000, "consolidated stock excludes internal margin");
+    Actor(scope.ServiceProvider);
+    var combinedPaper = await scope.ServiceProvider.GetRequiredService<BusinessReports>().Read(new BusinessFilter { From = today, To = today, Type = "paper" });
+    Check(combinedPaper.Facts.Sum(x => x.OutNominal) == 1300000m && combinedPaper.Facts.Sum(x => x.Cost) == 1213000m &&
+        combinedPaper.Stock.Sum(x => x.Value) == 1201000m, "unified paper report preserves consolidated COGS and removes internal inventory margin");
     var allocated = await db.Ranges.Where(x => x.OwnerId == b).OrderBy(x => x.Start).ToListAsync();
     Check(allocated.Single().Start == "0002" && allocated.Single().End == "0003" && allocated.Single().RootId == first,
         "transfer preserves source and remaining slices");
@@ -191,7 +204,17 @@ await using (var scope = app.Services.CreateAsyncScope())
         sheet.PageSetup.PageOrientation == XLPageOrientation.Landscape &&
         sheet.MergedRanges.Any(x => x.RangeAddress.FirstAddress.ColumnNumber == 5 && x.RangeAddress.LastAddress.ColumnNumber == 6),
         "handover Excel uses landscape A4, merged serial header, and preserves leading zeros");
-    Check(System.Text.Encoding.ASCII.GetString(exports.Pdf(handover), 0, 5) == "%PDF-", "Vietnamese A4 PDF generated");
+    var totalRow = sheet.CellsUsed().Single(x => x.GetString() == "Tổng cộng").Address.RowNumber;
+    Check(Enumerable.Range(1, 7).All(column => sheet.Cell(totalRow, column).Style.Border.BottomBorder == XLBorderStyleValues.Thin),
+        "handover Excel total has a continuous bottom border including merged cells");
+    var handoverPdf = exports.Pdf(handover);
+    Check(System.Text.Encoding.ASCII.GetString(handoverPdf, 0, 5) == "%PDF-", "Vietnamese A4 PDF generated");
+    if (Environment.GetEnvironmentVariable("NHATTANCARD_CAPTURE_UI") == "1")
+    {
+        Directory.CreateDirectory("artifacts/redesign-ui");
+        File.WriteAllBytes("artifacts/redesign-ui/handover-border.xlsx", exports.Excel(handover));
+        File.WriteAllBytes("artifacts/redesign-ui/handover-border.pdf", handoverPdf);
+    }
     Actor(scope.ServiceProvider);
     var ledger = scope.ServiceProvider.GetRequiredService<Ledger>();
     var month = new DateOnly(today.Year, today.Month, 1);
@@ -283,6 +306,43 @@ await using (var scope = app.Services.CreateAsyncScope())
     Check(saved.SaleDraft == draft.SaleDraft && saved.ConfirmedAt == null && !await db.Movements.AnyAsync(x => x.DocumentId == draftId),
         "sale draft preserves invalid ranges without deducting stock");
     await Reject(() => ledger.ConfirmDraft(draftId, Convert.ToBase64String(saved.Version)), "invalid sale draft cannot be confirmed");
+    var templateDraft = Input(DocumentKind.Sale, a);
+    templateDraft.SaleDraft = JsonSerializer.Serialize(new[] { new SaleDraftGroup(product, "3.4", true, [new SaleDraftRange("", "", "5000", true)]) }, Ledger.Json);
+    var templateId = await ledger.Save(templateDraft, false);
+    var templateSaved = await db.Documents.AsNoTracking().SingleAsync(x => x.Id == templateId);
+    Check(Ledger.ReadSaleDraft(templateSaved.SaleDraft!).Single().Ranges.Single().Quantity == "5000" &&
+        !await db.Movements.AnyAsync(x => x.DocumentId == templateId) && !await db.Lines.AnyAsync(x => x.DocumentId == templateId),
+        "quantity-only sale template preserves planned quantity without creating serials or stock movements");
+    await Reject(() => ledger.ConfirmDraft(templateId, Convert.ToBase64String(templateSaved.Version)), "quantity-only template cannot post without serials");
+    var receiptDraftCompany = new Company { Name = "Incomplete receipt draft checks" };
+    db.Companies.Add(receiptDraftCompany); await db.SaveChangesAsync();
+    var receiptDraft = Input(DocumentKind.Receipt, receiptDraftCompany.Id);
+    receiptDraft.SaleDraft = JsonSerializer.Serialize(new[] {
+        new SaleDraftGroup(product, "3.2", true, [new SaleDraftRange("", "", "20000", true)]),
+        new SaleDraftGroup(differentProduct.Id, "3.2", true, [new SaleDraftRange("", "", "8000", true)])
+    }, Ledger.Json);
+    var receiptDraftId = await ledger.Save(receiptDraft, false);
+    var pendingReceipt = await db.Documents.AsNoTracking().SingleAsync(x => x.Id == receiptDraftId);
+    Check(pendingReceipt.SaleDraft == receiptDraft.SaleDraft && pendingReceipt.ConfirmedAt == null &&
+        Ledger.ReadSaleDraft(pendingReceipt.SaleDraft!).SelectMany(x => x.Ranges).Select(x => x.Quantity).SequenceEqual(["20000", "8000"]) &&
+        !await db.Lines.AnyAsync(x => x.DocumentId == receiptDraftId) && !await db.Movements.AnyAsync(x => x.DocumentId == receiptDraftId) &&
+        !await db.Ranges.AnyAsync(x => x.OwnerId == receiptDraftCompany.Id),
+        "receipt draft preserves product groups, discount and planned quantities without serials or inventory posting");
+    await Reject(() => ledger.ConfirmDraft(receiptDraftId, Convert.ToBase64String(pendingReceipt.Version)), "incomplete receipt draft cannot be confirmed");
+    var completedReceipt = Input(DocumentKind.Receipt, receiptDraftCompany.Id);
+    completedReceipt.Id = receiptDraftId; completedReceipt.Version = Convert.ToBase64String(pendingReceipt.Version);
+    completedReceipt.SaleDraft = JsonSerializer.Serialize(new[] {
+        new SaleDraftGroup(product, "3.2", true, [new SaleDraftRange("8900000001", "", "20000", true)]),
+        new SaleDraftGroup(differentProduct.Id, "3.2", true, [new SaleDraftRange("9000000001", "", "8000", true)])
+    }, Ledger.Json);
+    await ledger.Save(completedReceipt, false);
+    var completedDraft = await db.Documents.AsNoTracking().SingleAsync(x => x.Id == receiptDraftId);
+    await ledger.ConfirmDraft(receiptDraftId, Convert.ToBase64String(completedDraft.Version));
+    var postedReceipt = await db.Documents.AsNoTracking().SingleAsync(x => x.Id == receiptDraftId);
+    Check(postedReceipt.ConfirmedAt != null && postedReceipt.SaleDraft == null &&
+        await db.Ranges.Where(x => x.OwnerId == receiptDraftCompany.Id).SumAsync(x => x.Quantity) == 28000 &&
+        await db.Movements.Where(x => x.DocumentId == receiptDraftId).SumAsync(x => x.Quantity) == 28000,
+        "completing and confirming a receipt draft posts planned quantities exactly once");
     var suggested = await stock.Suggest(a, product, today, 2, [new SerialRange("0005", "0006")]);
     Check(suggested.Select(x => x.Start).SequenceEqual(["0004", "0007"]), "FIFO excludes serials already allocated on the draft");
     var lot = await db.Documents.Where(x => x.Id == first).Select(x => x.Number).SingleAsync();
@@ -291,6 +351,16 @@ await using (var scope = app.Services.CreateAsyncScope())
     Check(browse.Suppliers.Any(x => x.Id == partner) && browse.Rows.Any(x => x.Start == "0004" && x.Rate == 6) &&
         restricted.Rows.All(x => x.Rate == null), "stock picker filters by supplier, date and lot while protecting purchase discounts");
 }
+var electronicCompany = await ElectronicCardChecks.Run(app.Services);
+await ElectronicRedesignChecks.Run(app.Services);
+await ProductCatalogChecks.Run(app.Services);
+await ElectronicDirectChecks.Run(app.Services);
+await PostedEditChecks.Run(app.Services);
+await StatisticsAndPriceChecks.Run(app.Services);
+await PaperCommissionChecks.Run(app.Services);
+await BalanceEventChecks.Run(app.Services);
+if (!browser) await ElectronicCardChecks.Http(app, electronicCompany);
+if (!browser) await DocumentNumberChecks.Run(app.Services);
 if (browser)
 {
     using var importSample = new XLWorkbook();

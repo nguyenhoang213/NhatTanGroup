@@ -1,0 +1,52 @@
+@model BusinessReport
+@{
+    var filter = Model.Filter;
+    var profitView = filter.Focus == "profit";
+    ViewData["Title"] = profitView ? "Lợi nhuận" : filter.Type is "electronic" or "topup" or "pincode" ? "Doanh số điện tử" : "Doanh số tổng hợp";
+    string N(decimal value) => DocumentExport.N(Money.Round(value));
+    var incoming = Model.Facts.Sum(x => x.InNominal); var outgoing = Model.Facts.Sum(x => x.OutNominal);
+    var purchase = Model.Facts.Sum(x => x.Purchases); var revenue = Model.Facts.Sum(x => x.Revenue); var cost = Model.Facts.Sum(x => x.Cost);
+    var projected = Model.Facts.Sum(x => x.Projected); var closed = Model.Facts.Sum(x => x.Closed);
+    var earned = Model.Facts.Sum(x => x.EarnedCommission); var customerCommission = Model.Facts.Sum(x => x.CustomerCommission);
+    var routes = new Dictionary<string, string?> { ["company"] = filter.Company?.ToString(), ["from"] = filter.From?.ToString("yyyy-MM-dd"), ["to"] = filter.To?.ToString("yyyy-MM-dd"), ["type"] = filter.Type, ["supplier"] = filter.Supplier?.ToString(), ["customer"] = filter.Customer?.ToString(), ["carrier"] = filter.Carrier?.ToString(), ["product"] = filter.Product, ["focus"] = filter.Focus };
+    var grouped = Model.Facts.GroupBy(x => new { x.Company, x.Type, x.ProductKey, x.Product }).OrderBy(x => x.Key.Company).ThenBy(x => x.Key.Type).ThenBy(x => x.Key.Product);
+    var metrics = new List<(string Label, decimal Amount)> { ("Tổng mệnh giá nhập", incoming) };
+    if (Model.Cost) { metrics.Add(("Tổng tiền mua", purchase)); metrics.Add(("Chiết khấu nhập", incoming - purchase)); }
+    metrics.AddRange([("Tổng mệnh giá xuất", outgoing), ("Doanh thu thực tế", revenue), ("Chiết khấu xuất", outgoing - revenue)]);
+    if (profitView) { metrics = [("Tiền bán cho khách", revenue)]; if (Model.Cost) { metrics.Add(("Tiền hàng theo chiết khấu thật", cost)); metrics.Add(("Hoa hồng được hưởng", earned)); } if (Model.Commissions) metrics.Add(("Hoa hồng trả khách (gồm dự kiến)", customerCommission + projected + closed)); if (Model.Profit && Model.Commissions && !Model.CommissionAllocationIncomplete) metrics.Add(("Lợi nhuận cuối", revenue - cost + earned - customerCommission - projected - closed)); }
+    var metricRows = profitView ? new[] { metrics } : new[] { metrics.Take(Model.Cost ? 3 : 1).ToList(), metrics.Skip(Model.Cost ? 3 : 1).ToList() };
+}
+<div class="pagehead"><h1>@ViewData["Title"]</h1>@if (Model.Export) { <a class="btn primary" asp-action="BusinessExcel" asp-all-route-data="routes">Xuất Excel</a> }</div>
+<form method="get" class="filters"><input type="hidden" name="company" value="@filter.Company" /><input type="hidden" name="focus" value="@filter.Focus" />
+<label>Sản phẩm<select name="type">@foreach (var type in new[] { ("all", "Toàn bộ sản phẩm"), ("paper", "Thẻ giấy"), ("topup", "Topup"), ("pincode", "Pincode"), ("electronic", "Topup và Pincode") }) { <option value="@type.Item1" selected="@(filter.Type == type.Item1)">@type.Item2</option> }</select></label>
+<label>Từ ngày<input name="from" type="date" value="@filter.From?.ToString("yyyy-MM-dd")" /></label><label>Đến ngày<input name="to" type="date" value="@filter.To?.ToString("yyyy-MM-dd")" /></label>
+<label>Nhà cung cấp<select name="supplier"><option value="">Tất cả nguồn nhập</option>@foreach (var p in Model.Partners.Where(x => (x.Kind & PartnerKind.Supplier) != 0)) { <option value="@p.Id" selected="@(filter.Supplier == p.Id)">@p.Name</option> }</select></label>
+<label>Khách hàng<select name="customer"><option value="">Tất cả khách hàng</option>@foreach (var p in Model.Partners.Where(x => (x.Kind & PartnerKind.Customer) != 0)) { <option value="@p.Id" selected="@(filter.Customer == p.Id)">@p.Name</option> }</select></label>
+<label>Nhà mạng<select name="carrier"><option value="">Tất cả nhà mạng</option>@foreach (var c in Model.Carriers) { <option value="@c.Id" selected="@(filter.Carrier == c.Id)">@c.Name</option> }</select></label>
+<label>Chi tiết sản phẩm<select name="product"><option value="">Tất cả sản phẩm</option>@foreach (var p in Model.Products) { <option value="@p.Key" selected="@(filter.Product == p.Key)">@p.Name</option> }</select></label><button class="btn">Xem báo cáo</button></form>
+@foreach (var metricRow in metricRows) {
+    <div class="metrics">
+    @foreach (var metric in metricRow) { <section class="metric"><span class="metric-icon"><svg class="icon"><use href="#i-chart"></use></svg></span><div><small>@metric.Label</small><strong>@N(metric.Amount)</strong><span class="unit">đ</span></div></section> }
+    </div>
+}
+<section class="panel flush"><div class="totals">
+@if (Model.Cost) { <div><span>Giá vốn hàng bán</span><b>@N(cost) đ</b></div> }
+@if (Model.Profit) { <div><span>Lợi nhuận gộp trước hoa hồng</span><b>@N(revenue - cost) đ</b></div> }
+@if (Model.Cost) { <div><span>Hoa hồng được hưởng thẻ giấy</span><b>@N(earned) đ</b></div> }
+<div><span>Hoa hồng trả khách thẻ giấy</span><b>@N(customerCommission) đ</b></div>
+@if (Model.Commissions) { <div><span>Hoa hồng dự kiến</span><b>@N(projected) đ</b></div><div><span>Hoa hồng đã chốt</span><b>@N(closed) đ</b></div>
+@if (Model.PaymentStatistics) { <div><span>Hoa hồng đã chi trong kỳ</span><b>@N(Model.Paid) đ</b></div><div><span>Hoa hồng còn phải trả đến cuối kỳ</span><b>@N(Model.Remaining) đ</b></div> }
+@if (Model.Profit && !Model.CommissionAllocationIncomplete) { <div><span>Lợi nhuận cuối</span><b>@N(revenue - cost + earned - customerCommission - projected - closed) đ</b></div> }
+}
+</div></section>
+<p class="muted">Nhà cung cấp lọc nguồn nhập; khách hàng lọc phiếu xuất. Giá vốn là chi phí của lượng đã bán. Chi trả/cộng số dư hoa hồng không làm giảm lợi nhuận thêm lần nữa.</p>
+@if (Model.CostIncomplete) { <p class="notice">Có giao dịch Pincode chỉ ghi doanh số chưa có giá vốn thực tế. Báo cáo không tính lợi nhuận hoặc coi giá vốn bằng 0.</p> }
+@if (Model.CommissionAllocationIncomplete) { <p class="notice">Có thưởng/điều chỉnh chung chưa phân bổ cho sản phẩm hoặc nguồn nhập đang lọc. Xem “Toàn bộ sản phẩm” để đối chiếu đủ chi phí và lợi nhuận sau hoa hồng.</p> }
+<div class="chart-grid">@foreach (var chart in Model.Charts.Where(x => !profitView || x.Title.Contains("Lợi nhuận"))) { <section class="panel"><h2>@chart.Title</h2>@if (chart.Labels.Length == 0) { <p class="empty">Chưa có dữ liệu.</p> } else { <div class="chart" data-chart="@System.Text.Json.JsonSerializer.Serialize(chart, Ledger.Json)" data-lines="@(chart.Title.Contains("thời gian") ? "true" : "false")"><canvas role="img" aria-label="@chart.Title"></canvas></div> }</section> }</div>
+<section class="panel flush"><div class="table-wrap"><table><thead><tr><th>Công ty</th><th>Loại</th><th>Sản phẩm</th><th class="num">Mệnh giá nhập</th><th class="num">Mệnh giá xuất</th>@if (Model.Cost) { <th class="num">Tiền mua</th> }<th class="num">Tiền bán</th>@if (Model.Cost) { <th class="num">CK nhập</th> }<th class="num">CK xuất</th>@if (Model.Cost) { <th class="num">Giá vốn</th> }@if (Model.Profit) { <th class="num">Lợi nhuận gộp</th> }@if (Model.Cost) { <th class="num">Hoa hồng hưởng</th> }<th class="num">Hoa hồng trả khách thẻ giấy</th>@if (Model.Commissions) { <th class="num">Hoa hồng điện tử</th> }@if (Model.Profit && Model.Commissions && !Model.CommissionAllocationIncomplete) { <th class="num">Lợi nhuận cuối</th> }</tr></thead><tbody>
+@foreach (var group in grouped) { <tr><td>@group.Key.Company</td><td>@(group.Key.Type == "paper" ? "Thẻ giấy" : group.Key.Type == "topup" ? "Topup" : group.Key.Type == "pincode" ? "Pincode" : "Điều chỉnh chung")</td><td>@group.Key.Product</td><td class="num">@N(group.Sum(x => x.InNominal))</td><td class="num">@N(group.Sum(x => x.OutNominal))</td>@if (Model.Cost) { <td class="num">@N(group.Sum(x => x.Purchases))</td> }<td class="num">@N(group.Sum(x => x.Revenue))</td>@if (Model.Cost) { <td class="num">@N(group.Sum(x => x.InNominal - x.Purchases))</td> }<td class="num">@N(group.Sum(x => x.OutNominal - x.Revenue))</td>@if (Model.Cost) { <td class="num">@N(group.Sum(x => x.Cost))</td> }@if (Model.Profit) { <td class="num">@N(group.Sum(x => x.Gross))</td> }@if (Model.Cost) { <td class="num">@N(group.Sum(x => x.EarnedCommission))</td> }<td class="num">@N(group.Sum(x => x.CustomerCommission))</td>@if (Model.Commissions) { <td class="num">@N(group.Sum(x => x.Commission))</td> }@if (Model.Profit && Model.Commissions && !Model.CommissionAllocationIncomplete) { <td class="num">@N(group.Sum(x => x.AfterCommission))</td> }</tr> }
+@if (!Model.Facts.Any()) { <tr><td colspan="12" class="empty">Chưa có dữ liệu theo bộ lọc.</td></tr> }
+</tbody></table></div></section>
+<section class="panel flush"><div class="panel-head"><h2>Tồn kho / nguồn giá vốn chưa phân bổ</h2><small>Đến @filter.To?.ToString("dd/MM/yyyy")</small></div><div class="table-wrap"><table><thead><tr><th>Công ty</th><th>Sản phẩm</th><th class="num">Số lượng</th><th class="num">Mệnh giá còn lại</th>@if (Model.Cost) { <th class="num">Giá trị còn lại</th> }</tr></thead><tbody>@foreach (var stock in Model.Stock) { <tr><td>@stock.Company</td><td>@stock.Product</td><td class="num">@(stock.Quantity.HasValue ? N(stock.Quantity.Value) : "Không quản lý số lượng")</td><td class="num">@N(stock.Nominal)</td>@if (Model.Cost) { <td class="num">@N(stock.Value)</td> }</tr> }@if (Model.Stock.Count == 0) { <tr><td colspan="5" class="empty">Không có dữ liệu tồn phù hợp.</td></tr> }</tbody></table></div></section>
+<section class="panel flush"><div class="panel-head"><h2>Số dư đối tác điện tử</h2></div><partial name="~/Views/ElectronicCards/_Balances.cshtml" model="new ElectronicPage { Report = new ElectronicReport { Balances = Model.Balances } }" /></section>
+@section Scripts { <script src="~/js/charts.js" asp-append-version="true"></script> }

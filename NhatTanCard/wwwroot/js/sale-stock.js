@@ -51,7 +51,7 @@ window.cardSaleStock = ({ form, company, grouped, updateConfirm }) => {
         checking = company.value !== '' && date.value !== '' && complete.length > 0;
         invalid = incomplete.length > 0 || entries.length > 0 && (!company.value || !date.value);
         updateConfirm();
-        for (const entry of incomplete) status(entry.row, 'Chưa đủ dữ liệu', 'low');
+        for (const entry of incomplete) status(entry.row, entry.pending ? 'Chờ sêri' : 'Chưa đủ dữ liệu', 'low');
         if (!checking) {
             for (const entry of complete) status(entry.row, 'Chọn công ty và ngày xuất', 'low');
             get('stock-valid').textContent = '0';
@@ -62,7 +62,7 @@ window.cardSaleStock = ({ form, company, grouped, updateConfirm }) => {
         checkRequest = controller;
         try {
             const rows = complete.map(({ productId, start, end }) => ({ productId, start, end, rate: null }));
-            const results = await post(form.dataset.checkSaleStock, { rows: JSON.stringify(rows) }, controller.signal);
+            const results = await post(form.dataset.checkSaleStock, { rows: JSON.stringify(rows), editingDocument: form.elements.PostedEdit?.value.toLowerCase() === 'true' ? form.elements.Id.value : '0', version: form.elements.Version.value }, controller.signal);
             if (version !== checkVersion) return false;
             let valid = 0;
             let bad = incomplete.reduce((total, x) => total + Number(x.quantity ?? 0n), 0);

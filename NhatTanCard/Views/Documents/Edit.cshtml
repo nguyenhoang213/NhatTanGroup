@@ -1,4 +1,4 @@
-﻿@model DocumentInput
+@model DocumentInput
 @{
     var title = Ledger.Title(Model.Kind);
     ViewData["Title"] = title;
@@ -10,7 +10,7 @@
     var adjustment = Model.Kind is DocumentKind.Reversal or DocumentKind.CustomerReturn or DocumentKind.SupplierReturn;
     var products = (List<Product>)ViewBag.Products;
 }
-<div class="pagehead"><div><h1>@(Model.Id == 0 ? "Lập phiếu" : "Sửa phiếu nháp") · @title</h1>
+<div class="pagehead"><div><h1>@(Model.PostedEdit ? "Sửa phiếu đã xác nhận" : Model.Id == 0 ? "Lập phiếu" : "Sửa phiếu nháp") · @title</h1>
 <p>@(reversal ? "Đảo toàn bộ dải sêri của chứng từ gốc còn đủ điều kiện." : "Kiểm tra dải sêri và thông tin phiếu trước khi xác nhận.")</p></div>
 <div class="actions"><a class="btn" asp-action="Index" asp-route-kind="@(adjustment ? DocumentKind.CustomerReturn : Model.Kind)" asp-route-company="@Model.CompanyId">Về danh sách</a></div></div>
 <form asp-action="Save" method="post" enctype="multipart/form-data" id="document-form"
@@ -19,9 +19,9 @@
       data-check-sale-stock="@Url.Action("CheckSaleStock")" data-stock-available="@Url.Action("SaleStockAvailable")"
       data-browse-stock="@Url.Action("BrowseSaleStock")" data-suggest-stock="@Url.Action("SuggestSaleStock")"
       data-confirm-companies="@string.Join(",", (int[])ViewBag.Confirm)">
-    <input asp-for="Id" type="hidden" /><input asp-for="Version" type="hidden" /><input type="hidden" name="Kind" value="@Model.Kind" />
+    <input asp-for="PostedEdit" type="hidden" /><input asp-for="Id" type="hidden" /><input asp-for="Version" type="hidden" /><input type="hidden" name="Kind" value="@Model.Kind" />
     <input type="hidden" name="Rows" id="document-rows" value="@Model.Rows" />
-    @if (sale) { <input type="hidden" name="SaleDraft" id="sale-draft" value="@Model.SaleDraft" /> }
+    @if (grouped) { <input type="hidden" name="SaleDraft" id="sale-draft" value="@Model.SaleDraft" /> }
     <div asp-validation-summary="All" role="alert"></div>
     <div class="panel"><h2>Thông tin phiếu</h2>
         <div class="grid-form">
@@ -79,9 +79,9 @@
                     <details class="serial-bulk-rate">
                         <summary class="btn">Chiết khấu hàng loạt<svg class="icon" aria-hidden="true"><use href="#i-chevron" /></svg></summary>
                         <div class="serial-bulk-panel">
-                            <label for="bulk-rate">Chiết khấu cho các nhóm (%)</label>
                             <div class="actions">
-                                <input id="bulk-rate" type="number" min="0" max="100" step="0.0001" />
+                                <label>Chiết khấu thật (%)<input id="bulk-base-rate" type="text" inputmode="decimal" data-rate-input pattern="(?:100(?:[.,]0{1,4})?|[0-9]{1,2}(?:[.,][0-9]{1,4})?)" placeholder="Giữ nguyên" /></label>
+                                <label>Chiết khấu bù (%)<input id="bulk-rate" type="text" inputmode="decimal" data-rate-input pattern="(?:100(?:[.,]0{1,4})?|[0-9]{1,2}(?:[.,][0-9]{1,4})?)" placeholder="Giữ nguyên" /></label>
                                 <button class="btn primary" type="button" id="apply-rate">Áp dụng</button>
                             </div>
                         </div>
@@ -96,7 +96,7 @@
                         <col class="serial-amount-col" /><col class="serial-action-col" />
                     </colgroup>
                     <thead><tr>
-                        <th scope="col">Loại thẻ</th><th scope="col">CK (%)</th>
+                        <th scope="col">Loại thẻ</th><th scope="col">Chiết khấu / Bù (%)</th>
                         <th scope="col">Sêri đầu</th><th scope="col">Sêri cuối</th>
                         <th scope="col" class="num">Số lượng</th><th scope="col">Kiểm tra</th>
                         <th scope="col" class="num">Thành tiền</th><th scope="col">Thao tác</th>
@@ -136,19 +136,19 @@
                         <option value="">Chọn loại thẻ</option>
                         @foreach (var p in products)
                         {
-                            <option value="@p.Id" disabled="@(!p.Carrier.Active)" data-face="@p.Face" data-carrier="@p.Carrier.Name"
+                            <option value="@p.Id" data-scope-company="@(adjustment ? null : p.ScopeCompanyId)" disabled="@(!p.Carrier.Active)" data-face="@p.Face" data-carrier="@p.Carrier.Name"
                                     data-carrier-id="@p.CarrierId" data-code="@(p.Code ?? ProductCodes.Default(p.CarrierId, p.Face))">@ProductCodes.Label(p)@(!p.Carrier.Active ? " (đã tắt)" : "")</option>
                         }
                 </select>
             </div>
-            <input class="rate" aria-label="Chiết khấu nhóm (%)" type="number" min="0" max="100" step="0.0001" placeholder="Mặc định" />
+            <div class="serial-group-discounts"><input class="base-rate" aria-label="Chiết khấu thật (%)" type="text" inputmode="decimal" data-rate-input pattern="(?:100(?:[.,]0{1,4})?|[0-9]{1,2}(?:[.,][0-9]{1,4})?)" placeholder="Chiết khấu" /><input class="rate" aria-label="Chiết khấu bù (%)" type="text" inputmode="decimal" data-rate-input pattern="(?:100(?:[.,]0{1,4})?|[0-9]{1,2}(?:[.,][0-9]{1,4})?)" placeholder="Không bù" /></div>
         </template>
         <template id="serial-range-template">
             <tr class="serial-range">
                 <td></td><td></td>
                 <td><input class="serial start" aria-label="Sêri đầu" inputmode="numeric" maxlength="38" autocomplete="off" /></td>
                 <td><input class="serial end" aria-label="Sêri cuối" inputmode="numeric" maxlength="38" autocomplete="off" /></td>
-                <td class="num"><input class="qty" aria-label="Số lượng" inputmode="numeric" maxlength="13" autocomplete="off" /></td>
+                <td class="num"><input class="qty" aria-label="Số lượng" inputmode="numeric" maxlength="17" autocomplete="off" /></td>
                 <td>
                     @if (sale) { <span class="stock-status"></span><span class="stock-feedback form-error"></span> }
                     else { <span class="range-format muted" hidden>Đúng định dạng</span> }
@@ -171,7 +171,7 @@
                     @if (!adjustment)
                     {
                         <label class="sr-only" for="bulk-rate">Chiết khấu hàng loạt</label>
-                        <input id="bulk-rate" type="number" min="0" max="100" step="0.0001" placeholder="CK (%)" style="width:95px" />
+                        <input id="bulk-rate" type="text" inputmode="decimal" data-rate-input pattern="(?:100(?:[.,]0{1,4})?|[0-9]{1,2}(?:[.,][0-9]{1,4})?)" placeholder="CK (%)" style="width:95px" />
                         <button class="btn" type="button" id="apply-rate">Áp dụng cho các dòng</button>
                     }
                 </div>
@@ -188,10 +188,10 @@
         </div>
         <template id="line-template">
             <tr><td><select class="product" aria-label="Nhà mạng và mệnh giá" required>
-                <option value="">Chọn mệnh giá</option>@foreach (var p in products) { <option value="@p.Id" disabled="@(!adjustment && !p.Carrier.Active)" data-face="@p.Face" data-carrier="@p.Carrier.Name">@ProductCodes.Label(p)@(!p.Carrier.Active && !adjustment ? " (đã tắt)" : "")</option> }
+                <option value="">Chọn mệnh giá</option>@foreach (var p in products) { <option value="@p.Id" data-scope-company="@(adjustment ? null : p.ScopeCompanyId)" disabled="@(!adjustment && !p.Carrier.Active)" data-face="@p.Face" data-carrier="@p.Carrier.Name">@ProductCodes.Label(p)@(!p.Carrier.Active && !adjustment ? " (đã tắt)" : "")</option> }
             </select></td><td><input class="serial start" aria-label="Sêri đầu" inputmode="numeric" maxlength="38" pattern="[0-9]+" required /></td>
             <td><input class="serial end" aria-label="Sêri cuối" inputmode="numeric" maxlength="38" pattern="[0-9]+" required /></td><td class="num qty">—</td>
-            @if (!adjustment) { <td><input class="rate" aria-label="Chiết khấu" type="number" min="0" max="100" step="0.0001" placeholder="Nhập CK" /></td><td class="num amount">—</td> }
+            @if (!adjustment) { <td><input class="rate" aria-label="Chiết khấu" type="text" inputmode="decimal" data-rate-input pattern="(?:100(?:[.,]0{1,4})?|[0-9]{1,2}(?:[.,][0-9]{1,4})?)" placeholder="Nhập CK" /></td><td class="num amount">—</td> }
             <td><button type="button" class="btn small danger remove" aria-label="Xóa dòng">×</button></td></tr>
         </template>
     }
@@ -202,14 +202,16 @@
             <div class="totals" tabindex="0" aria-label="Tổng hợp phiếu" role="region">
                 <div><span>Tổng số lượng</span><b id="total-qty">0</b></div><div><span>Tổng mệnh giá</span><b id="total-face">0</b></div>
                 <div><span>Tiền chiết khấu</span><b id="total-discount">0</b></div><div><span>Tổng tiền</span><b id="total-amount">0</b></div>
+                <div><span>@(receipt ? "Hoa hồng nguồn nhập" : "Hoa hồng trả khách")</span><b id="total-commission">0</b></div>
+                <div><span>@(receipt ? "Thực trả" : "Thực thu")</span><b id="total-settlement">0</b></div>
                 @if (sale) { <div id="collection-total" hidden="@(!Model.ReconcileDiscountSeparately)"><span>Tiền thu theo mệnh giá</span><b id="total-collection">0</b></div> }
                 @if (sale) { <div><span>Hợp lệ</span><b id="stock-valid">—</b></div><div><span>Không hợp lệ</span><b id="stock-invalid">—</b></div> }
             </div>
         }
         <div class="actions">
             <button class="btn" type="button" id="preview">Kiểm tra dữ liệu</button>
-            <button name="confirm" value="false" class="btn" formnovalidate="@sale">Lưu nháp</button>
-            <button name="confirm" value="true" class="btn primary" id="confirm-document">Xác nhận phiếu</button>
+            @if (!Model.PostedEdit) { <button name="confirm" value="false" class="btn" formnovalidate="@grouped">Lưu nháp</button> }
+            <button name="confirm" value="true" class="btn primary" id="confirm-document">@(Model.PostedEdit ? "Lưu thay đổi" : "Xác nhận phiếu")</button>
         </div>
         </div>
         <p id="preview-feedback" role="status"></p>
@@ -234,7 +236,7 @@
     <dialog id="fifo-dialog"><div class="dialog-head"><h2>Chọn tự động theo FIFO</h2><button class="btn small" type="button" data-close>Đóng</button></div>
         <p>Đề xuất theo lô được công ty nhận sớm nhất. Có thể sửa các dải trên phiếu trước khi xác nhận.</p>
         <div class="grid-form"><label>Mệnh giá<select id="fifo-product"><option value="">Chọn mệnh giá</option>
-        @foreach (var p in products.Where(p => p.Carrier.Active)) { <option value="@p.Id">@ProductCodes.Label(p)</option> }</select></label>
+        @foreach (var p in products.Where(p => p.Carrier.Active && p.Active)) { <option value="@p.Id">@ProductCodes.Label(p)</option> }</select></label>
         <label>Số lượng<input type="number" id="fifo-qty" min="1" max="1000000000000" /></label></div><p class="form-error" id="fifo-error"></p>
         <button class="btn primary" id="apply-fifo" type="button">Thêm các dải đề xuất</button>
     </dialog>

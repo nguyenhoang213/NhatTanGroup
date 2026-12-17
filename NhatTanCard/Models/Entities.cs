@@ -5,6 +5,7 @@ namespace NhatTanCard.Models;
 
 public enum DocumentKind { Receipt = 1, Sale, TransferOut, TransferIn, CustomerReturn, SupplierReturn, Reversal }
 [Flags] public enum PartnerKind { Supplier = 1, Customer = 2, Both = 3 }
+[Flags] public enum PartnerCardScope { Paper = 1, Electronic = 2, Both = 3 }
 
 public class Company
 {
@@ -26,6 +27,7 @@ public class Partner
     [StringLength(40)] public string? Phone { get; set; }
     [StringLength(500)] public string? Note { get; set; }
     public PartnerKind Kind { get; set; }
+    public PartnerCardScope CardScope { get; set; } = PartnerCardScope.Both;
 }
 public class Carrier
 {
@@ -42,6 +44,9 @@ public class Product
     public int Face { get; set; }
     [MaxLength(30)] public string? Code { get; set; }
     public long LowStock { get; set; }
+    [MaxLength(150)] public string? Name { get; set; }
+    public bool Active { get; set; } = true;
+    public int? ScopeCompanyId { get; set; }
 }
 public class Discount
 {
@@ -50,7 +55,8 @@ public class Discount
     public int? PartnerId { get; set; }
     public int ProductId { get; set; }
     public bool Outgoing { get; set; }
-    public decimal Rate { get; set; }
+    public decimal? BaseRate { get; set; }
+    public decimal? Rate { get; set; }
 }
 public class CardUser : IdentityUser { }
 public class Grant
@@ -102,6 +108,7 @@ public class Attachment
 }
 public class DocumentLine
 {
+    public bool Superseded { get; set; }
     public int Id { get; set; }
     public int DocumentId { get; set; }
     public int ProductId { get; set; }
@@ -109,6 +116,9 @@ public class DocumentLine
     [MaxLength(38)] public string Start { get; set; } = "";
     [MaxLength(38)] public string End { get; set; } = "";
     public decimal Rate { get; set; }
+    public decimal? CompensationRate { get; set; }
+    public decimal CommissionIncome { get; set; }
+    public decimal CommissionExpense { get; set; }
     public long Quantity { get; set; }
     public int Face { get; set; }
     [MaxLength(80)] public string? CarrierName { get; set; }
@@ -133,9 +143,12 @@ public class CardRange
     public DateOnly AvailableFrom { get; set; }
     public decimal OriginalUnitCost { get; set; }
     public decimal UnitCost { get; set; }
+    public decimal CommissionUnit { get; set; }
+    public decimal OriginalCommissionUnit { get; set; }
 }
 public class Movement
 {
+    public bool Superseded { get; set; }
     public int Id { get; set; }
     public int DocumentId { get; set; }
     public Document Document { get; set; } = null!;
@@ -159,6 +172,9 @@ public class Movement
     public decimal Rate { get; set; }
     public int Face { get; set; }
     public decimal TransactionUnit { get; set; }
+    public decimal CommissionUnit { get; set; }
+    public decimal OriginalCommissionUnit { get; set; }
+    public decimal CommissionExpenseUnit { get; set; }
     public int SaleSign { get; set; }
     public bool Internal { get; set; }
     public int? SalePartnerId { get; set; }

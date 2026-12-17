@@ -1,0 +1,26 @@
+@model ElectronicPage
+@{
+    ViewData["Title"] = "Báo cáo thẻ điện tử";
+    string N(decimal value) => DocumentExport.N(value);
+}
+<div class="pagehead"><div><h1>Báo cáo thẻ điện tử</h1><p>Kết quả kinh doanh tháng @Model.From.ToString("MM/yyyy"). Giá vốn được tính từ lượng đã xuất theo FIFO.</p></div>
+@if (Model.Export) { <a class="btn primary" asp-action="Export" asp-route-company="@Model.Company" asp-route-month="@Model.Month">Xuất Excel 6 sheet</a> }</div>
+<partial name="_Scope" model="Model" />
+<div class="metrics electronic-metrics">
+@foreach (var metric in new[] { ("Tổng mệnh giá xuất", Model.Report.Nominal), ("Tiền bán sau CK", Model.Report.Revenue), ("Giá vốn đã xuất", Model.Report.Cost), ("Chênh lệch gộp", Model.Report.Margin) })
+{
+<div class="metric"><span>@metric.Item1</span><strong>@N(metric.Item2) <small>đ</small></strong></div>
+}
+</div>
+<p class="electronic-note">Tiền mua trong tháng: <b>@N(Model.Report.Purchases) đ</b>. Chênh lệch gộp = tiền bán − giá vốn đã xuất; chưa trừ chi phí vận hành. Phiếu đã hủy được loại khỏi báo cáo.</p>
+<section class="panel flush"><div class="panel-head"><h2>Nhập, xuất theo ngày và sản phẩm</h2><span>Đơn vị tiền: đồng</span></div>
+<div class="table-wrap"><table><thead><tr><th>Ngày</th><th>Sản phẩm</th><th class="num">SL nhập Pincode</th><th class="num">SL xuất Pincode</th><th class="num">Mệnh giá nhập</th><th class="num">Mệnh giá xuất</th><th class="num">Tiền mua</th><th class="num">Tiền bán</th><th class="num">Giá vốn xuất</th><th class="num">Chênh lệch</th></tr></thead><tbody>
+@foreach (var r in Model.Report.Rows) { <tr><td>@r.Date.ToString("dd/MM")</td><td>@r.Product</td><td class="num">@(r.Kind == ElectronicProductKind.Pincode ? N(r.InQuantity) : "—")</td><td class="num">@(r.Kind == ElectronicProductKind.Pincode ? N(r.OutQuantity) : "—")</td><td class="num">@N(r.InNominal)</td><td class="num">@N(r.OutNominal)</td><td class="num">@N(r.Purchases)</td><td class="num">@N(r.Revenue)</td><td class="num">@N(r.Cost)</td><td class="num">@N(r.Margin)</td></tr> }
+@if (Model.Report.Rows.Count == 0) { <tr><td colspan="10" class="empty">Chưa có dữ liệu trong tháng.</td></tr> }
+</tbody><tfoot><tr><th colspan="4">Tổng tháng</th><td class="num">@N(Model.Report.Rows.Sum(x => x.InNominal))</td><td class="num">@N(Model.Report.Nominal)</td><td class="num">@N(Model.Report.Purchases)</td><td class="num">@N(Model.Report.Revenue)</td><td class="num">@N(Model.Report.Cost)</td><td class="num"><b>@N(Model.Report.Margin)</b></td></tr></tfoot></table></div></section>
+<section class="panel flush"><div class="panel-head"><h2>Tồn đến cuối tháng</h2></div><div class="table-wrap"><table><thead><tr><th>Sản phẩm</th><th class="num">Số lượng Pincode</th><th class="num">Mệnh giá còn lại</th><th class="num">Giá trị còn lại</th></tr></thead><tbody>
+@foreach (var s in Model.Report.Stock) { <tr><td>@s.Product</td><td class="num">@(s.Kind == ElectronicProductKind.Pincode ? N(s.Quantity) : "—")</td><td class="num">@N(s.Nominal)</td><td class="num">@N(s.Cost)</td></tr> }
+@if (Model.Report.Stock.Count == 0) { <tr><td colspan="4" class="empty">Chưa có lượng nhập.</td></tr> }
+</tbody></table></div><p class="electronic-note">Topup theo dõi phần mệnh giá đã nhập chưa xuất. Pincode theo dõi số lượng và giá trị theo từng mệnh giá.</p></section>
+<section class="panel flush"><div class="panel-head"><h2>Số dư đối tác</h2></div><partial name="_Balances" model="Model" /></section>
+@section Scripts { <link rel="stylesheet" href="~/css/electronic-cards.css" asp-append-version="true" /> }

@@ -5,6 +5,7 @@ namespace NhatTanCard.ViewModels;
 
 public class DocumentInput
 {
+    public bool PostedEdit { get; set; }
     public int Id { get; set; }
     public string? Version { get; set; }
     public DocumentKind Kind { get; set; }
@@ -23,9 +24,9 @@ public class DocumentInput
     public string Rows { get; set; } = "[]";
     public string? SaleDraft { get; set; }
 }
-public record SaleDraftGroup(int ProductId, string? Rate, bool Manual, List<SaleDraftRange> Ranges);
+public record SaleDraftGroup(int ProductId, string? Rate, bool Manual, List<SaleDraftRange> Ranges, decimal? BaseRate = null);
 public record SaleDraftRange(string? Start, string? End, string? Quantity, bool ByCount);
-public record LineInput(int ProductId, string Start, string End, decimal? Rate);
-public record DiscountInput(int ProductId, int? PartnerId, decimal Rate, bool Remove);
+public record LineInput(int ProductId, string Start, string End, decimal? Rate, decimal? BaseRate = null);
+public record DiscountInput(int ProductId, int? PartnerId, decimal? Rate, bool Remove, decimal? BaseRate = null);
 public record Option(int Id, string Name);
 

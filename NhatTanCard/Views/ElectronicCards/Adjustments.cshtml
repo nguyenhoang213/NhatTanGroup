@@ -1,0 +1,18 @@
+@model ElectronicAdjustments
+@{
+    ViewData["Title"] = "Trả hàng và điều chỉnh";
+    var filter = Model.Filter;
+    var routes = new Dictionary<string, string?> { ["company"] = filter.Company?.ToString(), ["from"] = filter.From?.ToString("yyyy-MM-dd"), ["to"] = filter.To?.ToString("yyyy-MM-dd"), ["partner"] = filter.Partner?.ToString(), ["product"] = filter.Product?.ToString(), ["search"] = filter.Search, ["kind"] = Model.Kind };
+}
+<div class="pagehead"><h1>Trả hàng và điều chỉnh</h1></div>
+<form method="get" class="filters" data-ajax-list><input type="hidden" name="company" value="@filter.Company" />
+<label>Từ ngày<input type="date" name="from" value="@filter.From?.ToString("yyyy-MM-dd")" /></label><label>Đến ngày<input type="date" name="to" value="@filter.To?.ToString("yyyy-MM-dd")" /></label>
+<label>Đối tác<select name="partner"><option value="">Tất cả</option>@foreach (var p in Model.Partners) { <option value="@p.Id" selected="@(p.Id == filter.Partner)">@p.Name</option> }</select></label>
+<label>Sản phẩm<select name="product"><option value="">Tất cả</option>@foreach (var p in Model.Products) { <option value="@p.Id" selected="@(p.Id == filter.Product)">@p.Label</option> }</select></label>
+<label>Loại<select name="kind"><option value="all" selected="@(Model.Kind == "all")">Tất cả</option><option value="return" selected="@(Model.Kind == "return")">Trả hàng / giảm giao dịch</option><option value="void" selected="@(Model.Kind == "void")">Hủy phiếu</option></select></label>
+<label>Tìm phiếu<input type="search" name="search" value="@filter.Search" placeholder="Số phiếu, đối tác, lý do" /></label><button class="btn">Lọc</button></form>
+<div class="panel flush"><div class="table-wrap"><table><thead><tr><th>Ngày</th><th>Loại / phiếu gốc</th><th>Công ty</th><th>Đối tác</th><th>Sản phẩm</th><th class="num">Mệnh giá</th><th class="num">Thành tiền</th><th>Lý do</th><th>Trạng thái</th></tr></thead><tbody>
+@foreach (var row in Model.Rows) { <tr><td>@row.Date.ToString("dd/MM/yyyy")</td><td>@(row.Returned ? "Trả/giảm #" + row.Id : row.Outgoing ? "Hủy xuất" : "Hủy nhập")<br /><a asp-action="Detail" asp-route-id="@row.DocumentId">@row.Number</a></td><td>@row.Company</td><td>@row.Partner</td><td>@row.Products</td><td class="num">@DocumentExport.N(row.Nominal)</td><td class="num">@DocumentExport.N(row.Amount)</td><td>@row.Reason</td><td><span class="badge @(!row.Voided ? "good" : null)">@(row.Voided ? "Đã hủy" : "Đã ghi sổ")</span></td></tr> }
+@if (Model.Rows.Count == 0) { <tr><td colspan="9" class="empty">Chưa có trả hàng hoặc hủy phiếu theo bộ lọc. Thực hiện trả/giảm từ chi tiết phiếu xuất; hủy từ chi tiết phiếu cần điều chỉnh.</td></tr> }
+</tbody></table></div></div>
+<div class="pager" data-ajax-pager>@if (filter.Page > 1) { <a class="btn" asp-all-route-data="routes" asp-route-page="@(filter.Page - 1)">Trang trước</a> }<span>Trang @filter.Page</span>@if (Model.More) { <a class="btn" asp-all-route-data="routes" asp-route-page="@(filter.Page + 1)">Trang tiếp</a> }</div>

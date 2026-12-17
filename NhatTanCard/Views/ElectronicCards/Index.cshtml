@@ -1,0 +1,25 @@
+@model ElectronicList
+@{
+    var filter = Model.Filter;
+    ViewData["Title"] = filter.Outgoing ? "Xuất điện tử" : "Nhập điện tử";
+    string N(decimal value) => DocumentExport.N(value);
+    var routes = new Dictionary<string, string?> { ["company"] = filter.Company?.ToString(), ["from"] = filter.From?.ToString("yyyy-MM-dd"), ["to"] = filter.To?.ToString("yyyy-MM-dd"), ["partner"] = filter.Partner?.ToString(), ["product"] = filter.Product?.ToString(), ["search"] = filter.Search, ["outgoing"] = filter.Outgoing.ToString() };
+}
+<div class="pagehead"><h1>@ViewData["Title"]</h1><div class="actions">
+@if (Model.Export) { <a class="btn" asp-action="ListExcel" asp-all-route-data="routes">Xuất Excel</a> }
+@if (Model.Create) { <a class="btn primary" asp-action="Edit" asp-route-company="@filter.Company" asp-route-outgoing="@filter.Outgoing">+ Tạo phiếu</a> }
+</div></div>
+<div class="metrics">
+@foreach (var item in new[] { ("Tổng mệnh giá", Model.Nominal), ("Tiền chiết khấu", Model.Discount), ("Thành tiền", Model.Amount) }) {
+<section class="metric"><span class="metric-icon"><svg class="icon"><use href="#i-card"></use></svg></span><div><small>@item.Item1 · đã ghi sổ</small><strong>@N(item.Item2)</strong><span class="unit">đ</span></div></section> }
+</div>
+<form method="get" class="filters"><input type="hidden" name="company" value="@filter.Company" /><input type="hidden" name="outgoing" value="@filter.Outgoing.ToString().ToLowerInvariant()" />
+<label>Từ ngày<input type="date" name="from" value="@filter.From?.ToString("yyyy-MM-dd")" /></label><label>Đến ngày<input type="date" name="to" value="@filter.To?.ToString("yyyy-MM-dd")" /></label>
+<label>Đối tác<select name="partner"><option value="">Tất cả</option>@foreach (var p in Model.Partners) { <option value="@p.Id" selected="@(p.Id == filter.Partner)">@p.Name</option> }</select></label>
+<label>Sản phẩm<select name="product"><option value="">Tất cả</option>@foreach (var p in Model.Products) { <option value="@p.Id" selected="@(p.Id == filter.Product)">@p.Label</option> }</select></label>
+<label>Tìm phiếu<input name="search" type="search" value="@filter.Search" placeholder="Mã phiếu, đối tác, tham chiếu" /></label><button class="btn">Lọc</button></form>
+<div class="panel flush"><div class="table-wrap"><table class="electronic-document-list"><thead><tr><th>Ngày</th><th>Mã phiếu</th><th>Công ty</th><th>Đối tác</th><th>Sản phẩm</th><th class="num">Tổng mệnh giá</th><th class="num">Tiền CK</th><th class="num">Thành tiền</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody>
+@foreach (var row in Model.Rows) { <tr><td>@row.Date.ToString("dd/MM/yyyy")</td><td><a asp-action="Detail" asp-route-id="@row.Id"><b>@row.Number</b></a></td><td>@row.Company</td><td>@row.Partner</td><td>@row.Products</td><td class="num">@N(row.Nominal)</td><td class="num">@N(row.Nominal - row.Amount)</td><td class="num">@N(row.Amount)</td><td><span class="badge @(row.Status == ElectronicDocumentStatus.Posted ? "good" : null)">@(row.Status == ElectronicDocumentStatus.Draft ? "Nháp" : row.Status == ElectronicDocumentStatus.Posted ? "Đã ghi sổ" : "Đã hủy")</span></td><td><a asp-action="Detail" asp-route-id="@row.Id">Xem</a></td></tr> }
+@if (Model.Rows.Count == 0) { <tr><td colspan="10" class="empty">Chưa có phiếu phù hợp.</td></tr> }
+</tbody></table></div></div>
+<div class="pager">@if (filter.Page > 1) { <a class="btn" asp-all-route-data="routes" asp-route-page="@(filter.Page - 1)">Trang trước</a> }<span>Trang @filter.Page</span>@if (Model.More) { <a class="btn" asp-all-route-data="routes" asp-route-page="@(filter.Page + 1)">Trang tiếp</a> }</div>

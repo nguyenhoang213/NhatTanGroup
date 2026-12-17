@@ -46,6 +46,10 @@ public static class CardApplication
         builder.Services.AddScoped<SaleStock>();
         builder.Services.AddScoped<ILedgerLock, SqlLedgerLock>();
         builder.Services.AddScoped<Analytics>();
+        builder.Services.AddScoped<ElectronicCards>();
+        builder.Services.AddScoped<ElectronicCommissions>();
+        builder.Services.AddScoped<BusinessReports>();
+        builder.Services.AddScoped<ProductCatalog>();
         builder.Services.AddSingleton<Exports>();
         builder.Services.Configure<ForwardedHeadersOptions>(o =>
         {

@@ -1,0 +1,63 @@
+@model CommissionPage
+@{
+    ViewData["Title"] = "Hoa hồng khách hàng";
+    string N(decimal value) => DocumentExport.N(value);
+    string CompanyName(int id) => Model.Companies.FirstOrDefault(x => x.Id == id)?.Name ?? "";
+}
+<div class="pagehead"><h1>Hoa hồng khách hàng</h1>@if (Model.Tab == "policy" && Model.PolicyCompanies.Length > 0) { <button class="btn primary" type="button" data-open="commission-policy" data-policy-new>+ Chính sách</button> }</div>
+<div class="tabs">@foreach (var tab in new[] { ("policy", "Chính sách hoa hồng"), ("summary", "Tổng hợp hoa hồng"), ("payments", "Lịch sử chi trả") }) { <a class="@(Model.Tab == tab.Item1 ? "active" : null)" asp-route-company="@Model.Company" asp-route-from="@Model.From.ToString("yyyy-MM-dd")" asp-route-to="@Model.To.ToString("yyyy-MM-dd")" asp-route-tab="@tab.Item1">@tab.Item2</a> }</div>
+@if (Model.Tab != "policy") { <form method="get" class="filters"><input type="hidden" name="company" value="@Model.Company" /><input type="hidden" name="tab" value="@Model.Tab" /><label>Từ ngày<input name="from" type="date" value="@Model.From.ToString("yyyy-MM-dd")" /></label><label>Đến ngày<input name="to" type="date" value="@Model.To.ToString("yyyy-MM-dd")" /></label><button class="btn">Lọc</button></form> }
+@if (Model.Tab == "summary") {
+<div class="panel flush"><div class="table-wrap"><table><thead><tr><th>Công ty</th><th>Khách hàng</th><th class="num">Mệnh giá</th><th class="num">Doanh thu</th><th class="num">Tỷ lệ thực tế</th><th class="num">Tự động</th><th class="num">Bổ sung/điều chỉnh</th><th class="num">Tổng hoa hồng</th><th class="num">Đã trả</th><th class="num">Còn phải trả</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody>
+@foreach (var row in Model.Rows) { <tr><td>@row.Company</td><td>@row.Customer</td><td class="num">@N(row.Nominal)</td><td class="num">@N(row.Revenue)</td><td class="num">@(row.Revenue == 0 ? "—" : (row.Automatic / row.Revenue * 100).ToString("0.####") + "% doanh thu")</td><td class="num">@N(row.Automatic)</td><td class="num">@N(row.Adjustment)</td><td class="num"><b>@N(row.Total)</b></td><td class="num">@(row.Partial ? "Xem kỳ gốc" : N(row.Paid))</td><td class="num">@(row.Partial ? "Xem kỳ gốc" : N(row.Remaining))</td><td>@row.Status</td><td>
+@if (row.SettlementId.HasValue) { <a asp-action="Detail" asp-route-id="@row.SettlementId">Xem kỳ / chi trả</a> }
+else if (row.Overlap) { <small>Khoảng chọn có kỳ đã chốt; xem chi trả theo kỳ gốc.</small>@foreach (var period in row.PeriodIds ?? []) { <br /><a asp-action="Detail" asp-route-id="@period">Kỳ #@period</a> } }
+else if (!row.Overlap) {
+@if (Model.AdjustCompanies.Contains(row.CompanyId)) { <details><summary>Điều chỉnh</summary><form asp-action="Adjust" method="post"><input type="hidden" name="company" value="@row.CompanyId" /><input type="hidden" name="customer" value="@row.CustomerId" /><input type="hidden" name="from" value="@Model.From.ToString("yyyy-MM-dd")" /><input type="hidden" name="to" value="@Model.To.ToString("yyyy-MM-dd")" /><input type="hidden" name="requestKey" value="@Guid.NewGuid()" /><label>Số tiền (+/−)<input type="number" name="amount" step="0.01" required /></label><label>Lý do<input name="reason" maxlength="500" required /></label><button class="btn small">Lưu điều chỉnh</button></form></details> }
+@if (Model.CloseCompanies.Contains(row.CompanyId)) { <form asp-action="Close" method="post" data-confirm="Chốt doanh số và hoa hồng của khách hàng trong kỳ đã chọn?"><input type="hidden" name="company" value="@row.CompanyId" /><input type="hidden" name="customer" value="@row.CustomerId" /><input type="hidden" name="from" value="@Model.From.ToString("yyyy-MM-dd")" /><input type="hidden" name="to" value="@Model.To.ToString("yyyy-MM-dd")" /><input type="hidden" name="requestKey" value="@Guid.NewGuid()" /><button class="btn small primary">Chốt kỳ</button></form> }
+}
+<details><summary>Giao dịch cấu thành</summary><table><thead><tr><th>Ngày / phiếu</th><th>Sản phẩm</th><th class="num">Mệnh giá</th><th class="num">Doanh thu</th><th class="num">Hoa hồng</th></tr></thead><tbody>@foreach (var line in row.Lines) { <tr><td>@line.Date.ToString("dd/MM/yyyy") · @line.Number</td><td>@line.Product</td><td class="num">@N(line.Nominal)</td><td class="num">@N(line.Revenue)</td><td class="num">@N(line.Commission)</td></tr> }</tbody></table></details>
+</td></tr> }
+@if (Model.Rows.Count == 0) { <tr><td colspan="12" class="empty">Chưa có khách hàng trong phạm vi được cấp quyền.</td></tr> }
+</tbody></table></div></div>
+}
+else if (Model.Tab == "payments") {
+<div class="panel flush"><div class="table-wrap"><table><thead><tr><th>Ngày</th><th>Công ty</th><th>Khách hàng / kỳ</th><th>Hình thức</th><th class="num">Số tiền</th><th>Tham chiếu</th><th>Người chi</th></tr></thead><tbody>
+@foreach (var p in Model.Payments) { <tr><td>@p.Date.ToString("dd/MM/yyyy")</td><td>@CompanyName(p.CompanyId)</td><td><a asp-action="Detail" asp-route-id="@p.SettlementId">@p.Settlement.Customer.Name · #@p.SettlementId</a></td><td>@(p.Mode == CommissionPaymentMode.CustomerBalance ? "Cộng số dư khách hàng" : p.Mode == CommissionPaymentMode.Cash ? "Tiền mặt" : "Chuyển khoản")</td><td class="num">@N(p.Amount)</td><td>@p.Reference</td><td>@p.CreatedBy</td></tr> }
+@if (Model.Payments.Count == 0) { <tr><td colspan="7" class="empty">Chưa có chi trả trong khoảng đã chọn.</td></tr> }
+</tbody></table></div></div>
+}
+else {
+<div class="panel flush"><div class="table-wrap"><table><thead><tr><th>Công ty / tên</th><th>Khách hàng</th><th>Sản phẩm / nhà mạng</th><th>Hiệu lực</th><th>Cơ sở</th><th>Hình thức / kỳ</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody>
+@foreach (var p in Model.Policies) {
+    var edit = System.Text.Json.JsonSerializer.Serialize(new { p.Id, p.CompanyId, p.Name, p.CustomerId,
+        ProductIds = ElectronicCommissions.Products(p), p.CarrierId, From = p.From.ToString("yyyy-MM-dd"), To = p.To?.ToString("yyyy-MM-dd"),
+        Basis = (int)p.Basis, Mode = (int)p.Mode, Period = (int)p.Period, p.Rate, p.Progressive, p.Tiers,
+        Version = Convert.ToBase64String(p.Version) }, Ledger.Json);
+    <tr><td>@CompanyName(p.CompanyId)<br /><b>@p.Name</b></td><td>@(p.Customer?.Name ?? "Tất cả khách hàng")</td><td>@(ElectronicCommissions.Products(p).Length > 1 ? string.Join("; ", ElectronicCommissions.Products(p).Select(id => Model.Products.FirstOrDefault(x => x.Id == id)?.Label ?? "SP #" + id)) : p.Product?.Label ?? p.Carrier?.Name ?? "Toàn bộ thẻ điện tử")</td><td>@p.From.ToString("dd/MM/yyyy") – @(p.To?.ToString("dd/MM/yyyy") ?? "Không giới hạn")</td><td>@(p.Basis == CommissionBasis.Nominal ? "Tổng mệnh giá" : "Doanh thu thực tế")</td><td>@(p.Mode == CommissionMode.Fixed ? p.Rate.ToString("0.####") + "% cố định" : p.Mode == CommissionMode.Manual ? "Thưởng thủ công" : p.Progressive ? "Theo mốc lũy tiến" : "Mốc đạt trên toàn bộ")<br />@(p.Period == CommissionPeriod.Monthly ? "Theo tháng" : "Theo khoảng chốt")@if (p.Mode == CommissionMode.Tiered) { <details><summary>Các mốc</summary>@foreach (var tier in ElectronicCommissions.Tiers(p.Tiers)) { <p>Từ @N(tier.Threshold): @tier.Rate.ToString("0.####")%</p> }</details> }</td><td>@(p.Active ? "Đang áp dụng" : "Đã ngừng")</td><td>@if (Model.PolicyCompanies.Contains(p.CompanyId)) {
+        <button type="button" class="btn small" data-policy-edit="@edit">Chỉnh sửa</button>
+        <form asp-action="PolicyActive" method="post"><input type="hidden" name="returnCompany" value="@Model.Company" /><input type="hidden" name="returnFrom" value="@Model.From.ToString("yyyy-MM-dd")" /><input type="hidden" name="returnTo" value="@Model.To.ToString("yyyy-MM-dd")" /><input type="hidden" name="id" value="@p.Id" /><input type="hidden" name="active" value="@(!p.Active ? "true" : "false")" /><input type="hidden" name="version" value="@Convert.ToBase64String(p.Version)" /><button class="btn small">@(p.Active ? "Ngừng dùng" : "Dùng lại")</button></form>
+    }</td></tr>
+}
+@if (Model.Policies.Count == 0) { <tr><td colspan="8" class="empty">Chưa có chính sách hoa hồng.</td></tr> }
+</tbody></table></div></div>
+}
+@if (Model.PolicyCompanies.Length > 0) {
+<dialog id="commission-policy" class="document-dialog"><div class="dialog-head"><h2>Chính sách hoa hồng</h2><button class="btn small" type="button" data-close>Đóng</button></div><form asp-action="Policy" method="post" id="commission-policy-form"><input type="hidden" name="returnCompany" value="@Model.Company" /><input type="hidden" name="returnFrom" value="@Model.From.ToString("yyyy-MM-dd")" /><input type="hidden" name="returnTo" value="@Model.To.ToString("yyyy-MM-dd")" /><input type="hidden" name="Id" value="0" /><input type="hidden" name="Version" value="" /><p data-policy-edit-note hidden>Các kỳ đã chốt giữ nguyên chính sách tại thời điểm chốt.</p><div class="grid-form">
+<label>Công ty<select name="CompanyId" required>@foreach (var c in Model.Companies.Where(x => Model.PolicyCompanies.Contains(x.Id))) { <option value="@c.Id" selected="@(Model.Company == c.Id)">@c.Name</option> }</select></label>
+<label>Tên chính sách<input name="Name" maxlength="150" required /></label>
+<label>Khách hàng<select name="CustomerId"><option value="">Toàn bộ khách hàng</option>@foreach (var c in Model.Customers) { <option value="@c.Id" data-company="@c.CompanyId">@c.Name</option> }</select></label>
+<div><label for="commission-products">Sản phẩm</label><select id="commission-products" name="ProductIds" multiple data-commission-products aria-label="Sản phẩm">@foreach (var p in Model.Products) { <option value="@p.Id" data-company="@p.CompanyId">@p.Label</option> }</select></div>
+<label>Nhà mạng<select name="CarrierId"><option value="">Toàn bộ nhà mạng</option>@foreach (var c in Model.Carriers) { <option value="@c.Id">@c.Name</option> }</select></label>
+<label>Hiệu lực từ<input name="From" type="date" required value="@Ledger.Today.ToString("yyyy-MM-dd")" /></label><label>Đến ngày<input name="To" type="date" /></label>
+<label>Cơ sở tính<select name="Basis"><option value="2">Doanh thu bán thực tế</option><option value="1">Tổng mệnh giá</option></select></label>
+<label>Kỳ tính<select name="Period"><option value="1">Theo tháng</option><option value="2">Theo khoảng thời gian chốt</option></select></label>
+<label>Hình thức<select name="Mode"><option value="1">Tỷ lệ cố định</option><option value="2">Theo mốc doanh số</option><option value="3">Thưởng thủ công</option></select></label>
+<label>Tỷ lệ cố định (%)<input name="Rate" type="text" inputmode="decimal" data-rate-input pattern="(?:100(?:[.,]0{1,4})?|[0-9]{1,2}(?:[.,][0-9]{1,4})?)" value="0" /></label>
+<label>Cách tính theo mốc<select name="Progressive"><option value="false">Mốc đạt trên toàn bộ doanh số</option><option value="true">Lũy tiến từng mốc</option></select></label>
+</div><input type="hidden" name="Tiers" value="[]" /><div class="panel flush"><div class="panel-head"><h2>Mốc doanh số (chỉ dùng khi chọn theo mốc)</h2><button class="btn small" type="button" data-add-tier>+ Mốc</button></div><table><thead><tr><th class="num">Doanh số từ</th><th class="num">Hoa hồng (%)</th><th></th></tr></thead><tbody data-tiers><tr><td><input class="threshold" type="number" min="0" step="0.01" value="0" /></td><td><input class="tier-rate" type="text" inputmode="decimal" data-rate-input pattern="(?:100(?:[.,]0{1,4})?|[0-9]{1,2}(?:[.,][0-9]{1,4})?)" value="0" /></td><td><button class="btn small" type="button" data-remove-tier>×</button></td></tr></tbody></table></div><div class="actions fund-actions"><button class="btn primary">Lưu chính sách</button></div></form></dialog>
+}
+@section Scripts { <link rel="stylesheet" href="~/css/electronic-documents.css" asp-append-version="true" /><script src="~/js/commissions.js" asp-append-version="true"></script> }
+@if (Model.Tab == "summary" && Model.PendingAdjustments.Count > 0) {
+<details class="panel"><summary>Bổ sung / điều chỉnh chờ chốt</summary><div class="table-wrap"><table><thead><tr><th>Ngày / kỳ</th><th>Công ty</th><th>Khách hàng</th><th>Lý do</th><th class="num">Số tiền</th><th>Kỳ gốc</th></tr></thead><tbody>@foreach (var a in Model.PendingAdjustments) { <tr><td>@a.Date.ToString("dd/MM/yyyy")@if (a.PeriodFrom.HasValue) { <br /><small>@a.PeriodFrom.Value.ToString("dd/MM/yyyy") – @a.PeriodTo?.ToString("dd/MM/yyyy")</small> }</td><td>@CompanyName(a.CompanyId)</td><td>@a.Customer.Name</td><td>@a.Reason</td><td class="num">@N(a.Amount)</td><td>@if (a.SourceSettlementId.HasValue) { <a asp-action="Detail" asp-route-id="@a.SourceSettlementId">#@a.SourceSettlementId</a> }</td></tr> }</tbody></table></div></details>
+}

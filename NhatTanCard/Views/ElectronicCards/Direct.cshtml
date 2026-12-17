@@ -1,0 +1,33 @@
+@model ElectronicDirectInput
+@{
+    ViewData["Title"] = "Nhập – Xuất trực tiếp";
+    var companies = (List<Company>)ViewBag.Companies;
+    var partners = (List<ElectronicPartner>)ViewBag.Partners;
+    var products = (List<ElectronicProduct>)ViewBag.Products;
+}
+<div class="pagehead"><h1>Nhập – Xuất trực tiếp</h1><span class="badge">@(Model.PostedEdit ? "Sửa phiếu đã ghi sổ" : Model.PurchaseId == 0 ? "Phiếu mới" : "Nháp")</span></div>
+<form asp-action="SaveDirect" method="post" id="electronic-direct-form" data-quote="@Url.Action("Quote")" data-preview="@Url.Action("PreviewDirect")" data-profit="@string.Join(",", (int[])ViewBag.Profit)" data-commission="@string.Join(",", (int[])ViewBag.Commission)" data-override="@string.Join(",", (int[])ViewBag.Override)" data-confirm-companies="@string.Join(",", (int[])ViewBag.Confirm)"><input asp-for="PostedEdit" type="hidden" />
+<input asp-for="PurchaseId" type="hidden" /><input asp-for="SaleId" type="hidden" /><input asp-for="PurchaseVersion" type="hidden" /><input asp-for="SaleVersion" type="hidden" /><input asp-for="RequestKey" type="hidden" /><input asp-for="Rows" type="hidden" />
+<div asp-validation-summary="All" role="alert"></div>
+<section class="panel"><div class="grid-form">
+<label>Công ty thực hiện
+@if (Model.PurchaseId > 0) { <input asp-for="CompanyId" type="hidden" /> }<select asp-for="CompanyId" required disabled="@(Model.PurchaseId > 0)">@foreach (var company in companies) { <option value="@company.Id">@company.Name</option> }</select></label>
+<label>Ngày ghi sổ<input asp-for="Date" type="date" min="2000-01-01" max="@Ledger.Today.ToString("yyyy-MM-dd")" required /></label>
+<label>Số tham chiếu<input asp-for="Reference" maxlength="100" /></label>
+</div></section>
+<div class="direct-parties">
+<section class="panel"><h2>Thông tin nhập</h2>
+<label>Nhà cung cấp<select asp-for="SupplierId" required><option value="">Chọn nhà cung cấp</option>@foreach (var p in partners.Where(x => (x.Kind & PartnerKind.Supplier) != 0)) { <option value="@p.Id" data-company="@p.CompanyId">@p.Name · @p.Code</option> }</select></label>
+</section>
+<section class="panel"><h2>Thông tin xuất</h2><label>Khách hàng<select asp-for="CustomerId" required><option value="">Chọn khách hàng</option>@foreach (var p in partners.Where(x => (x.Kind & PartnerKind.Customer) != 0)) { <option value="@p.Id" data-company="@p.CompanyId">@p.Name · @p.Code</option> }</select></label></section>
+</div>
+<section class="panel flush"><div class="panel-head"><h2>Sản phẩm</h2></div><div class="table-wrap"><table class="document-table"><thead><tr><th>Sản phẩm</th><th class="num">Số lượng</th><th class="num">Tổng mệnh giá</th><th>CK nhập (%)</th><th>CK xuất (%)</th><th class="num">Lãi gộp</th><th>Thao tác</th></tr></thead><tbody id="direct-lines"></tbody></table></div><div class="panel-head"><button class="btn small" type="button" data-add-direct>+ Thêm dòng</button><small data-direct-count></small></div></section>
+<template id="direct-line-template"><tr><td><select class="product" aria-label="Sản phẩm" required><option value="">Chọn sản phẩm</option>@foreach (var p in products) { <option value="@p.Id" data-company="@p.CompanyId" data-face="@p.Face" data-pincode="@(p.Kind == ElectronicProductKind.Pincode ? "true" : "false")">@p.Label</option> }</select><small class="form-error line-error" role="status"></small></td>
+<td><input class="qty" type="text" inputmode="numeric" aria-label="Số lượng Pincode" /></td><td><input class="nominal" type="text" inputmode="numeric" aria-label="Tổng mệnh giá" /></td>
+<td><input class="buy-rate" type="text" inputmode="decimal" data-rate-input pattern="(?:100(?:[.,]0{1,4})?|[0-9]{1,2}(?:[.,][0-9]{1,4})?)" aria-label="Chiết khấu nhập" placeholder="Tự động" /></td><td><input class="sell-rate" type="text" data-rate-input aria-label="Chiết khấu xuất" inputmode="decimal" pattern="(?:100(?:[.,]0{1,4})?|[0-9]{1,2}(?:[.,][0-9]{1,4})?)" placeholder="Tự động" /></td><td class="num" data-direct-line-profit>—</td><td><button class="btn small" type="button" data-remove-direct aria-label="Xóa dòng">×</button></td></tr></template>
+<section class="panel"><label>Ghi chú<input asp-for="Note" maxlength="500" /></label></section>
+<div class="document-sticky-footer"><div class="document-footer-row"><div class="totals" role="region" aria-label="Tổng hợp nhập xuất">
+<div><span>Tổng mệnh giá</span><b data-direct-total="nominal">0</b></div><div><span>Tiền nhập</span><b data-direct-total="purchase">—</b></div><div><span>Tiền xuất</span><b data-direct-total="sale">—</b></div><div><span>Lãi gộp</span><b data-direct-total="profit">—</b></div><div><span>Hoa hồng dự kiến</span><b data-direct-total="commission">—</b></div><div><span>Sau hoa hồng</span><b data-direct-total="net">—</b></div>
+</div><div class="actions"><button class="btn" type="button" data-direct-preview>Kiểm tra dữ liệu</button>@if (!Model.PostedEdit) { <button class="btn" name="confirm" value="false" formnovalidate>Lưu nháp</button> }<button class="btn primary" name="confirm" value="true" data-direct-post>@(Model.PostedEdit ? "Lưu thay đổi" : "Lưu và hoàn tất")</button></div></div><p class="muted">Hoa hồng dự kiến theo chính sách và doanh số tháng; chốt, chi trả tại Hoa hồng khách hàng.</p><p class="form-error" data-direct-status role="status"></p></div>
+</form>
+@section Scripts { <link rel="stylesheet" href="~/css/electronic-documents.css" asp-append-version="true" /><script src="~/js/electronic-direct.js" asp-append-version="true"></script> }

@@ -1,4 +1,4 @@
-﻿using System.Data;
+using System.Data;
 using System.Text.Json;
 using System.Globalization;
 using System.Numerics;
@@ -9,7 +9,7 @@ using NhatTanCard.ViewModels;
 
 namespace NhatTanCard.Services;
 
-public class Ledger(CardDb db, Access access, ILedgerLock ledgerLock, SaleStock saleStock)
+public partial class Ledger(CardDb db, Access access, ILedgerLock ledgerLock, SaleStock saleStock)
 {
     public static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
     public static DateOnly Today => DateOnly.FromDateTime(DateTime.UtcNow.AddHours(7));
@@ -37,7 +37,7 @@ public class Ledger(CardDb db, Access access, ILedgerLock ledgerLock, SaleStock 
     public Task<decimal?> Rate(int company, int? partner, int product, bool outgoing) =>
         db.Discounts.AsNoTracking().Where(x => x.CompanyId == company && x.ProductId == product &&
             x.Outgoing == outgoing && (x.PartnerId == null || x.PartnerId == partner))
-            .OrderByDescending(x => x.PartnerId).Select(x => (decimal?)x.Rate).FirstOrDefaultAsync();
+            .OrderByDescending(x => x.PartnerId).Select(x => x.BaseRate ?? x.Rate).FirstOrDefaultAsync();
 
     public static List<SaleDraftGroup> ReadSaleDraft(string json)
     {
@@ -81,7 +81,8 @@ public class Ledger(CardDb db, Access access, ILedgerLock ledgerLock, SaleStock 
                         !Money.ValidRate(value)) throw new BusinessException("Kiểm tra mức chiết khấu.");
                     rate = value;
                 }
-                lines.Add(new LineInput(group.ProductId, range.Start, range.End, rate));
+                if (group.BaseRate.HasValue && !Money.ValidRate(group.BaseRate.Value)) throw new BusinessException("Kiểm tra chiết khấu cơ bản.");
+                lines.Add(new LineInput(group.ProductId, range.Start, range.End, rate, group.BaseRate));
             }
             catch (BusinessException ex)
             {
@@ -103,23 +104,27 @@ public class Ledger(CardDb db, Access access, ILedgerLock ledgerLock, SaleStock 
         foreach (var row in input)
         {
             if (!products.TryGetValue(row.ProductId, out var product) ||
-                (!product.Carrier.Active && d.Kind is DocumentKind.Receipt or DocumentKind.Sale or DocumentKind.TransferOut))
+                ((!product.Carrier.Active || !product.Active || product.ScopeCompanyId != null && product.ScopeCompanyId != d.CompanyId) && d.Kind is DocumentKind.Receipt or DocumentKind.Sale or DocumentKind.TransferOut))
             {
                 if (draft) continue;
                 throw new BusinessException(product == null ? "Chọn loại thẻ cho mỗi dòng." : $"Nhà mạng {product.Carrier.Name} đang tắt.");
             }
             var range = new SerialRange(row.Start, row.End);
-            var rate = row.Rate ?? rates.Where(x => x.ProductId == row.ProductId)
-                .OrderByDescending(x => x.PartnerId).FirstOrDefault()?.Rate;
+            var configured = rates.Where(x => x.ProductId == row.ProductId).OrderByDescending(x => x.PartnerId).FirstOrDefault();
+            var compensation = row.Rate ?? configured?.Rate;
+            var rate = row.BaseRate ?? configured?.BaseRate ?? compensation;
             if (rate is null && d.Kind is not (DocumentKind.CustomerReturn or DocumentKind.SupplierReturn or DocumentKind.Reversal))
             {
                 if (draft) continue;
                 throw new BusinessException("Nhập chiết khấu cho dòng chưa có mức mặc định.");
             }
-            if (rate.HasValue && !Money.ValidRate(rate.Value))
+            if (rate.HasValue && !Money.ValidRate(rate.Value) || compensation.HasValue && !Money.ValidRate(compensation.Value))
                 throw new BusinessException("Chiết khấu phải từ 0 đến 100%, tối đa 4 chữ số thập phân.");
             lines.Add(new DocumentLine { Product = product, ProductId = product.Id, Start = range.Start, End = range.End,
                 Face = product.Face, CarrierName = product.Carrier.Name, Quantity = range.Quantity, Rate = rate ?? 0, RateOverride = row.Rate.HasValue,
+                CompensationRate = compensation,
+                CommissionIncome = d.Kind == DocumentKind.Receipt ? Money.Round(range.Quantity * Math.Max(0, Money.Unit(product.Face, rate ?? 0) - Money.Unit(product.Face, compensation ?? rate ?? 0))) : 0,
+                CommissionExpense = d.Kind == DocumentKind.Sale ? Money.Round(range.Quantity * Math.Max(0, Money.Unit(product.Face, rate ?? 0) - Money.Unit(product.Face, compensation ?? rate ?? 0))) : 0,
                 Amount = Money.Round(range.Quantity * Money.Unit(product.Face, rate ?? 0)) });
         }
         if (draft) return lines;
@@ -201,12 +206,31 @@ public class Ledger(CardDb db, Access access, ILedgerLock ledgerLock, SaleStock 
         if (d.Kind is DocumentKind.Sale or DocumentKind.Receipt)
         {
             var flags = d.Kind == DocumentKind.Sale ? PartnerKind.Customer : PartnerKind.Supplier;
-            if (!await db.Partners.AnyAsync(x => x.Id == d.PartnerId && (x.Kind & flags) == flags))
+            if (!await db.Partners.AnyAsync(x => x.Id == d.PartnerId && (x.Kind & flags) == flags && (x.CardScope & PartnerCardScope.Paper) != 0))
                 throw new BusinessException("Chọn đối tác phù hợp với loại phiếu.");
         }
     }
 
     public async Task<object> Preview(DocumentInput input)
+    {
+        if (input.PostedEdit && input.Id > 0)
+        {
+            await using var tx = await db.Database.BeginTransactionAsync(); await ledgerLock.Acquire();
+            try
+            {
+                var d = await db.Documents.Include(x => x.Lines).Include(x => x.DiscountReconciliation).SingleOrDefaultAsync(x => x.Id == input.Id)
+                    ?? throw new BusinessException("Không tìm thấy phiếu.");
+                if (d.CompanyId != input.CompanyId || d.Kind != input.Kind || d.ConfirmedAt == null) throw new UnauthorizedAccessException();
+                CheckDraft(d, input.Version, true);
+                await RestorePaperPosting(d);
+                return await PreviewCore(input);
+            }
+            finally { await tx.RollbackAsync(); db.ChangeTracker.Clear(); }
+        }
+        return await PreviewCore(input);
+    }
+
+    private async Task<object> PreviewCore(DocumentInput input)
     {
         if (!await access.Has(Perm.Document(input.Kind, input.Id == 0 ? "create" : "edit"), input.CompanyId))
             throw new UnauthorizedAccessException();
@@ -217,7 +241,7 @@ public class Ledger(CardDb db, Access access, ILedgerLock ledgerLock, SaleStock 
         var refs = await References(original);
         var inputs = d.Kind == DocumentKind.Reversal
             ? refs!.Values.Select(x => new LineInput(x.ProductId, x.Start, x.End, x.Rate)).ToList()
-            : d.Kind == DocumentKind.Sale && input.SaleDraft != null ? SaleDraftLines(input.SaleDraft, true) : Parse(input.Rows);
+            : d.Kind is DocumentKind.Receipt or DocumentKind.Sale && input.SaleDraft != null ? SaleDraftLines(input.SaleDraft, true) : Parse(input.Rows);
         var lines = await BuildLines(d, inputs);
         if (d.Kind == DocumentKind.Sale)
         {
@@ -228,7 +252,11 @@ public class Ledger(CardDb db, Access access, ILedgerLock ledgerLock, SaleStock 
         return new { count = lines.Sum(x => x.Quantity), amount = lines.Sum(x => x.Amount) };
     }
 
-    public Task<int> Save(DocumentInput input, bool confirm) => SaveCore(input, confirm, false);
+    public async Task<int> Save(DocumentInput input, bool confirm)
+    {
+        try { return await SaveCore(input, confirm, false); }
+        catch { db.ChangeTracker.Clear(); throw; }
+    }
 
     public async Task ConfirmDraft(int id, string version)
     {
@@ -244,7 +272,7 @@ public class Ledger(CardDb db, Access access, ILedgerLock ledgerLock, SaleStock 
             ReconcileDiscountSeparately = d.DiscountReconciliation != null,
             SaleDraft = d.SaleDraft,
             Rows = JsonSerializer.Serialize(d.Lines.Select(x => new LineInput(x.ProductId, x.Start, x.End,
-                x.RateOverride ? x.Rate : null)), Json)
+                x.RateOverride ? x.CompensationRate ?? x.Rate : null)), Json)
         };
         await SaveCore(input, true, true);
     }
@@ -263,14 +291,25 @@ public class Ledger(CardDb db, Access access, ILedgerLock ledgerLock, SaleStock 
             await db.Documents.Include(x => x.Lines).Include(x => x.DiscountReconciliation).SingleOrDefaultAsync(x => x.Id == input.Id)
             ?? throw new BusinessException("Không tìm thấy phiếu.");
         if (d.Kind != input.Kind || d.CompanyId != input.CompanyId) throw new UnauthorizedAccessException();
-        CheckDraft(d, input.Version);
+        var amendment = d.ConfirmedAt.HasValue;
+        CheckDraft(d, input.Version, amendment && input.PostedEdit && confirm && d.Kind is DocumentKind.Receipt or DocumentKind.Sale);
+        string? revisionBefore = null;
+        if (amendment)
+        {
+            if (!string.IsNullOrWhiteSpace(input.Number) && input.Number.Trim() != d.Number) throw new BusinessException("Giữ nguyên số phiếu khi sửa chứng từ đã xác nhận.");
+            revisionBefore = await PaperRevisionSnapshot(d);
+            d = await RestorePaperPosting(d);
+        }
         if (d.ToCompanyId is int oldTarget && !await access.Has(Perm.Document(d.Kind, "edit"), oldTarget)) throw new UnauthorizedAccessException();
         d.ToCompanyId = d.Kind == DocumentKind.TransferOut ? input.ToCompanyId : null;
         d.PartnerId = d.Kind is DocumentKind.Receipt or DocumentKind.Sale ? input.PartnerId : null;
         d.Date = input.Date;
         d.OriginalId = d.Kind is DocumentKind.CustomerReturn or DocumentKind.SupplierReturn or DocumentKind.Reversal ? input.OriginalId : null;
-        d.Number = string.IsNullOrWhiteSpace(input.Number) ? $"NT-{Guid.NewGuid():N}"[..15].ToUpperInvariant() : input.Number.Trim();
+        d.Number = string.IsNullOrWhiteSpace(input.Number) ? (d.Id > 0 ? d.Number : await DocumentNumbers.Next(db, d.CompanyId,
+            d.Kind == DocumentKind.Receipt ? false : d.Kind == DocumentKind.Sale ? true : null)) : input.Number.Trim();
         if (await db.Documents.AnyAsync(x => x.CompanyId == d.CompanyId && x.Number == d.Number && x.Id != d.Id))
+            throw new BusinessException("Số phiếu đã được sử dụng trong công ty.");
+        if (await db.ElectronicDocuments.AnyAsync(x => x.CompanyId == d.CompanyId && x.Number == d.Number))
             throw new BusinessException("Số phiếu đã được sử dụng trong công ty.");
         d.ExternalNumber = input.ExternalNumber;
         d.DeliveryAddress = input.DeliveryAddress;
@@ -281,11 +320,11 @@ public class Ledger(CardDb db, Access access, ILedgerLock ledgerLock, SaleStock 
         await ValidateHeader(d);
         if (original != null && d.Date < original.Date) throw new BusinessException("Ngày điều chỉnh phải từ ngày chứng từ gốc.");
         var refs = await References(original);
-        var saleDraft = d.Kind == DocumentKind.Sale && !confirm && input.SaleDraft != null;
+        var serialDraft = d.Kind is DocumentKind.Receipt or DocumentKind.Sale && !confirm && input.SaleDraft != null;
         var inputs = d.Kind == DocumentKind.Reversal
             ? refs!.Values.Select(x => new LineInput(x.ProductId, x.Start, x.End, x.Rate)).ToList()
-            : d.Kind == DocumentKind.Sale && input.SaleDraft != null ? SaleDraftLines(input.SaleDraft, confirm) : Parse(input.Rows);
-        var lines = await BuildLines(d, inputs, saleDraft);
+            : d.Kind is DocumentKind.Receipt or DocumentKind.Sale && input.SaleDraft != null ? SaleDraftLines(input.SaleDraft, confirm) : Parse(input.Rows);
+        var lines = await BuildLines(d, inputs, serialDraft);
         if (confirm && d.Kind == DocumentKind.Sale)
         {
             var checks = await saleStock.Check(d.CompanyId, d.Date, inputs);
@@ -302,7 +341,7 @@ public class Ledger(CardDb db, Access access, ILedgerLock ledgerLock, SaleStock 
         if (d.Id == 0) db.Documents.Add(d);
         else db.Lines.RemoveRange(d.Lines);
         d.Lines = lines;
-        d.SaleDraft = saleDraft ? input.SaleDraft : null;
+        d.SaleDraft = serialDraft ? input.SaleDraft : null;
         if (confirm) d.ConfirmedAt = DateTime.UtcNow;
         if (confirm) await Snapshot(d);
         await db.SaveChangesAsync();
@@ -320,6 +359,13 @@ public class Ledger(CardDb db, Access access, ILedgerLock ledgerLock, SaleStock 
         access.Log($"{(confirm ? "Xác nhận" : "Lưu nháp")} {d.Number}", d.CompanyId);
         if (confirm && d.ToCompanyId is int target) access.Log($"Chuyển/điều chỉnh kho {d.Number}", target);
         await db.SaveChangesAsync();
+        if (amendment)
+        {
+            db.DocumentChanges.Add(new DocumentChange { DocumentId = d.Id, CompanyId = d.CompanyId, Actor = access.Actor, At = DateTime.UtcNow,
+                Before = revisionBefore!, After = await PaperRevisionSnapshot(d) });
+            access.Log($"Sửa phiếu đã xác nhận {d.Number}", d.CompanyId);
+            await db.SaveChangesAsync();
+        }
         await tx.CommitAsync();
         return d.Id;
     }
@@ -367,9 +413,9 @@ public class Ledger(CardDb db, Access access, ILedgerLock ledgerLock, SaleStock 
         }
     }
 
-    private static void CheckDraft(Document d, string? version)
+    private static void CheckDraft(Document d, string? version, bool allowPosted = false)
     {
-        if (d.ConfirmedAt != null) throw new BusinessException("Phiếu đã xác nhận. Dùng chức năng đảo giao dịch để điều chỉnh.");
+        if (d.ConfirmedAt != null && !allowPosted) throw new BusinessException("Mở chức năng sửa phiếu đã xác nhận để cập nhật; không chuyển về nháp.");
         if (d.Id != 0 && (version ?? "") != Convert.ToBase64String(d.Version))
             throw new BusinessException("Phiếu đã thay đổi. Tải lại trang để tiếp tục.");
     }
@@ -403,7 +449,7 @@ public class Ledger(CardDb db, Access access, ILedgerLock ledgerLock, SaleStock 
     private async Task AddTransferReceipt(Document d)
     {
         var incoming = new Document { Kind = DocumentKind.TransferIn, CompanyId = d.ToCompanyId!.Value,
-            Date = d.Date, Number = $"CK-{Guid.NewGuid():N}"[..15].ToUpperInvariant(), CreatedBy = d.CreatedBy,
+            Date = d.Date, Number = await DocumentNumbers.Next(db, d.ToCompanyId.Value), CreatedBy = d.CreatedBy,
             UpdatedAt = d.UpdatedAt, ConfirmedAt = d.ConfirmedAt, LinkedId = d.Id, Sender = d.Sender, SenderAddress = d.SenderAddress,
             Receiver = d.Receiver, ReceiverAddress = d.ReceiverAddress, Note = d.Note,
             Lines = d.Lines.Select(x => new DocumentLine { ProductId = x.ProductId, Start = x.Start, End = x.End,
@@ -422,11 +468,14 @@ public class Ledger(CardDb db, Access access, ILedgerLock ledgerLock, SaleStock 
             var movement = NewMovement(d, line, range, d.Id);
             movement.ToId = d.CompanyId;
             movement.TransactionUnit = movement.OriginalUnitCost = movement.ToStockUnit = unit;
+            movement.CommissionUnit = Math.Max(0, unit - Money.Unit(line.Face, line.CompensationRate ?? line.Rate));
+            movement.OriginalCommissionUnit = movement.CommissionUnit;
             db.Movements.Add(movement);
             await db.SaveChangesAsync();
             db.Ranges.Add(new CardRange { CarrierId = movement.CarrierId, ProductId = line.ProductId, Width = range.Width,
                 Start = range.Start, End = range.End, Quantity = range.Quantity, OwnerId = d.CompanyId, RootId = d.Id,
-                AcquisitionId = d.Id, Received = d.Date, AvailableFrom = d.Date, OriginalUnitCost = unit, UnitCost = unit, LastMovementId = movement.Id });
+                AcquisitionId = d.Id, Received = d.Date, AvailableFrom = d.Date, OriginalUnitCost = unit, UnitCost = unit,
+                CommissionUnit = movement.CommissionUnit, OriginalCommissionUnit = movement.OriginalCommissionUnit, LastMovementId = movement.Id });
             await db.SaveChangesAsync();
             return;
         }
@@ -441,6 +490,8 @@ public class Ledger(CardDb db, Access access, ILedgerLock ledgerLock, SaleStock 
             move.PriorReceived = item.Received;
             move.PriorUnitCost = item.UnitCost;
             move.OriginalUnitCost = item.OriginalUnitCost;
+            move.CommissionUnit = item.CommissionUnit;
+            move.OriginalCommissionUnit = item.OriginalCommissionUnit;
             move.TransactionUnit = unit;
             var acquisition = item.AcquisitionId;
             var received = item.Received;
@@ -451,6 +502,7 @@ public class Ledger(CardDb db, Access access, ILedgerLock ledgerLock, SaleStock 
                 case DocumentKind.Sale:
                     move.SaleSign = 1;
                     move.SalePartnerId = d.PartnerId;
+                    move.CommissionExpenseUnit = Math.Max(0, unit - Money.Unit(line.Face, line.CompensationRate ?? line.Rate));
                     break;
                 case DocumentKind.TransferOut:
                     move.ToId = d.ToCompanyId;
@@ -466,6 +518,9 @@ public class Ledger(CardDb db, Access access, ILedgerLock ledgerLock, SaleStock 
                     move.Internal = previous.Internal;
                     move.Rate = previous.Rate;
                     move.TransactionUnit = previous.TransactionUnit;
+                    move.CommissionUnit = previous.CommissionUnit;
+                    move.OriginalCommissionUnit = previous.OriginalCommissionUnit;
+                    move.CommissionExpenseUnit = previous.CommissionExpenseUnit;
                     if (move.SaleSign != 0) move.PriorUnitCost = previous.PriorUnitCost;
                     if (previous.PriorAcquisitionId != 0)
                         (acquisition, received, cost) = (previous.PriorAcquisitionId, previous.PriorReceived, previous.PriorUnitCost);
@@ -473,6 +528,7 @@ public class Ledger(CardDb db, Access access, ILedgerLock ledgerLock, SaleStock 
                 case DocumentKind.SupplierReturn:
                     move.TransactionUnit = item.OriginalUnitCost;
                     move.Rate = (1 - item.OriginalUnitCost / line.Face) * 100;
+                    move.CommissionUnit = previous?.CommissionUnit ?? 0;
                     break;
             }
             move.FromStockUnit = item.UnitCost;
@@ -491,12 +547,22 @@ public class Ledger(CardDb db, Access access, ILedgerLock ledgerLock, SaleStock 
             updated.Received = received;
             updated.AvailableFrom = d.Date;
             updated.UnitCost = cost;
+            updated.CommissionUnit = d.Kind == DocumentKind.TransferOut ? 0 : move.CommissionUnit;
             var slices = remainder.Append(updated).OrderBy(x => x.Start, StringComparer.Ordinal).ToList();
             slices[0].Id = item.Id;
             db.Entry(item).CurrentValues.SetValues(slices[0]);
             db.Ranges.AddRange(slices.Skip(1));
         }
         line.Amount = Money.Round(operations.Sum(x => x.Part.Quantity * x.Move.TransactionUnit));
+        var commissionSign = operations.FirstOrDefault().Move?.SaleSign ?? 0;
+        if (commissionSign == 0)
+        {
+            commissionSign = d.Kind == DocumentKind.SupplierReturn ? -1 : 1;
+            if (d.Kind == DocumentKind.Reversal)
+                commissionSign = await db.Documents.Where(x => x.Id == d.OriginalId).Select(x => x.Kind).SingleAsync() == DocumentKind.SupplierReturn ? 1 : -1;
+        }
+        line.CommissionIncome = Money.Round(operations.Sum(x => x.Part.Quantity * x.Move.CommissionUnit) * commissionSign);
+        line.CommissionExpense = Money.Round(operations.Sum(x => x.Part.Quantity * x.Move.CommissionExpenseUnit) * commissionSign);
         if (d.Kind is DocumentKind.CustomerReturn or DocumentKind.SupplierReturn or DocumentKind.Reversal)
             line.Rate = decimal.Round(operations.Sum(x => x.Part.Quantity * x.Move.Rate) / line.Quantity, 4);
         await db.SaveChangesAsync();
@@ -507,7 +573,8 @@ public class Ledger(CardDb db, Access access, ILedgerLock ledgerLock, SaleStock 
         CarrierId = item.CarrierId, ProductId = item.ProductId, RootId = item.RootId, Width = range.Width,
         Start = range.Start, End = range.End, Quantity = range.Quantity, OwnerId = item.OwnerId,
         LastMovementId = item.LastMovementId, AcquisitionId = item.AcquisitionId, Received = item.Received, AvailableFrom = item.AvailableFrom,
-        OriginalUnitCost = item.OriginalUnitCost, UnitCost = item.UnitCost
+        OriginalUnitCost = item.OriginalUnitCost, UnitCost = item.UnitCost,
+        CommissionUnit = item.CommissionUnit, OriginalCommissionUnit = item.OriginalCommissionUnit
     };
     private static Movement NewMovement(Document d, DocumentLine line, SerialRange range, int root) => new()
     {

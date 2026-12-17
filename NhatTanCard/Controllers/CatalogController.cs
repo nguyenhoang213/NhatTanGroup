@@ -1,4 +1,4 @@
-﻿using System.Text.Json;
+using System.Text.Json;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -11,53 +11,101 @@ using NhatTanCard.ViewModels;
 namespace NhatTanCard.Controllers;
 
 [Authorize]
-public class CatalogController(CardDb db, Access access, UserManager<CardUser> users, ILedgerLock ledgerLock) : Controller
+public class CatalogController(CardDb db, Access access, UserManager<CardUser> users, ILedgerLock ledgerLock, ProductCatalog productCatalog) : Controller
 {
-    public async Task<IActionResult> Partners(string? search, int page = 1)
+    public async Task<IActionResult> Partners(string? search, int page = 1, string role = "all")
     {
         if (!await access.Any("catalog")) return Forbid();
+        if (role is not ("all" or "supplier" or "customer")) return BadRequest();
         var query = db.Partners.AsNoTracking();
+        if (role == "supplier") query = query.Where(x => x.Kind == PartnerKind.Supplier || x.Kind == PartnerKind.Both);
+        if (role == "customer") query = query.Where(x => x.Kind == PartnerKind.Customer || x.Kind == PartnerKind.Both);
         if (!string.IsNullOrWhiteSpace(search)) query = query.Where(x => x.Name.Contains(search) || x.Code.Contains(search));
         page = Math.Clamp(page, 1, 100_000);
         var data = await query.OrderBy(x => x.Name).ThenBy(x => x.Id).Skip((page - 1) * 30).Take(31).ToListAsync();
         ViewBag.Search = search;
+        ViewBag.Role = role;
         ViewBag.Page = page;
         ViewBag.More = data.Count > 30;
+        var electronicScope = await access.Companies("electronic.view");
+        var usage = await db.ElectronicPartners.AsNoTracking().Where(x => x.SharedPartnerId != null && electronicScope.Contains(x.CompanyId))
+            .Where(x => x.Active)
+            .Join(db.Companies, p => p.CompanyId, c => c.Id, (p, c) => new { Partner = p.SharedPartnerId!.Value, Company = c.Name }).ToListAsync();
+        ViewBag.ElectronicUsage = usage.GroupBy(x => x.Partner).ToDictionary(x => x.Key, x => string.Join(", ", x.Select(y => y.Company).Distinct()));
+        var setupScope = electronicScope.Intersect(await access.Companies("electronic.edit")).ToArray();
+        ViewBag.ElectronicSetupCompanies = await db.Companies.AsNoTracking().Where(x => setupScope.Contains(x.Id)).OrderBy(x => x.Name).ToListAsync();
+        ViewBag.PartnerCompanies = (await db.ElectronicPartners.AsNoTracking().Where(x => x.SharedPartnerId != null && x.Active && setupScope.Contains(x.CompanyId))
+            .Select(x => new { Partner = x.SharedPartnerId!.Value, x.CompanyId }).ToListAsync()).GroupBy(x => x.Partner).ToDictionary(x => x.Key, x => x.Select(y => y.CompanyId.ToString()).ToArray());
         return View(data.Take(30).ToList());
     }
 
     [HttpPost]
-    public async Task<IActionResult> Partner(Partner input)
+    public async Task<IActionResult> UseElectronicPartner(int company, int sharedPartnerId, [FromServices] ElectronicCards electronic)
+    {
+        if (!ModelState.IsValid) return BadRequest(new { message = "Chọn đối tác và công ty." });
+        try
+        {
+            if (company == 0)
+            {
+                var companies = (await access.Companies("electronic.view")).Intersect(await access.Companies("electronic.edit")).ToArray();
+                await electronic.LinkPartners(companies, sharedPartnerId);
+            }
+            else await electronic.LinkPartner(company, sharedPartnerId);
+            return Json(new { saved = true });
+        }
+        catch (BusinessException error) { return BadRequest(new { message = error.Message }); }
+        catch (DbUpdateException) { return Conflict(new { message = "Tài khoản đã được thiết lập hoặc dữ liệu đã thay đổi." }); }
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> Partner(Partner input, [FromServices] ElectronicCards electronic, int[]? electronicCompanies = null, bool configureElectronicCompanies = false)
     {
         if (!await access.Any("catalog")) return Forbid();
-        if (!ModelState.IsValid || !Enum.IsDefined(input.Kind) || string.IsNullOrWhiteSpace(input.Name) || string.IsNullOrWhiteSpace(input.Code))
+        if (!ModelState.IsValid || !Enum.IsDefined(input.Kind) || !Enum.IsDefined(input.CardScope) || string.IsNullOrWhiteSpace(input.Name) || string.IsNullOrWhiteSpace(input.Code))
             return BadRequest(new { message = "Nhập tên, mã và loại đối tác hợp lệ." });
         var code = input.Code.Trim();
         if (await db.Partners.AnyAsync(x => x.Code == code && x.Id != input.Id))
             return BadRequest(new { message = "Mã đối tác đã tồn tại." });
+        await using var transaction = await db.Database.BeginTransactionAsync();
+        await ledgerLock.Acquire();
         var entity = input.Id == 0 ? new Partner() : await db.Partners.FindAsync(input.Id);
         if (entity == null) return NotFound();
         entity.Name = input.Name.Trim(); entity.Code = code; entity.Kind = input.Kind;
+        entity.CardScope = input.CardScope;
         entity.TaxCode = input.TaxCode; entity.Address = input.Address; entity.Contact = input.Contact;
         entity.Phone = input.Phone; entity.Note = input.Note;
+        if (input.Id != 0)
+        {
+            var accounts = await db.ElectronicPartners.Where(x => x.SharedPartnerId == entity.Id).ToListAsync();
+            foreach (var account in accounts) { account.Name = entity.Name; account.Code = entity.Code; account.Kind = entity.Kind; }
+        }
         if (input.Id == 0) db.Partners.Add(entity);
         access.Log($"Lưu đối tác {code}");
-        return await Save(() => Json(new { id = entity.Id, name = entity.Name }));
+        try
+        {
+            await db.SaveChangesAsync();
+            if (configureElectronicCompanies) await electronic.SetPartnerCompanies(entity.Id, electronicCompanies ?? []);
+            await transaction.CommitAsync();
+            return Json(new { id = entity.Id, name = entity.Name });
+        }
+        catch (BusinessException error) { db.ChangeTracker.Clear(); return BadRequest(new { message = error.Message }); }
+        catch (DbUpdateException) { db.ChangeTracker.Clear(); return Conflict(new { message = "Dữ liệu đã thay đổi hoặc bị trùng. Tải lại và kiểm tra." }); }
     }
 
-    public async Task<IActionResult> Products(string? search)
+    public async Task<IActionResult> Products(string? search, string type = "all", int? company = null, int? carrier = null, string status = "all")
     {
-        if (!await access.Any("catalog")) return Forbid();
-        ViewBag.Carriers = await db.Carriers.AsNoTracking().OrderBy(x => x.SortOrder).ThenBy(x => x.Name).ToListAsync();
-        var products = db.Products.AsNoTracking().Include(x => x.Carrier).Where(x => x.Carrier.Active);
-        if (!string.IsNullOrWhiteSpace(search))
-        {
-            search = search.Trim();
-            products = products.Where(x => x.Code!.Contains(search) || x.Carrier.Name.Contains(search));
-        }
-        ViewBag.Search = search;
-        return View(await products
-            .OrderBy(x => x.Carrier.SortOrder).ThenBy(x => x.Carrier.Name).ThenBy(x => x.Face).ToListAsync());
+        try { return View(await productCatalog.Read(type, carrier, status, search, company)); }
+        catch (BusinessException error) { return BadRequest(error.Message); }
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> SaveProduct(CatalogProductInput input)
+    {
+        if (!ModelState.IsValid) return BadRequest(new { message = "Kiểm tra thông tin sản phẩm." });
+        try { await productCatalog.Save(input); return Json(new { saved = true }); }
+        catch (BusinessException error) { return BadRequest(new { message = error.Message }); }
+        catch (DbUpdateConcurrencyException) { return Conflict(new { message = "Dữ liệu đã đổi. Tải lại trang." }); }
+        catch (DbUpdateException) { return Conflict(new { message = "Sản phẩm hoặc mã bị trùng. Kiểm tra lại danh mục." }); }
     }
 
     [HttpPost]
@@ -75,6 +123,11 @@ public class CatalogController(CardDb db, Access access, UserManager<CardUser> u
         entity.Name = name;
         entity.Active = input.Active;
         entity.SortOrder = input.SortOrder;
+        if (input.Id != 0)
+        {
+            var electronic = await db.ElectronicProducts.Where(x => x.CarrierId == entity.Id).ToListAsync();
+            foreach (var product in electronic) product.Carrier = entity.Name;
+        }
         if (input.Id == 0) db.Carriers.Add(entity);
         access.Log($"Lưu nhà mạng {name}, {(entity.Active ? "bật" : "tắt")}, thứ tự {entity.SortOrder}");
         var result = await Save(() => Json(new { entity.Id }));
@@ -119,14 +172,19 @@ public class CatalogController(CardDb db, Access access, UserManager<CardUser> u
     {
         if (input.Id == 0 ? !access.Admin : !await access.Has("company", input.Id)) return Forbid();
         if (!ModelState.IsValid || string.IsNullOrWhiteSpace(input.Name)) return BadRequest(new { message = "Nhập tên và thông tin công ty hợp lệ." });
+        await using var transaction = await db.Database.BeginTransactionAsync();
+        await ledgerLock.Acquire();
         var entity = input.Id == 0 ? new Company() : await db.Companies.FindAsync(input.Id);
         if (entity == null) return NotFound();
         entity.Name = input.Name.Trim(); entity.TaxCode = input.TaxCode; entity.Address = input.Address;
         entity.Representative = input.Representative; entity.Contact = input.Contact;
         if (input.Id == 0) db.Companies.Add(entity);
         await db.SaveChangesAsync();
+        if (input.Id == 0) await productCatalog.AddCompanyProducts(entity.Id);
         access.Log($"Lưu công ty {entity.Name}", entity.Id);
-        return await Save(() => Json(new { entity.Id }));
+        var result = await Save(() => Json(new { entity.Id }));
+        if (result is JsonResult) await transaction.CommitAsync();
+        return result;
     }
 
     public async Task<IActionResult> Discounts(int? company, bool outgoing = false, int? partner = null)
@@ -136,21 +194,21 @@ public class CatalogController(CardDb db, Access access, UserManager<CardUser> u
         if (company is > 0 && !scope.Contains(company.Value)) return Forbid();
         var companies = await db.Companies.Where(x => scope.Contains(x.Id)).OrderBy(x => x.Name).ToListAsync();
         var id = company is > 0 ? company.Value : companies.FirstOrDefault()?.Id ?? 0;
-        var products = await db.Products.AsNoTracking().Include(x => x.Carrier).Where(x => x.Carrier.Active)
+        var products = await db.Products.AsNoTracking().Include(x => x.Carrier).Where(x => x.Carrier.Active && x.Active && (x.ScopeCompanyId == null || x.ScopeCompanyId == id))
             .OrderBy(x => x.Carrier.SortOrder).ThenBy(x => x.Carrier.Name).ThenBy(x => x.Face).ToListAsync();
         var flag = outgoing ? PartnerKind.Customer : PartnerKind.Supplier;
-        var partners = await db.Partners.Where(x => (x.Kind & flag) == flag).OrderBy(x => x.Name).ToListAsync();
+        var partners = await db.Partners.Where(x => (x.Kind & flag) == flag && (x.CardScope & PartnerCardScope.Paper) != 0).OrderBy(x => x.Name).ToListAsync();
         if (partner.HasValue && !partners.Any(x => x.Id == partner))
             return RedirectToAction(nameof(Discounts), new { company = id, outgoing });
         var rates = await db.Discounts.AsNoTracking().Where(x => x.CompanyId == id && x.Outgoing == outgoing && x.PartnerId == partner)
-            .ToDictionaryAsync(x => x.ProductId, x => x.Rate);
+            .ToDictionaryAsync(x => x.ProductId);
         ViewBag.Partners = partners;
         ViewBag.Companies = companies;
         ViewBag.Company = id;
         ViewBag.Partner = partner;
         ViewBag.Outgoing = outgoing;
         ViewBag.Edit = id > 0 && await access.Has("discount.edit", id);
-        return View(products.Select(x => new DiscountRow(x, rates.TryGetValue(x.Id, out var rate) ? rate : null)).ToList());
+        return View(products.Select(x => new DiscountRow(x, rates.GetValueOrDefault(x.Id)?.Rate, rates.GetValueOrDefault(x.Id)?.BaseRate)).ToList());
     }
 
     [HttpPost]
@@ -162,19 +220,20 @@ public class CatalogController(CardDb db, Access access, UserManager<CardUser> u
         List<DiscountInput>? changes;
         try { changes = JsonSerializer.Deserialize<List<DiscountInput>>(rows, Ledger.Json); }
         catch (JsonException) { return BadRequest(new { message = "Dữ liệu chiết khấu không hợp lệ." }); }
-        if (changes == null || changes.Count == 0 || changes.Any(x => x == null || !Money.ValidRate(x.Rate) || x.PartnerId != partner))
+        if (changes == null || changes.Count == 0 || changes.Any(x => x == null ||
+            x.Rate.HasValue && !Money.ValidRate(x.Rate.Value) || x.BaseRate.HasValue && !Money.ValidRate(x.BaseRate.Value) || x.PartnerId != partner))
             return BadRequest(new { message = "Kiểm tra mức chiết khấu từ 0 đến 100%." });
         var ids = changes.Select(x => x.ProductId).Distinct().ToArray();
         var flag = outgoing ? PartnerKind.Customer : PartnerKind.Supplier;
-        if (ids.Length != changes.Count || await db.Products.CountAsync(x => ids.Contains(x.Id) && x.Carrier.Active) != ids.Length ||
-            partner.HasValue && !await db.Partners.AnyAsync(x => x.Id == partner && (x.Kind & flag) == flag))
+        if (ids.Length != changes.Count || await db.Products.CountAsync(x => ids.Contains(x.Id) && x.Carrier.Active && x.Active && (x.ScopeCompanyId == null || x.ScopeCompanyId == company)) != ids.Length ||
+            partner.HasValue && !await db.Partners.AnyAsync(x => x.Id == partner && (x.Kind & flag) == flag && (x.CardScope & PartnerCardScope.Paper) != 0))
             return BadRequest(new { message = "Kiểm tra đối tác và mệnh giá." });
         var current = await db.Discounts.Where(x => x.CompanyId == company && x.Outgoing == outgoing &&
             x.PartnerId == partner && ids.Contains(x.ProductId)).ToDictionaryAsync(x => x.ProductId);
         foreach (var change in changes)
         {
             var entity = current.GetValueOrDefault(change.ProductId);
-            if (change.Remove)
+            if (change.Remove || !change.Rate.HasValue && !change.BaseRate.HasValue)
             {
                 if (entity != null) db.Discounts.Remove(entity);
                 continue;
@@ -185,6 +244,7 @@ public class CatalogController(CardDb db, Access access, UserManager<CardUser> u
                 db.Discounts.Add(entity);
             }
             entity.Rate = change.Rate;
+            entity.BaseRate = change.BaseRate;
         }
         access.Log($"Cập nhật {changes.Count} mức chiết khấu {(outgoing ? "xuất" : "nhập")}", company);
         return await Save(() => Json(new { count = changes.Count }));
@@ -226,7 +286,7 @@ public class CatalogController(CardDb db, Access access, UserManager<CardUser> u
         return View(rows.Take(30).ToList());
     }
 
-    public async Task<IActionResult> Accounts(int? company)
+    public async Task<IActionResult> Accounts(int? company, string? section = null)
     {
         if (!await access.Any("accounts")) return Forbid();
         var scope = await access.Scope("accounts", company);
@@ -238,6 +298,7 @@ public class CatalogController(CardDb db, Access access, UserManager<CardUser> u
             .OrderBy(x => x.UserName).Select(x => new AccountRow(x.Id, x.UserName!,
                 db.Grants.Where(g => g.UserId == x.Id && g.CompanyId == selected).Select(g => g.Permission).ToList())).ToListAsync();
         ViewBag.Companies = companies; ViewBag.Company = selected;
+        ViewBag.AccountSection = section is "accounts" or "permissions" ? section : "all";
         return View(rows);
     }
 
@@ -288,6 +349,6 @@ public class CatalogController(CardDb db, Access access, UserManager<CardUser> u
     }
 }
 
-public record DiscountRow(Product Product, decimal? Rate);
+public record DiscountRow(Product Product, decimal? Rate, decimal? BaseRate = null);
 public record AccountRow(string Id, string Username, List<string> Permissions);
 

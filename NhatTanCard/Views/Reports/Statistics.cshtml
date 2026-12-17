@@ -1,0 +1,44 @@
+@model PartnerStatistics
+@{
+    ViewData["Title"] = "Thống kê nhập – xuất";
+    var f = Model.Filter;
+    var groups = Model.Facts.GroupBy(x => new { x.CompanyId, x.Company, x.PartnerId, x.Partner, x.ProductId, x.Product, x.Rate })
+        .OrderBy(x => x.Key.Company).ThenBy(x => x.Key.Partner).ThenBy(x => x.Min(r => r.Face)).ThenBy(x => x.Key.Product).ThenBy(x => x.Key.Rate).ToList();
+    var blocks = groups.GroupBy(g => new { g.Key.CompanyId, g.Key.PartnerId }).ToList();
+    var days = Enumerable.Range(0, f.To!.Value.DayNumber - f.From!.Value.DayNumber + 1).Select(i => f.From.Value.AddDays(i)).ToArray();
+    string N(decimal value) => DocumentExport.N(value);
+    Dictionary<string,string?> Routes(string? type = null, bool? outgoing = null) => new() {
+        ["company"] = f.Company?.ToString(), ["from"] = f.From?.ToString("yyyy-MM-dd"), ["to"] = f.To?.ToString("yyyy-MM-dd"),
+        ["type"] = type ?? f.Type, ["outgoing"] = (outgoing ?? f.Outgoing).ToString().ToLowerInvariant(),
+        ["partner"] = type == null && outgoing == null ? f.Partner?.ToString() : null, ["product"] = type == null ? f.Product?.ToString() : null };
+}
+<div class="pagehead"><h1>Thống kê nhập – xuất</h1>@if (Model.Export) { <a class="btn primary" asp-action="StatisticsExcel" asp-all-route-data="Routes()">Xuất Excel</a> }</div>
+<nav class="tabs" aria-label="Loại thẻ" data-statistics-tabs>
+@foreach (var item in new[] { ("paper", "Thẻ giấy"), ("pincode", "Pincode"), ("topup", "Topup") }) { <a asp-action="Statistics" asp-all-route-data="Routes(item.Item1)" class="@(f.Type == item.Item1 ? "active" : null)">@item.Item2</a> }
+</nav>
+<nav class="tabs" aria-label="Chiều nhập xuất" data-statistics-tabs style="margin-top:8px">
+<a asp-action="Statistics" asp-all-route-data="Routes(outgoing:false)" class="@(!f.Outgoing ? "active" : null)">Nhập</a><a asp-action="Statistics" asp-all-route-data="Routes(outgoing:true)" class="@(f.Outgoing ? "active" : null)">Xuất</a>
+</nav>
+<form method="get" class="filters" data-statistics-filter>
+<input type="hidden" name="company" value="@f.Company" /><input type="hidden" name="type" value="@f.Type" /><input type="hidden" name="outgoing" value="@f.Outgoing.ToString().ToLowerInvariant()" />
+<label>Từ ngày<input type="date" name="from" value="@f.From?.ToString("yyyy-MM-dd")" required /></label><label>Đến ngày<input type="date" name="to" value="@f.To?.ToString("yyyy-MM-dd")" required /></label>
+<label>@(f.Outgoing ? "Khách hàng" : "Nhà cung cấp")<select name="partner"><option value="">Tất cả</option>@foreach (var p in Model.Partners) { <option value="@p.Id" selected="@(f.Partner == p.Id)">@p.Name</option> }</select></label>
+<label>Sản phẩm<select name="product"><option value="">Tất cả</option>@foreach (var p in Model.Products) { <option value="@p.Id" selected="@(f.Product == p.Id)">@p.Name</option> }</select></label>
+</form>
+<p class="form-error" data-statistics-error role="alert"></p>
+<section class="panel flush"><div class="totals">
+@if (f.Type != "topup") { <div><span>Tổng số lượng</span><b>@N(Model.Facts.Sum(x => x.Quantity))</b></div> }
+<div><span>Tổng mệnh giá</span><b>@N(Model.Facts.Sum(x => x.Nominal)) đ</b></div>
+@if (f.Type == "paper" && Model.Money) { <div><span>@(f.Outgoing ? "Hoa hồng trả khách" : "Hoa hồng nguồn nhập")</span><b>@N(Model.Facts.Sum(x => x.Commission)) đ</b></div><div><span>@(f.Outgoing ? "Thực thu" : "Thực trả")</span><b>@N(Model.Facts.Sum(x => x.Amount - x.Commission)) đ</b></div> }
+@if (Model.Money) { <div><span>Tiền chiết khấu</span><b>@N(Model.Facts.Sum(x => x.Nominal - x.Amount)) đ</b></div><div><span>@(f.Outgoing ? "Tiền bán thực tế" : "Tiền mua thực tế")</span><b>@N(Model.Facts.Sum(x => x.Amount)) đ</b></div> }
+</div></section>
+<section class="panel flush"><div class="panel-head"><h2>@(f.Outgoing ? "Xuất theo khách hàng" : "Nhập theo nhà cung cấp")</h2><span>@f.From?.ToString("dd/MM/yyyy") – @f.To?.ToString("dd/MM/yyyy")</span></div>
+<div class="table-wrap"><table><thead><tr><th>Công ty</th><th>@(f.Outgoing ? "Khách hàng" : "Nhà cung cấp")</th><th>Sản phẩm</th>@if (Model.Money) { <th class="num">CK (%)</th> }@if (f.Type != "topup") { <th class="num">Số lượng</th> }<th class="num">Tổng mệnh giá</th>@if (Model.Money) { <th class="num">Tiền chiết khấu</th><th class="num">Thành tiền</th>@if (f.Type == "paper") { <th class="num">Hoa hồng</th> } }</tr></thead><tbody>
+@foreach (var block in blocks) { var blockRows = block.ToArray(); for (var index = 0; index < blockRows.Length; index++) { var g = blockRows[index]; <tr>@if (index == 0) { <td rowspan="@blockRows.Length" style="vertical-align:middle">@g.Key.Company</td><td rowspan="@blockRows.Length" style="vertical-align:middle">@g.Key.Partner</td> }<td>@g.Key.Product</td>@if (Model.Money) { <td class="num">@g.Key.Rate.ToString("0.####",CultureInfo.GetCultureInfo("vi-VN"))</td> }@if (f.Type != "topup") { <td class="num">@N(g.Sum(x => x.Quantity))</td> }<td class="num">@N(g.Sum(x => x.Nominal))</td>@if (Model.Money) { <td class="num">@N(g.Sum(x => x.Nominal - x.Amount))</td><td class="num">@N(g.Sum(x => x.Amount))</td>@if (f.Type == "paper") { <td class="num">@N(g.Sum(x => x.Commission))</td> } }</tr> } }
+@if (groups.Count == 0) { <tr><td colspan="8" class="empty">Chưa có giao dịch đã ghi sổ trong khoảng ngày đã chọn.</td></tr> }
+</tbody><tfoot><tr class="total"><th colspan="@(Model.Money ? 4 : 3)" scope="row">Tổng cộng</th>@if (f.Type != "topup") { <td class="num"><b>@N(Model.Facts.Sum(x => x.Quantity))</b></td> }<td class="num"><b>@N(Model.Facts.Sum(x => x.Nominal))</b></td>@if (Model.Money) { <td class="num"><b>@N(Model.Facts.Sum(x => x.Nominal - x.Amount))</b></td><td class="num"><b>@N(Model.Facts.Sum(x => x.Amount))</b></td>@if (f.Type == "paper") { <td class="num"><b>@N(Model.Facts.Sum(x => x.Commission))</b></td> } }</tr></tfoot></table></div></section>
+<details class="panel flush"><summary class="panel-head">Chi tiết theo ngày</summary><div class="table-wrap"><table class="statistics-daily" style="width:@((Model.Money ? 480 : 420) + (days.Length + 1) * (Model.Money ? 2 : 1) * 112)px"><colgroup><col style="width:120px" /><col style="width:160px" /><col style="width:140px" />@if (Model.Money) { <col style="width:60px" /> }<col span="@((days.Length + 1) * (Model.Money ? 2 : 1))" style="width:112px" /></colgroup><thead><tr><th rowspan="2" class="freeze-company">Công ty</th><th rowspan="2" class="freeze-partner">@(f.Outgoing ? "Khách hàng" : "Nhà cung cấp")</th><th rowspan="2" class="freeze-product">Sản phẩm</th>@if (Model.Money) { <th rowspan="2" class="num freeze-rate">CK (%)</th> }@for (var dayIndex = 0; dayIndex < days.Length; dayIndex++) { <th colspan="@(Model.Money ? 2 : 1)" scope="colgroup" class="day-heading day-start @(dayIndex % 2 == 0 ? "day-tint" : null)">@days[dayIndex].ToString("dd/MM")</th> }<th colspan="@(Model.Money ? 2 : 1)" scope="colgroup" class="day-heading day-start period-total">Tổng kỳ</th></tr>
+<tr>@for (var dayIndex = 0; dayIndex <= days.Length; dayIndex++) { var band = dayIndex == days.Length ? "period-total" : dayIndex % 2 == 0 ? "day-tint" : ""; <th scope="col" class="num day-start @band">Mệnh giá</th>@if (Model.Money) { <th scope="col" class="num @band">Thành tiền</th> } }</tr></thead><tbody>
+@foreach (var block in blocks) { var blockRows = block.ToArray(); for (var index = 0; index < blockRows.Length; index++) { var g = blockRows[index]; var byDate = g.GroupBy(x => x.Date).ToDictionary(x => x.Key); <tr>@if (index == 0) { <td rowspan="@blockRows.Length" class="freeze-company" style="vertical-align:middle">@g.Key.Company</td><td rowspan="@blockRows.Length" class="freeze-partner" style="vertical-align:middle">@g.Key.Partner</td> }<td class="freeze-product">@g.Key.Product</td>@if (Model.Money) { <td class="num freeze-rate">@g.Key.Rate.ToString("0.####",CultureInfo.GetCultureInfo("vi-VN"))</td> }@for (var dayIndex = 0; dayIndex < days.Length; dayIndex++) { var day = days[dayIndex]; var band = dayIndex % 2 == 0 ? "day-tint" : ""; <td class="num day-start @band">@N(byDate.GetValueOrDefault(day)?.Sum(x => x.Nominal) ?? 0)</td>@if (Model.Money) { <td class="num @band">@N(byDate.GetValueOrDefault(day)?.Sum(x => x.Amount) ?? 0)</td> } }<td class="num day-start period-total"><b>@N(g.Sum(x => x.Nominal))</b></td>@if (Model.Money) { <td class="num period-total"><b>@N(g.Sum(x => x.Amount))</b></td> }</tr> } }
+</tbody></table></div></details>
+@section Scripts { <script src="~/js/partner-statistics.js" asp-append-version="true"></script> }
